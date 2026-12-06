@@ -124,6 +124,9 @@
 | 33 | RTX 3090 24 GiB | llama.cpp b13023 CUDA 12.8 | ggml-org Q4_K_M，Q8_0 KV，`--n-cpu-moe 4`，MTP 1 | 131,072 | 66.846 | 1992.121 | 256 输出；TTFT 65830.922 ms；草稿接受率 83.21% | 23767 MiB（采样）/ 62 GiB RAM | [社区实测](community/rtx3090-llamacpp-b13023/README.md) |
 | 34 | RTX 3090 24 GiB | llama.cpp b13023 CUDA 12.8 | ggml-org Q4_K_M，Q8_0 KV，`--n-cpu-moe 4`，MTP 2 | 131,072 | 70.068 | 1986.161 | 256 输出；TTFT 66027.581 ms；草稿接受率 65.16% | 23769 MiB（采样）/ 62 GiB RAM | [社区实测](community/rtx3090-llamacpp-b13023/README.md) |
 | 35 | RTX 3090 24 GiB | llama.cpp b13023 CUDA 12.8 | ggml-org Q4_K_M，Q8_0 KV，`--n-cpu-moe 4`，MTP 3 | 131,072 | 60.058 | 1975.219 | 256 输出；TTFT 66395.007 ms；草稿接受率 47.77% | 23769 MiB（采样）/ 62 GiB RAM | [社区实测](community/rtx3090-llamacpp-b13023/README.md) |
+| 36 | RTX 4060 Ti 16GB（Ada sm_89） | Basalt 0.5.7 社区 Ada 构建 | UD-Q4_K_XL v3（含 MTP drafter） | 8K/32K/128K/256K/512K | 65.7 @8K int8；58.6 @32K k8v4；52.5 @128K；46.9 @256K；42.9 @512K | 3,214 @8K；2,791 @32K；2,870 @128K；2,683 @256K；2,381.5 @512K | Hybrid MTP 8K：code 99.6（depth2）/ json 114.3（depth3）；512K SSD 会话恢复 233.89→17.54 s（单次） | 峰值 13,893 MiB + 32GB DDR5 RAM | [社区 issue #2](community/rtx4060ti-16gb-basalt/README.md) |
+| 37 | RTX 4060 Ti 16GB（Ada sm_89） | Basalt 0.5.7 社区 Ada 构建 | UD-Q4_K_XL v3，`q4_0` KV | 1,048K（实验） | 29.3–30.8 | 2,043–2,080 | 需短校验提示才 PASS；无提示曾失败；非 1M 可靠性结论 | 同上 | [社区 issue #2](community/rtx4060ti-16gb-basalt/README.md) |
+| 38 | RTX 4060 Ti 16GB（Ada sm_89） | Basalt 0.5.7 社区 Ada 构建 | UD-Q4_K_XL v3，teacher-forced BF16 | — | — | — | KLD 0.068–0.082 / top-1 94.75–95.06%（短）；13–21K KLD 0.114–0.167 / top-1 88.54–89.58%；非"保留智能百分比" | — | [社区 issue #2](community/rtx4060ti-16gb-basalt/README.md) |
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="dark/qwen4-rtx3090-freetoken.png">
@@ -165,7 +168,8 @@ BF16 参考准确率 95.3%。4-bit 已在 1 个百分点噪声内。
 **Basalt**
 - NVFP4 pack：5090 32GB 对话 351 tok/s；16GB 5060 Ti 104 tok/s，专家命中率 99.5%。
 - 能直接跑 Unsloth GGUF（UD-Q4_K_M），但 PR #1258 未合并；缺 profile 会误报显存不足，见 FAQ。
-- 仅支持 Blackwell（sm_120）；Windows + CUDA 13.1 编译需 VS2022 工具集（VS2026 会崩），默认设置会吃满 32GB 内存。
+- 上游正式分支仍仅支持 Blackwell（sm_120，PR #1263 未合并）；**社区已有 Ada `sm_89` 适配的 CUDA 13 构建**：RTX 4060 Ti 16GB + UD-Q4_K_XL v3 实测 8K 65.7 / 512K 42.9 tok/s，MTP 后 JSON 114.3（[issue #2](community/rtx4060ti-16gb-basalt/README.md)）。这不等于 3090/4090 已验证，仍属单实例。
+- Windows + CUDA 13.1 编译需 VS2022 工具集（VS2026 会崩），默认设置会吃满 32GB 内存。
 
 **Strata（已正式发布，0.2.26 起内置 Qwen4 family；CLI 0.1.74+）**
 - q4_lite 几何 + UD-Q4_K_M：1–3× V100 16GB 实测 77.8–104.3 tok/s；Mac Metal UD-IQ4_XS ~150 tok/s，MTP 後 147–230。
