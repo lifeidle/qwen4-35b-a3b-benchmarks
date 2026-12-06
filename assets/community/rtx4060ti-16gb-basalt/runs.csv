@@ -1,0 +1,30 @@
+﻿section,context,token_count,kv,prompt_tokens,prefill_tok_s,prefill_time_s,decode_tok_s,expert_cache_hit_pct,notes
+context,8K,8192,int8,7800,3214,2.4,65.7,89.1,greedy spec0 one request
+context,8K,8192,k8v4,7800,2637,3.0,63.0,92.5,greedy spec0 one request
+context,32K,32768,int8,32680,3154,10.4,49.4,78.2,greedy spec0 one request
+context,32K,32768,k8v4,32680,2791,11.7,58.6,87.8,greedy spec0 one request
+context,64K,65536,int8,65448,3374,19.4,45.2,73.7,greedy spec0 one request
+context,128K,131072,int8,130984,3352,39.1,42.2,71.1,greedy spec0 one request
+context,128K,131072,k8v4,130984,2870,45.6,52.5,83.0,greedy spec0 one request
+context,256K,262144,int8,262056,3146,83.3,41.9,73.9,greedy spec0 one request
+context,256K,262144,k8v4,262056,2683,97.7,46.9,81.6,greedy spec0 one request
+context,512K,524288,k8v4,523710,2381.5,220,42.9,,cold end-to-end run 233.89s
+mtp,8K,8192,int8,,,,99.6,,code spec2 acceptance 88.7%
+mtp,8K,8192,int8,,,,91.5,,ru spec2 acceptance 74.8%
+mtp,8K,8192,int8,,,,99.5,,json spec2 acceptance 92.7%
+mtp,8K,8192,int8,,,,99.3,,agentic spec2 acceptance 96.9%
+mtp,8K,8192,int8,,,,91.1,,code spec3
+mtp,8K,8192,int8,,,,94.1,,ru spec3
+mtp,8K,8192,int8,,,,114.3,,json spec3
+mtp,8K,8192,int8,,,,102.3,,agentic spec3
+mtp,8K,8192,int8,,,,86.0,,code spec4 acceptance 73.2%
+mtp,8K,8192,int8,,,,94.6,,ru spec4 acceptance 88.7%
+mtp,8K,8192,int8,,,,113.2,,json spec4 acceptance 84.2%
+mtp,8K,8192,int8,,,,98.1,,agentic spec4 acceptance 80.8%
+mtp,8K,8192,int8,,,,85.0,,code spec8
+mtp,8K,8192,int8,,,,89.9,,ru spec8
+mtp,8K,8192,int8,,,,105.7,,json spec8
+mtp,8K,8192,int8,,,,95.8,,agentic spec8
+longctx,1M,1048045,q4_0,1048045,2043.3,525.25,30.8,,PASS with verification hint
+longctx,1M,1048030,q4_0,1048030,2080,,29.3,,second document PASS
+restore,512K,524288,k8v4,523705,2381.5,17.54,40.8,,snapshot repeat TTFT 12.20s
