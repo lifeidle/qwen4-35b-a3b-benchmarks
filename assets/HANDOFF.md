@@ -96,6 +96,6 @@
 ## 11. 2026-12-06 更新记录
 
 - 跨源增补 13 行实测，矩阵 18 → 31 行；新增 README「按你的硬件找方案」表，方便用户按硬件 × 引擎 × 量化 × 参数对号入座。
-- **Strata 已正式支持 Qwen4（0.2.26 起）**，旧文档里「未合并 PR」的表述已全部修正；Basalt 仍是 PR。
+- **Strata 已正式支持 Qwen4（0.2.26 起）**，旧文档里「未合并 PR」的表述已全部修正；Basalt 上游仍是 PR（仅 sm_120），但社区 Ada sm_89 构建已由 issue #2 贡献实测（RTX 4060 Ti 16GB）。
 - 新增个人仓库实测：`sfumato-ai/seppia`（24GiB 单卡 1M 上下文）、`tonyd2wild`（2×3090 W4A16 + DFlash2）、Mykola Aleksandrov（5090 引擎横评）、Gian Luca Bailo（2014 Xeon 老卡）。
 - 口径红线：seppia 854/598 tok/s 与 Tech2wild 329 tok/s 是短提示 + 块扩散草稿峰值，**不能**与 llama.cpp 长上下文 decode 混算；llamaperf 硬件榜 5090 512.9 t/s 是单次极值，不当基准。
