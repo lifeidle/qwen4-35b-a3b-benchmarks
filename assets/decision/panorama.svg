@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 610" width="100%" role="img" aria-label="Model selection panorama: size vs estimated comparable score">
 <rect width="1000" height="610" fill="#ffffff"/>
 <text x="70" y="30" font-size="19" font-weight="700" fill="#1f2328">选型全景：体积 × 估算质量（同侪位置 × 量化保真度）</text>
-<text x="70" y="52" font-size="12" fill="#656d76">实心圆=主机构实测面板 · 菱形=补充机构面板 · 竖虚线=24GB 单卡显存上限 · 越靠右上=同体积质量越高</text>
+<text x="70" y="52" font-size="12" fill="#656d76">线色=模型 · 点色=量化机构（Unsloth 橙 / GSQ-RCO 紫）· 实心圆=主机构 / 菱形=补充机构 · 竖虚线=24GB 上限</text>
 <line x1="70" y1="500.0" x2="980" y2="500.0" stroke="#d8dee4" stroke-width="1"/>
 <text x="60" y="504.0" font-size="12" fill="#656d76" text-anchor="end">35</text>
 <line x1="70" y1="467.2" x2="980" y2="467.2" stroke="#d8dee4" stroke-width="1"/>
@@ -65,94 +65,94 @@
 <polyline points="278.9,272.7 317.4,270.9 352.0,270.7" fill="none" stroke="#2f9e44" stroke-opacity="0.5" stroke-width="1.6" stroke-dasharray="5 3" stroke-linejoin="round"/>
 <polyline points="708.0,137.4 713.9,136.6 740.7,113.8 764.8,109.1" fill="none" stroke="#7048e8" stroke-opacity="0.8" stroke-width="2.2" stroke-linejoin="round"/>
 <polyline points="198.0,323.6 236.0,284.3 286.0,272.6" fill="none" stroke="#1c7ed6" stroke-opacity="0.8" stroke-width="2.2" stroke-linejoin="round"/>
-<circle cx="236.0" cy="154.5" r="5.5" fill="#e8590c" fill-opacity="0.82" stroke="#ffffff" stroke-width="1.2"/>
-<circle cx="260.0" cy="130.1" r="5.5" fill="#e8590c" fill-opacity="0.82" stroke="#ffffff" stroke-width="1.2"/>
-<circle cx="283.9" cy="128.8" r="5.5" fill="#e8590c" fill-opacity="0.82" stroke="#ffffff" stroke-width="1.2"/>
-<circle cx="305.7" cy="127.5" r="5.5" fill="#e8590c" fill-opacity="0.82" stroke="#ffffff" stroke-width="1.2"/>
-<circle cx="324.0" cy="121.8" r="5.5" fill="#e8590c" fill-opacity="0.82" stroke="#ffffff" stroke-width="1.2"/>
-<circle cx="342.7" cy="124.3" r="5.5" fill="#e8590c" fill-opacity="0.82" stroke="#ffffff" stroke-width="1.2"/>
-<circle cx="360.0" cy="121.1" r="5.5" fill="#e8590c" fill-opacity="0.82" stroke="#ffffff" stroke-width="1.2"/>
-<circle cx="374.8" cy="121.1" r="5.5" fill="#e8590c" fill-opacity="0.82" stroke="#ffffff" stroke-width="1.2"/>
-<circle cx="390.1" cy="121.8" r="5.5" fill="#e8590c" fill-opacity="0.82" stroke="#ffffff" stroke-width="1.2"/>
-<circle cx="404.5" cy="126.2" r="5.5" fill="#e8590c" fill-opacity="0.82" stroke="#ffffff" stroke-width="1.2"/>
-<circle cx="418.1" cy="118.5" r="5.5" fill="#e8590c" fill-opacity="0.82" stroke="#ffffff" stroke-width="1.2"/>
-<circle cx="431.0" cy="119.8" r="5.5" fill="#e8590c" fill-opacity="0.82" stroke="#ffffff" stroke-width="1.2"/>
-<circle cx="443.2" cy="123.0" r="5.5" fill="#e8590c" fill-opacity="0.82" stroke="#ffffff" stroke-width="1.2"/>
-<circle cx="453.9" cy="123.7" r="5.5" fill="#e8590c" fill-opacity="0.82" stroke="#ffffff" stroke-width="1.2"/>
-<circle cx="464.0" cy="119.8" r="5.5" fill="#e8590c" fill-opacity="0.82" stroke="#ffffff" stroke-width="1.2"/>
-<circle cx="475.8" cy="117.9" r="5.5" fill="#e8590c" fill-opacity="0.82" stroke="#ffffff" stroke-width="1.2"/>
-<circle cx="486.0" cy="118.5" r="5.5" fill="#e8590c" fill-opacity="0.82" stroke="#ffffff" stroke-width="1.2"/>
-<circle cx="493.2" cy="119.8" r="5.5" fill="#e8590c" fill-opacity="0.82" stroke="#ffffff" stroke-width="1.2"/>
-<circle cx="505.3" cy="117.9" r="5.5" fill="#e8590c" fill-opacity="0.82" stroke="#ffffff" stroke-width="1.2"/>
-<circle cx="516.1" cy="120.5" r="5.5" fill="#e8590c" fill-opacity="0.82" stroke="#ffffff" stroke-width="1.2"/>
-<circle cx="586.0" cy="121.1" r="5.5" fill="#e8590c" fill-opacity="0.82" stroke="#ffffff" stroke-width="1.2"/>
-<circle cx="283.5" cy="137.6" r="5.5" fill="#e8590c" fill-opacity="0.82" stroke="#ffffff" stroke-width="1.2"/>
-<circle cx="305.0" cy="131.8" r="5.5" fill="#e8590c" fill-opacity="0.82" stroke="#ffffff" stroke-width="1.2"/>
-<circle cx="324.5" cy="120.4" r="5.5" fill="#e8590c" fill-opacity="0.82" stroke="#ffffff" stroke-width="1.2"/>
-<circle cx="342.8" cy="122.4" r="5.5" fill="#e8590c" fill-opacity="0.82" stroke="#ffffff" stroke-width="1.2"/>
-<circle cx="198.0" cy="303.4" r="5.5" fill="#1c7ed6" fill-opacity="0.82" stroke="#ffffff" stroke-width="1.2"/>
-<circle cx="223.1" cy="285.1" r="5.5" fill="#1c7ed6" fill-opacity="0.82" stroke="#ffffff" stroke-width="1.2"/>
-<circle cx="243.4" cy="275.5" r="5.5" fill="#1c7ed6" fill-opacity="0.82" stroke="#ffffff" stroke-width="1.2"/>
-<circle cx="281.8" cy="268.0" r="5.5" fill="#1c7ed6" fill-opacity="0.82" stroke="#ffffff" stroke-width="1.2"/>
-<circle cx="198.0" cy="323.6" r="5.5" fill="#1c7ed6" fill-opacity="0.82" stroke="#ffffff" stroke-width="1.2"/>
-<circle cx="236.0" cy="284.3" r="5.5" fill="#1c7ed6" fill-opacity="0.82" stroke="#ffffff" stroke-width="1.2"/>
-<circle cx="286.0" cy="272.6" r="5.5" fill="#1c7ed6" fill-opacity="0.82" stroke="#ffffff" stroke-width="1.2"/>
-<polygon points="122.7,423.9 127.7,428.9 122.7,433.9 117.7,428.9" fill="#1c7ed6" fill-opacity="0.72" stroke="#ffffff" stroke-width="1.2"/>
-<polygon points="160.3,290.1 165.3,295.1 160.3,300.1 155.3,295.1" fill="#1c7ed6" fill-opacity="0.72" stroke="#ffffff" stroke-width="1.2"/>
-<polygon points="185.9,271.3 190.9,276.3 185.9,281.3 180.9,276.3" fill="#1c7ed6" fill-opacity="0.72" stroke="#ffffff" stroke-width="1.2"/>
-<polygon points="262.9,260.2 267.9,265.2 262.9,270.2 257.9,265.2" fill="#1c7ed6" fill-opacity="0.72" stroke="#ffffff" stroke-width="1.2"/>
-<polygon points="328.4,258.8 333.4,263.8 328.4,268.8 323.4,263.8" fill="#1c7ed6" fill-opacity="0.72" stroke="#ffffff" stroke-width="1.2"/>
-<polygon points="519.3,252.6 524.3,257.6 519.3,262.6 514.3,257.6" fill="#1c7ed6" fill-opacity="0.72" stroke="#ffffff" stroke-width="1.2"/>
-<polygon points="447.5,255.5 452.5,260.5 447.5,265.5 442.5,260.5" fill="#1c7ed6" fill-opacity="0.72" stroke="#ffffff" stroke-width="1.2"/>
-<polygon points="380.4,262.5 385.4,267.5 380.4,272.5 375.4,267.5" fill="#1c7ed6" fill-opacity="0.72" stroke="#ffffff" stroke-width="1.2"/>
-<polygon points="307.6,260.7 312.6,265.7 307.6,270.7 302.6,265.7" fill="#1c7ed6" fill-opacity="0.72" stroke="#ffffff" stroke-width="1.2"/>
-<polygon points="236.0,263.6 241.0,268.6 236.0,273.6 231.0,268.6" fill="#1c7ed6" fill-opacity="0.72" stroke="#ffffff" stroke-width="1.2"/>
-<polygon points="142.2,474.9 147.2,479.9 142.2,484.9 137.2,479.9" fill="#1c7ed6" fill-opacity="0.72" stroke="#ffffff" stroke-width="1.2"/>
-<circle cx="88.1" cy="309.7" r="5.5" fill="#2f9e44" fill-opacity="0.82" stroke="#ffffff" stroke-width="1.2"/>
-<circle cx="178.4" cy="372.0" r="5.5" fill="#2f9e44" fill-opacity="0.82" stroke="#ffffff" stroke-width="1.2"/>
-<circle cx="211.4" cy="295.6" r="5.5" fill="#2f9e44" fill-opacity="0.82" stroke="#ffffff" stroke-width="1.2"/>
-<circle cx="218.8" cy="352.9" r="5.5" fill="#2f9e44" fill-opacity="0.82" stroke="#ffffff" stroke-width="1.2"/>
-<circle cx="278.9" cy="259.7" r="5.5" fill="#2f9e44" fill-opacity="0.82" stroke="#ffffff" stroke-width="1.2"/>
-<polygon points="278.9,267.7 283.9,272.7 278.9,277.7 273.9,272.7" fill="#2f9e44" fill-opacity="0.72" stroke="#ffffff" stroke-width="1.2"/>
-<polygon points="317.4,265.9 322.4,270.9 317.4,275.9 312.4,270.9" fill="#2f9e44" fill-opacity="0.72" stroke="#ffffff" stroke-width="1.2"/>
-<polygon points="352.0,265.7 357.0,270.7 352.0,275.7 347.0,270.7" fill="#2f9e44" fill-opacity="0.72" stroke="#ffffff" stroke-width="1.2"/>
-<circle cx="708.0" cy="137.4" r="5.5" fill="#7048e8" fill-opacity="0.82" stroke="#ffffff" stroke-width="1.2"/>
-<circle cx="713.9" cy="136.6" r="5.5" fill="#7048e8" fill-opacity="0.82" stroke="#ffffff" stroke-width="1.2"/>
-<circle cx="740.7" cy="113.8" r="5.5" fill="#7048e8" fill-opacity="0.82" stroke="#ffffff" stroke-width="1.2"/>
-<circle cx="764.8" cy="109.1" r="5.5" fill="#7048e8" fill-opacity="0.82" stroke="#ffffff" stroke-width="1.2"/>
-<circle cx="198.0" cy="323.6" r="5.5" fill="#1c7ed6" fill-opacity="0.82" stroke="#ffffff" stroke-width="1.2"/>
-<circle cx="236.0" cy="284.3" r="5.5" fill="#1c7ed6" fill-opacity="0.82" stroke="#ffffff" stroke-width="1.2"/>
-<circle cx="286.0" cy="272.6" r="5.5" fill="#1c7ed6" fill-opacity="0.82" stroke="#ffffff" stroke-width="1.2"/>
+<circle cx="236.0" cy="154.5" r="5.5" fill="#e8590c" fill-opacity="0.9" stroke="#e8590c" stroke-width="1.6"/>
+<circle cx="260.0" cy="130.1" r="5.5" fill="#e8590c" fill-opacity="0.9" stroke="#e8590c" stroke-width="1.6"/>
+<circle cx="283.9" cy="128.8" r="5.5" fill="#e8590c" fill-opacity="0.9" stroke="#e8590c" stroke-width="1.6"/>
+<circle cx="305.7" cy="127.5" r="5.5" fill="#e8590c" fill-opacity="0.9" stroke="#e8590c" stroke-width="1.6"/>
+<circle cx="324.0" cy="121.8" r="5.5" fill="#e8590c" fill-opacity="0.9" stroke="#e8590c" stroke-width="1.6"/>
+<circle cx="342.7" cy="124.3" r="5.5" fill="#e8590c" fill-opacity="0.9" stroke="#e8590c" stroke-width="1.6"/>
+<circle cx="360.0" cy="121.1" r="5.5" fill="#e8590c" fill-opacity="0.9" stroke="#e8590c" stroke-width="1.6"/>
+<circle cx="374.8" cy="121.1" r="5.5" fill="#e8590c" fill-opacity="0.9" stroke="#e8590c" stroke-width="1.6"/>
+<circle cx="390.1" cy="121.8" r="5.5" fill="#e8590c" fill-opacity="0.9" stroke="#e8590c" stroke-width="1.6"/>
+<circle cx="404.5" cy="126.2" r="5.5" fill="#e8590c" fill-opacity="0.9" stroke="#e8590c" stroke-width="1.6"/>
+<circle cx="418.1" cy="118.5" r="5.5" fill="#e8590c" fill-opacity="0.9" stroke="#e8590c" stroke-width="1.6"/>
+<circle cx="431.0" cy="119.8" r="5.5" fill="#e8590c" fill-opacity="0.9" stroke="#e8590c" stroke-width="1.6"/>
+<circle cx="443.2" cy="123.0" r="5.5" fill="#e8590c" fill-opacity="0.9" stroke="#e8590c" stroke-width="1.6"/>
+<circle cx="453.9" cy="123.7" r="5.5" fill="#e8590c" fill-opacity="0.9" stroke="#e8590c" stroke-width="1.6"/>
+<circle cx="464.0" cy="119.8" r="5.5" fill="#e8590c" fill-opacity="0.9" stroke="#e8590c" stroke-width="1.6"/>
+<circle cx="475.8" cy="117.9" r="5.5" fill="#e8590c" fill-opacity="0.9" stroke="#e8590c" stroke-width="1.6"/>
+<circle cx="486.0" cy="118.5" r="5.5" fill="#e8590c" fill-opacity="0.9" stroke="#e8590c" stroke-width="1.6"/>
+<circle cx="493.2" cy="119.8" r="5.5" fill="#e8590c" fill-opacity="0.9" stroke="#e8590c" stroke-width="1.6"/>
+<circle cx="505.3" cy="117.9" r="5.5" fill="#e8590c" fill-opacity="0.9" stroke="#e8590c" stroke-width="1.6"/>
+<circle cx="516.1" cy="120.5" r="5.5" fill="#e8590c" fill-opacity="0.9" stroke="#e8590c" stroke-width="1.6"/>
+<circle cx="586.0" cy="121.1" r="5.5" fill="#e8590c" fill-opacity="0.9" stroke="#e8590c" stroke-width="1.6"/>
+<circle cx="283.5" cy="137.6" r="5.5" fill="#7048e8" fill-opacity="0.9" stroke="#e8590c" stroke-width="1.6"/>
+<circle cx="305.0" cy="131.8" r="5.5" fill="#7048e8" fill-opacity="0.9" stroke="#e8590c" stroke-width="1.6"/>
+<circle cx="324.5" cy="120.4" r="5.5" fill="#7048e8" fill-opacity="0.9" stroke="#e8590c" stroke-width="1.6"/>
+<circle cx="342.8" cy="122.4" r="5.5" fill="#7048e8" fill-opacity="0.9" stroke="#e8590c" stroke-width="1.6"/>
+<circle cx="198.0" cy="303.4" r="5.5" fill="#7048e8" fill-opacity="0.9" stroke="#1c7ed6" stroke-width="1.6"/>
+<circle cx="223.1" cy="285.1" r="5.5" fill="#7048e8" fill-opacity="0.9" stroke="#1c7ed6" stroke-width="1.6"/>
+<circle cx="243.4" cy="275.5" r="5.5" fill="#7048e8" fill-opacity="0.9" stroke="#1c7ed6" stroke-width="1.6"/>
+<circle cx="281.8" cy="268.0" r="5.5" fill="#7048e8" fill-opacity="0.9" stroke="#1c7ed6" stroke-width="1.6"/>
+<circle cx="198.0" cy="323.6" r="5.5" fill="#7048e8" fill-opacity="0.9" stroke="#1c7ed6" stroke-width="1.6"/>
+<circle cx="236.0" cy="284.3" r="5.5" fill="#7048e8" fill-opacity="0.9" stroke="#1c7ed6" stroke-width="1.6"/>
+<circle cx="286.0" cy="272.6" r="5.5" fill="#7048e8" fill-opacity="0.9" stroke="#1c7ed6" stroke-width="1.6"/>
+<polygon points="122.7,423.9 127.7,428.9 122.7,433.9 117.7,428.9" fill="#1c7ed6" fill-opacity="0.82" stroke="#1c7ed6" stroke-width="1.6"/>
+<polygon points="160.3,290.1 165.3,295.1 160.3,300.1 155.3,295.1" fill="#1c7ed6" fill-opacity="0.82" stroke="#1c7ed6" stroke-width="1.6"/>
+<polygon points="185.9,271.3 190.9,276.3 185.9,281.3 180.9,276.3" fill="#1c7ed6" fill-opacity="0.82" stroke="#1c7ed6" stroke-width="1.6"/>
+<polygon points="262.9,260.2 267.9,265.2 262.9,270.2 257.9,265.2" fill="#1c7ed6" fill-opacity="0.82" stroke="#1c7ed6" stroke-width="1.6"/>
+<polygon points="328.4,258.8 333.4,263.8 328.4,268.8 323.4,263.8" fill="#1c7ed6" fill-opacity="0.82" stroke="#1c7ed6" stroke-width="1.6"/>
+<polygon points="519.3,252.6 524.3,257.6 519.3,262.6 514.3,257.6" fill="#2f9e44" fill-opacity="0.82" stroke="#1c7ed6" stroke-width="1.6"/>
+<polygon points="447.5,255.5 452.5,260.5 447.5,265.5 442.5,260.5" fill="#2f9e44" fill-opacity="0.82" stroke="#1c7ed6" stroke-width="1.6"/>
+<polygon points="380.4,262.5 385.4,267.5 380.4,272.5 375.4,267.5" fill="#2f9e44" fill-opacity="0.82" stroke="#1c7ed6" stroke-width="1.6"/>
+<polygon points="307.6,260.7 312.6,265.7 307.6,270.7 302.6,265.7" fill="#2f9e44" fill-opacity="0.82" stroke="#1c7ed6" stroke-width="1.6"/>
+<polygon points="236.0,263.6 241.0,268.6 236.0,273.6 231.0,268.6" fill="#2f9e44" fill-opacity="0.82" stroke="#1c7ed6" stroke-width="1.6"/>
+<polygon points="142.2,474.9 147.2,479.9 142.2,484.9 137.2,479.9" fill="#2f9e44" fill-opacity="0.82" stroke="#1c7ed6" stroke-width="1.6"/>
+<circle cx="88.1" cy="309.7" r="5.5" fill="#0ca678" fill-opacity="0.9" stroke="#2f9e44" stroke-width="1.6"/>
+<circle cx="178.4" cy="372.0" r="5.5" fill="#0ca678" fill-opacity="0.9" stroke="#2f9e44" stroke-width="1.6"/>
+<circle cx="211.4" cy="295.6" r="5.5" fill="#0ca678" fill-opacity="0.9" stroke="#2f9e44" stroke-width="1.6"/>
+<circle cx="218.8" cy="352.9" r="5.5" fill="#0ca678" fill-opacity="0.9" stroke="#2f9e44" stroke-width="1.6"/>
+<circle cx="278.9" cy="259.7" r="5.5" fill="#0ca678" fill-opacity="0.9" stroke="#2f9e44" stroke-width="1.6"/>
+<polygon points="278.9,267.7 283.9,272.7 278.9,277.7 273.9,272.7" fill="#d6336c" fill-opacity="0.82" stroke="#2f9e44" stroke-width="1.6"/>
+<polygon points="317.4,265.9 322.4,270.9 317.4,275.9 312.4,270.9" fill="#d6336c" fill-opacity="0.82" stroke="#2f9e44" stroke-width="1.6"/>
+<polygon points="352.0,265.7 357.0,270.7 352.0,275.7 347.0,270.7" fill="#d6336c" fill-opacity="0.82" stroke="#2f9e44" stroke-width="1.6"/>
+<circle cx="708.0" cy="137.4" r="5.5" fill="#7048e8" fill-opacity="0.9" stroke="#7048e8" stroke-width="1.6"/>
+<circle cx="713.9" cy="136.6" r="5.5" fill="#7048e8" fill-opacity="0.9" stroke="#7048e8" stroke-width="1.6"/>
+<circle cx="740.7" cy="113.8" r="5.5" fill="#7048e8" fill-opacity="0.9" stroke="#7048e8" stroke-width="1.6"/>
+<circle cx="764.8" cy="109.1" r="5.5" fill="#7048e8" fill-opacity="0.9" stroke="#7048e8" stroke-width="1.6"/>
+<circle cx="198.0" cy="323.6" r="5.5" fill="#f76707" fill-opacity="0.9" stroke="#1c7ed6" stroke-width="1.6"/>
+<circle cx="236.0" cy="284.3" r="5.5" fill="#f76707" fill-opacity="0.9" stroke="#1c7ed6" stroke-width="1.6"/>
+<circle cx="286.0" cy="272.6" r="5.5" fill="#f76707" fill-opacity="0.9" stroke="#1c7ed6" stroke-width="1.6"/>
 <rect x="647" y="264" width="312" height="222" rx="7" fill="#ffffff" fill-opacity="0.94" stroke="#d8dee4" stroke-width="1"/>
-<text x="655" y="283" font-size="12" font-weight="700" fill="#1f2328">图例 · 每条线 = 模型 × 量化机构</text>
+<text x="655" y="283" font-size="12" font-weight="700" fill="#1f2328">图例 · 线色=模型 / 点色=量化机构</text>
 <line x1="655" y1="294.0" x2="681" y2="294.0" stroke="#e8590c" stroke-width="2.4"/>
-<circle cx="668" cy="294.0" r="3" fill="#e8590c"/>
+<circle cx="668" cy="294.0" r="3.4" fill="#e8590c" stroke="#e8590c" stroke-width="1.2"/>
 <text x="687" y="298.0" font-size="11" fill="#1f2328">千问4-35B × Unsloth (21)</text>
 <line x1="655" y1="314.0" x2="681" y2="314.0" stroke="#e8590c" stroke-width="2.4"/>
-<circle cx="668" cy="314.0" r="3" fill="#e8590c"/>
+<circle cx="668" cy="314.0" r="3.4" fill="#7048e8" stroke="#e8590c" stroke-width="1.2"/>
 <text x="687" y="318.0" font-size="11" fill="#1f2328">千问4-35B × ISTA GSQ (4)</text>
 <line x1="655" y1="334.0" x2="681" y2="334.0" stroke="#1c7ed6" stroke-width="2.4"/>
-<circle cx="668" cy="334.0" r="3" fill="#1c7ed6"/>
+<circle cx="668" cy="334.0" r="3.4" fill="#7048e8" stroke="#1c7ed6" stroke-width="1.2"/>
 <text x="687" y="338.0" font-size="11" fill="#1f2328">千问3.8-27B × ISTA GSQ (7)</text>
 <line x1="655" y1="354.0" x2="681" y2="354.0" stroke="#1c7ed6" stroke-width="2.4"/>
-<circle cx="668" cy="354.0" r="3" fill="#1c7ed6"/>
+<circle cx="668" cy="354.0" r="3.4" fill="#f76707" stroke="#1c7ed6" stroke-width="1.2"/>
 <text x="687" y="358.0" font-size="11" fill="#1f2328">千问3.8-27B × Unsloth@ISTA (3)</text>
 <line x1="655" y1="374.0" x2="681" y2="374.0" stroke="#1c7ed6" stroke-width="2.4" stroke-dasharray="4 3"/>
-<circle cx="668" cy="374.0" r="3" fill="#1c7ed6"/>
+<circle cx="668" cy="374.0" r="3.4" fill="#1c7ed6" stroke="#1c7ed6" stroke-width="1.2"/>
 <text x="687" y="378.0" font-size="11" fill="#1f2328">千问3.8-27B × KLX (5)</text>
 <line x1="655" y1="394.0" x2="681" y2="394.0" stroke="#1c7ed6" stroke-width="2.4" stroke-dasharray="4 3"/>
-<circle cx="668" cy="394.0" r="3" fill="#1c7ed6"/>
+<circle cx="668" cy="394.0" r="3.4" fill="#2f9e44" stroke="#1c7ed6" stroke-width="1.2"/>
 <text x="687" y="398.0" font-size="11" fill="#1f2328">千问3.8-27B × superalesha (6)</text>
 <line x1="655" y1="414.0" x2="681" y2="414.0" stroke="#2f9e44" stroke-width="2.4"/>
-<circle cx="668" cy="414.0" r="3" fill="#2f9e44"/>
+<circle cx="668" cy="414.0" r="3.4" fill="#0ca678" stroke="#2f9e44" stroke-width="1.2"/>
 <text x="687" y="418.0" font-size="11" fill="#1f2328">Inkling2 Mini × LAMQ (5)</text>
 <line x1="655" y1="434.0" x2="681" y2="434.0" stroke="#2f9e44" stroke-width="2.4" stroke-dasharray="4 3"/>
-<circle cx="668" cy="434.0" r="3" fill="#2f9e44"/>
+<circle cx="668" cy="434.0" r="3.4" fill="#d6336c" stroke="#2f9e44" stroke-width="1.2"/>
 <text x="687" y="438.0" font-size="11" fill="#1f2328">Inkling2 Mini × QUASAR (3)</text>
 <line x1="655" y1="454.0" x2="681" y2="454.0" stroke="#7048e8" stroke-width="2.4"/>
-<circle cx="668" cy="454.0" r="3" fill="#7048e8"/>
+<circle cx="668" cy="454.0" r="3.4" fill="#7048e8" stroke="#7048e8" stroke-width="1.2"/>
 <text x="687" y="458.0" font-size="11" fill="#1f2328">千问3.8 Flash-Next × ISTA GSQ (4)</text>
-<text x="70" y="568" font-size="11" fill="#656d76">图例框内：同色=同模型，实线=主机构 / 虚线=补充机构，括号为档数。每条线 = 同一模型同一机构的不同量化档（按体积连）。</text>
+<text x="70" y="568" font-size="11" fill="#656d76">同色线=同模型，点的填充色区分量化机构（橙=Unsloth、紫=GSQ-RCO），描边=模型色；实线实心圆=主机构，虚线菱形=补充机构，括号为档数。</text>
 <text x="70" y="592" font-size="11" fill="#656d76">方向性估算，非实测绝对分。数据 2026-12-06。</text>
 <text x="980" y="592" font-size="11" fill="#656d76" text-anchor="end">https://github.com/lifeidle/qwen4-35b-a3b-benchmarks</text>
 </svg>
