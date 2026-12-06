@@ -57,6 +57,7 @@
 <line x1="457.0" y1="74" x2="457.0" y2="500" stroke="#82aaff" stroke-width="1.6" stroke-dasharray="6 4"/>
 <text x="463.0" y="88" font-size="12" fill="#82aaff" font-weight="700">24GB</text>
 <polyline points="236.0,154.5 260.0,130.1 283.9,128.8 305.7,127.5 324.0,121.8 342.7,124.3 360.0,121.1 374.8,121.1 390.1,121.8 404.5,126.2 418.1,118.5 431.0,119.8 443.2,123.0 453.9,123.7 464.0,119.8 475.8,117.9 486.0,118.5 493.2,119.8 505.3,117.9 516.1,120.5 586.0,121.1" fill="none" stroke="#e8590c" stroke-opacity="0.8" stroke-width="2.2" stroke-linejoin="round"/>
+<polyline points="283.5,137.6 305.0,131.8 324.5,120.4 342.8,122.4" fill="none" stroke="#e8590c" stroke-opacity="0.8" stroke-width="2.2" stroke-linejoin="round"/>
 <polyline points="198.0,303.4 198.0,323.6 223.1,285.1 236.0,284.3 243.4,275.5 281.8,268.0 286.0,272.6" fill="none" stroke="#1c7ed6" stroke-opacity="0.8" stroke-width="2.2" stroke-linejoin="round"/>
 <polyline points="122.7,428.9 160.3,295.1 185.9,276.3 262.9,265.2 328.4,263.8" fill="none" stroke="#1c7ed6" stroke-opacity="0.5" stroke-width="1.6" stroke-dasharray="5 3" stroke-linejoin="round"/>
 <polyline points="142.2,479.9 236.0,268.6 307.6,265.7 380.4,267.5 447.5,260.5 519.3,257.6" fill="none" stroke="#1c7ed6" stroke-opacity="0.5" stroke-width="1.6" stroke-dasharray="5 3" stroke-linejoin="round"/>
@@ -85,6 +86,10 @@
 <circle cx="505.3" cy="117.9" r="5.5" fill="#e8590c" fill-opacity="0.82" stroke="#0d1117" stroke-width="1.2"/>
 <circle cx="516.1" cy="120.5" r="5.5" fill="#e8590c" fill-opacity="0.82" stroke="#0d1117" stroke-width="1.2"/>
 <circle cx="586.0" cy="121.1" r="5.5" fill="#e8590c" fill-opacity="0.82" stroke="#0d1117" stroke-width="1.2"/>
+<circle cx="283.5" cy="137.6" r="5.5" fill="#e8590c" fill-opacity="0.82" stroke="#0d1117" stroke-width="1.2"/>
+<circle cx="305.0" cy="131.8" r="5.5" fill="#e8590c" fill-opacity="0.82" stroke="#0d1117" stroke-width="1.2"/>
+<circle cx="324.5" cy="120.4" r="5.5" fill="#e8590c" fill-opacity="0.82" stroke="#0d1117" stroke-width="1.2"/>
+<circle cx="342.8" cy="122.4" r="5.5" fill="#e8590c" fill-opacity="0.82" stroke="#0d1117" stroke-width="1.2"/>
 <circle cx="198.0" cy="303.4" r="5.5" fill="#1c7ed6" fill-opacity="0.82" stroke="#0d1117" stroke-width="1.2"/>
 <circle cx="223.1" cy="285.1" r="5.5" fill="#1c7ed6" fill-opacity="0.82" stroke="#0d1117" stroke-width="1.2"/>
 <circle cx="243.4" cy="275.5" r="5.5" fill="#1c7ed6" fill-opacity="0.82" stroke="#0d1117" stroke-width="1.2"/>
@@ -118,32 +123,35 @@
 <circle cx="198.0" cy="323.6" r="5.5" fill="#1c7ed6" fill-opacity="0.82" stroke="#0d1117" stroke-width="1.2"/>
 <circle cx="236.0" cy="284.3" r="5.5" fill="#1c7ed6" fill-opacity="0.82" stroke="#0d1117" stroke-width="1.2"/>
 <circle cx="286.0" cy="272.6" r="5.5" fill="#1c7ed6" fill-opacity="0.82" stroke="#0d1117" stroke-width="1.2"/>
-<rect x="647" y="264" width="312" height="202" rx="7" fill="#0d1117" fill-opacity="0.94" stroke="#30363d" stroke-width="1"/>
+<rect x="647" y="264" width="312" height="222" rx="7" fill="#0d1117" fill-opacity="0.94" stroke="#30363d" stroke-width="1"/>
 <text x="655" y="283" font-size="12" font-weight="700" fill="#e6edf3">图例 · 每条线 = 模型 × 量化机构</text>
 <line x1="655" y1="294.0" x2="681" y2="294.0" stroke="#e8590c" stroke-width="2.4"/>
 <circle cx="668" cy="294.0" r="3" fill="#e8590c"/>
 <text x="687" y="298.0" font-size="11" fill="#e6edf3">千问4-35B × Unsloth (21)</text>
-<line x1="655" y1="314.0" x2="681" y2="314.0" stroke="#1c7ed6" stroke-width="2.4"/>
-<circle cx="668" cy="314.0" r="3" fill="#1c7ed6"/>
-<text x="687" y="318.0" font-size="11" fill="#e6edf3">千问3.8-27B × ISTA GSQ (7)</text>
+<line x1="655" y1="314.0" x2="681" y2="314.0" stroke="#e8590c" stroke-width="2.4"/>
+<circle cx="668" cy="314.0" r="3" fill="#e8590c"/>
+<text x="687" y="318.0" font-size="11" fill="#e6edf3">千问4-35B × ISTA GSQ (4)</text>
 <line x1="655" y1="334.0" x2="681" y2="334.0" stroke="#1c7ed6" stroke-width="2.4"/>
 <circle cx="668" cy="334.0" r="3" fill="#1c7ed6"/>
-<text x="687" y="338.0" font-size="11" fill="#e6edf3">千问3.8-27B × Unsloth@ISTA (3)</text>
-<line x1="655" y1="354.0" x2="681" y2="354.0" stroke="#1c7ed6" stroke-width="2.4" stroke-dasharray="4 3"/>
+<text x="687" y="338.0" font-size="11" fill="#e6edf3">千问3.8-27B × ISTA GSQ (7)</text>
+<line x1="655" y1="354.0" x2="681" y2="354.0" stroke="#1c7ed6" stroke-width="2.4"/>
 <circle cx="668" cy="354.0" r="3" fill="#1c7ed6"/>
-<text x="687" y="358.0" font-size="11" fill="#e6edf3">千问3.8-27B × KLX (5)</text>
+<text x="687" y="358.0" font-size="11" fill="#e6edf3">千问3.8-27B × Unsloth@ISTA (3)</text>
 <line x1="655" y1="374.0" x2="681" y2="374.0" stroke="#1c7ed6" stroke-width="2.4" stroke-dasharray="4 3"/>
 <circle cx="668" cy="374.0" r="3" fill="#1c7ed6"/>
-<text x="687" y="378.0" font-size="11" fill="#e6edf3">千问3.8-27B × superalesha (6)</text>
-<line x1="655" y1="394.0" x2="681" y2="394.0" stroke="#2f9e44" stroke-width="2.4"/>
-<circle cx="668" cy="394.0" r="3" fill="#2f9e44"/>
-<text x="687" y="398.0" font-size="11" fill="#e6edf3">Inkling2 Mini × LAMQ (5)</text>
-<line x1="655" y1="414.0" x2="681" y2="414.0" stroke="#2f9e44" stroke-width="2.4" stroke-dasharray="4 3"/>
+<text x="687" y="378.0" font-size="11" fill="#e6edf3">千问3.8-27B × KLX (5)</text>
+<line x1="655" y1="394.0" x2="681" y2="394.0" stroke="#1c7ed6" stroke-width="2.4" stroke-dasharray="4 3"/>
+<circle cx="668" cy="394.0" r="3" fill="#1c7ed6"/>
+<text x="687" y="398.0" font-size="11" fill="#e6edf3">千问3.8-27B × superalesha (6)</text>
+<line x1="655" y1="414.0" x2="681" y2="414.0" stroke="#2f9e44" stroke-width="2.4"/>
 <circle cx="668" cy="414.0" r="3" fill="#2f9e44"/>
-<text x="687" y="418.0" font-size="11" fill="#e6edf3">Inkling2 Mini × QUASAR (3)</text>
-<line x1="655" y1="434.0" x2="681" y2="434.0" stroke="#7048e8" stroke-width="2.4"/>
-<circle cx="668" cy="434.0" r="3" fill="#7048e8"/>
-<text x="687" y="438.0" font-size="11" fill="#e6edf3">千问3.8 Flash-Next × ISTA GSQ (4)</text>
+<text x="687" y="418.0" font-size="11" fill="#e6edf3">Inkling2 Mini × LAMQ (5)</text>
+<line x1="655" y1="434.0" x2="681" y2="434.0" stroke="#2f9e44" stroke-width="2.4" stroke-dasharray="4 3"/>
+<circle cx="668" cy="434.0" r="3" fill="#2f9e44"/>
+<text x="687" y="438.0" font-size="11" fill="#e6edf3">Inkling2 Mini × QUASAR (3)</text>
+<line x1="655" y1="454.0" x2="681" y2="454.0" stroke="#7048e8" stroke-width="2.4"/>
+<circle cx="668" cy="454.0" r="3" fill="#7048e8"/>
+<text x="687" y="458.0" font-size="11" fill="#e6edf3">千问3.8 Flash-Next × ISTA GSQ (4)</text>
 <text x="70" y="568" font-size="11" fill="#8b949e">图例框内：同色=同模型，实线=主机构 / 虚线=补充机构，括号为档数。每条线 = 同一模型同一机构的不同量化档（按体积连）。</text>
 <text x="70" y="592" font-size="11" fill="#8b949e">方向性估算，非实测绝对分。数据 2026-12-06。</text>
 <text x="980" y="592" font-size="11" fill="#8b949e" text-anchor="end">https://github.com/lifeidle/qwen4-35b-a3b-benchmarks</text>
