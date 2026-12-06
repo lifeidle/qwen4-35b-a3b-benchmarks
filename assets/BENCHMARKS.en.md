@@ -124,6 +124,9 @@ Takeaway: on a 24GB laptop 5090 you do **not** need to fit all 30GB into VRAM - 
 | 33 | RTX 3090 24 GiB | llama.cpp b13023 CUDA 12.8 | ggml-org Q4_K_M, Q8_0 KV, `--n-cpu-moe 4`, MTP 1 | 131,072 | 66.846 | 1992.121 | 256 output, TTFT 65830.922 ms, 83.21% draft acceptance | 23767 MiB sampled / 62 GiB RAM | [Community run](community/rtx3090-llamacpp-b13023/README.md) |
 | 34 | RTX 3090 24 GiB | llama.cpp b13023 CUDA 12.8 | ggml-org Q4_K_M, Q8_0 KV, `--n-cpu-moe 4`, MTP 2 | 131,072 | 70.068 | 1986.161 | 256 output, TTFT 66027.581 ms, 65.16% draft acceptance | 23769 MiB sampled / 62 GiB RAM | [Community run](community/rtx3090-llamacpp-b13023/README.md) |
 | 35 | RTX 3090 24 GiB | llama.cpp b13023 CUDA 12.8 | ggml-org Q4_K_M, Q8_0 KV, `--n-cpu-moe 4`, MTP 3 | 131,072 | 60.058 | 1975.219 | 256 output, TTFT 66395.007 ms, 47.77% draft acceptance | 23769 MiB sampled / 62 GiB RAM | [Community run](community/rtx3090-llamacpp-b13023/README.md) |
+| 36 | RTX 4060 Ti 16GB (Ada sm_89) | Basalt 0.5.7 community Ada build | UD-Q4_K_XL v3 (with MTP drafter) | 8K/32K/128K/256K/512K | 65.7 @8K int8; 58.6 @32K k8v4; 52.5 @128K; 46.9 @256K; 42.9 @512K | 3,214 @8K; 2,791 @32K; 2,870 @128K; 2,683 @256K; 2,381.5 @512K | Hybrid MTP at 8K: code 99.6 (depth 2) / json 114.3 (depth 3); 512K SSD session restore 233.89->17.54 s (one run) | peak 13,893 MiB + 32GB DDR5 RAM | [Community issue #2](community/rtx4060ti-16gb-basalt/README.md) |
+| 37 | RTX 4060 Ti 16GB (Ada sm_89) | Basalt 0.5.7 community Ada build | UD-Q4_K_XL v3, `q4_0` KV | 1,048K (experimental) | 29.3-30.8 | 2,043-2,080 | PASS only with a short verification hint; failed without it; not a 1M reliability claim | same as above | [Community issue #2](community/rtx4060ti-16gb-basalt/README.md) |
+| 38 | RTX 4060 Ti 16GB (Ada sm_89) | Basalt 0.5.7 community Ada build | UD-Q4_K_XL v3, teacher-forced BF16 | - | - | - | KLD 0.068-0.082 / top-1 94.75-95.06% (short); 13-21K KLD 0.114-0.167 / top-1 88.54-89.58%; not "retained intelligence %" | - | [Community issue #2](community/rtx4060ti-16gb-basalt/README.md) |
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="dark/qwen4-rtx3090-freetoken.png">
@@ -165,7 +168,8 @@ BF16 reference accuracy: 95.3%. 4-bit is already inside the 1-point noise band.
 **Basalt**
 - NVFP4 pack: 5090 32GB 351 tok/s chat; 16GB RTX 5060 Ti 104 tok/s, expert hit rate 99.5%.
 - Can run Unsloth GGUFs directly (UD-Q4_K_M), but PR #1258 is unmerged; a missing profile reports misleading VRAM errors, see FAQ.
-- Blackwell only (sm_120); on Windows + CUDA 13.1 use the VS2022 toolchain (VS2026 crashes); defaults eat nearly all 32GB system RAM.
+- Upstream branch is still Blackwell only (sm_120, PR #1263 unmerged); **a community CUDA 13 build adapted to Ada `sm_89` now exists**: RTX 4060 Ti 16GB + UD-Q4_K_XL v3 measured 65.7 tok/s @8K and 42.9 @512K, JSON 114.3 with Hybrid MTP ([issue #2](community/rtx4060ti-16gb-basalt/README.md)). This does not validate 3090/4090 — still a single machine.
+- On Windows + CUDA 13.1 use the VS2022 toolchain (VS2026 crashes); defaults eat nearly all 32GB system RAM.
 
 **Strata (officially released, Qwen4 family built in since 0.2.26; CLI 0.1.74+)**
 - q4_lite geometry + UD-Q4_K_M: 1-3× V100 16GB measured 77.8-104.3 tok/s; Mac Metal UD-IQ4_XS ~150 tok/s, 147-230 with MTP.
