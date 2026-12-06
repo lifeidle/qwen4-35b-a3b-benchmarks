@@ -312,6 +312,7 @@ A：不能。Basalt 只支持 Blackwell（sm_120，RTX 50 系）；3090 / 4090 �
 - 2026-12-06：顶部图右下角加仓库地址；因 SVG 在微信中不能正常分享，首页图片改用 **2 倍分辨率 PNG**（hero / 全景 / 速度图，中英 × 明暗共 8 张，新增生成器 `.workbuddy/tools/svg_to_png.py` 用 Edge 渲染），README 双语图片引用全部切到 `.png`；SVG 文件保留给交互页使用。全景图底部同时加高，避免图注压住 X 轴刻度。
 - 2026-12-06：并入社区 PR #1（@2409324124）单张 RTX 3090 / llama.cpp b13023 实测：Q4_K_M + Q8_0 MTP 在 128K 输入下 MTP depth 2 把解码从 43.627 提到 70.068 tok/s（96 请求 / 32 组合原始 CSV 已存 `assets/community/rtx3090-llamacpp-b13023/`），矩阵 31→35 行。感谢贡献。
 - 2026-12-07：决策器新增 **Qwen4-35B-A3B × ISTA-DASLab GSQ-RCO** 面板（4 档：IQ2_S / Q2_K_XL / IQ3_XXS / IQ3_S），Qwen4 首次有第二家独立机构的逐档质量实测。官方 AIME25/GPQA-D/LCB v6 + 任务均分相对 BF16：IQ3_XXS 保真度 99.60%（14.03GB On-GPU）、IQ3_S 99.27%（15.11GB），与 Unsloth 面板口径不同、只比形状不比绝对分。全景图/决策页/PNG 已同步重生成，54→58 档、8→9 面板。
+- 2026-12-07：图表改为**双层配色，区分量化机构**：连线/点描边仍按模型着色（保留你原来的"按颜色认模型"），点的**填充色**按机构区分——**Unsloth 橙、GSQ-RCO 紫**、UD@ISTA 浅橙、KLX 蓝、superalesha 绿、LAMQ 青、QUASAR 粉；实心圆/虚线菱形仍表示主/补充机构。静态全景图（明暗 PNG/SVG）与 `decision.html` 的图例同步更新，Qwen4 的 Unsloth 和 GSQ 点不再混淆。
 
 ## 10. 数据来源
 
