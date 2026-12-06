@@ -30,7 +30,7 @@ Qwen4-35B-A3B 于 2026-12-03 开源，35B 总参 / 3B 激活，带 20B n-gram En
 2. **4-bit 是质量拐点**：UD-IQ4_XS 已在 BF16 ±1 点噪声带内；再往上加比特主要改善 KLD/Top-1，主准确率几乎不动。
 3. **引擎差异可达 2 倍**：同一张 RTX 3090 上 llama.cpp 基线 109.6 tok/s、FreeToken fused 198.0 tok/s；MTP depth 2 通常是甜点，专家溢出到内存时改回 1。
 4. **作者自测（最可信）**：RTX 5090 Laptop 24GB + 63.4 GiB RAM，预填充 2K–30K 稳定 3,391–4,033 tok/s，代码/推理解码 133–157 tok/s（最高 157.3），MTP +22.5%，显存 20,960/24,463 MiB（85.7%），并发 1/2/4 聚合 122.7/146.5/156.3 tok/s。
-5. **引擎边界（已更新）**：Strata **0.2.26 起正式支持 Qwen4**（三档包 + 独立 PLE 表），decode 2.3–2.5× llama.cpp 但长 prefill 慢 1.8×，交叉点约 50K token；Basalt 仍只支持 Blackwell（sm_120）且 PR #1263 未合并；3090/4090 可用 llama.cpp 或换 Strata。
+5. **引擎边界（已更新）**：Strata **0.2.26 起正式支持 Qwen4**（三档包 + 独立 PLE 表），decode 2.3–2.5× llama.cpp 但长 prefill 慢 1.8×，交叉点约 50K token；Basalt 上游仍只支持 Blackwell（sm_120）且 PR #1263 未合并，但社区已有 Ada sm_89 适配构建，RTX 4060 Ti 16GB + UD-Q4_K_XL v3 实测 8K 65.7 / 512K 42.9 / Hybrid MTP JSON 114.3 tok/s（issue #2，单机）；3090/4090 用该构建尚未验证，仍可用 llama.cpp 或换 Strata。
 6. **单卡 1M 上下文已可行**：seppia（C++ 裸引擎）+ UD-IQ4_XS + seal2 KV，24GiB 卡装下 1M（4090 23.0 GiB / 3090 22.4 GiB），needle 2/2；⚠️ 公布的 854/598 tok/s 是 HumanEval 短提示 + DFlash2 峰值，不是常规对话速度。
 7. **服务端数据**：MI355X TokenSpeed MXFP4 673 tok/s/user、SGLang BF16 EAGLE c1 +41.6%；2×3090 vLLM FP8 202.8 tok/s + 6,903 prefill；2×B200 vLLM 功能验证通过但未公开吞吐。
 
