@@ -52,6 +52,7 @@
 | Mac M5 Ultra 96GB | Strata Metal | UD-IQ4_XS | ~150，MTP 后 147–230 | 200K 召回正确 | [PR 评论](https://github.com/Niko1221/Strata/pull/7774#issuecomment-7400735313) |
 | RTX 4090 24GB | llama.cpp b12973 | UD-Q4_K_XL + MTP1 | 149.6 | prefill 5,233 @32K | [llamaperf](https://llamaperf.com/report/5e26a1ef-0321-4e6a-b057-3aef937a5cdf) |
 | RTX 5080 16GB | llama.cpp | UD-IQ2_XXS | ~120 | 128K 上下文 | [Jfish123](https://huggingface.co/Jfish123/Qwen4-35B-A3B-Smart-16GB-GGUF) |
+| RTX 4060 Ti 16GB（Ada） | Basalt 0.5.7 社区 Ada 构建 | UD-Q4_K_XL v3 + Hybrid MTP3 | **114.3 JSON**（code depth2 99.6） | 8K int8 KV；单卡单层；社区 issue #2 | [实测](assets/community/rtx4060ti-16gb-basalt/README.md) |
 | ASUS Ascent GX10 · GB10 128GB | Infernix | NVFP4 FastQ-RHT16 + MTP1 | **112.03** | 250K 召回通过；Qwen3.6 基线 106.39 | [HF 讨论](https://huggingface.co/Qwen/Qwen4-35B-A3B/discussions/70) |
 | RTX 3090 24GB | llama.cpp | UD-IQ4_XS | 109.6 | b12973 基线，57K | [repo](https://github.com/UnsignedChad/qwen4-freetoken-mtp) |
 | 3× V100 16GB | Strata | UD-Q4_K_M | 104.3 | q4_lite，1M 上下文 | [PR #7774](https://github.com/Niko1221/Strata/pull/7774) |
@@ -63,6 +64,7 @@
 | Mac M2 Max 64GB | oMLX v0.8.5 | oQ4e + MTP | 73.1 @1K | 4K 53.1 / 8K 67.8；SSD n-gram offload | [oMLX](https://omlx.ai/benchmarks/performance/4lksohfl) |
 | MSI EdgeMesa N AI+ · RTX Spark 128GB | llama.cpp + MTP2 | Unsloth Q4 23.5 GiB | 57.8 → **67.3** | MTP 降耗 0.71→0.49 J/tok；110K token 约 1 分钟 | [Frandroid](https://www.frandroid.com/culture-tech/intelligence-artificielle/3354453_qwen4-face-a-claude-opus-5-5-et-gpt-6-2-jusquou-peut-vraiment-aller-une-ia-gratuite-qui-tourne-sur-votre-ordinateur) |
 | Mac M3 Ultra 512GB | Rapid-MLX 1.1.4 | 4-bit + MTP | 66.6 | 5 次中位；无 MTP 约 56 | [changelog](https://rapidmlx.com/changelog/1.1.4) |
+| RTX 4060 Ti 16GB（Ada） | Basalt 0.5.7 社区 Ada 构建 | UD-Q4_K_XL v3 | 65.7 @8K；42.9 @512K | 512K SSD 会话恢复 233.89→17.54 s（单次）；峰值 13.9GB + 32GB RAM | [实测](assets/community/rtx4060ti-16gb-basalt/README.md) |
 | DGX Spark GB10 128GB | vLLM / SGLang | RadixArk NVFP4 + MTP1 / DFlash2 | 48.06 / **49.10** 单流 | 4 并发 140.9 / 115.6；256K，512-token 输出 | [GitHub](https://github.com/tonyd2wild/Qwen4-35B-A3B-DGX-Spark) |
 | Mac M1 Pro 32GB | oMLX v0.8.5 | oQ3e + MTP | 36.7 @1K | 8K 39.5；SSD n-gram offload | [oMLX](https://omlx.ai/benchmarks/performance/iyvwgal3) |
 | RX 7600 8GB + 60GB RAM | llama.cpp HIP | Q4_K_XL + q4_0 KV | 24–31 | 全专家 CPU，64K；prefill 394 | [llamaperf](https://llamaperf.com/report/443fac61-2aa9-4480-8975-6ae88be0daa5) |
@@ -220,7 +222,7 @@ Mean KLD / Top-1 是对 BF16 的统计；越小/越大越好。
 ## 5. 其他格式
 
 - **MLX 4-bit**（`unsloth/Qwen4-35B-A3B-MLX-4bit`）：34.0 GB，纯文本，无视觉、无 MTP。M5 Max 128GB 实测 512 token 提示词：预填充 2711 tok/s、解码 75 tok/s、峰值 35.0 GB；4096 token 提示词：3977 / 69 tok/s、峰值 36.2 GB。KLD 0.0432，比标准 MLX 4-bit（0.3356）好很多。
-- **Basalt / Strata**：**Strata 已从 0.2.26 起正式支持 Qwen4**（`qwen4-35b-a3b` family，CLI 0.1.74+，见下方速查），不再需要 PR。Basalt 仍只有未合并 PR [#1263](https://github.com/jesdga95/basalt/pull/1263)：16GB RTX 5060 Ti 实测 13.7 GiB 在卡 + 6.0 GiB 专家在内存，约 100–139 tok/s，且只支持 Blackwell（sm_120）。**24GB 最省事的路线仍是 GGUF + llama.cpp；追求解码速度可换 Strata。**
+- **Basalt / Strata**：**Strata 已从 0.2.26 起正式支持 Qwen4**（`qwen4-35b-a3b` family，CLI 0.1.74+，见下方速查），不再需要 PR。Basalt 上游仍只有未合并 PR [#1263](https://github.com/jesdga95/basalt/pull/1263)，16GB RTX 5060 Ti 实测 13.7 GiB 在卡 + 6.0 GiB 专家在内存，约 100–139 tok/s；上游仅 Blackwell（sm_120）。**但社区已出现 Ada sm_89 适配构建**：RTX 4060 Ti 16GB + UD-Q4_K_XL v3 实测 8K 65.7 / 512K 42.9 tok/s，Hybrid MTP JSON 114.3（[issue #2](assets/community/rtx4060ti-16gb-basalt/README.md)，单机单实例）。**24GB 最省事的路线仍是 GGUF + llama.cpp；追求解码速度可换 Strata。**
 
 ## 6. 24GB 还能跑的其他量化来源
 
@@ -293,7 +295,7 @@ A：把 `--spec-draft-n-max` 从 2 改回 1；depth 3/4 更慢，官方实测 de
 A：GGUF 路线要把 Engram 放 SSD 并用 int8 KV，能否跑满取决于 RAM 和 SSD。官方 1M 数据是在 128GB 内存或多卡上测的；16GB 单卡的实测配置见 Jfish123 的 128K / 256K 仓。
 
 **Q：RTX 3090 / 4090 能用 Basalt 吗？**
-A：不能。Basalt 只支持 Blackwell（sm_120，RTX 50 系）；3090 / 4090 请走 llama.cpp 或 Strata。
+A：上游官方仍不能（仅 Blackwell sm_120，PR #1263 未合并）。社区已有 Ada sm_89 适配构建并在 RTX 4060 Ti 16GB 上实测（[issue #2](assets/community/rtx4060ti-16gb-basalt/README.md)），但 3090 / 4090 尚未见同构建验证；稳妥路线仍是 llama.cpp 或 Strata。
 
 ## 9. 更新记录 / Changelog
 
@@ -313,6 +315,7 @@ A：不能。Basalt 只支持 Blackwell（sm_120，RTX 50 系）；3090 / 4090 �
 - 2026-12-06：并入社区 PR #1（@2409324124）单张 RTX 3090 / llama.cpp b13023 实测：Q4_K_M + Q8_0 MTP 在 128K 输入下 MTP depth 2 把解码从 43.627 提到 70.068 tok/s（96 请求 / 32 组合原始 CSV 已存 `assets/community/rtx3090-llamacpp-b13023/`），矩阵 31→35 行。感谢贡献。
 - 2026-12-07：决策器新增 **Qwen4-35B-A3B × ISTA-DASLab GSQ-RCO** 面板（4 档：IQ2_S / Q2_K_XL / IQ3_XXS / IQ3_S），Qwen4 首次有第二家独立机构的逐档质量实测。官方 AIME25/GPQA-D/LCB v6 + 任务均分相对 BF16：IQ3_XXS 保真度 99.60%（14.03GB On-GPU）、IQ3_S 99.27%（15.11GB），与 Unsloth 面板口径不同、只比形状不比绝对分。全景图/决策页/PNG 已同步重生成，54→58 档、8→9 面板。
 - 2026-12-07：图表改为**双层配色，区分量化机构**：连线/点描边仍按模型着色（保留你原来的"按颜色认模型"），点的**填充色**按机构区分——**Unsloth 橙、GSQ-RCO 紫**、UD@ISTA 浅橙、KLX 蓝、superalesha 绿、LAMQ 青、QUASAR 粉；实心圆/虚线菱形仍表示主/补充机构。静态全景图（明暗 PNG/SVG）与 `decision.html` 的图例同步更新，Qwen4 的 Unsloth 和 GSQ 点不再混淆。
+- 2026-12-07：并入社区 [issue #2](https://github.com/lifeidle/qwen4-35b-a3b-benchmarks/issues/2)（@zefstones）的单卡 **RTX 4060 Ti 16GB Ada `sm_89` + Basalt 0.5.7 社区适配构建 + UD-Q4_K_XL v3** 实测：8K 65.7 / 32K 58.6 / 128K 52.5 / 256K 46.9 / 512K 42.9 tok/s，Hybrid MTP JSON 114.3（depth3）、code 99.6（depth2）；512K SSD 会话恢复 233.89→17.54 s（单次），1M `q4_0` KV 实验 29.3–30.8 tok/s（需校验提示，非可靠性结论），另有 teacher-forced BF16 保真度。原始表格与限制入 `assets/community/rtx4060ti-16gb-basalt/`，矩阵 35→38 行；修正"Basalt 仅 Blackwell"的过时表述——**上游仍仅 sm_120，社区 Ada 构建已可用但 3090/4090 未验证**。
 
 ## 10. 数据来源
 
@@ -326,6 +329,7 @@ A：不能。Basalt 只支持 Blackwell（sm_120，RTX 50 系）；3090 / 4090 �
 - [llamaperf Qwen4 模型页](https://llamaperf.com/model/qwen4) · [Mykola Aleksandrov 5090 引擎横评](https://www.mykolaaleksandrov.dev/posts/2026/12/strata-vs-llamacpp-qwen4) · [2014 Xeon Strata vs llama.cpp](https://wpnews.pro/news/qwen4-on-a-2014-xeon-reaches-104-tokens-per-second-strata-against-llama-cpp)
 - 质量对比数据源：[AtomicChat 27B](https://huggingface.co/AtomicChat/Qwen3.8-27B-GGUF) · [Bartowski+SINQ 27B](https://huggingface.co/Anbeeld/Qwen3.8-27B-GGUF-Bartowski-SINQ) · [QUASAR-QAT Inkling-2-Mini](https://huggingface.co/QUASAR-QAT/Inkling-2-Mini-GGUF) · [AtomicChat Inkling-2-Mini](https://huggingface.co/AtomicChat/Inkling-2-Mini-GGUF) · [Unsloth Flash-Next D3.1](https://www.unsloth.ai/docs/zh/ji-chu/dynamic-3.0-ggufs) · [ISTA GSQ-RCO](https://huggingface.co/pfeifferj/Qwen3.8-Flash-Next-GSQ-RCO-GGUF)
 - [ISTA-DASLab Qwen4 GSQ-RCO](https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF)（Qwen4 逐档质量实测：AIME25/GPQA-D/LCB v6，4 档）
+- [@zefstones 的 RTX 4060 Ti 16GB Ada 实测](assets/community/rtx4060ti-16gb-basalt/README.md)（Basalt 0.5.7 社区 sm_89 构建 + UD-Q4_K_XL v3；[issue #2](https://github.com/lifeidle/qwen4-35b-a3b-benchmarks/issues/2)）
 - 同测试分数矩阵数据源：[ISTA 27B GSQ-RCO](https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF) · [ISTA Flash-Next GSQ-RCO](https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF) · [Unsloth 对 ISTA 的反驳](https://unsloth.ai/docs/models/qwen3.8.md) · [KLX 27B（个人仓库）](https://huggingface.co/KarLexAI/Qwen3.8-27B-GGUF) · [LAMQ Inkling 5.4GB（个人仓库）](https://huggingface.co/shinmegamiboson/Inkling-2-Mini-LookAtMyQuant-5.4GB) · [27B 300 任务 + Agentic 评测](https://vramcalculator.com/qwen-3-8-27b-quantization) · [GSQ-RCO 完整表格转载](https://eogee.com/article/226)
 - 骨架/引擎状态：Strata 0.2.26+ 已正式支持；Basalt 仍是 [PR #1263](https://github.com/jesdga95/basalt/pull/1263)
 
