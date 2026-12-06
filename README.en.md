@@ -52,6 +52,7 @@ English · [简体中文](README.md)
 | Mac M5 Ultra 96GB | Strata Metal | UD-IQ4_XS | ~150, 147-230 with MTP | 200K passphrase found | [PR comment](https://github.com/Niko1221/Strata/pull/7774#issuecomment-7400735313) |
 | RTX 4090 24GB | llama.cpp b12973 | UD-Q4_K_XL + MTP1 | 149.6 | prefill 5,233 @32K | [llamaperf](https://llamaperf.com/report/5e26a1ef-0321-4e6a-b057-3aef937a5cdf) |
 | RTX 5080 16GB | llama.cpp | UD-IQ2_XXS | ~120 | 128K context | [Jfish123](https://huggingface.co/Jfish123/Qwen4-35B-A3B-Smart-16GB-GGUF) |
+| RTX 4060 Ti 16GB (Ada) | Basalt 0.5.7 community Ada build | UD-Q4_K_XL v3 + Hybrid MTP3 | **114.3 JSON** (code depth2 99.6) | 8K int8 KV; one card, one stream | [run](assets/community/rtx4060ti-16gb-basalt/README.md) |
 | ASUS Ascent GX10 · GB10 128GB | Infernix | NVFP4 FastQ-RHT16 + MTP1 | **112.03** | 250K recall passed; Qwen3.6 baseline 106.39 | [HF discussion](https://huggingface.co/Qwen/Qwen4-35B-A3B/discussions/70) |
 | RTX 3090 24GB | llama.cpp | UD-IQ4_XS | 109.6 | b12973 baseline, 57K | [repo](https://github.com/UnsignedChad/qwen4-freetoken-mtp) |
 | 3× V100 16GB | Strata | UD-Q4_K_M | 104.3 | q4_lite, 1M context | [PR #7774](https://github.com/Niko1221/Strata/pull/7774) |
@@ -63,6 +64,7 @@ English · [简体中文](README.md)
 | Mac M2 Max 64GB | oMLX v0.8.5 | oQ4e + MTP | 73.1 @1K | 4K 53.1 / 8K 67.8; SSD n-gram offload | [oMLX](https://omlx.ai/benchmarks/performance/4lksohfl) |
 | MSI EdgeMesa N AI+ · RTX Spark 128GB | llama.cpp + MTP2 | Unsloth Q4 23.5 GiB | 57.8 -> **67.3** | MTP energy 0.71->0.49 J/tok; 110K tokens in ~1 min | [Frandroid](https://www.frandroid.com/culture-tech/intelligence-artificielle/3354453_qwen4-face-a-claude-opus-5-5-et-gpt-6-2-jusquou-peut-vraiment-aller-une-ia-gratuite-qui-tourne-sur-votre-ordinateur) |
 | Mac M3 Ultra 512GB | Rapid-MLX 1.1.4 | 4-bit + MTP | 66.6 | median of 5; ~56 without MTP | [changelog](https://rapidmlx.com/changelog/1.1.4) |
+| RTX 4060 Ti 16GB (Ada) | Basalt 0.5.7 community Ada build | UD-Q4_K_XL v3 | 65.7 @8K; 42.9 @512K | 512K SSD session restore 233.89->17.54 s (one run); peak 13.9GB + 32GB RAM | [run](assets/community/rtx4060ti-16gb-basalt/README.md) |
 | DGX Spark GB10 128GB | vLLM / SGLang | RadixArk NVFP4 + MTP1 / DFlash2 | 48.06 / **49.10** single | 4-stream 140.9 / 115.6; 256K, 512-token output | [GitHub](https://github.com/tonyd2wild/Qwen4-35B-A3B-DGX-Spark) |
 | Mac M1 Pro 32GB | oMLX v0.8.5 | oQ3e + MTP | 36.7 @1K | 8K 39.5; SSD n-gram offload | [oMLX](https://omlx.ai/benchmarks/performance/iyvwgal3) |
 | RX 7600 8GB + 60GB RAM | llama.cpp HIP | Q4_K_XL + q4_0 KV | 24-31 | all experts on CPU, 64K; prefill 394 | [llamaperf](https://llamaperf.com/report/443fac61-2aa9-4480-8975-6ae88be0daa5) |
@@ -220,7 +222,7 @@ Swapping trades accuracy for memory. Recent llama.cpp uses `--ple`; older builds
 ## 5. Other formats
 
 - **MLX 4-bit** (`unsloth/Qwen4-35B-A3B-MLX-4bit`): 34.0 GB, text only, no vision encoder and no MTP. On a MacBook Pro M5 Max (128GB), 512-token prompt: 2,711 tok/s prefill, 75 tok/s decode, 35.0 GB peak; 4,096-token prompt: 3,977 / 69 tok/s, 36.2 GB peak. KLD 0.0432, far better than a standard MLX 4-bit conversion (0.3356).
-- **Basalt / Strata**: **Strata supports Qwen4 officially since 0.2.26** (the `qwen4-35b-a3b` family, CLI 0.1.74+; see the recipe table above) - no PR needed. Basalt still has only an unmerged PR [#1263](https://github.com/jesdga95/basalt/pull/1263): a 16GB RTX 5060 Ti measured 13.7 GiB on card + 6.0 GiB experts in RAM, ~100-139 tok/s, but Basalt is Blackwell-only (sm_120). **On 24GB, GGUF + llama.cpp is still the least painful route; switch to Strata for decode speed.**
+- **Basalt / Strata**: **Strata supports Qwen4 officially since 0.2.26** (the `qwen4-35b-a3b` family, CLI 0.1.74+; see the recipe table above) - no PR needed. Basalt upstream still has only an unmerged PR [#1263](https://github.com/jesdga95/basalt/pull/1263): a 16GB RTX 5060 Ti measured 13.7 GiB on card + 6.0 GiB experts in RAM, ~100-139 tok/s; upstream is Blackwell-only (sm_120). **A community Ada `sm_89` build now exists**: RTX 4060 Ti 16GB + UD-Q4_K_XL v3 measured 65.7 tok/s @8K, 42.9 @512K and 114.3 JSON with Hybrid MTP ([issue #2](assets/community/rtx4060ti-16gb-basalt/README.md), one machine). **On 24GB, GGUF + llama.cpp is still the least painful route; switch to Strata for decode speed.**
 
 ## 6. Other quant sources that fit 24GB
 
@@ -293,7 +295,7 @@ A: Change `--spec-draft-n-max` from 2 to 1; depth 3 and 4 are slower. Official m
 A: With GGUF you need Engram on SSD and int8 KV; whether 1M fits depends on RAM and SSD speed. Official 1M numbers were measured with 128GB RAM or multiple cards. For 16GB single-card setups, see the Jfish123 128K / 256K repos.
 
 **Q: Can RTX 3090 / 4090 run Basalt?**
-A: No. Basalt only supports Blackwell (sm_120, RTX 50 series); 3090 / 4090 should use llama.cpp or Strata.
+A: Upstream still cannot (Blackwell sm_120 only, PR #1263 unmerged). A community Ada `sm_89` build has been measured on an RTX 4060 Ti 16GB ([issue #2](assets/community/rtx4060ti-16gb-basalt/README.md)), but 3090 / 4090 are not validated with that build; llama.cpp or Strata remain the safe options.
 
 ## 9. Changelog
 
@@ -313,6 +315,7 @@ A: No. Basalt only supports Blackwell (sm_120, RTX 50 series); 3090 / 4090 shoul
 - 2026-12-06: Merged community PR #1 (@2409324124): single RTX 3090 / llama.cpp b13023 measurements; Q4_K_M + Q8_0 MTP at 128K input lifts decode from 43.627 to 70.068 tok/s at depth 2 (96 requests / 32 configs raw CSV in `assets/community/rtx3090-llamacpp-b13023/`); matrix 31 -> 35 rows. Thanks for the contribution.
 - 2026-12-07: Added a **Qwen4-35B-A3B x ISTA-DASLab GSQ-RCO** panel to the explorer (4 tiers: IQ2_S / Q2_K_XL / IQ3_XXS / IQ3_S) — the first per-tier quality measurements for Qwen4 from a second independent publisher. Official AIME25/GPQA-D/LCB v6 + task average vs BF16: IQ3_XXS 99.60% fidelity (14.03GB on-GPU), IQ3_S 99.27% (15.11GB). Different protocol from the Unsloth panel — compare shape, not absolute scores. Panorama / explorer / PNGs regenerated, 54->58 tiers, 8->9 panels.
 - 2026-12-07: Charts now use **two-layer colors to distinguish quantizers**: line color and point outline still encode the model (keep the original "color = model" reading), while the point **fill** encodes the publisher — **Unsloth orange, GSQ-RCO purple**, UD@ISTA light orange, KLX blue, superalesha green, LAMQ teal, QUASAR pink. Filled circle / dashed diamond still mark primary / supplementary panels. The static panorama (light/dark PNG+SVG) and `decision.html` legends are updated; Qwen4 Unsloth and GSQ points are no longer confusable.
+- 2026-12-07: Merged community [issue #2](https://github.com/lifeidle/qwen4-35b-a3b-benchmarks/issues/2) from @zefstones: single **RTX 4060 Ti 16GB Ada `sm_89` + Basalt 0.5.7 community Ada build + UD-Q4_K_XL v3** — 65.7 tok/s @8K, 58.6 @32K, 52.5 @128K, 46.9 @256K, 42.9 @512K; Hybrid MTP JSON 114.3 (depth 3), code 99.6 (depth 2); 512K SSD session restore 233.89->17.54 s (one run); experimental 1M `q4_0` KV at 29.3-30.8 tok/s (needs a verification hint, not a reliability claim), plus teacher-forced BF16 fidelity. Raw tables and limits in `assets/community/rtx4060ti-16gb-basalt/`; matrix 35->38 rows. Corrected the stale "Basalt Blackwell-only" claim — **upstream is still sm_120 only, but a community Ada build exists; 3090/4090 remain unvalidated**.
 
 ## 10. Sources
 
@@ -326,6 +329,7 @@ A: No. Basalt only supports Blackwell (sm_120, RTX 50 series); 3090 / 4090 shoul
 - [llamaperf Qwen4 model page](https://llamaperf.com/model/qwen4) · [Mykola Aleksandrov 5090 engine comparison](https://www.mykolaaleksandrov.dev/posts/2026/12/strata-vs-llamacpp-qwen4) · [2014 Xeon Strata vs llama.cpp](https://wpnews.pro/news/qwen4-on-a-2014-xeon-reaches-104-tokens-per-second-strata-against-llama-cpp)
 - Quality comparison sources: [AtomicChat 27B](https://huggingface.co/AtomicChat/Qwen3.8-27B-GGUF) · [Bartowski+SINQ 27B](https://huggingface.co/Anbeeld/Qwen3.8-27B-GGUF-Bartowski-SINQ) · [QUASAR-QAT Inkling-2-Mini](https://huggingface.co/QUASAR-QAT/Inkling-2-Mini-GGUF) · [AtomicChat Inkling-2-Mini](https://huggingface.co/AtomicChat/Inkling-2-Mini-GGUF) · [Unsloth Flash-Next D3.1](https://www.unsloth.ai/docs/zh/ji-chu/dynamic-3.0-ggufs) · [ISTA GSQ-RCO](https://huggingface.co/pfeifferj/Qwen3.8-Flash-Next-GSQ-RCO-GGUF)
 - [ISTA-DASLab Qwen4 GSQ-RCO](https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF) (per-tier Qwen4 quality: AIME25/GPQA-D/LCB v6, 4 tiers)
+- [@zefstones' RTX 4060 Ti 16GB Ada measurements](assets/community/rtx4060ti-16gb-basalt/README.md) (Basalt 0.5.7 community `sm_89` build + UD-Q4_K_XL v3; [issue #2](https://github.com/lifeidle/qwen4-35b-a3b-benchmarks/issues/2))
 - Same-benchmark matrix sources: [ISTA 27B GSQ-RCO](https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF) · [ISTA Flash-Next GSQ-RCO](https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF) · [Unsloth's rebuttal of ISTA](https://unsloth.ai/docs/models/qwen3.8.md) · [KLX 27B (personal repo)](https://huggingface.co/KarLexAI/Qwen3.8-27B-GGUF) · [LAMQ Inkling 5.4GB (personal repo)](https://huggingface.co/shinmegamiboson/Inkling-2-Mini-LookAtMyQuant-5.4GB) · [27B 300-task + agentic](https://vramcalculator.com/qwen-3-8-27b-quantization) · [GSQ-RCO table mirror](https://eogee.com/article/226)
 - Engine status: Strata officially supported since 0.2.26; Basalt is still [PR #1263](https://github.com/jesdga95/basalt/pull/1263)
 
