@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>选型对决器 — 同一把尺子下的量化档取舍</title>
+<style>
+:root{
+  --bg:#f6f7f9;--card:#fff;--text:#1b1f24;--muted:#606c7b;--border:#e2e7ee;
+  --accent:#2563eb;--accent-soft:#eef4ff;--tag:#eef1f5;--grid:#e8ecf1;
+  --ok-bg:#eaf7ee;--ok-text:#1b7a3d;--bad-bg:#fdecec;--bad-text:#b42318;
+  --warn-bg:#fff4e5;--warn-border:#e8a33a;--warn-text:#7a4b00;
+  --shadow:0 1px 2px rgba(16,24,40,.05);
+  --a:#e8590c;--b:#1c7ed6;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0e1116;--card:#181c23;--text:#e9ecf1;--muted:#98a3b2;--border:#2a303a;
+    --accent:#82aaff;--accent-soft:#1b2535;--tag:#232a34;--grid:#2a303a;
+    --ok-bg:#17301f;--ok-text:#7bd99a;--bad-bg:#33191c;--bad-text:#ff9b94;
+    --warn-bg:#2d2517;--warn-border:#7a5c24;--warn-text:#e8c47e;
+    --shadow:0 1px 2px rgba(0,0,0,.3);
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 22px 64px}
+h1{font-size:26px;margin:0 0 4px;letter-spacing:-.3px}
+.sub{color:var(--muted);font-size:13.5px;margin:0 0 16px}
+.note{background:var(--accent-soft);border-radius:8px;padding:12px 16px;font-size:13px;margin-bottom:10px}
+.warn{background:var(--warn-bg);border:1px solid var(--warn-border);color:var(--warn-text);
+  border-radius:8px;padding:11px 16px;font-size:12.5px;margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px 18px;box-shadow:var(--shadow);margin-bottom:16px}
+.ctitle{font-size:15px;font-weight:650;margin:0 0 2px}
+.csub{color:var(--muted);font-size:12.5px;margin:0 0 14px}
+.duel{display:grid;grid-template-columns:1fr 46px 1fr;gap:10px;align-items:start}
+@media(max-width:820px){.duel{grid-template-columns:1fr;gap:12px}.vs{display:none!important}}
+.side{border:1px solid var(--border);border-radius:10px;padding:14px 16px;background:var(--card)}
+.side.a{border-top:3px solid var(--a)}
+.side.b{border-top:3px solid var(--b)}
+.side h3{margin:0 0 10px;font-size:14px;display:flex;align-items:center;gap:8px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+.side select{width:100%;padding:8px 10px;border:1px solid var(--border);border-radius:6px;
+  background:var(--bg);color:var(--text);font-size:13px;margin-bottom:5px}
+.side .qmeta{font-size:12px;color:var(--muted);min-height:34px}
+.vs{display:flex;align-items:center;justify-content:center;height:100%;font-weight:800;color:var(--muted);font-size:15px}
+.kv{display:flex;justify-content:space-between;font-size:13px;padding:6px 0;border-bottom:1px dashed var(--border)}
+.kv:last-child{border-bottom:none}
+.kv b{font-variant-numeric:tabular-nums}
+.big{font-size:27px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+.verdict{border-radius:10px;padding:16px 18px;margin-top:14px;font-size:14px;line-height:1.7}
+.verdict.win{background:var(--ok-bg);color:var(--ok-text)}
+.verdict.tie{background:var(--warn-bg);border:1px solid var(--warn-border);color:var(--warn-text)}
+.verdict .hl{font-weight:800}
+.ineq{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;margin-top:8px;font-size:12.5px}
+@media(max-width:820px){.ineq{grid-template-columns:1fr;text-align:center;gap:2px}}
+.cell{background:var(--tag);border-radius:7px;padding:9px 10px}
+.cell .lbl{color:var(--muted);font-size:11px;display:block;margin-bottom:2px}
+.cell b{font-variant-numeric:tabular-nums;font-size:15px}
+.cell.win b{color:var(--ok-text)}
+.op{color:var(--muted);font-weight:700}
+.bar{height:9px;border-radius:5px;background:var(--grid);overflow:hidden;margin-top:5px}
+.bar i{display:block;height:100%;border-radius:5px}
+svg{display:block;width:100%;height:auto}
+.ctrl{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+button.ctl{background:var(--card);border:1px solid var(--border);color:var(--text);border-radius:6px;
+  padding:5px 11px;font-size:12px;cursor:pointer}
+button.ctl.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+table{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px}
+th,td{padding:6px 9px;text-align:right;border-bottom:1px solid var(--border);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--muted);font-weight:600;cursor:pointer;user-select:none}
+td.best{color:var(--ok-text);font-weight:700}
+.scroll{max-height:400px;overflow:auto;border:1px solid var(--border);border-radius:8px}
+details{margin-top:10px;font-size:12.5px}
+summary{cursor:pointer;color:var(--accent)}
+.tip{position:fixed;display:none;pointer-events:none;background:var(--card);border:1px solid var(--border);
+  border-radius:8px;padding:9px 12px;font-size:12px;box-shadow:0 6px 24px rgba(0,0,0,.18);z-index:99;max-width:310px}
+footer{margin-top:24px;color:var(--muted);font-size:12px;border-top:1px solid var(--border);padding-top:12px}
+code{background:var(--tag);padding:1px 5px;border-radius:4px;font-size:11.5px}
+.pill{font-size:11px;padding:2px 8px;border-radius:10px;background:var(--tag);color:var(--muted)}
+.card.why{border-left:4px solid var(--ok-text)}
+ol.why{margin:4px 0 0;padding-left:22px;font-size:13px}
+ol.why li{margin:10px 0;line-height:1.7}
+ol.why li::marker{color:var(--ok-text);font-weight:800}
+.whyclose{background:var(--ok-bg);color:var(--ok-text);border-radius:7px;padding:10px 13px;font-size:13px;margin-top:12px;line-height:1.65}
+.legend{display:grid;grid-template-columns:repeat(2,1fr);gap:5px 16px;margin:10px 2px 2px;font-size:12px}
+@media(max-width:680px){.legend{grid-template-columns:1fr}}
+.legend .lg{display:flex;align-items:center;gap:7px;color:var(--muted)}
+.legend .lg .swatch{width:22px;height:0;border-top-width:3px;flex:none}
+.legend .lg b{color:var(--text);font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>选型对决器</h1>
+  <p class="sub">把"24GB 选 Qwen4 Q4 还是 27B Q5"变成可拍板的一句话 · 数据核对 2026-12-06</p>
+
+  <div class="note"><b>三层逻辑：</b>① 用 Qwen 官方<b>同一套 12 项基准</b>定模型强弱（唯一同时量过四款模型的尺子）→ ② 用各家量化<b>保真度实测</b>定档位损失（同模型内可比）→ ③ <b>估算可比分 = 同侪位置 × 保真度</b>，看原模型差距能否被量化损失翻盘。</div>
+  <div class="warn"><b>⚠️ 诚实边界：</b>原权重分与量化保真度来自<b>不同评测集</b>（官方 agentic/通用基准 vs 各家自测保持率），相乘是两层拼接的<b>方向性估算</b>，不是实测绝对分，只用来判断"谁明显更好 / 是否接近"。每项以四模型中最高分=100 归一化，是相对这四款的位置，不是理论满分。Elo 项已排除。</div>
+
+  <div class="card why">
+    <p class="ctitle">① 先看结论：为什么推荐 Qwen4-35B-A3B，而不是另外三款模型的量化</p>
+    <p class="csub">同样的钱（24GB 单卡显存），先按"同侪位置"选模型，再按"保真度"挑档位。三层理由，全部可在本页复核：</p>
+    <ol class="why">
+      <li><b>模型底子差一个档次。</b>同一套 Qwen 官方 <b>12 项基准</b>（唯一同时量过四款模型的尺子）下，Qwen4-35B-A3B 同侪位置 <b id="whyQ4">93.3</b>，Qwen3.8-27B 只有 <b id="why27">71.1</b>、Inkling2 Mini <b id="whyInk">70.3</b>。<b>差约 22 分</b>——这是原模型之间的差距，跟量化无关。</li>
+      <li><b>量化损失远小于模型差距，翻不了盘。</b>Qwen4 的量化档保真度普遍 99% 上下，Q4 档（UD-IQ4_XS，20.5GB）保真度 <b id="whyFid">99.9%</b>，估算可比分仍达 <b id="whyEst">93.2</b>；而 27B 有实测数据的最高档（GSQ IQ3_S）估算仅 <b id="why27Est">70.4</b>。<b>就算 27B 无损量化，也只有 71.1 分</b>，仍低于 Qwen4 Q4——量化档再怎么换也补不回这 22 分的底子差。</li>
+      <li id="whyLi3"><b>Qwen4 内部，Q4 就是甜点。</b>IQ4_XS 用 20.5GB 拿到 93.2 分；再往上到 Q5_K_S（25.9GB）保真度 100%、估算 93.3 分，<b>多花 5.4GB 只多 0.1 分</b>；往下 IQ2_S（14.0GB）掉到 92.7 分，省 6.5GB 但已开始掉质量。<b>24GB 预算下 Q4 是质量/体积的最佳平衡点</b>——不是因为它保真度最高，而是因为再高的档位边际收益几乎为零。</li>
+    </ol>
+    <div class="whyclose">一句话：<b>24GB 单卡选 Qwen4-35B-A3B 的 UD-IQ4_XS（约 20.5GB）</b>。想更省显存可退到 IQ4_NL / Q4_K_S；只有当你有 26GB+ 且追求那 0.1 分时才值得上 Q5。注意这是跨评测集的方向性估算，用于判断"明显更好 / 是否接近"，不是精确实测分。</div>
+  </div>
+
+  <div class="card">
+    <p class="ctitle">② 全景：两条口径切换，看不同模型的量化档</p>
+    <p class="csub">同一张图，两种口径可切：<b>「任务分保持率」</b>= 估算可比分（拍板用，跨机构）；<b>「Unsloth 同源 Top-1」</b>= 同一发布方、同一 Dynamic v3.1 的 token 一致率（综合评判用，四模型最同源的一把尺子）。横轴均为权重体积 GB（对数），竖线 = 24GB 单卡上限。<b>每条线 = 一个「模型 × 量化机构」</b>，线上的点 = 该机构的不同量化档（按体积连起来）；实线实心圆 = 主机构，虚线菱形 = 补充机构。</p>
+    <div class="ctrl">
+      <button class="ctl on" id="modeFid">口径 A · 任务分保持率</button>
+      <button class="ctl" id="modeTop1">口径 B · Unsloth 同源 Top-1</button>
+    </div>
+    <div class="ctrl" id="ctrlAxis">
+      <button class="ctl on" id="logbtn">对数体积轴</button>
+      <button class="ctl on" id="line24">显示 24GB 线</button>
+      <span id="selHint" style="color:var(--muted);font-size:12px"></span>
+    </div>
+    <div id="modeNote" class="note" style="font-size:12.5px"></div>
+    <svg id="chart" viewBox="0 0 1000 470"></svg>
+    <div id="legend" class="legend"></div>
+    <details>
+      <summary>展开：本图收录了哪些机构面板 / 哪些机构因缺少实测未纳入</summary>
+      <p style="font-size:12.5px;color:var(--muted);margin:8px 0 4px"><b>已收录的真实面板（逐档保真度可换算）：</b></p>
+      <table id="panelTable"></table>
+      <p style="font-size:12.5px;color:var(--muted);margin:10px 0 4px"><b>有量化仓库、但未公布同协议逐档实测，故未纳入（不编造）：</b></p>
+      <p id="gapBox" style="font-size:12.5px"></p>
+    </details>
+  </div>
+
+  <div class="card">
+    <p class="ctitle">③ 选两个候选直接对决</p>
+    <p class="csub">默认摆上你问的组合：Qwen4 UD-IQ4_XS（约 20.5GB）vs 27B 有实测数据的相近档。可自由换模型和档位；也可直接点上方散点图的点，把它设为候选 B。</p>
+    <div class="duel">
+      <div class="side a">
+        <h3><span class="dot" style="background:var(--a)"></span>候选 A</h3>
+        <select id="selA"></select>
+        <div class="qmeta" id="metaA"></div>
+        <div class="kv"><span>权重体积</span><b id="gbA"></b></div>
+        <div class="kv"><span>量化保真度</span><b id="fidA"></b></div>
+        <div class="kv"><span>原权重同侪位置</span><b id="baseA"></b></div>
+        <div class="kv"><span>估算可比分</span><b class="big" id="estA" style="color:var(--a)"></b></div>
+      </div>
+      <div class="vs">VS</div>
+      <div class="side b">
+        <h3><span class="dot" style="background:var(--b)"></span>候选 B</h3>
+        <select id="selB"></select>
+        <div class="qmeta" id="metaB"></div>
+        <div class="kv"><span>权重体积</span><b id="gbB"></b></div>
+        <div class="kv"><span>量化保真度</span><b id="fidB"></b></div>
+        <div class="kv"><span>原权重同侪位置</span><b id="baseB"></b></div>
+        <div class="kv"><span>估算可比分</span><b class="big" id="estB" style="color:var(--b)"></b></div>
+      </div>
+    </div>
+    <div class="verdict" id="verdict"></div>
+    <details>
+      <summary>展开：不等式判定过程（为什么这个结论稳健 / 不稳健）</summary>
+      <div class="ineq">
+        <div class="cell"><span class="lbl">A 当前估算分</span><b id="ieA"></b></div>
+        <div class="op">vs</div>
+        <div class="cell"><span class="lbl">B 理论上限（原权重分，假设无损量化）</span><b id="ieB"></b></div>
+      </div>
+      <p style="font-size:12.5px;color:var(--muted);margin:10px 0 0" id="ieExplain"></p>
+    </details>
+  </div>
+
+  <div class="card">
+    <p class="ctitle">④ 原权重同侪位置：12 项同尺子基准明细</p>
+    <p class="csub">每项以四模型中最高分=100 归一化。"综合位置"为 12 项几何平均（排除 Elo）。点表头可排序。</p>
+    <div class="scroll"><table id="baseTable"></table></div>
+    <details>
+      <summary>原始分（未归一化）与来源</summary>
+      <div class="scroll" style="margin-top:8px"><table id="rawTable"></table></div>
+      <p style="font-size:12px;color:var(--muted)">来源：<a href="https://unsloth.ai/docs/models/qwen4" target="_blank">Qwen 官方四模型基准（Unsloth 整理）</a>。AA-Briefcase 为 Elo，单独展示：<span id="eloRow"></span></p>
+    </details>
+  </div>
+
+  <footer>生成器 <code>tools/gen_decision.py</code> + <code>tools/gen_decision_html.py</code> · 数据内嵌、离线可开 · 明暗主题跟随系统</footer>
+</div>
+<div class="tip" id="tip"></div>
+<script>
+const D = {"meta": {"title": "选型对决器 · 同一把尺子下的量化档取舍", "collected": "2026-12-06", "method": ["第一步（选模型）：Qwen 官方四模型原权重基准表，12 项同协议，逐项以最强=100 归一化后几何平均 = 同侪综合位置。这是唯一同时量过四款模型的尺子。", "第二步（选档位）：各发布方对该模型量化的保真度实测（面板内每测试相对基线的保持率，跨测试几何平均），只在【同一面板/机构内部】可比。", "估算可比质量分 = 原权重归一化位置 × 该档保真度/100。两层拼接，方向性估算，非实测绝对分。"], "rulerLogic": "拍板看不等式：若两模型原权重综合差距 > 两者量化损失之和，则量化档翻不了盘，原模型强的一方胜出且结论稳健。", "warning": ["原权重分与量化保真度来自不同评测集：前者是 Qwen 官方 agentic/通用基准，后者是各家自测（Unsloth 汇总准确率 / ISTA 六项 / KLX 三项 / QUASAR 六项 / LAMQ 两项）。相乘是跨口径拼接，只给方向与量级，不给可 Reported 的绝对分。", "每个保真度点都标注来源机构、面板与参与测试数；不同机构面板的绝对分绝不互相比大小，只比较\"相对各自原模型的保持率\"。", "每项归一化=该项四模型最高分，故\"最强=100\"是相对这四款而言，不是理论满分。Elo（AA-Briefcase）量纲不同，已排除。", "superalesha 面板只有 pass@1 单项可用，噪声大、个别档 >100%；KLX 为个人仓库；Inkling QUASAR 基线是自身 Q8_0 而非 BF16——这些点在悬停提示里都单独标注，权重应低于主机构面板。", "Qwen4-35B-A3B 在任务分口径下只有 Unsloth 一家公布了可逐档换算的保真度实测；其它量化机构虽有仓库，但无同协议实测，未编造补入。", "口径 B（Unsloth 同源）用 Top-1 一致率，只反映 token 级一致性，不是能力保留率，不可与口径 A 的估算可比分混算或相减；只用于看同源曲线形状与拐点。"], "testKeys": ["tb", "ds", "fc", "nl", "apex", "work", "auto", "health", "gpqa", "chart", "video"], "testNames": {"tb": "Terminal Bench 4.1", "ds": "DeepSWE v1.1", "fc": "FrontierCode 2.0", "nl": "NL2Repo", "apex": "APEX Agents 1.1", "work": "Work360", "brief": "AA-Briefcase (Elo)", "auto": "AutomationBench-AA", "health": "HealthBench Pro", "gpqa": "GPQA", "chart": "Chartography", "video": "VideoIndex"}}, "baseModels": [{"name": "Qwen4-35B-A3B", "color": "#e8590c", "tag": "35B-A3B MoE · 24GB 可跑", "scores": {"tb": 21.2, "ds": 61.8, "fc": 16.1, "nl": 51.7, "apex": 59.0, "work": 42.9, "auto": 57.9, "health": 47.4, "gpqa": 86.9, "chart": 27.8, "video": 52.9}, "elo": {"brief": 1486}, "fidName": "Qwen4-35B-A3B", "norm": {"tb": 87.6, "ds": 100.0, "fc": 59.4, "nl": 100.0, "apex": 96.7, "work": 98.2, "auto": 100.0, "health": 100.0, "gpqa": 94.8, "chart": 100.0, "video": 100.0}, "index": 93.3, "meanNorm": 94.2}, {"name": "Qwen3.8-Flash-Next", "color": "#7048e8", "tag": "125B MoE · 需 66GB+", "scores": {"tb": 24.2, "ds": 58.7, "fc": 27.1, "nl": 48.1, "apex": 61.0, "work": 43.7, "auto": 55.9, "health": 34.8, "gpqa": 91.7, "chart": 24.6, "video": 51.4}, "elo": {"brief": 1567}, "fidName": "Qwen3.8-Flash-Next", "norm": {"tb": 100.0, "ds": 95.0, "fc": 100.0, "nl": 93.0, "apex": 100.0, "work": 100.0, "auto": 96.5, "health": 73.4, "gpqa": 100.0, "chart": 88.5, "video": 97.2}, "index": 94.5, "meanNorm": 94.9}, {"name": "Qwen3.8-27B", "color": "#1c7ed6", "tag": "27B Dense · 24GB 可跑", "scores": {"tb": 5.6, "ds": 42.2, "fc": 14.9, "nl": 42.3, "apex": 47.5, "work": 37.1, "auto": 48.2, "health": 29.8, "gpqa": 89.2, "chart": 27.8, "video": 51.9}, "elo": {"brief": 1391}, "fidName": "Qwen3.8-27B", "norm": {"tb": 23.1, "ds": 68.3, "fc": 55.0, "nl": 81.8, "apex": 77.9, "work": 84.9, "auto": 83.2, "health": 62.9, "gpqa": 97.3, "chart": 100.0, "video": 98.1}, "index": 71.1, "meanNorm": 75.7}, {"name": "Inkling2 Mini", "color": "#2f9e44", "tag": "26B MoE-A3.4B · 小体积", "scores": {"tb": 5.6, "ds": 48.2, "fc": 15.1, "nl": 41.8, "apex": 50.9, "work": 30.4, "auto": 41.8, "health": 45.7, "gpqa": 86.9, "chart": 22.1, "video": 44.0}, "elo": {"brief": 1263}, "fidName": "Inkling-2-Mini", "norm": {"tb": 23.1, "ds": 78.0, "fc": 55.7, "nl": 80.9, "apex": 83.4, "work": 69.6, "auto": 72.2, "health": 96.4, "gpqa": 94.8, "chart": 79.5, "video": 83.2}, "index": 70.3, "meanNorm": 74.3}], "normMax": {"tb": 24.2, "ds": 61.8, "fc": 27.1, "nl": 51.7, "apex": 61.0, "work": 43.7, "auto": 57.9, "health": 47.4, "gpqa": 91.7, "chart": 27.8, "video": 52.9}, "quants": [{"model": "Qwen4-35B-A3B", "q": "UD-IQ1_S", "gb": 9.8, "fidelity": 94.02, "tests": 1, "detail": {"acc": 94.0}, "tag": "", "color": "#e8590c", "provider": "Unsloth Dynamic v3.1", "testNote": "11 评测集汇总准确率，相对 BF16（该面板 BFCL 无 BF16 基线，未纳入）", "panel": "qwen4-ud", "primary": true}, {"model": "Qwen4-35B-A3B", "q": "UD-IQ1_M", "gb": 10.8, "fidelity": 98.01, "tests": 1, "detail": {"acc": 98.0}, "tag": "", "color": "#e8590c", "provider": "Unsloth Dynamic v3.1", "testNote": "11 评测集汇总准确率，相对 BF16（该面板 BFCL 无 BF16 基线，未纳入）", "panel": "qwen4-ud", "primary": true}, {"model": "Qwen4-35B-A3B", "q": "UD-IQ2_XXS", "gb": 11.9, "fidelity": 98.22, "tests": 1, "detail": {"acc": 98.2}, "tag": "", "color": "#e8590c", "provider": "Unsloth Dynamic v3.1", "testNote": "11 评测集汇总准确率，相对 BF16（该面板 BFCL 无 BF16 基线，未纳入）", "panel": "qwen4-ud", "primary": true}, {"model": "Qwen4-35B-A3B", "q": "UD-IQ2_XS", "gb": 13.0, "fidelity": 98.43, "tests": 1, "detail": {"acc": 98.4}, "tag": "", "color": "#e8590c", "provider": "Unsloth Dynamic v3.1", "testNote": "11 评测集汇总准确率，相对 BF16（该面板 BFCL 无 BF16 基线，未纳入）", "panel": "qwen4-ud", "primary": true}, {"model": "Qwen4-35B-A3B", "q": "UD-IQ2_S", "gb": 14.0, "fidelity": 99.37, "tests": 1, "detail": {"acc": 99.4}, "tag": "", "color": "#e8590c", "provider": "Unsloth Dynamic v3.1", "testNote": "11 评测集汇总准确率，相对 BF16（该面板 BFCL 无 BF16 基线，未纳入）", "panel": "qwen4-ud", "primary": true}, {"model": "Qwen4-35B-A3B", "q": "UD-IQ2_M", "gb": 15.1, "fidelity": 98.95, "tests": 1, "detail": {"acc": 99.0}, "tag": "", "color": "#e8590c", "provider": "Unsloth Dynamic v3.1", "testNote": "11 评测集汇总准确率，相对 BF16（该面板 BFCL 无 BF16 基线，未纳入）", "panel": "qwen4-ud", "primary": true}, {"model": "Qwen4-35B-A3B", "q": "UD-Q2_K_XL", "gb": 16.2, "fidelity": 99.48, "tests": 1, "detail": {"acc": 99.5}, "tag": "", "color": "#e8590c", "provider": "Unsloth Dynamic v3.1", "testNote": "11 评测集汇总准确率，相对 BF16（该面板 BFCL 无 BF16 基线，未纳入）", "panel": "qwen4-ud", "primary": true}, {"model": "Qwen4-35B-A3B", "q": "UD-IQ3_XXS", "gb": 17.2, "fidelity": 99.48, "tests": 1, "detail": {"acc": 99.5}, "tag": "", "color": "#e8590c", "provider": "Unsloth Dynamic v3.1", "testNote": "11 评测集汇总准确率，相对 BF16（该面板 BFCL 无 BF16 基线，未纳入）", "panel": "qwen4-ud", "primary": true}, {"model": "Qwen4-35B-A3B", "q": "UD-IQ3_S", "gb": 18.3, "fidelity": 99.37, "tests": 1, "detail": {"acc": 99.4}, "tag": "", "color": "#e8590c", "provider": "Unsloth Dynamic v3.1", "testNote": "11 评测集汇总准确率，相对 BF16（该面板 BFCL 无 BF16 基线，未纳入）", "panel": "qwen4-ud", "primary": true}, {"model": "Qwen4-35B-A3B", "q": "UD-Q3_K_XL", "gb": 19.4, "fidelity": 98.64, "tests": 1, "detail": {"acc": 98.6}, "tag": "", "color": "#e8590c", "provider": "Unsloth Dynamic v3.1", "testNote": "11 评测集汇总准确率，相对 BF16（该面板 BFCL 无 BF16 基线，未纳入）", "panel": "qwen4-ud", "primary": true}, {"model": "Qwen4-35B-A3B", "q": "UD-IQ4_XS", "gb": 20.5, "fidelity": 99.9, "tests": 1, "detail": {"acc": 99.9}, "tag": "24GB 首选", "color": "#e8590c", "provider": "Unsloth Dynamic v3.1", "testNote": "11 评测集汇总准确率，相对 BF16（该面板 BFCL 无 BF16 基线，未纳入）", "panel": "qwen4-ud", "primary": true}, {"model": "Qwen4-35B-A3B", "q": "UD-IQ4_NL", "gb": 21.6, "fidelity": 99.69, "tests": 1, "detail": {"acc": 99.7}, "tag": "", "color": "#e8590c", "provider": "Unsloth Dynamic v3.1", "testNote": "11 评测集汇总准确率，相对 BF16（该面板 BFCL 无 BF16 基线，未纳入）", "panel": "qwen4-ud", "primary": true}, {"model": "Qwen4-35B-A3B", "q": "UD-Q4_K_S", "gb": 22.7, "fidelity": 99.16, "tests": 1, "detail": {"acc": 99.2}, "tag": "", "color": "#e8590c", "provider": "Unsloth Dynamic v3.1", "testNote": "11 评测集汇总准确率，相对 BF16（该面板 BFCL 无 BF16 基线，未纳入）", "panel": "qwen4-ud", "primary": true}, {"model": "Qwen4-35B-A3B", "q": "UD-Q4_K_M", "gb": 23.7, "fidelity": 99.06, "tests": 1, "detail": {"acc": 99.1}, "tag": "", "color": "#e8590c", "provider": "Unsloth Dynamic v3.1", "testNote": "11 评测集汇总准确率，相对 BF16（该面板 BFCL 无 BF16 基线，未纳入）", "panel": "qwen4-ud", "primary": true}, {"model": "Qwen4-35B-A3B", "q": "UD-Q4_K_XL", "gb": 24.7, "fidelity": 99.69, "tests": 1, "detail": {"acc": 99.7}, "tag": "", "color": "#e8590c", "provider": "Unsloth Dynamic v3.1", "testNote": "11 评测集汇总准确率，相对 BF16（该面板 BFCL 无 BF16 基线，未纳入）", "panel": "qwen4-ud", "primary": true}, {"model": "Qwen4-35B-A3B", "q": "UD-Q5_K_S", "gb": 25.9, "fidelity": 100.0, "tests": 1, "detail": {"acc": 100.0}, "tag": "", "color": "#e8590c", "provider": "Unsloth Dynamic v3.1", "testNote": "11 评测集汇总准确率，相对 BF16（该面板 BFCL 无 BF16 基线，未纳入）", "panel": "qwen4-ud", "primary": true}, {"model": "Qwen4-35B-A3B", "q": "UD-Q5_K_M", "gb": 27.0, "fidelity": 99.9, "tests": 1, "detail": {"acc": 99.9}, "tag": "视觉最高", "color": "#e8590c", "provider": "Unsloth Dynamic v3.1", "testNote": "11 评测集汇总准确率，相对 BF16（该面板 BFCL 无 BF16 基线，未纳入）", "panel": "qwen4-ud", "primary": true}, {"model": "Qwen4-35B-A3B", "q": "UD-Q5_K_XL", "gb": 27.8, "fidelity": 99.69, "tests": 1, "detail": {"acc": 99.7}, "tag": "", "color": "#e8590c", "provider": "Unsloth Dynamic v3.1", "testNote": "11 评测集汇总准确率，相对 BF16（该面板 BFCL 无 BF16 基线，未纳入）", "panel": "qwen4-ud", "primary": true}, {"model": "Qwen4-35B-A3B", "q": "UD-Q6_K", "gb": 29.2, "fidelity": 100.0, "tests": 1, "detail": {"acc": 100.0}, "tag": "", "color": "#e8590c", "provider": "Unsloth Dynamic v3.1", "testNote": "11 评测集汇总准确率，相对 BF16（该面板 BFCL 无 BF16 基线，未纳入）", "panel": "qwen4-ud", "primary": true}, {"model": "Qwen4-35B-A3B", "q": "UD-Q6_K_XL", "gb": 30.5, "fidelity": 99.58, "tests": 1, "detail": {"acc": 99.6}, "tag": "", "color": "#e8590c", "provider": "Unsloth Dynamic v3.1", "testNote": "11 评测集汇总准确率，相对 BF16（该面板 BFCL 无 BF16 基线，未纳入）", "panel": "qwen4-ud", "primary": true}, {"model": "Qwen4-35B-A3B", "q": "UD-Q8_K_XL", "gb": 40.5, "fidelity": 99.48, "tests": 1, "detail": {"acc": 99.5}, "tag": "参考", "color": "#e8590c", "provider": "Unsloth Dynamic v3.1", "testNote": "11 评测集汇总准确率，相对 BF16（该面板 BFCL 无 BF16 基线，未纳入）", "panel": "qwen4-ud", "primary": true}, {"model": "Qwen4-35B-A3B", "q": "GSQ IQ2_S", "gb": 11.88, "fidelity": 96.78, "tests": 4, "detail": {"aime25": 96.85, "gpqa": 96.97, "lcb": 96.5, "taskavg": 96.8}, "tag": "", "color": "#e8590c", "provider": "ISTA-DASLab GSQ-RCO", "testNote": "ISTA 官方 AIME25(10 次均)/GPQA-D/LCB v6(各 3 次均)+任务均分，相对 BF16，reasoning effort=xhigh；体积为 On-GPU 核心权重，不含 ngram 表(BF16 40.96GB/Q8_0 21.76GB)与 BF16 embedding，与 GGUF 整包体积口径不同", "panel": "qwen4-gsq", "primary": true}, {"model": "Qwen4-35B-A3B", "q": "GSQ Q2_K_XL", "gb": 12.96, "fidelity": 97.73, "tests": 4, "detail": {"aime25": 97.21, "gpqa": 98.67, "lcb": 97.3, "taskavg": 97.74}, "tag": "", "color": "#e8590c", "provider": "ISTA-DASLab GSQ-RCO", "testNote": "ISTA 官方 AIME25(10 次均)/GPQA-D/LCB v6(各 3 次均)+任务均分，相对 BF16，reasoning effort=xhigh；体积为 On-GPU 核心权重，不含 ngram 表(BF16 40.96GB/Q8_0 21.76GB)与 BF16 embedding，与 GGUF 整包体积口径不同", "panel": "qwen4-gsq", "primary": true}, {"model": "Qwen4-35B-A3B", "q": "GSQ IQ3_XXS", "gb": 14.03, "fidelity": 99.6, "tests": 4, "detail": {"aime25": 99.65, "gpqa": 98.67, "lcb": 100.54, "taskavg": 99.55}, "tag": "", "color": "#e8590c", "provider": "ISTA-DASLab GSQ-RCO", "testNote": "ISTA 官方 AIME25(10 次均)/GPQA-D/LCB v6(各 3 次均)+任务均分，相对 BF16，reasoning effort=xhigh；体积为 On-GPU 核心权重，不含 ngram 表(BF16 40.96GB/Q8_0 21.76GB)与 BF16 embedding，与 GGUF 整包体积口径不同", "panel": "qwen4-gsq", "primary": true}, {"model": "Qwen4-35B-A3B", "q": "GSQ IQ3_S", "gb": 15.11, "fidelity": 99.27, "tests": 4, "detail": {"aime25": 98.95, "gpqa": 97.16, "lcb": 101.88, "taskavg": 99.14}, "tag": "ISTA 推荐", "color": "#e8590c", "provider": "ISTA-DASLab GSQ-RCO", "testNote": "ISTA 官方 AIME25(10 次均)/GPQA-D/LCB v6(各 3 次均)+任务均分，相对 BF16，reasoning effort=xhigh；体积为 On-GPU 核心权重，不含 ngram 表(BF16 40.96GB/Q8_0 21.76GB)与 BF16 embedding，与 GGUF 整包体积口径不同", "panel": "qwen4-gsq", "primary": true}, {"model": "Qwen3.8-27B", "q": "GSQ IQ2_XS", "gb": 8.4, "fidelity": 91.42, "tests": 6, "detail": {"aime25": 96.7, "gpqa": 94.4, "lcb": 89.3, "wiki2": 91.7, "c4": 88.2, "fwe": 88.6}, "tag": "ISTA", "color": "#1c7ed6", "provider": "ISTA-DASLab GSQ-RCO", "testNote": "AIME25/GPQA-D/LCB v6 + Wikitext2/C4/FineWeb PPL，相对 BF16；同场含 UD 复测", "panel": "q27-gsq", "primary": true}, {"model": "Qwen3.8-27B", "q": "GSQ IQ2_S", "gb": 9.3, "fidelity": 95.35, "tests": 6, "detail": {"aime25": 100.0, "gpqa": 96.1, "lcb": 96.0, "wiki2": 95.4, "c4": 92.3, "fwe": 92.5}, "tag": "ISTA", "color": "#1c7ed6", "provider": "ISTA-DASLab GSQ-RCO", "testNote": "AIME25/GPQA-D/LCB v6 + Wikitext2/C4/FineWeb PPL，相对 BF16；同场含 UD 复测", "panel": "q27-gsq", "primary": true}, {"model": "Qwen3.8-27B", "q": "GSQ IQ3_XXS", "gb": 10.1, "fidelity": 97.41, "tests": 6, "detail": {"aime25": 100.0, "gpqa": 98.9, "lcb": 98.7, "wiki2": 97.9, "c4": 94.4, "fwe": 94.8}, "tag": "ISTA", "color": "#1c7ed6", "provider": "ISTA-DASLab GSQ-RCO", "testNote": "AIME25/GPQA-D/LCB v6 + Wikitext2/C4/FineWeb PPL，相对 BF16；同场含 UD 复测", "panel": "q27-gsq", "primary": true}, {"model": "Qwen3.8-27B", "q": "GSQ IQ3_S", "gb": 11.8, "fidelity": 99.01, "tests": 6, "detail": {"aime25": 100.0, "gpqa": 99.4, "lcb": 100.0, "wiki2": 99.7, "c4": 97.4, "fwe": 97.6}, "tag": "ISTA 推荐", "color": "#1c7ed6", "provider": "ISTA-DASLab GSQ-RCO", "testNote": "AIME25/GPQA-D/LCB v6 + Wikitext2/C4/FineWeb PPL，相对 BF16；同场含 UD 复测", "panel": "q27-gsq", "primary": true}, {"model": "Qwen3.8-27B", "q": "UD-IQ2_S", "gb": 8.4, "fidelity": 87.08, "tests": 6, "detail": {"aime25": 86.7, "gpqa": 84.8, "lcb": 84.0, "wiki2": 87.9, "c4": 89.6, "fwe": 89.6}, "tag": "Unsloth@ISTA", "color": "#1c7ed6", "provider": "ISTA-DASLab GSQ-RCO", "testNote": "AIME25/GPQA-D/LCB v6 + Wikitext2/C4/FineWeb PPL，相对 BF16；同场含 UD 复测", "panel": "q27-gsq", "primary": true}, {"model": "Qwen3.8-27B", "q": "UD-Q2_K_XL", "gb": 9.8, "fidelity": 95.52, "tests": 6, "detail": {"aime25": 100.0, "gpqa": 96.6, "lcb": 96.0, "wiki2": 93.5, "c4": 93.5, "fwe": 93.7}, "tag": "Unsloth@ISTA", "color": "#1c7ed6", "provider": "ISTA-DASLab GSQ-RCO", "testNote": "AIME25/GPQA-D/LCB v6 + Wikitext2/C4/FineWeb PPL，相对 BF16；同场含 UD 复测", "panel": "q27-gsq", "primary": true}, {"model": "Qwen3.8-27B", "q": "UD-IQ3_S", "gb": 12.0, "fidelity": 98.03, "tests": 6, "detail": {"aime25": 96.7, "gpqa": 100.0, "lcb": 98.0, "wiki2": 98.5, "c4": 97.4, "fwe": 97.6}, "tag": "Unsloth@ISTA", "color": "#1c7ed6", "provider": "ISTA-DASLab GSQ-RCO", "testNote": "AIME25/GPQA-D/LCB v6 + Wikitext2/C4/FineWeb PPL，相对 BF16；同场含 UD 复测", "panel": "q27-gsq", "primary": true}, {"model": "Qwen3.8-27B", "q": "KLX IQ1_S", "gb": 6.19, "fidelity": 64.49, "tests": 3, "detail": {"aime": 56.0, "ifeval": 54.1, "math": 88.5}, "tag": "", "color": "#1c7ed6", "provider": "KarLexAI KLX（个人仓库）", "testNote": "AIME / IFEval / MATH 三项，相对 BF16；个人仓库，样本窄", "panel": "q27-klx", "primary": false}, {"model": "Qwen3.8-27B", "q": "KLX IQ2_XXS", "gb": 7.21, "fidelity": 93.2, "tests": 3, "detail": {"aime": 86.1, "ifeval": 94.8, "math": 99.2}, "tag": "", "color": "#1c7ed6", "provider": "KarLexAI KLX（个人仓库）", "testNote": "AIME / IFEval / MATH 三项，相对 BF16；个人仓库，样本窄", "panel": "q27-klx", "primary": false}, {"model": "Qwen3.8-27B", "q": "KLX IQ2_XS", "gb": 8.0, "fidelity": 97.23, "tests": 3, "detail": {"aime": 93.1, "ifeval": 100.1, "math": 98.6}, "tag": "", "color": "#1c7ed6", "provider": "KarLexAI KLX（个人仓库）", "testNote": "AIME / IFEval / MATH 三项，相对 BF16；个人仓库，样本窄", "panel": "q27-klx", "primary": false}, {"model": "Qwen3.8-27B", "q": "KLX IQ3_XXS", "gb": 10.93, "fidelity": 99.62, "tests": 3, "detail": {"aime": 98.1, "ifeval": 101.0, "math": 99.8}, "tag": "近满血", "color": "#1c7ed6", "provider": "KarLexAI KLX（个人仓库）", "testNote": "AIME / IFEval / MATH 三项，相对 BF16；个人仓库，样本窄", "panel": "q27-klx", "primary": false}, {"model": "Qwen3.8-27B", "q": "KLX IQ4_XS", "gb": 14.25, "fidelity": 99.91, "tests": 3, "detail": {"aime": 99.2, "ifeval": 101.0, "math": 99.6}, "tag": "最接近", "color": "#1c7ed6", "provider": "KarLexAI KLX（个人仓库）", "testNote": "AIME / IFEval / MATH 三项，相对 BF16；个人仓库，样本窄", "panel": "q27-klx", "primary": false}, {"model": "Qwen3.8-27B", "q": "FP8", "gb": 30.9, "fidelity": 101.25, "tests": 1, "detail": {"pass": 101.2}, "tag": "", "color": "#1c7ed6", "provider": "superalesha（300任务+Agentic）", "testNote": "仅 pass@1 单项可用（agent 项 BF16 基线缺失），单指标有噪声、可能 >100%，参考为主", "panel": "q27-superalesha", "primary": false}, {"model": "Qwen3.8-27B", "q": "UD-Q6_K_M", "gb": 23.1, "fidelity": 100.62, "tests": 1, "detail": {"pass": 100.6}, "tag": "", "color": "#1c7ed6", "provider": "superalesha（300任务+Agentic）", "testNote": "仅 pass@1 单项可用（agent 项 BF16 基线缺失），单指标有噪声、可能 >100%，参考为主", "panel": "q27-superalesha", "primary": false}, {"model": "Qwen3.8-27B", "q": "UD-Q4_K_XL", "gb": 17.6, "fidelity": 99.13, "tests": 1, "detail": {"pass": 99.1}, "tag": "阶梯最高", "color": "#1c7ed6", "provider": "superalesha（300任务+Agentic）", "testNote": "仅 pass@1 单项可用（agent 项 BF16 基线缺失），单指标有噪声、可能 >100%，参考为主", "panel": "q27-superalesha", "primary": false}, {"model": "Qwen3.8-27B", "q": "UD-Q3_K_XL", "gb": 13.1, "fidelity": 99.5, "tests": 1, "detail": {"pass": 99.5}, "tag": "", "color": "#1c7ed6", "provider": "superalesha（300任务+Agentic）", "testNote": "仅 pass@1 单项可用（agent 项 BF16 基线缺失），单指标有噪声、可能 >100%，参考为主", "panel": "q27-superalesha", "primary": false}, {"model": "Qwen3.8-27B", "q": "UD-Q2_K_XL", "gb": 9.8, "fidelity": 98.88, "tests": 1, "detail": {"pass": 98.9}, "tag": "", "color": "#1c7ed6", "provider": "superalesha（300任务+Agentic）", "testNote": "仅 pass@1 单项可用（agent 项 BF16 基线缺失），单指标有噪声、可能 >100%，参考为主", "panel": "q27-superalesha", "primary": false}, {"model": "Qwen3.8-27B", "q": "UD-IQ1_M", "gb": 6.7, "fidelity": 53.55, "tests": 1, "detail": {"pass": 53.5}, "tag": "非压缩模型", "color": "#1c7ed6", "provider": "superalesha（300任务+Agentic）", "testNote": "仅 pass@1 单项可用（agent 项 BF16 基线缺失），单指标有噪声、可能 >100%，参考为主", "panel": "q27-superalesha", "primary": false}, {"model": "Inkling2 Mini", "q": "LAMQ 5.4GB", "gb": 5.38, "fidelity": 91.1, "tests": 2, "detail": {"gsm": 91.2, "he": 91.0}, "tag": "SQYFR", "color": "#2f9e44", "provider": "LookAtMyQuant（个人仓库）", "testNote": "GSM8K(200)/HumanEval(164)，相对 BF16 教师（非该模型官方 BF16）", "panel": "ink-lamq", "primary": true}, {"model": "Inkling2 Mini", "q": "UD-IQ1_S", "gb": 7.76, "fidelity": 77.57, "tests": 2, "detail": {"gsm": 86.4, "he": 69.7}, "tag": "Unsloth", "color": "#2f9e44", "provider": "LookAtMyQuant（个人仓库）", "testNote": "GSM8K(200)/HumanEval(164)，相对 BF16 教师（非该模型官方 BF16）", "panel": "ink-lamq", "primary": true}, {"model": "Inkling2 Mini", "q": "LAMQ 8.9GB", "gb": 8.87, "fidelity": 94.16, "tests": 2, "detail": {"gsm": 100.7, "he": 88.1}, "tag": "SQYFR", "color": "#2f9e44", "provider": "LookAtMyQuant（个人仓库）", "testNote": "GSM8K(200)/HumanEval(164)，相对 BF16 教师（非该模型官方 BF16）", "panel": "ink-lamq", "primary": true}, {"model": "Inkling2 Mini", "q": "UD-Q2_K_XL", "gb": 9.14, "fidelity": 81.72, "tests": 2, "detail": {"gsm": 89.8, "he": 74.4}, "tag": "Unsloth", "color": "#2f9e44", "provider": "LookAtMyQuant（个人仓库）", "testNote": "GSM8K(200)/HumanEval(164)，相对 BF16 教师（非该模型官方 BF16）", "panel": "ink-lamq", "primary": true}, {"model": "Inkling2 Mini", "q": "UD-IQ3_XXS", "gb": 11.66, "fidelity": 101.95, "tests": 2, "detail": {"gsm": 100.7, "he": 103.2}, "tag": "Unsloth", "color": "#2f9e44", "provider": "LookAtMyQuant（个人仓库）", "testNote": "GSM8K(200)/HumanEval(164)，相对 BF16 教师（非该模型官方 BF16）", "panel": "ink-lamq", "primary": true}, {"model": "Inkling2 Mini", "q": "IQ3_XXS", "gb": 11.66, "fidelity": 99.13, "tests": 6, "detail": {"gsm": 99.9, "mmlu": 98.9, "ifeval": 99.5, "he": 96.8, "mbpp": 101.0, "gpqa": 98.8}, "tag": "", "color": "#2f9e44", "provider": "QUASAR-QAT", "testNote": "6 项基准，相对自身 Q8_0 档（非 BF16），故保持率口径略宽松", "panel": "ink-quasar", "primary": false}, {"model": "Inkling2 Mini", "q": "Q3_K_M", "gb": 13.63, "fidelity": 99.51, "tests": 6, "detail": {"gsm": 100.1, "mmlu": 99.3, "ifeval": 99.7, "he": 98.7, "mbpp": 100.0, "gpqa": 99.3}, "tag": "", "color": "#2f9e44", "provider": "QUASAR-QAT", "testNote": "6 项基准，相对自身 Q8_0 档（非 BF16），故保持率口径略宽松", "panel": "ink-quasar", "primary": false}, {"model": "Inkling2 Mini", "q": "IQ4_XS", "gb": 15.68, "fidelity": 99.55, "tests": 6, "detail": {"gsm": 100.4, "mmlu": 100.5, "ifeval": 98.1, "he": 98.7, "mbpp": 99.4, "gpqa": 100.2}, "tag": "甜点", "color": "#2f9e44", "provider": "QUASAR-QAT", "testNote": "6 项基准，相对自身 Q8_0 档（非 BF16），故保持率口径略宽松", "panel": "ink-quasar", "primary": false}, {"model": "Qwen3.8-Flash-Next", "q": "GSQ Q2_0", "gb": 66.4, "fidelity": 95.58, "tests": 4, "detail": {"aime25": 96.7, "gpqa": 97.2, "lcb": 92.8, "taskavg": 95.7}, "tag": "吞吐优先", "color": "#7048e8", "provider": "ISTA-DASLab GSQ-RCO", "testNote": "AIME25/GPQA-D/LCB v6 + 任务均分，相对 BF16", "panel": "flash-gsq", "primary": true}, {"model": "Qwen3.8-Flash-Next", "q": "GSQ IQ2_XS", "gb": 68.0, "fidelity": 95.72, "tests": 4, "detail": {"aime25": 96.7, "gpqa": 95.1, "lcb": 95.4, "taskavg": 95.7}, "tag": "ISTA", "color": "#7048e8", "provider": "ISTA-DASLab GSQ-RCO", "testNote": "AIME25/GPQA-D/LCB v6 + 任务均分，相对 BF16", "panel": "flash-gsq", "primary": true}, {"model": "Qwen3.8-Flash-Next", "q": "GSQ IQ3_XXS", "gb": 75.8, "fidelity": 99.39, "tests": 4, "detail": {"aime25": 100.0, "gpqa": 99.4, "lcb": 98.7, "taskavg": 99.4}, "tag": "ISTA", "color": "#7048e8", "provider": "ISTA-DASLab GSQ-RCO", "testNote": "AIME25/GPQA-D/LCB v6 + 任务均分，相对 BF16", "panel": "flash-gsq", "primary": true}, {"model": "Qwen3.8-Flash-Next", "q": "GSQ IQ3_S", "gb": 83.6, "fidelity": 100.15, "tests": 4, "detail": {"aime25": 100.0, "gpqa": 101.1, "lcb": 99.3, "taskavg": 100.2}, "tag": "ISTA 推荐", "color": "#7048e8", "provider": "ISTA-DASLab GSQ-RCO", "testNote": "AIME25/GPQA-D/LCB v6 + 任务均分，相对 BF16", "panel": "flash-gsq", "primary": true}, {"model": "Qwen3.8-27B", "q": "UD-IQ2_S", "gb": 8.4, "fidelity": 87.08, "tests": 6, "detail": {"aime25": 86.7, "gpqa": 84.8, "lcb": 84.0, "wiki2": 87.9, "c4": 89.6, "fwe": 89.6}, "tag": "Unsloth@ISTA", "color": "#1c7ed6", "provider": "Unsloth Dynamic v3.1（ISTA 同协议复测）", "testNote": "ISTA 用同协议复测的 3 个 UD 档，相对 BF16；官方逐档表为图片，此为第三方复测", "panel": "q27-gsq-ud", "primary": true}, {"model": "Qwen3.8-27B", "q": "UD-Q2_K_XL", "gb": 9.8, "fidelity": 95.52, "tests": 6, "detail": {"aime25": 100.0, "gpqa": 96.6, "lcb": 96.0, "wiki2": 93.5, "c4": 93.5, "fwe": 93.7}, "tag": "Unsloth@ISTA", "color": "#1c7ed6", "provider": "Unsloth Dynamic v3.1（ISTA 同协议复测）", "testNote": "ISTA 用同协议复测的 3 个 UD 档，相对 BF16；官方逐档表为图片，此为第三方复测", "panel": "q27-gsq-ud", "primary": true}, {"model": "Qwen3.8-27B", "q": "UD-IQ3_S", "gb": 12.0, "fidelity": 98.03, "tests": 6, "detail": {"aime25": 96.7, "gpqa": 100.0, "lcb": 98.0, "wiki2": 98.5, "c4": 97.4, "fwe": 97.6}, "tag": "Unsloth@ISTA", "color": "#1c7ed6", "provider": "Unsloth Dynamic v3.1（ISTA 同协议复测）", "testNote": "ISTA 用同协议复测的 3 个 UD 档，相对 BF16；官方逐档表为图片，此为第三方复测", "panel": "q27-gsq-ud", "primary": true}], "panels": [{"model": "Qwen4-35B-A3B", "panel": "qwen4-ud", "provider": "Unsloth Dynamic v3.1", "note": "11 评测集汇总准确率，相对 BF16（该面板 BFCL 无 BF16 基线，未纳入）", "primary": true, "baseline": "BF16 原模型", "tiers": 21}, {"model": "Qwen4-35B-A3B", "panel": "qwen4-gsq", "provider": "ISTA-DASLab GSQ-RCO", "note": "AIME25/GPQA-D/LCB v6 + 任务均分，相对 BF16；On-GPU 核心权重口径；与 UD 面板协议不同，只比较形状/量级", "primary": true, "baseline": "BF16 原模型", "tiers": 4}, {"model": "Qwen3.8-27B", "panel": "q27-gsq", "provider": "ISTA-DASLab GSQ-RCO", "note": "AIME25/GPQA-D/LCB v6 + Wikitext2/C4/FineWeb PPL，相对 BF16；同场含 UD 复测", "primary": true, "baseline": "BF16 原模型", "tiers": 7}, {"model": "Qwen3.8-27B", "panel": "q27-klx", "provider": "KarLexAI KLX（个人仓库）", "note": "AIME / IFEval / MATH 三项，相对 BF16；个人仓库，样本窄", "primary": false, "baseline": "BF16 原模型", "tiers": 5}, {"model": "Qwen3.8-27B", "panel": "q27-superalesha", "provider": "superalesha（300任务+Agentic）", "note": "仅 pass@1 单项可用（agent 项 BF16 基线缺失），单指标有噪声、可能 >100%，参考为主", "primary": false, "baseline": "BF16 原模型", "tiers": 6}, {"model": "Inkling2 Mini", "panel": "ink-lamq", "provider": "LookAtMyQuant（个人仓库）", "note": "GSM8K(200)/HumanEval(164)，相对 BF16 教师（非该模型官方 BF16）", "primary": true, "baseline": "BF16 教师", "tiers": 5}, {"model": "Inkling2 Mini", "panel": "ink-quasar", "provider": "QUASAR-QAT", "note": "6 项基准，相对自身 Q8_0 档（非 BF16），故保持率口径略宽松", "primary": false, "baseline": "Q8_0", "tiers": 3}, {"model": "Qwen3.8-Flash-Next", "panel": "flash-gsq", "provider": "ISTA-DASLab GSQ-RCO", "note": "AIME25/GPQA-D/LCB v6 + 任务均分，相对 BF16", "primary": true, "baseline": "BF16 原模型", "tiers": 4}, {"model": "Qwen3.8-27B", "panel": "q27-gsq-ud", "provider": "Unsloth Dynamic v3.1（ISTA 同协议复测）", "note": "ISTA 用同协议复测的 3 个 UD 档，相对 BF16；官方逐档表为图片，此为第三方复测", "primary": true, "baseline": "BF16 原模型", "tiers": 3}], "gaps": [{"model": "Qwen4-35B-A3B", "orgs": ["Bartowski", "huihui-ai", "mradermacher", "ikawrakow", "AtomicChat"], "reason": "这些发布方有 Qwen4-35B-A3B 的 GGUF/AWQ 仓库，但未公布可按同一协议逐档换算成\"相对原模型保持率\"的实测分（多为 PPL/KLD 单指标或一致率，口径与任务分不同），故未纳入保真度散点。"}], "unslothView": {"title": "Unsloth Dynamic v3.1 · 同一发布方同源四模型", "yLabel": "Top-1 一致率（%）", "note": "同一发布方 Unsloth、同一 Dynamic v3.1 算法、同类 token 一致率指标——这是四模型之间最\"同源\"的一把尺子。但参照基线不同（Qwen4=BF16 / Inkling=UD-Q8_K_XL / Flash=Q8_0）、评测集数不同（11/7/未公开），所以只比曲线形状与拐点，不比绝对高度。", "lines": [{"model": "Qwen4-35B-A3B", "color": "#e8590c", "ref": "BF16", "evalSets": 11, "protocol": "Mean KLD = 11 个评测集（Wikipedia/chat/code/math/agentic tool use/中/日/法/混合网页/多语chat/32K 长文）；Top-1 = 与 BF16 的 token 一致率；准确率 = GSM8K+MATH-500+CRUXEval-O+MMLU-Pro 汇总（300题×4采样，thinking on）。参照 BF16。", "source": "https://unsloth.ai/docs/models/qwen4", "points": [{"q": "UD-IQ1_S", "gb": 9.8, "top1": 80.1, "kld": 0.3008, "acc": 89.6}, {"q": "UD-IQ1_M", "gb": 10.8, "top1": 81.99, "kld": 0.2458, "acc": 93.4}, {"q": "UD-IQ2_XXS", "gb": 11.9, "top1": 84.0, "kld": 0.1935, "acc": 93.6}, {"q": "UD-IQ2_XS", "gb": 13.0, "top1": 85.42, "kld": 0.1616, "acc": 93.8}, {"q": "UD-IQ2_S", "gb": 14.0, "top1": 86.8, "kld": 0.1312, "acc": 94.7}, {"q": "UD-IQ2_M", "gb": 15.1, "top1": 88.0, "kld": 0.1084, "acc": 94.3}, {"q": "UD-Q2_K_XL", "gb": 16.2, "top1": 88.98, "kld": 0.0928, "acc": 94.8}, {"q": "UD-IQ3_XXS", "gb": 17.2, "top1": 89.96, "kld": 0.076, "acc": 94.8}, {"q": "UD-IQ3_S", "gb": 18.3, "top1": 90.66, "kld": 0.0664, "acc": 94.7}, {"q": "UD-Q3_K_XL", "gb": 19.4, "top1": 91.39, "kld": 0.0569, "acc": 94.0}, {"q": "UD-IQ4_XS", "gb": 20.5, "top1": 91.83, "kld": 0.0532, "acc": 95.2}, {"q": "UD-IQ4_NL", "gb": 21.6, "top1": 92.34, "kld": 0.0474, "acc": 95.0}, {"q": "UD-Q4_K_S", "gb": 22.7, "top1": 92.72, "kld": 0.0429, "acc": 94.5}, {"q": "UD-Q4_K_M", "gb": 23.7, "top1": 93.2, "kld": 0.0387, "acc": 94.4}, {"q": "UD-Q4_K_XL", "gb": 24.7, "top1": 93.2, "kld": 0.0375, "acc": 95.0}, {"q": "UD-Q5_K_S", "gb": 25.9, "top1": 93.78, "kld": 0.0319, "acc": 95.3}, {"q": "UD-Q5_K_M", "gb": 27.0, "top1": 94.0, "kld": 0.0292, "acc": 95.2}, {"q": "UD-Q5_K_XL", "gb": 27.8, "top1": 94.2, "kld": 0.0278, "acc": 95.0}, {"q": "UD-Q6_K", "gb": 29.2, "top1": 94.35, "kld": 0.0259, "acc": 95.3}, {"q": "UD-Q6_K_XL", "gb": 30.5, "top1": 94.52, "kld": 0.0247, "acc": 94.9}, {"q": "UD-Q8_K_XL", "gb": 40.5, "top1": 95.49, "kld": 0.0171, "acc": 94.8}]}, {"model": "Inkling-2-Mini", "color": "#2f9e44", "ref": "UD-Q8_K_XL", "evalSets": 7, "protocol": "Mean KLD = 7 个 domain，跨全部量化档使用相同 llama.cpp 设置；Top-1 = same top token（与 UD-Q8_K_XL 一致率）。参照 UD-Q8_K_XL 而非 BF16。", "source": "https://unsloth.ai/docs/models/inkling-2-mini", "points": [{"q": "UD-IQ1_S", "gb": 7.76, "top1": 89.4, "kld": 0.0911, "acc": null}, {"q": "UD-IQ1_M", "gb": 8.02, "top1": 90.2, "kld": 0.0867, "acc": null}, {"q": "UD-IQ2_XXS", "gb": 8.49, "top1": 90.6, "kld": 0.0726, "acc": null}, {"q": "UD-Q2_K_XL", "gb": 9.14, "top1": 91.6, "kld": 0.0595, "acc": null}, {"q": "UD-IQ3_XXS", "gb": 11.66, "top1": 94.7, "kld": 0.0269, "acc": null}, {"q": "UD-Q3_K_XL", "gb": 13.63, "top1": 96.3, "kld": 0.0174, "acc": null}, {"q": "UD-IQ4_XS", "gb": 15.73, "top1": 97.7, "kld": 0.0109, "acc": null}, {"q": "UD-Q4_K_M", "gb": 16.61, "top1": 97.9, "kld": 0.0108, "acc": null}, {"q": "UD-Q4_K_XL", "gb": 17.63, "top1": 98.0, "kld": 0.0107, "acc": null}]}, {"model": "Qwen3.8-Flash-Next", "color": "#7048e8", "ref": "Q8_0", "evalSets": null, "protocol": "Mean KLD / 99.9% KLD / Top-1 恢复率，参照 Q8_0（188.2GB）近满血。V3.1 基准另跑 26.2B tokens（agentic 256K / 通用 128K）。", "source": "https://unsloth.ai/docs/models/qwen3.8-next", "points": [{"q": "UD-IQ1_S", "gb": 72.5, "top1": 77.325, "kld": 0.39607, "acc": null}, {"q": "UD-IQ1_M", "gb": 74.5, "top1": 79.691, "kld": 0.31474, "acc": null}, {"q": "UD-Q2_K_XL", "gb": 78.9, "top1": 82.715, "kld": 0.22461, "acc": null}, {"q": "UD-IQ3_XXS", "gb": 82.0, "top1": 85.414, "kld": 0.16512, "acc": null}, {"q": "UD-Q3_K_XL", "gb": 90.0, "top1": 88.315, "kld": 0.1065, "acc": null}, {"q": "UD-IQ4_XS", "gb": 93.7, "top1": 89.554, "kld": 0.08363, "acc": null}, {"q": "UD-Q4_K_XL", "gb": 111.3, "top1": 92.255, "kld": 0.04689, "acc": null}, {"q": "UD-Q5_K_XL", "gb": 158.3, "top1": 93.68, "kld": 0.03042, "acc": null}, {"q": "UD-Q6_K_XL", "gb": 169.2, "top1": 94.089, "kld": 0.02709, "acc": null}, {"q": "Q8_0", "gb": 188.2, "top1": 94.122, "kld": 0.02657, "acc": null}]}], "gaps": [{"model": "Qwen3.8-27B", "reason": "Unsloth 对 27B 用同款 Dynamic V3.1 与相同 benchmark 方法（官方明说与 Flash-Next / DeepSeek-V4.1-Flash 共用流程），但逐档 KLD/Top-1 表在官方页面是图片，没有可引用的文本数字。", "whatExists": "仅零散文本锚点：UD-IQ1_S 6.2GB 保留约 72% top-1；UD-Q2_K_XL 9.83GB top-1 比次优高约 8%；另有 Divergence-300@32 指标（300 留出提示×32 token 贪心）但逐档同为图片。", "source": "https://unsloth.ai/docs/models/qwen3.8"}], "sources": {"qwen4": "https://unsloth.ai/docs/models/qwen4", "inkling": "https://unsloth.ai/docs/models/inkling-2-mini", "flash": "https://unsloth.ai/docs/models/qwen3.8-next", "v31": "https://unsloth.ai/docs/basics/dynamic-3.0-ggufs/dynamic-3.1-ggufs", "q27": "https://unsloth.ai/docs/models/qwen3.8"}}};
+const $ = id => document.getElementById(id);
+const models = D.baseModels;
+const quants = D.quants;
+const mByName = Object.fromEntries(models.map(m=>[m.name,m]));
+const keys = D.meta.testKeys;
+const byModelQ = q => quants.filter(x=>x.model===mByName[q]?.name);
+const est = q => +(mByName[q.model].index * q.fidelity/100).toFixed(1);
+let sel = {A:{m:'Qwen4-35B-A3B', q:'UD-IQ4_XS'}, B:{m:'Qwen3.8-27B', q:'GSQ IQ3_S'}};
+
+function fillSelect(side){
+  const el = $('sel'+side); el.innerHTML='';
+  models.forEach(m=>{
+    const qs = quants.filter(q=>q.model===m.name);
+    if(!qs.length) return;
+    const og = document.createElement('optgroup'); og.label = m.name;
+    qs.forEach(q=>{
+      const o=document.createElement('option');
+      o.value = m.name+'|'+q.q;
+      o.textContent = m.name.split('-').slice(0,2).join('-')+' · '+q.q+' · '+q.gb+'GB';
+      if(sel[side].m===m.name && sel[side].q===q.q) o.selected=true;
+      og.appendChild(o);
+    });
+    el.appendChild(og);
+  });
+  el.onchange = ()=>{
+    const [m,q]=el.value.split('|'); sel[side]={m,q}; render();
+  };
+}
+function getQ(side){ return quants.find(q=>q.model===sel[side].m && q.q===sel[side].q) || quants.find(q=>q.model===sel[side].m); }
+
+function render(){
+  ['A','B'].forEach(side=>{
+    const q=getQ(side), m=mByName[q.model];
+    $('gb'+side).textContent = q.gb+' GB';
+    $('fid'+side).textContent = q.fidelity.toFixed(1)+'%';
+    $('base'+side).textContent = m.index.toFixed(1);
+    $('est'+side).textContent = est(q).toFixed(1);
+    $('meta'+side).textContent = q.provider + (q.tag? ' · '+q.tag : '') + ' · 保真度基于 '+q.tests+' 项';
+  });
+  verdict();
+  markPoints();
+}
+
+function verdict(){
+  const qa=getQ('A'), qb=getQ('B');
+  const ea=est(qa), eb=est(qb), ia=mByName[qa.model].index, ib=mByName[qb.model].index;
+  const capB = ib, capA = ia;               // 理论上限 = 无损量化的原权重位置
+  const d = +(ea-eb).toFixed(1);
+  const win = d>0 ? 'A' : d<0 ? 'B' : null;
+  const W = win==='A' ? qa : qb, L = win==='A' ? qb : qa;
+  const diff = Math.abs(d);
+  let cls='win', title, body;
+
+  // 铁定判据：赢家当前估算分 > 输家理论上限（无损保真）→ 翻盘不可能
+  const strong = win && est(W) > mByName[L.model].index;
+
+  if(!win){
+    cls='tie';
+    title='两者几乎打平（差 '+diff.toFixed(1)+' 分）';
+    body='估算分太接近，且原权重与量化保真度来自不同评测集，误差足以覆盖这点差距。<span class="hl">不要靠这份数据拍板</span>——按你的真实场景自测，或按体积/速度/生态等其他因素决定。';
+  } else {
+    title = win+' 胜出 · 估算分高 '+diff.toFixed(1)+' 分';
+    body = '<span class="hl">'+W.model+'（'+W.q+'，'+W.gb+'GB）</span>估算可比分 '+est(W).toFixed(1)+' vs '+L.model+'（'+L.q+'）'+est(L).toFixed(1)+'。';
+    if(strong){
+      body += ' 更关键的是：<span class="hl">'+W.model+' 当前得分 '+est(W).toFixed(1)+' 已高于 '+L.model+' 的理论上限 '+mByName[L.model].index.toFixed(1)+'（假设它无损量化）</span>——即使 '+L.model+' 做到完美保真也追不上，<span class="hl">结论稳健，量化档翻不了盘</span>。';
+    } else {
+      body += ' 但 '+W.model+' 当前得分未超过 '+L.model+' 的理论上限 '+mByName[L.model].index.toFixed(1)+'，属于"原模型有优势但不绝对"，换更低保真度档位可能改变结果，<span class="hl">结论需谨慎</span>。';
+    }
+  }
+  $('verdict').className='verdict '+cls;
+  $('verdict').innerHTML='<div style="font-size:17px;font-weight:800;margin-bottom:6px">'+title+'</div>'+body;
+
+  $('ieA').textContent = ea.toFixed(1);
+  $('ieB').textContent = capB.toFixed(1);
+  $('ieA').parentElement.className = 'cell'+(ea>capB?' win':'');
+  $('ieB').parentElement.className = 'cell';
+  $('ieExplain').textContent = '判据：若候选 A 的估算分仍高于候选 B 的理论上限（B 原权重分 × 100% 保真），则 B 无论如何换档都追不上；反之结论不绝对。当前 A 原权重位置 '+ia.toFixed(1)+'，B 原权重位置 '+ib.toFixed(1)+'，原模型差距 '+Math.abs(ia-ib).toFixed(1)+' 分，远大于常见量化损失（1–9%）。';
+}
+
+// ---------- 散点图（双口径） ----------
+let useLog=true, show24=true, mode='fid';
+const UV = D.unslothView;
+function yLo(){ return mode==='top1'?70:35; }
+function yHi(){ return 100; }
+function sx(gb){
+  const lo=useLog?Math.log10(5):5, hi=useLog?Math.log10(200):200;
+  const v=useLog?Math.log10(Math.max(gb,5)):gb;
+  return 60+(v-lo)/(hi-lo)*(1000-90);
+}
+function sy(v){ const lo=yLo(),hi=yHi(); return 430 - (v-lo)/(hi-lo)*(430-44); }
+function yVal(p){ return mode==='top1'? p.top1 : est(p); }
+function drawChart(){
+  const S=$('chart'); let h='';
+  // 网格 + Y 轴
+  const lo=yLo(), hi=yHi();
+  for(let v=lo;v<=hi;v+=5){ const y=sy(v);
+    h+='<line x1="60" y1="'+y+'" x2="1000" y2="'+y+'" stroke="var(--grid)" stroke-width="1"/>';
+    h+='<text x="52" y="'+(y+4)+'" text-anchor="end" font-size="11" fill="var(--muted)">'+v+'</text>';
+  }
+  // X 轴刻度
+  const ticks = useLog?[5,8,12,16,20,24,32,48,64,96,160]:[5,20,40,60,80,100,140,200];
+  ticks.forEach(t=>{ const x=sx(t);
+    h+='<line x1="'+x+'" y1="430" x2="'+x+'" y2="436" stroke="var(--muted)"/>';
+    h+='<text x="'+x+'" y="450" text-anchor="middle" font-size="11" fill="var(--muted)">'+t+'</text>';
+  });
+  h+='<text x="530" y="466" text-anchor="middle" font-size="11.5" fill="var(--muted)">权重体积 GB'+(useLog?'（对数）':'')+'</text>';
+  h+='<text x="16" y="240" transform="rotate(-90 16 240)" text-anchor="middle" font-size="11.5" fill="var(--muted)">'+(mode==='top1'?'Top-1 一致率 %':'估算可比分')+'</text>';
+  if(show24){ const x=sx(24);
+    h+='<line x1="'+x+'" y1="44" x2="'+x+'" y2="430" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="5 4"/>';
+    h+='<text x="'+(x+5)+'" y="58" font-size="11" fill="var(--accent)">24GB</text>';
+  }
+  // ---- 口径 A：按「模型 × 机构面板」分组 ----
+  // ---- 口径 B：按 Unsloth 同源模型分组（每条线 = 一个模型） ----
+  let groups={};
+  if(mode==='top1'){
+    (UV?.lines||[]).forEach(l=>{
+      const key=l.model;
+      groups[key]={model:l.model, color:l.color, provider:'Unsloth Dynamic v3.1', ref:l.ref, primary:true,
+                   pts:l.points.map(p=>({...p, model:l.model, color:l.color, provider:'Unsloth Dynamic v3.1'}))};
+    });
+  } else {
+    quants.forEach(q=>{
+      const key=q.model+'||'+q.panel;
+      (groups[key]=groups[key]||{model:q.model,panel:q.panel,provider:q.provider,primary:q.primary,pts:[]}).pts.push(q);
+    });
+  }
+  // 先画线：主机构实线、补充机构虚线
+  Object.values(groups).forEach(g=>{
+    if(g.pts.length<2) return;
+    const pts=[...g.pts].sort((a,b)=>a.gb-b.gb);
+    const col=g.color||(mByName[g.model]||{}).color||'#888';
+    const dash=g.primary===false?' stroke-dasharray="5 3"':'';
+    h+='<polyline points="'+pts.map(q=>sx(q.gb).toFixed(1)+','+sy(yVal(q)).toFixed(1)).join(' ')+'" fill="none" stroke="'+col+'" stroke-opacity="'+(g.primary===false?.5:.8)+'" stroke-width="'+(g.primary===false?1.6:2.2)+'"'+dash+' stroke-linejoin="round"/>';
+  });
+  // 再画点
+  const allPts = mode==='top1'
+    ? Object.values(groups).flatMap(g=>g.pts)
+    : quants;
+  allPts.forEach(q=>{
+    const x=sx(q.gb), y=sy(yVal(q));
+    const act=mode==='fid' && ((q.model===sel.A.m&&q.q===sel.A.q)||(q.model===sel.B.m&&q.q===sel.B.q));
+    const col=q.color||(mByName[q.model]||{}).color||'#888', op=act?1:.72;
+    const key='data-m="'+q.model+'" data-q="'+q.q+'" class="pt" style="cursor:pointer"';
+    if(q.primary!==false){
+      h+='<circle '+key+' cx="'+x+'" cy="'+y+'" r="'+(act?8:5)+'" fill="'+col+'" fill-opacity="'+op+'" stroke="'+(act?'var(--text)':'var(--card)')+'" stroke-width="'+(act?2:1)+'"/>';
+    } else {
+      const s=act?7:4.5;
+      h+='<polygon '+key+' points="'+x+','+(y-s)+' '+(x+s)+','+y+' '+x+','+(y+s)+' '+(x-s)+','+y+'" fill="'+col+'" fill-opacity="'+(op*.85)+'" stroke="'+(act?'var(--text)':'var(--card)')+'" stroke-width="'+(act?2:1)+'"/>';
+    }
+  });
+  S.innerHTML=h;
+  S.querySelectorAll('.pt').forEach(c=>{
+    c.onmousemove=e=>{
+      if(mode==='top1'){
+        const l=(UV?.lines||[]).find(x=>x.model===c.dataset.m);
+        const p=l.points.find(x=>x.q===c.dataset.q);
+        let tip='<b>'+l.model+'</b><br>'+p.q+' · '+p.gb+'GB<br>Top-1 <b>'+p.top1+'%</b>'+(p.kld!=null? ' · KLD '+p.kld:'')+(p.acc!=null? ' · 任务准确率 '+p.acc+'%':'')+'<br><span style="color:var(--muted)">参照基线 '+(l.ref||'—')+'</span>';
+        showTip(e, tip);
+      } else {
+        const q=quants.find(x=>x.model===c.dataset.m&&x.q===c.dataset.q);
+        const warn=q.primary===false?'<br><span style="color:var(--warn-text)">补充机构面板 · '+q.tests+' 项</span>':'';
+        showTip(e, '<b>'+q.model+'</b><br>'+q.q+' · '+q.gb+'GB<br>'+q.provider+'<br>保真度 '+q.fidelity.toFixed(1)+'% · 估算分 <b>'+est(q).toFixed(1)+'</b>'+warn);
+      }
+    };
+    c.onmouseleave=hideTip;
+    c.onclick=()=>{
+      if(mode==='top1') return; // 口径 B 是 token 指标，不参与对决台（不可相减）
+      const q=quants.find(x=>x.model===c.dataset.m&&x.q===c.dataset.q);
+      sel.B={m:q.model,q:q.q}; fillSelect('B'); render();
+    };
+  });
+}
+function markPoints(){ drawChart(); }
+function showTip(e,html){ const t=$('tip'); t.innerHTML=html; t.style.display='block';
+  t.style.left=Math.min(e.clientX+14, window.innerWidth-320)+'px'; t.style.top=(e.clientY+14)+'px'; }
+function hideTip(){ $('tip').style.display='none'; }
+
+// ---------- 表格 ----------
+let sortKey='index', sortDir=-1;
+function renderBaseTable(){
+  const head='<thead><tr><th data-k="name">模型</th>'+keys.map(k=>'<th data-k="'+k+'">'+D.meta.testNames[k].replace(' v6','').slice(0,9)+'</th>').join('')+'<th data-k="index">综合位置</th></tr></thead>';
+  const rows=[...models].sort((a,b)=> sortKey==='name'?sortDir*a.name.localeCompare(b.name):sortDir*(a[sortKey]-b[sortKey]));
+  let body='<tbody>';
+  rows.forEach(m=>{
+    body+='<tr><td><span class="dot" style="background:'+m.color+'"></span> '+m.name+'</td>';
+    keys.forEach(k=>{ const mx=D.normMax[k]; const v=m.scores[k]; body+='<td>'+v+(v===mx?' <span class="pill">最强</span>':'')+'</td>'; });
+    body+='<td class="best">'+m.index.toFixed(1)+'</td></tr>';
+  });
+  body+='</tbody>';
+  $('baseTable').innerHTML=head+body;
+  $('baseTable').querySelectorAll('th').forEach(th=>th.onclick=()=>{
+    const k=th.dataset.k; if(k===sortKey) sortDir*=-1; else {sortKey=k;sortDir=k==='name'?1:-1;} renderBaseTable();
+  });
+}
+function renderRawTable(){
+  let h='<thead><tr><th>模型</th>'+keys.map(k=>'<th>'+D.meta.testNames[k].slice(0,10)+'</th>').join('')+'</tr></thead><tbody>';
+  models.forEach(m=>{ h+='<tr><td>'+m.name+'</td>'+keys.map(k=>'<td>'+m.scores[k]+'</td>').join('')+'</tr>'; });
+  h+='</tbody>'; $('rawTable').innerHTML=h;
+  $('eloRow').textContent = models.map(m=>m.name.split('-')[0]+' '+m.elo.brief).join(' / ');
+}
+
+// ---------- 机构面板与数据缺口表 ----------
+function renderPanels(){
+  let h='<thead><tr><th>模型</th><th>机构 / 面板</th><th>基线</th><th>档数</th><th>口径</th></tr></thead><tbody>';
+  (D.panels||[]).forEach(p=>{
+    h+='<tr><td>'+p.model+'</td><td>'+p.provider+(p.primary?' <span class="pill">主</span>':' <span class="pill">补充</span>')+'</td>'+
+       '<td>'+p.baseline+'</td><td>'+p.tiers+'</td><td style="text-align:left;white-space:normal">'+p.note+'</td></tr>';
+  });
+  h+='</tbody>'; const t=$('panelTable'); if(t) t.innerHTML=h;
+  const g=(D.gaps||[]).map(x=>'<b>'+x.model+'</b>：'+x.orgs.join(' / ')+' — '+x.reason).join('<br>');
+  const gb=$('gapBox'); if(gb) gb.innerHTML=g||'无';
+  renderLegend();
+}
+
+function renderLegend(){
+  const lg=$('legend'); if(!lg) return;
+  if(mode==='top1'){
+    let h=(UV?.lines||[]).map(l=>{
+      const style='border-top:3px solid '+l.color;
+      return '<div class="lg"><span class="swatch" style="'+style+'"></span><span><b>'+l.model+'</b> · Unsloth Dynamic v3.1 <span class="pill">'+(l.points?.length||0)+'档</span></span></div>';
+    }).join('');
+    (UV?.gaps||[]).forEach(g=>{
+      const gcol=(mByName[g.model]||{}).color||'#888';
+      h+='<div class="lg"><span class="swatch" style="border-top:3px dashed '+gcol+'"></span><span><b>'+g.model+'</b> · 官方逐档为图片，未公布文本 <span class="pill">缺口</span></span></div>';
+    });
+    lg.innerHTML=h;
+  } else {
+    lg.innerHTML=(D.panels||[]).map(p=>{
+      const col=(mByName[p.model]||{}).color||'#888';
+      const style='border-top:3px '+(p.primary?'solid':'dashed')+' '+col;
+      return '<div class="lg"><span class="swatch" style="'+style+'"></span><span><b>'+p.model+'</b> · '+p.provider+' <span class="pill">'+p.tiers+'档</span></span></div>';
+    }).join('');
+  }
+}
+
+// ---------- 结论卡数字（数据驱动，不写死） ----------
+function renderWhy(){
+  const f=(id,v)=>{ const e=$(id); if(e) e.textContent=v; };
+  const q4 = quants.find(q=>q.model==='Qwen4-35B-A3B' && q.q==='UD-IQ4_XS');
+  const q5 = quants.find(q=>q.model==='Qwen4-35B-A3B' && q.q==='UD-Q5_K_S');
+  const iq2 = quants.find(q=>q.model==='Qwen4-35B-A3B' && q.q==='UD-IQ2_S');
+  // 结论卡用主机构(ISTA)面板的最高档，避免补充面板单项噪声(如 superalesha FP8 101%)干扰拍板
+  const b27 = quants.filter(q=>q.model==='Qwen3.8-27B' && q.panel==='q27-gsq').sort((a,b)=>est(b)-est(a))[0];
+  if(!q4||!q5||!iq2||!b27) return;
+  f('whyQ4', mByName['Qwen4-35B-A3B'].index.toFixed(1));
+  f('why27', mByName['Qwen3.8-27B'].index.toFixed(1));
+  f('whyInk', mByName['Inkling2 Mini'].index.toFixed(1));
+  f('whyFid', q4.fidelity.toFixed(1)+'%');
+  f('whyEst', est(q4).toFixed(1));
+  f('why27Est', est(b27).toFixed(1));
+  // 用真实档位回填正文里引用的体积/分数，数据变化时文案不失真
+  const li=$('whyLi3');
+  if(li){
+    li.innerHTML='<b>Qwen4 内部，Q4 就是甜点。</b>IQ4_XS 用 '+q4.gb.toFixed(1)+'GB 拿到 '+est(q4).toFixed(1)+' 分；再往上到 Q5_K_S（'+q5.gb.toFixed(1)+'GB）保真度 '+q5.fidelity.toFixed(0)+'%、估算 '+est(q5).toFixed(1)+' 分，<b>多花 '+(q5.gb-q4.gb).toFixed(1)+'GB 只多 '+(est(q5)-est(q4)).toFixed(1)+' 分</b>；往下 IQ2_S（'+iq2.gb.toFixed(1)+'GB）掉到 '+est(iq2).toFixed(1)+' 分，省 '+(q4.gb-iq2.gb).toFixed(1)+'GB 但已开始掉质量。<b>24GB 预算下 Q4 是质量/体积的最佳平衡点</b>——不是因为它保真度最高，而是因为再高的档位边际收益几乎为零。';
+  }
+}
+
+// ---------- 口径切换 ----------
+function setMode(m){
+  mode=m;
+  $('modeFid').classList.toggle('on',m==='fid');
+  $('modeTop1').classList.toggle('on',m==='top1');
+  const note=$('modeNote'), ax=$('ctrlAxis');
+  if(m==='top1'){
+    ax.style.display='none';
+    note.innerHTML='<b>口径 B · Unsloth 同源：</b>'+(UV?.note||'')+' 共 '+((UV?.lines||[]).reduce((s,l)=>s+l.points.length,0))+' 个逐档点；27B 官方逐档表为图片，只有零散锚点，故无完整曲线。Top-1 是 token 级一致率，<b>不是能力保留率</b>，不能与口径 A 的分数相减，也不参与下方对决台。';
+  } else {
+    ax.style.display='flex';
+    note.innerHTML='<b>口径 A · 任务分保持率：</b>估算可比分 = 官方同侪位置 × 该档保真度（任务分实测）。含 '+quants.length+' 档、'+D.panels.length+' 个机构面板；四个模型均有 Unsloth 的线（27B 为 ISTA 同协议复测的 UD 档）。用于拍板与对决台。';
+  }
+  $('selHint').textContent = m==='top1' ? '悬停看 Top-1 / KLD / 任务准确率' : (quants.length+' 个量化档 · 点击散点可将该档设为候选 B');
+  drawChart(); renderLegend();
+}
+
+// ---------- 初始化 ----------
+fillSelect('A'); fillSelect('B');
+$('modeFid').onclick=()=>setMode('fid');
+$('modeTop1').onclick=()=>setMode('top1');
+$('logbtn').onclick=e=>{ useLog=!useLog; e.target.classList.toggle('on',useLog); drawChart(); };
+$('line24').onclick=e=>{ show24=!show24; e.target.classList.toggle('on',show24); drawChart(); };
+render(); renderWhy(); renderPanels(); renderBaseTable(); renderRawTable(); setMode('fid');
+</script>
+</body>
+</html>
