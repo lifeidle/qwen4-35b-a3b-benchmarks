@@ -2,100 +2,142 @@
 
 [English](HANDOFF.en.md) · 简体中文 · [项目总结](PROJECT_SUMMARY.md)
 
-这份文档给下一个接手的 AI 使用：目标、现状、写作规则、技术操作方式和已知坑。读完后不应该再问「这个仓库是干嘛的」。
+这份文档给下一个接手的 AI：目标、现状、文件职责、操作方式、已知坑。读完不应该再问「这仓库是干嘛的」或「东西放哪」。最后更新：2026-12-07。
 
 ## 1. 目标与边界
 
-- 目标：维护 Qwen4-35B-A3B 的**量化 × 硬件 × 引擎**实测索引，速度 + 质量都要有。
-- 数据来源必须是公开 GitHub / Hugging Face 仓库、官方模型卡或社区实测；作者自测要单独标 ★。
-- **禁止跨来源混算**：不同提示词长度、KV 精度、批处理、采样设置的数字不能合并成新数字。
-- 本仓库只收录/整理数据，不跑分。跑分在 `lifeidle/Qwen4-35B-A3B-5090-Laptop-24GB`。
-- 中英双语必须同步；图表必须明暗两套。
+- 目标：维护 Qwen4-35B-A3B 的**量化 × 硬件 × 引擎**实测索引，速度 + 质量都要有，并提供一个能直接拍板的选型器。
+- 数据只来自公开 GitHub / Hugging Face 仓库、官方模型卡、社区实测或作者自测；作者自测标 ★，社区贡献单独署名。
+- **禁止跨来源混算**：不同提示词长度、KV 精度、并发、MTP 深度、采样设置的数字不能合并成新数字。
+- 本仓库只收录 / 整理数据，**不跑分**。跑分在 `lifeidle/Qwen4-35B-A3B-5090-Laptop-24GB`。
+- 中英双语必须同步；图表必须明暗两套；首页顶部图必须是 PNG（微信 / GitHub 静态渲染不显示 JS，SVG 分享失败）。
+- 首页内容取舍用户有明确偏好：**全景图置顶、旧对比图不堆首页、本仓主体是设备实测、所有设备数据并入原速查表**（不要单开「家用设备」板块）。
 
 ## 2. 当前仓库状态
 
-- 名称：`lifeidle/qwen4-35b-a3b-benchmarks`（https://github.com/lifeidle/qwen4-35b-a3b-benchmarks）
-- 默认分支：`main`；公开仓库；About 为 232 字符关键词描述；Topics 20 个。
-- 改名历史：`qwen4-35b-a3b-5090-24gb` → `Qwen4-35B-A3B-5090-Laptop-24GB` → 现名。**不要再改名。**
-- 注意：旧名 `Qwen4-35B-A3B-5090-Laptop-24GB` 现在是一个**不同的仓库**，里面是作者的原始实测；不要和主库混淆。
-- 远端约 48 个文件；本地工作区 `C:\Users\chenhua\Desktop\qwen4-35b-a3b`。
+- 名称：`lifeidle/qwen4-35b-a3b-benchmarks`（**全小写**，不要再改名）；默认分支 `main`；公开仓库。
+- 改名历史：`qwen4-35b-a3b-5090-24gb` → `Qwen4-35B-A3B-5090-Laptop-24GB` → 现名。
+- ⚠️ 旧名 `Qwen4-35B-A3B-5090-Laptop-24GB` **现在是另一个仓库**（作者原始实测），不要和主库混淆。
+- **根目录极简：只有 `README.md` 和 `README.en.md`**，其余全部在单一 `assets/` 下（约 50 个远端文件）。`.workbuddy/` 是本地目录，**不上传**。
+- 本地工作区：`C:\Users\chenhua\Desktop\qwen4-35b-a3b`。
+- Contributors：lifeidle、@2409324124（PR #1）、@zefstones（issue #2）三人均在 API 与详情页在册。
 
 ## 3. 文件职责
 
-| 文件 | 职责 |
+| 路径 | 职责 |
 | --- | --- |
-| `README.md` / `README.en.md` | 首页。顶部「硬件速度速查」表、TL;DR、FAQ、启动示例、明暗图表 |
-| `BENCHMARKS.md` / `BENCHMARKS.en.md` | 主数据。第 0 节作者自测，第 1 节 18 行公开矩阵，后面按引擎细分 |
-| `benchmarks/README.md` | 新增实测的模板与规范（一行一个配置，保留原数值，附来源链接） |
-| `assets/` | hero 横幅、Unsloth 图表、作者图表，及其暗色变体 |
-| `run-24gb.sh` / `run-24gb.ps1` | 默认 UD-IQ4_XS 的 llama.cpp 启动脚本 |
-| `PROJECT_SUMMARY*.md` / `HANDOFF*.md` | 项目总结与本文档 |
+| `README.md` / `README.en.md` | 首页。hero / 全景 / 速度图、38 行速查表（按 tok/s 降序）、TL;DR、24GB 选档、按硬件找方案、FAQ、启动示例、changelog、来源 |
+| `assets/BENCHMARKS.md` / `.en.md` | 主数据。§0 作者自测（★）、§1 矩阵 38 行、§2 量化质量基线、§3 按引擎细分、§4 贡献模板、§5 来源 |
+| `assets/decision.html` | 选型对决器（交互页）。结论卡、双口径散点图、24GB 竖线、任意两档对决、原始数据表 |
+| `assets/decision/data.json` | 决策器**唯一数据源**：58 档 / 9 面板；`meta.providerColors` 是机构配色唯一映射 |
+| `assets/decision/panorama*.{svg,png}` | 顶部静态全景图（明 / 暗）；右下角彩色图例 + 仓库地址 |
+| `assets/decision/speed-by-hardware*.{svg,png}` | 速度图（中英 × 明暗，共 8 文件）；右下角仓库地址 |
+| `assets/author/` | 作者自测图表（明暗 SVG）；`assets/dark/` 只放 qwen4-rtx3090-freetoken 暗版 |
+| `assets/hero-*.{svg,png}` | 首页横幅 |
+| `assets/community/rtx3090-llamacpp-b13023/` | PR #1 原始数据、96 请求 CSV、Provenance |
+| `assets/community/rtx4060ti-16gb-basalt/` | issue #2 原始数据、runs.csv、限制条件、Provenance |
+| `assets/run-24gb.sh` / `.ps1` | 默认 UD-IQ4_XS 的 llama.cpp 启动脚本 |
+| `assets/benchmarks-README.md` | 实测记录模板 |
+| `assets/PROJECT_SUMMARY*.md` / `HANDOFF*.md` | 项目总结与本文档 |
+| `.workbuddy/tools/*.py` | 本地生成器 / 校验脚本，**不上传 GitHub** |
 
 ## 4. 加一条数据的流程
 
-1. 先确认来源链接可访问，提取**原始数值和条件**（硬件、显存、内存、驱动、引擎版本、量化、上下文、KV 精度、MTP 深度、批处理、采样）。
-2. 在 `BENCHMARKS.md` / `.en.md` 第 1 节矩阵追加一行；如果是作者自测，放第 0 节并在矩阵用 ★。
-3. 如果这条数据足以改变首页结论，再同步更新 README 顶部「硬件速度速查」表和 TL;DR。
+1. 确认来源链接可访问，提取**原始数值 + 条件**（硬件、显存、内存、驱动、引擎版本、量化、上下文、KV 精度、MTP 深度、批处理、采样）。
+2. 在 `assets/BENCHMARKS.md` / `.en.md` §1 矩阵追加一行；作者自测放 §0 并标 ★；社区贡献同时在 `assets/community/<名字>/` 建目录存原始表格、限制和署名。
+3. 只有足以改变首页结论时，才同步更新 README 顶部速查表和 TL;DR；速度图也要同步加行（见 §6）。
 4. 中英两版同步改，数字必须一致。
-5. 按 API 流程推送（见第 6 节），最后用 contents API 读回校验。
+5. 按 API 流程推送（§7），最后回读校验字节。
 
-## 5. 明暗主题规则
+## 5. 明暗主题与配色规则
 
-- 所有图片用 `<picture>`：
-  - `<source media="(prefers-color-scheme: dark)" srcset="assets/dark/NAME">`
-  - `<source media="(prefers-color-scheme: light)" srcset="assets/NAME">`
-  - `<img src="assets/NAME" alt="...">`
-- 已有 PNG 暗色版：`assets/dark/`，用 `ffmpeg -i in.png -vf negate out.png` 生成。
-- 作者 SVG 暗色版：`assets/author/dark/`，由浅色 SVG 做颜色映射生成：
-  `#ffffff→#0d1117`，`#1f2328→#e6edf3`，`#57606a→#9198a1`，`#f0f3f6→#21262d`，`#d8dee4→#30363d`，`#8c959f→#9198a1`，`#0969da→#58a6ff`，`#bf8700→#d29922`，`#1a7f37→#3fb950`，`#daf0e2→#1a4d2e`，`#fff4e6→#3b2f10`。
-- 新图如果本身颜色复杂，优先手写一套暗色 SVG，不要只靠反色。
+- 图片用 `<picture>`：
+  - `<source media="(prefers-color-scheme: dark)" srcset="assets/...-dark.png">`
+  - `<source media="(prefers-color-scheme: light)" srcset="assets/...png">`
+  - `<img src="assets/...png" alt="...">`
+- **双层配色（2026-12-07 起）**：连线 / 点描边 = 模型色（保留「按颜色认模型」）；点**填充** = 量化机构色。这样 Qwen4 的 Unsloth 橙点和 GSQ 紫点在同一条橙色模型线上能直接分开。
+  - 模型：Qwen4 橙 `#e8590c`、Flash-Next 紫 `#7048e8`、27B 蓝 `#1c7ed6`、Inkling 绿 `#2f9e44`
+  - 机构：Unsloth 橙、GSQ-RCO 紫 `#7048e8`、UD@ISTA 浅橙、KLX 蓝、superalesha 绿、LAMQ 青、QUASAR 粉
+  - 实心圆 / 虚线菱形 = 主机构 / 补充机构
+- 机构色唯一映射在 `assets/decision/data.json` 的 `meta.providerColors`，同时写入 `quants[].panelColor` 和 `panels[].color`。**改配色先改这里，再重生成图**。
 
-## 6. GitHub 操作方式（重要）
+## 6. 生成器链路（重要，有坑）
 
-- 环境里**没有 gh CLI**；用 GitHub REST API。
-- 令牌文件：`C:\Users\chenhua\.config\gh_api_env\lifeidle.env`，含 `GH_ACCOUNT=lifeidle` 和 `GH_TOKEN`。**不要在输出中打印令牌。**
-- PowerShell 读取令牌、构造 `Authorization: Bearer ...` 请求头；JSON body 用 UTF-8 字节发送，避免中文变 `?????`。
-- 推送文件：先 `GET /repos/.../contents/PATH` 拿现有文件 sha，再 `PUT` 带 `content = base64(bytes)`、`sha`、`branch=main`、`message`。
-- 新增文件不需要 sha；更新必须带 sha。
-- 校验：`GET contents/PATH` 读回，比较 base64 解码后的字节数和关键字符串；`GET git/trees/main?recursive=1` 看文件数。
+本地生成器在 `.workbuddy/tools/`，从 `assets/decision/data.json` 往外生成；调用顺序：
 
-## 7. 已知工具限制（少踩坑）
+```bash
+python .workbuddy/tools/gen_decision_html.py      # data.json → assets/decision.html
+python .workbuddy/tools/gen_panorama_svg.py       # data.json → panorama{,-dark}.svg
+python .workbuddy/tools/gen_speed_chart.py        # 脚本内嵌数据 → speed-by-hardware 4 张 svg
+python .workbuddy/tools/svg_to_png.py             # 8 张 SVG → 2 倍 PNG（Edge headless）
+```
 
-- Bash 里 `mkdir` / 部分命令会被沙箱拦截；用 Write 工具创建目录和文件通常可行。
-- Bash 不能调 `cmd.exe`；PowerShell 也不能调 `cmd.exe`（被安全策略拦截）。
-- PowerShell `Add-Type` 被拦截，不能用 .NET 图像处理。
-- pip 镜像 `pypi.tuna.tsinghua.edu.cn` 里找不到 `pillow` / `ninja`；图像反色用 `ffmpeg`。
-- `WebFetch` 访问 Hugging Face 失败，但 PowerShell `Invoke-WebRequest` 可以正常访问。
-- `git clone` GitHub 仓库曾因 SSL EOF 失败；源码可通过 `codeload.github.com/.../tar.gz/refs/heads/master` 下载并用 `tar -xzf` 解压。
-- 本地曾配置过 `D:\llama.cpp-master\build-nmake`（CUDA 13.3 + MSVC），但**未完成构建**，不要假设 `llama-server.exe` 可用。
+- `gen_speed_chart.py` 的数据**硬编码在脚本里**（`ROWS` 列表），加设备行要直接改脚本，不是改 data.json。
+- `svg_to_png.py` 用 Edge：`C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe`，`--force-device-scale-factor=2`，按 viewBox 尺寸截图。
+- ⚠️ **`gen_decision.py` 已失效，别直接跑**：它读 `assets/bench_matrix/data.json`，该目录已在目录精简时删除，会 `FileNotFoundError`。而且它重生成会覆盖 58 档数据。当前 `data.json` 是权威数据源，要改档位/配色就直接编辑它（改完再跑上面三个生成器）。脚本里的 Qwen4 GSQ 面板继承逻辑也已无意义——真要恢复得先补回 `bench_matrix/data.json`。
+- ⚠️ 生成 HTML 的路径必须是 `assets/decision.html`（`gen_decision_html.py` 里 `path = os.path.join(ROOT, 'assets', 'decision.html')`）；曾因写到根目录导致 README 指向旧文件。
+- 每次重生成后，用关键词计数校验：`qwen4-gsq`、`panelColor`、`线色 = 模型`、档数 58 / 面板 9。
 
-## 8. 本地路径
+## 7. GitHub 操作方式
+
+- 环境里**没有 gh CLI**，用 GitHub REST API。
+- token 文件：`C:\Users\chenhua\.config\gh_api_env\lifeidle.env`（`GH_TOKEN` 等）。**不要在输出中打印令牌。** Python 脚本逐行 `key=value` 解析，注意 `strip('"')`。
+- 推送单个文件：
+  ```python
+  GET  /repos/{repo}/contents/{path}?ref=main       # 拿 sha（404 则无 sha）
+  PUT  /repos/{repo}/contents/{path}
+       {'message':..., 'content': base64(bytes), 'sha': sha, 'branch':'main'}
+  ```
+- **大 PNG 回读不要用 contents API**（`IncompleteRead`）：用 `https://raw.githubusercontent.com/lifeidle/qwen4-35b-a3b-benchmarks/main/<path>` 下载后逐字节 / SHA-256 比对。raw 有 CDN 缓存，必要时加 `?cb=<时间戳>`。
+- 多文件想放进同一个 commit，用 Git Data API：`git/blobs` → `git/trees`（带 `base_tree`）→ `git/commits` → `PATCH git/refs/heads/main`。
+- 校验：`GET contents/PATH?ref=main` 解码后与本地字节比对；`GET git/trees/main?recursive=1` 看文件数（约 50）。
+
+## 8. 贡献者署名规则（踩过坑，照做）
+
+- **让贡献者计入 GitHub 网页 Contributor 列表，提交必须包含真实文件改动**。空提交（`tree` 与父提交相同、`stats 0/0`、`files []`）只能骗过 `/contributors` API，UI 不认。
+- 正确做法：在该贡献者的资料目录加一段 `## Provenance`（采集者、贡献渠道、数字未改动），用 Git Data API 生成带这个改动的 commit，`author` / `committer` 都设为对方的 GitHub noreply 邮箱：
+  - `2409324124` → `89211418+2409324124@users.noreply.github.com`
+  - `zefstones` → `219505312+zefstones@users.noreply.github.com`
+- `Co-authored-by: <name> <noreply邮箱>` 写进 commit message 也会让 GitHub 计入 contributor（已验证两人各 +1）。
+- GitHub 算 contributor **只看提交作者邮箱，跟来源是 PR 还是 Issue 无关**。PR / Issue 本身不计数。
+- 首页侧栏的 Contributors 是异步组件，有独立服务端缓存（feature flag `repos_contributors_limited_default_range`）：可能只显示 2 人而详情页显示 3 人，历史变更后最长约 24h 刷新；切默认分支等强制手段当场无效。**数据层到位即可，不要反复补提交让头像来回跳。**
+
+## 9. 已知工具限制（少踩坑）
+
+- Bash 里 `mkdir` 有时被沙箱拦截；`Write` 工具通常可直接创建目录和文件。
+- Bash / PowerShell 不能调 `cmd.exe`；PowerShell `Add-Type` 被拦截。
+- pip 镜像找不到 `pillow` / `ninja`；图像反色用 `ffmpeg` 或现成的 `svg_to_png.py`。
+- `WebFetch` 访问 Hugging Face 曾返回 502；改用 WebSearch 多源交叉，或 PowerShell `Invoke-WebRequest` / `curl`。
+- `git clone` GitHub 仓库曾因 SSL EOF 失败；可改用 `codeload.github.com/.../tar.gz/refs/heads/main` + `tar -xzf`。
+- 本地曾有 `D:\llama.cpp-master\build-nmake`（CUDA 13.3 + MSVC）但**未完成构建**，不要假设 `llama-server.exe` 可用。
+
+## 10. 本地路径
 
 - 工作区：`C:\Users\chenhua\Desktop\qwen4-35b-a3b`
-- 模型权重目录：`D:\models\Qwen4-35B-A3B-GGUF\UD-IQ4_XS\`（两个分片 + 可选 mmproj）
-- 已下载 llama.cpp 源码：`D:\llama.cpp-master`（未构建完成）
-- 显卡：RTX 5090 Laptop 24GB，驱动 617.42，CUDA 13.3，系统 RAM 63.4 GiB，Windows 11。
+- 模型权重：`D:\models\Qwen4-35B-A3B-GGUF\UD-IQ4_XS\`（两个分片 + 可选 mmproj）
+- llama.cpp 源码：`D:\llama.cpp-master`（未构建完成）
+- 显卡：RTX 5090 Laptop 24GB，驱动 617.42，CUDA 13.3，RAM 63.4 GiB，Windows 11
 
-## 9. 别做的事
+## 11. 别做的事
 
-- 不要再次改仓库名。
-- 不要把 `README.md` 和 `BENCHMARKS.md` 的表格混成一张大表；首页只放速查表，完整数据在 BENCHMARKS。
-- 不要把作者自测伪装成公开来源数据；始终标 ★ 并链接来源仓库。
-- 不要在暗色主题下留白底图片。
-- 不要为了凑数编造没有公开链接的速度数字。
+- 不要再次改仓库名；不要把内容移出 `assets/` 回到根目录；不要把 `.workbuddy/` 上传。
+- 不要把 README 速查表和 BENCHMARKS 矩阵混成一张大表；首页只放速查，完整数据在 BENCHMARKS。
+- 不要把作者自测伪装成公开数据；始终标 ★。
+- 不要为了凑数编造没有公开链接的速度数字；不要把峰值（短提示 + 块扩散）当常规 decode。
+- 不要在暗色主题下留白底图片；首页顶部图必须用 PNG 不用 SVG。
+- 不要直接跑 `gen_decision.py`（见 §6）。
 
-## 10. 可继续的方向
+## 12. 可继续的方向
 
 - 补 Ollama / LiteRT-LM 的公开体积与速度表。
-- 等作者自测仓库跑出更多 24GB 配置（MTP depth 2/3、视觉、64K+）后追加到 BENCHMARKS 第 0 节。
-- 补正式质量基准（PPL / GSM8K / BFCL），目前质量数据主要来自 Unsloth 的 21 档评估。
-- 若需要本地跑分，先从 `D:\llama.cpp-master` 完成 CUDA 构建，再用 `run-24gb.ps1` 作为启动参数基线。
-- 追踪 Strata 0.2.27+、seppia、oMLX 的版本迭代；这三者仍在快速变化，数字容易过时。
-- 候选清单 `NEW_BENCHMARKS_2026-12-06.md` 里还有未入库的单点（llamaperf 110+ 报告中的其余条目、H100/B300 等），按「有原始链接 + 条件完整」标准筛选后再加；DGX Spark 已由 tonyd2wild 仓库原始 README 入库。
+- 等作者自测仓库跑出更多 24GB 配置（MTP depth 2/3、视觉、64K+）后追加到 BENCHMARKS §0。
+- 补正式质量基准（PPL / GSM8K / BFCL）；目前质量数据主要来自 Unsloth 21 档和 ISTA GSQ-RCO 4 档。
+- 验证社区 Ada Basalt 构建在 3090 / 4090 上是否可用（issue #2 只在 4060 Ti 16GB 单机验证过）。
+- 恢复 `assets/bench_matrix/data.json` 才能让 `gen_decision.py` / `gen_bench_matrix.py` 重新可用；否则继续直接维护 `decision/data.json`。
+- 追踪 Strata 0.2.27+、seppia、oMLX 的版本迭代；数字容易过时。
 
-## 11. 2026-12-06 更新记录
+## 13. 近期更新记录
 
-- 跨源增补 13 行实测，矩阵 18 → 31 行；新增 README「按你的硬件找方案」表，方便用户按硬件 × 引擎 × 量化 × 参数对号入座。
-- **Strata 已正式支持 Qwen4（0.2.26 起）**，旧文档里「未合并 PR」的表述已全部修正；Basalt 上游仍是 PR（仅 sm_120），但社区 Ada sm_89 构建已由 issue #2 贡献实测（RTX 4060 Ti 16GB）。
-- 新增个人仓库实测：`sfumato-ai/seppia`（24GiB 单卡 1M 上下文）、`tonyd2wild`（2×3090 W4A16 + DFlash2）、Mykola Aleksandrov（5090 引擎横评）、Gian Luca Bailo（2014 Xeon 老卡）。
-- 口径红线：seppia 854/598 tok/s 与 Tech2wild 329 tok/s 是短提示 + 块扩散草稿峰值，**不能**与 llama.cpp 长上下文 decode 混算；llamaperf 硬件榜 5090 512.9 t/s 是单次极值，不当基准。
+- 2026-12-06：目录精简为「根目录只有两个 README + 单一 `assets/`」，`.workbuddy/` 不上传；仓库改名全小写；顶部图改 2 倍 PNG，右下角加仓库地址；全景图置顶、旧图移出首页；所有真实设备数据并入原速查表和同一张速度图（按 tok/s 降序），删除 Qwen3-30B 代理数据和 `unified-speed*`。
+- 2026-12-06：决策器上线（58 档前的 54 档版本），双口径 A/B；并入 PR #1（@2409324124，矩阵 31→35）。
+- 2026-12-07：决策器加 ISTA-DASLab GSQ-RCO 面板（54→58 档 / 8→9 面板）；图表改双层配色区分机构；并入 issue #2（@zefstones，矩阵 35→38）；修正「Basalt 仅 Blackwell」的过时表述（上游 sm_120，社区 Ada 构建存在但 3090/4090 未验证）；为两位贡献者补带真实文件改动的署名提交与 Provenance，并写双语项目总结 / 交接文档。
