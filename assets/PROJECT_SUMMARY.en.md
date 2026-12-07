@@ -2,53 +2,59 @@
 
 简体中文 · [English](PROJECT_SUMMARY.en.md) · [AI handoff](HANDOFF.en.md)
 
-> In one line: public and author-measured Qwen4-35B-A3B results organized as one lookup table across quantization tier × hardware × inference engine.
+> In one line: public measurements, the author's own runs, and community contributions for Qwen4-35B-A3B, organized as a lookup table across quantization tier × hardware × engine, plus an explorer that answers "which one do I pick on 24GB?"
+
+Repo: <https://github.com/lifeidle/qwen4-35b-a3b-benchmarks> · default branch `main` · Apache-2.0
 
 ## Why this repo exists
 
-Qwen4-35B-A3B was open-sourced on 2026-12-03: 35B total / 3B active, a 20B n-gram Engram lookup table and a 2B MTP head, with native 1M context. Many quantizations and engine ports appeared immediately, but the numbers were scattered across Unsloth docs, ggml-org model cards, Strata / Basalt / TokenSpeed / SGLang PRs and community repos, with incompatible methodologies.
+Qwen4-35B-A3B was open-sourced on 2026-12-03: 35B total / 3B active MoE, a 20B n-gram Engram lookup table (PLE), and a 2B MTP head, with native 1M context. Within 48 hours a large number of quantizations and engine ports appeared, but the numbers were scattered across Unsloth docs, ggml-org model cards, Strata / Basalt / TokenSpeed / SGLang PRs and community repos, with incompatible methodologies.
 
-This repo only indexes and organizes data. **It never recalculates across sources**: every number keeps its original conditions and source link.
+This repo only **organizes, indexes, and builds selection tools**. It does not benchmark and never recalculates across sources. Every number keeps its original conditions (prompt length, KV precision, context, MTP depth, engine version) and a source link; the author's runs are marked ★ and community contributions are attributed individually.
 
 ## What is here
 
 | Item | Scope |
 | --- | --- |
-| Public benchmark matrix | **31 rows** covering RTX 3090 / 4090 / 5090 / 5060 Ti / 5070 Ti / 4070 / 3060 / 2080 Ti / RX 7600 / V100 / Mac M5 / MI355X / B200 |
-| Author's own run | ★ 1 row: RTX 5090 Laptop 24GB, llama.cpp b12973 + UD-IQ4_XS |
-| Quant tiers | All 21 Unsloth Dynamic v3.1 quants with size, resident memory, accuracy, KLD and Top-1; plus Strata packs, EXL3, W4A16, DFlash2 |
-| Engines | 12+: llama.cpp, Unsloth Desktop, Basalt, Strata, FreeToken, TokenSpeed, SGLang, vLLM, MLX, oMLX, inference.rs, seppia |
-| Charts | 17 charts (9 public + 8 author), each in light and dark variants, plus a light/dark hero banner |
-| Docs | Bilingual README and BENCHMARKS, project summary, AI handoff; README adds a "find a recipe for your hardware" table |
-| Tools | `run-24gb.sh` / `run-24gb.ps1`, measurement template, FAQ, `NEW_BENCHMARKS_2026-12-06.md` candidate list |
-
-Repo: https://github.com/lifeidle/qwen4-35b-a3b-benchmarks
+| Hardware matrix | **38 rows** covering RTX 3090 / 4090 / 4090D / 5090 / 5060 Ti / 5070 Ti / 5080 / 4070 / 4060 Ti / 2080 Ti / RX 7600 / V100 / MI355X / B200, plus Apple M1/M2/M3/M5, Ryzen AI Max+ PRO 395, R9700, DGX Spark, RTX Spark, ASUS GX10 |
+| Author's own run | ★ RTX 5090 Laptop 24GB, llama.cpp b12973 + UD-IQ4_XS + MTP depth 1 (prefill 3.4-4.0k, decode up to 157.3 tok/s) |
+| Community contributions | PR #1 (@2409324124, RTX 3090 128K MTP, 96-request raw CSV) and issue #2 (@zefstones, full RTX 4060 Ti 16GB Ada Basalt measurements); both counted as contributors |
+| Quant tiers | All 21 Unsloth Dynamic v3.1 tiers (size / resident / accuracy / KLD / Top-1); plus ggml-org official tiers, Strata packs, MLX / EXL3 / W4A16 / NVFP4 / MXFP4 |
+| Engines | llama.cpp, Unsloth Desktop, Basalt, Strata, FreeToken, TokenSpeed, SGLang, vLLM, MLX / oMLX / Rapid-MLX, inference.rs, seppia, gufo, Infernix, hrx-loom and more |
+| Decision explorer | `assets/decision.html`: 58 tiers / 9 publisher panels, two lenses (A task-score retention for verdicts, B Unsloth same-source Top-1 for reference), 24GB line, any-two-tier duel, raw tables |
+| Top charts | Hero, panorama (size × estimated quality), speed-by-hardware; 2x PNG + SVG, zh/en × light/dark (8 PNGs), repo URL and color legend bottom-right |
+| Docs | Root has only `README.md` / `README.en.md`; everything else under `assets/`: bilingual BENCHMARKS, project summary, AI handoff, launch scripts, measurement template |
 
 ## Key conclusions
 
-1. **For 24GB consumer cards, use `UD-IQ4_XS`**: 20.5 GB resident weights, 95.2% accuracy (BF16 95.3%), 131-138 tok/s with the expert cache on. Do not use the 24.7 GB resident `UD-Q4_K_XL` as the 24GB default.
+1. **For 24GB consumer cards, use `UD-IQ4_XS`**: 20.5 GB resident weights, 95.2% accuracy (BF16 95.3%), 131-138 tok/s with the expert cache on. Do not use the 24.7 GB resident `UD-Q4_K_XL` as the 24GB default - it squeezes KV cache.
 2. **4-bit is the quality inflection point**: UD-IQ4_XS is already inside BF16's ±1 point noise band. Higher bit depths mostly improve KLD / Top-1, not headline accuracy.
-3. **Engine choice can double speed**: on the same RTX 3090, llama.cpp baseline 109.6 vs FreeToken fused 198.0 tok/s. MTP depth 2 is usually the sweet spot; drop to 1 when experts spill to CPU RAM.
-4. **Author's own run (most trustworthy)**: RTX 5090 Laptop 24GB + 63.4 GiB RAM, prefill 3,391-4,033 tok/s from 2K to 30K, code/reasoning decode 133-157 tok/s (peak 157.3), MTP +22.5%, VRAM 20,960/24,463 MiB (85.7%), concurrency 1/2/4 aggregate 122.7/146.5/156.3 tok/s.
-5. **Engine boundaries (updated)**: Strata **officially supports Qwen4 since 0.2.26** (three packs + separate PLE table): decode 2.3-2.5× llama.cpp but long prefill ~1.8× slower, crossover around 50K tokens. Basalt upstream is Blackwell-only (sm_120) and PR #1263 is still unmerged, but a community Ada `sm_89` build was measured on one RTX 4060 Ti 16GB with UD-Q4_K_XL v3: 65.7 tok/s @8K, 42.9 @512K and 114.3 JSON with Hybrid MTP (issue #2, single machine). That build is not validated on 3090/4090; llama.cpp or Strata remain the safe options.
-6. **1M context on one card is real**: seppia (bare-metal C++) + UD-IQ4_XS + seal2 KV fits 1M in 24GiB (4090 23.0 GiB / 3090 22.4 GiB), needle 2/2. ⚠️ Its 854/598 tok/s are HumanEval short-prompt peaks with DFlash2, not conversational speed.
-7. **Server data**: MI355X TokenSpeed MXFP4 673 tok/s/user, SGLang BF16 EAGLE +41.6% at c1; 2×3090 vLLM FP8 202.8 tok/s + 6,903 prefill; 2×B200 vLLM functionally validated but no published throughput.
+3. **Engine choice can double speed**: on the same RTX 3090, llama.cpp 109.6 → FreeToken fused 198.0 tok/s. MTP depth 2 is usually the sweet spot; fall back to 1 when experts spill to RAM.
+4. **Switching engines on the same hardware matters more**: Strata 0.2.26+ sustains 167.7 tok/s on a 4090D (llama.cpp on the same card: 53-63); 2014 Xeon + RTX 4070 reaches 104 vs llama.cpp's 46.5. **For long prefill / RAG, use llama.cpp instead** - crossover is around 50K tokens.
+5. **Author's own run (most trustworthy)**: RTX 5090 Laptop 24GB + 63.4 GiB RAM, prefill 3,391-4,033 tok/s at 2K-30K, code/reasoning decode 133-157 tok/s (peak 157.3), MTP +22.5%, VRAM 20,960 / 24,463 MiB (85.7%).
+6. **1M context on a single card is feasible**: seppia (bare C++ engine) + UD-IQ4_XS + seal2 KV fits 1M on a 24 GiB card (4090 23.0 / 3090 22.4 GiB), needle 2/2. ⚠️ Its 854 / 598 tok/s are HumanEval short-prompt + DFlash2 peaks, not regular chat speed.
+7. **Server-side numbers**: MI355X TokenSpeed MXFP4 673 tok/s/user, SGLang BF16 EAGLE c1 +41.6%; 2×3090 vLLM FP8 202.8 tok/s + 6,903 prefill; B200 / DGX Spark functionally verified.
+8. **Cross-model verdict**: official same-yardstick benchmarks × each publisher's quantization retention - Qwen4's Q4 tier lands at the top of its peer group around 20.5 GB; Flash-Next needs 66 GB+ to reach 90 points, and 27B / Inkling2 Mini start ~22 points lower. This is a **directional estimate**, not a measured absolute score; see the explorer.
 
 ## File map
 
-- `README.md` / `README.en.md`: homepage with the top "Hardware speed lookup" table, theme-aware charts, TL;DR, FAQ and launch examples.
-- `BENCHMARKS.md` / `BENCHMARKS.en.md`: full data. Section 0 is the author's own run, section 1 the 31-row public matrix, followed by per-engine detail and sources.
-- `benchmarks/README.md`: template and measurement rules for adding a row.
-- `assets/`: light/dark banners, Unsloth charts plus dark variants, author charts plus dark variants.
-- `run-24gb.sh` / `run-24gb.ps1`: one-command launchers defaulting to UD-IQ4_XS.
-- `PROJECT_SUMMARY.md` / `HANDOFF.md`: this file and the AI handoff, each with an English version.
+- `README.md` / `README.en.md`: homepage. Hero + panorama + speed charts on top, hardware lookup sorted by tok/s, TL;DR, 24GB tier choice, "find a recipe for your hardware", FAQ, launch examples, changelog.
+- `assets/BENCHMARKS.md` / `.en.md`: full data. Section 0 author's run, section 1 the 38-row matrix, section 2 quantization quality baseline, section 3 by-engine breakdown, section 4 contribution template, section 5 sources.
+- `assets/decision.html` + `assets/decision/data.json`: decision explorer and its single data source (58 tiers / 9 panels). `meta.providerColors` in `data.json` is the single source of truth for publisher colors.
+- `assets/decision/panorama*.{svg,png}`, `speed-by-hardware*.{svg,png}`: top static charts (light/dark, zh/en).
+- `assets/author/`: author-run charts (light/dark SVG); `assets/hero-*.{svg,png}`: homepage banner.
+- `assets/community/rtx3090-llamacpp-b13023/`, `assets/community/rtx4060ti-16gb-basalt/`: community raw data, caveats, and provenance notes.
+- `assets/run-24gb.sh` / `.ps1`: one-click UD-IQ4_XS launch scripts; `assets/benchmarks-README.md`: measurement template.
+- `assets/PROJECT_SUMMARY*.md` / `HANDOFF*.md`: this file and the AI handoff docs.
+- `.workbuddy/tools/`: local generators and check scripts, **not uploaded to GitHub** (see the handoff doc).
 
 ## Sources
 
-[Unsloth guide](https://unsloth.ai/docs/models/qwen4), [ggml-org official GGUF](https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF), [Strata PR #7774](https://github.com/Niko1221/Strata/pull/7774), [Basalt PR #1263](https://github.com/jesdga95/basalt/pull/1263), [UnsignedChad/qwen4-freetoken-mtp](https://github.com/UnsignedChad/qwen4-freetoken-mtp), [Jfish123](https://huggingface.co/Jfish123/Qwen4-35B-A3B-Smart-16GB-GGUF), [llamaperf](https://llamaperf.com/report/61a14a43-e42d-4358-9f70-664768f3463a), [TokenSpeed PR #4173](https://github.com/lightseekorg/tokenspeed/pull/4173), [sgl-amd PR #254](https://github.com/sgl-project/sgl-amd-mono/pull/254), [Dynamo PR #20058](https://github.com/ai-dynamo/dynamo/pull/20058), and the author's own repo [Qwen4-35B-A3B-5090-Laptop-24GB](https://github.com/lifeidle/Qwen4-35B-A3B-5090-Laptop-24GB).
+[Unsloth Qwen4 guide](https://unsloth.ai/docs/models/qwen4), [Qwen model card](https://huggingface.co/Qwen/Qwen4-35B-A3B), [ggml-org GGUF](https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF), [Strata PR #7774](https://github.com/Niko1221/Strata/pull/7774), [Basalt PR #1263](https://github.com/jesdga95/basalt/pull/1263), [llamaperf](https://llamaperf.com/model/qwen4), [TokenSpeed PR #4173](https://github.com/lightseekorg/tokenspeed/pull/4173), [ISTA-DASLab GSQ-RCO](https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF), [author's benchmark repo](https://github.com/lifeidle/Qwen4-35B-A3B-5090-Laptop-24GB), plus community [PR #1](https://github.com/lifeidle/qwen4-35b-a3b-benchmarks/pull/1) / [issue #2](https://github.com/lifeidle/qwen4-35b-a3b-benchmarks/issues/2). Full per-row links are in BENCHMARKS section 5 and README section 10.
 
 ## Status and next steps
 
-- Current: repo live and synchronized; author's measurements integrated.
-- To add: public speed tables for Ollama / LiteRT-LM; more 24GB GPUs (3090/4090 laptop); MTP depth 2/3, vision, 64K+ context; formal quality baselines (PPL/GSM8K/BFCL).
-- Scope note: this repo indexes data only. Benchmarking happens in the author's measurement repo.
+- Current state: data, charts, explorer and bilingual docs all synced to 2026-12-07; about 50 files on the remote, minimal root; local and remote verified byte-identical.
+- Contributors: lifeidle, @2409324124 and @zefstones are all registered in the Contributors API and the detail page; the homepage sidebar count has a GitHub server-side cache delay (up to 24h).
+- Still missing: Ollama / LiteRT-LM public speed tables; more 24GB cards (3090/4090 laptop); validation of the community Ada Basalt build on 3090/4090; formal quality benchmarks (PPL / GSM8K / BFCL).
+- Caveats: data was collected in the week after 12-04 and engines are moving fast; never mix numbers across sources; peaks (short prompt + block diffusion) are not regular decode. This repo indexes data only - benchmarking happens elsewhere.
