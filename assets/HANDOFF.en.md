@@ -2,100 +2,142 @@
 
 [简体中文](HANDOFF.md) · English · [Project summary](PROJECT_SUMMARY.en.md)
 
-For the next AI taking over: goals, current state, writing rules, technical workflow and known traps. After reading this you should not need to ask what this repo is for.
+For the next AI taking over: goals, current state, file responsibilities, workflow and known traps. After reading this you should not need to ask what this repo is for or where things live. Last updated: 2026-12-07.
 
 ## 1. Goal and scope
 
-- Goal: maintain a "quantization × hardware × engine" index of Qwen4-35B-A3B measurements, covering speed and quality.
-- Sources must be public GitHub / Hugging Face repos, official model cards or community reports; the author's own measurements are marked with ★.
-- **Never recalculate across sources**: numbers with different prompt lengths, KV precision, batch sizes or sampling settings cannot be merged into a new number.
-- This repo indexes data; it does not run benchmarks. Benchmarking happens in `lifeidle/Qwen4-35B-A3B-5090-Laptop-24GB`.
-- Chinese and English stay in sync; every chart needs light and dark variants.
+- Goal: maintain a **quantization × hardware × engine** index of Qwen4-35B-A3B measurements, covering speed and quality, plus an explorer that gives a direct verdict.
+- Sources must be public GitHub / Hugging Face repos, official model cards, community reports or the author's own runs. Author runs are marked ★, community contributions are attributed individually.
+- **Never recalculate across sources**: numbers with different prompt lengths, KV precision, concurrency, MTP depth or sampling settings cannot be merged into a new number.
+- This repo only indexes data; it **does not run benchmarks**. Benchmarking happens in `lifeidle/Qwen4-35B-A3B-5090-Laptop-24GB`.
+- Bilingual docs must stay in sync; charts need light and dark variants; top homepage charts must be PNG (WeChat / GitHub static rendering won't run JS, and SVG failed to share).
+- The user has explicit homepage preferences: **panorama pinned at top, no pile of old comparison charts, device measurements are the core, all device data merged into the existing speed lookup** (do not open a separate "home devices" section).
 
 ## 2. Current repo state
 
-- Name: `lifeidle/qwen4-35b-a3b-benchmarks` (https://github.com/lifeidle/qwen4-35b-a3b-benchmarks)
-- Default branch: `main`; public; About is a 232-character keyword description; 20 topics.
-- Rename history: `qwen4-35b-a3b-5090-24gb` -> `Qwen4-35B-A3B-5090-Laptop-24GB` -> current name. **Do not rename again.**
-- Important: the old name `Qwen4-35B-A3B-5090-Laptop-24GB` is now a **different repo** holding the author's raw measurements. Do not confuse them.
-- About 48 remote files; local workspace `C:\Users\chenhua\Desktop\qwen4-35b-a3b`.
+- Name: `lifeidle/qwen4-35b-a3b-benchmarks` (**lowercase**; do not rename again); default branch `main`; public.
+- Rename history: `qwen4-35b-a3b-5090-24gb` → `Qwen4-35B-A3B-5090-Laptop-24GB` → current name.
+- ⚠️ The old name `Qwen4-35B-A3B-5090-Laptop-24GB` is **now a different repo** (the author's original measurements). Do not confuse the two.
+- **Minimal root: only `README.md` and `README.en.md`**; everything else under a single `assets/` (about 50 remote files). `.workbuddy/` is local-only and **not uploaded**.
+- Local workspace: `C:\Users\chenhua\Desktop\qwen4-35b-a3b`.
+- Contributors: lifeidle, @2409324124 (PR #1) and @zefstones (issue #2) are registered in the API and detail page.
 
 ## 3. File responsibilities
 
-| File | Role |
+| Path | Responsibility |
 | --- | --- |
-| `README.md` / `README.en.md` | Homepage: top hardware speed lookup, TL;DR, FAQ, launch examples, theme-aware charts |
-| `BENCHMARKS.md` / `BENCHMARKS.en.md` | Main data. Section 0 author's run, section 1 18-row public matrix, then per-engine detail |
-| `benchmarks/README.md` | Template and rules for adding a row (one config per row, keep raw numbers, link the source) |
-| `assets/` | Hero banners, Unsloth charts, author charts, and their dark variants |
-| `run-24gb.sh` / `run-24gb.ps1` | llama.cpp launchers defaulting to UD-IQ4_XS |
-| `PROJECT_SUMMARY*.md` / `HANDOFF*.md` | Project summary and this handoff, with English versions |
+| `README.md` / `README.en.md` | Homepage. Hero / panorama / speed charts, 38-row lookup sorted by tok/s, TL;DR, 24GB tier choice, "find a recipe for your hardware", FAQ, launch examples, changelog, sources |
+| `assets/BENCHMARKS.md` / `.en.md` | Main data. §0 author's run (★), §1 38-row matrix, §2 quantization quality baseline, §3 by-engine detail, §4 contribution template, §5 sources |
+| `assets/decision.html` | Decision explorer (interactive). Verdict card, dual-lens scatter, 24GB line, any-two-tier duel, raw tables |
+| `assets/decision/data.json` | Explorer's **single data source**: 58 tiers / 9 panels; `meta.providerColors` is the single source of truth for publisher colors |
+| `assets/decision/panorama*.{svg,png}` | Top static panorama (light/dark); color legend and repo URL bottom-right |
+| `assets/decision/speed-by-hardware*.{svg,png}` | Speed chart (zh/en × light/dark, 8 files); repo URL bottom-right |
+| `assets/author/` | Author-run charts (light/dark SVG); `assets/dark/` only holds the dark qwen4-rtx3090-freetoken image |
+| `assets/hero-*.{svg,png}` | Homepage banner |
+| `assets/community/rtx3090-llamacpp-b13023/` | PR #1 raw data, 96-request CSV, provenance |
+| `assets/community/rtx4060ti-16gb-basalt/` | issue #2 raw data, runs.csv, caveats, provenance |
+| `assets/run-24gb.sh` / `.ps1` | One-click UD-IQ4_XS llama.cpp launchers |
+| `assets/benchmarks-README.md` | Measurement template |
+| `assets/PROJECT_SUMMARY*.md` / `HANDOFF*.md` | Project summary and this handoff |
+| `.workbuddy/tools/*.py` | Local generators / check scripts, **not uploaded** |
 
 ## 4. Workflow for adding a row
 
-1. Confirm the source link is accessible and extract **raw values and conditions** (hardware, VRAM, RAM, driver, engine version, quant, context, KV precision, MTP depth, batch, sampling).
-2. Append a row to section 1 of `BENCHMARKS.md` / `.en.md`; for the author's own run use section 0 and a ★ row in the matrix.
-3. If the new row changes a homepage conclusion, update the README top speed table and TL;DR too.
-4. Change both languages with identical numbers.
-5. Push via the API workflow in section 6, then read back through the contents API to verify.
+1. Confirm the source link, extract **raw numbers + conditions** (hardware, VRAM, RAM, driver, engine version, quant, context, KV precision, MTP depth, batch, sampling).
+2. Append a row to §1 of `assets/BENCHMARKS.md` / `.en.md`; author runs go in §0 with ★; community contributions also get a directory under `assets/community/<name>/` with raw tables, caveats and attribution.
+3. Only if it changes the homepage verdict, update the README lookup and TL;DR; the speed chart must also gain a row (see §6).
+4. Update both languages with identical numbers.
+5. Push via the API (§7) and verify bytes on readback.
 
-## 5. Light / dark theme rules
+## 5. Light/dark theme and color rules
 
-- Every image uses `<picture>`:
-  - `<source media="(prefers-color-scheme: dark)" srcset="assets/dark/NAME">`
-  - `<source media="(prefers-color-scheme: light)" srcset="assets/NAME">`
-  - `<img src="assets/NAME" alt="...">`
-- Existing dark PNGs: `assets/dark/`, generated with `ffmpeg -i in.png -vf negate out.png`.
-- Author SVG dark variants: `assets/author/dark/`, generated by mapping colors from the light SVG:
-  `#ffffff->#0d1117`, `#1f2328->#e6edf3`, `#57606a->#9198a1`, `#f0f3f6->#21262d`, `#d8dee4->#30363d`, `#8c959f->#9198a1`, `#0969da->#58a6ff`, `#bf8700->#d29922`, `#1a7f37->#3fb950`, `#daf0e2->#1a4d2e`, `#fff4e6->#3b2f10`.
-- For complex new charts, hand-write a dark SVG instead of relying only on inversion.
+- Use `<picture>`:
+  - `<source media="(prefers-color-scheme: dark)" srcset="assets/...-dark.png">`
+  - `<source media="(prefers-color-scheme: light)" srcset="assets/...png">`
+  - `<img src="assets/...png" alt="...">`
+- **Two-layer colors (since 2026-12-07)**: line color and point outline = model (keeps "color = model" reading); point **fill** = quantizer. This lets Qwen4's Unsloth orange points and GSQ purple points be told apart on the same orange model line.
+  - Models: Qwen4 orange `#e8590c`, Flash-Next purple `#7048e8`, 27B blue `#1c7ed6`, Inkling green `#2f9e44`
+  - Publishers: Unsloth orange, GSQ-RCO purple `#7048e8`, UD@ISTA light orange, KLX blue, superalesha green, LAMQ teal, QUASAR pink
+  - Filled circle / dashed diamond = primary / supplementary panel
+- Publisher color map lives in `assets/decision/data.json` → `meta.providerColors`, also written to `quants[].panelColor` and `panels[].color`. **Change colors there first, then regenerate charts.**
 
-## 6. GitHub operations (important)
+## 6. Generator chain (important, one trap)
 
-- **No gh CLI** in this environment; use the GitHub REST API.
-- Token file: `C:\Users\chenhua\.config\gh_api_env\lifeidle.env`, with `GH_ACCOUNT=lifeidle` and `GH_TOKEN`. **Never print the token.**
-- Read the token in PowerShell, build `Authorization: Bearer ...`, and send JSON bodies as UTF-8 bytes so Chinese characters do not become `?????`.
-- Push a file: `GET /repos/.../contents/PATH` to obtain the current sha, then `PUT` with `content = base64(bytes)`, `sha`, `branch=main` and a message.
-- New files need no sha; updates require the sha.
-- Verify: `GET contents/PATH` and compare decoded byte length and key strings; `GET git/trees/main?recursive=1` for the file count.
+Local generators live in `.workbuddy/tools/`. Order:
 
-## 7. Known tool limits (avoid these traps)
+```bash
+python .workbuddy/tools/gen_decision_html.py      # data.json → assets/decision.html
+python .workbuddy/tools/gen_panorama_svg.py       # data.json → panorama{,-dark}.svg
+python .workbuddy/tools/gen_speed_chart.py        # hardcoded rows → speed-by-hardware 4 svgs
+python .workbuddy/tools/svg_to_png.py             # 8 SVGs → 2x PNG (Edge headless)
+```
 
-- Some Bash commands such as `mkdir` are blocked by the sandbox; using the Write tool to create files/directories usually works.
-- Bash cannot call `cmd.exe`; PowerShell also blocks `cmd.exe`.
-- PowerShell `Add-Type` is blocked, so .NET image processing is unavailable.
-- The pip mirror `pypi.tuna.tsinghua.edu.cn` has no `pillow` or `ninja`; use `ffmpeg` for image inversion.
-- `WebFetch` fails on Hugging Face, but PowerShell `Invoke-WebRequest` works.
-- `git clone` from GitHub failed once with SSL EOF; download source from `codeload.github.com/.../tar.gz/refs/heads/master` and use `tar -xzf` instead.
-- A CUDA configure was attempted at `D:\llama.cpp-master\build-nmake` (CUDA 13.3 + MSVC) but **the build never completed**; do not assume `llama-server.exe` exists.
+- `gen_speed_chart.py` has its data **hardcoded** in a `ROWS` list: add device rows there, not in data.json.
+- `svg_to_png.py` uses Edge at `C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe`, `--force-device-scale-factor=2`, screenshot sized to the viewBox.
+- ⚠️ **Do not run `gen_decision.py` directly**: it reads `assets/bench_matrix/data.json`, which was removed during the directory cleanup, so it raises `FileNotFoundError`. Worse, a successful run would overwrite the 58-tier data. Today `data.json` is authoritative: edit it directly (then rerun the three generators above). Its Qwen4-GSQ inheritance logic is moot unless `bench_matrix/data.json` is restored.
+- ⚠️ The HTML output path must be `assets/decision.html` (`gen_decision_html.py`: `path = os.path.join(ROOT, 'assets', 'decision.html')`). It once wrote to root, leaving README pointing at a stale file.
+- After each regeneration, check keyword counts: `qwen4-gsq`, `panelColor`, `线色 = 模型`, 58 tiers / 9 panels.
 
-## 8. Local paths
+## 7. GitHub operations
+
+- No `gh CLI` in this environment; use the GitHub REST API.
+- Token file: `C:\Users\chenhua\.config\gh_api_env\lifeidle.env` (`GH_TOKEN` etc.). **Never print the token.** Parse `key=value` lines in Python and `strip('"')`.
+- Push one file:
+  ```python
+  GET  /repos/{repo}/contents/{path}?ref=main       # get sha (404 means none)
+  PUT  /repos/{repo}/contents/{path}
+       {'message':..., 'content': base64(bytes), 'sha': sha, 'branch':'main'}
+  ```
+- **Do not read back large PNGs with the contents API** (`IncompleteRead`): download from `https://raw.githubusercontent.com/lifeidle/qwen4-35b-a3b-benchmarks/main/<path>` and compare bytes / SHA-256. Raw has a CDN cache; add `?cb=<timestamp>` if needed.
+- For one commit with many files, use the Git Data API: `git/blobs` → `git/trees` (with `base_tree`) → `git/commits` → `PATCH git/refs/heads/main`.
+- Verify: `GET contents/PATH?ref=main` decoded bytes vs local; `GET git/trees/main?recursive=1` for the file count (~50).
+
+## 8. Contributor attribution (learned the hard way)
+
+- **To make a contributor show up in GitHub's web Contributor list, the commit must contain a real file change.** An empty commit (tree identical to parent, `stats 0/0`, `files []`) satisfies `/contributors` but the UI ignores it.
+- Correct approach: add a `## Provenance` note to the contributor's data directory (who collected it, via which channel, numbers unchanged), then create a commit via Git Data API with a real change, setting both `author` and `committer` to their GitHub noreply address:
+  - `2409324124` → `89211418+2409324124@users.noreply.github.com`
+  - `zefstones` → `219505312+zefstones@users.noreply.github.com`
+- `Co-authored-by: <name> <noreply email>` in the commit message also registers the contributor (verified: both got +1).
+- GitHub counts contributors **by commit author email, not by whether the source was a PR or an Issue**. PRs / Issues alone do not count.
+- The homepage sidebar Contributors is an async component with its own server-side cache (feature flag `repos_contributors_limited_default_range`): it may show 2 people while the detail page shows 3. History changes can take up to ~24h to refresh, and forcing a default-branch switch did not help immediately. **Once the data layer is correct, stop - do not keep adding commits that make the avatars flip back and forth.**
+
+## 9. Known tool limits (avoid these traps)
+
+- `mkdir` in Bash is sometimes blocked by the sandbox; the `Write` tool can usually create directories and files directly.
+- Bash / PowerShell cannot invoke `cmd.exe`; PowerShell `Add-Type` is blocked.
+- The pip mirror has no `pillow` / `ninja`; use `ffmpeg` or the existing `svg_to_png.py` for image inversion.
+- `WebFetch` to Hugging Face once returned 502; use WebSearch with multiple sources, or PowerShell `Invoke-WebRequest` / `curl`.
+- `git clone` from GitHub once failed with SSL EOF; use `codeload.github.com/.../tar.gz/refs/heads/main` + `tar -xzf` instead.
+- A local `D:\llama.cpp-master\build-nmake` (CUDA 13.3 + MSVC) exists but **was never completed**; do not assume `llama-server.exe` works.
+
+## 10. Local paths
 
 - Workspace: `C:\Users\chenhua\Desktop\qwen4-35b-a3b`
-- Model weights: `D:\models\Qwen4-35B-A3B-GGUF\UD-IQ4_XS\` (two shards plus optional mmproj)
-- Downloaded llama.cpp source: `D:\llama.cpp-master` (build incomplete)
-- GPU: RTX 5090 Laptop 24GB, driver 617.42, CUDA 13.3, 63.4 GiB RAM, Windows 11.
+- Model weights: `D:\models\Qwen4-35B-A3B-GGUF\UD-IQ4_XS\` (two shards + optional mmproj)
+- llama.cpp source: `D:\llama.cpp-master` (build incomplete)
+- GPU: RTX 5090 Laptop 24GB, driver 617.42, CUDA 13.3, 63.4 GiB RAM, Windows 11
 
-## 9. Do not
+## 11. Do not
 
-- Rename the repo again.
-- Merge the README table and BENCHMARKS table into one giant table; homepage is a lookup, full data lives in BENCHMARKS.
-- Present the author's run as public data; always mark ★ and link the source repo.
-- Leave white-background images in dark mode.
-- Invent speed numbers without a public source link.
+- Rename the repo again; move content out of `assets/` back to root; upload `.workbuddy/`.
+- Merge the README lookup and the BENCHMARKS matrix into one big table; homepage gets the lookup, BENCHMARKS gets the full data.
+- Present the author's runs as public data; always mark ★.
+- Fabricate speed numbers without a public link; present peaks (short prompt + block diffusion) as regular decode.
+- Leave white-background images in dark mode; use SVG for top homepage charts (use PNG).
+- Run `gen_decision.py` directly (see §6).
 
-## 10. Possible next work
+## 12. Possible next work
 
-- Add public size/speed tables for Ollama and LiteRT-LM.
-- When the author's repo produces more 24GB results (MTP depth 2/3, vision, 64K+), append them to BENCHMARKS section 0.
-- Add formal quality baselines (PPL / GSM8K / BFCL); current quality data mostly comes from Unsloth's 21-tier evaluation.
-- If local benchmarking is needed, finish the CUDA build at `D:\llama.cpp-master` and use `run-24gb.ps1` as the launch-parameter baseline.
-- Track Strata 0.2.27+, seppia and oMLX releases; all three are moving fast and their numbers go stale quickly.
-- The candidate list `NEW_BENCHMARKS_2026-12-06.md` still has unimported data points (remaining llamaperf reports, H100/B300); filter by "original source link + complete conditions" before adding. DGX Spark is now imported from the original tonyd2wild README.
+- Add public size / speed tables for Ollama / LiteRT-LM.
+- Append more 24GB configs (MTP depth 2/3, vision, 64K+) from the author's benchmark repo to BENCHMARKS §0.
+- Add formal quality baselines (PPL / GSM8K / BFCL); quality data today is mainly Unsloth's 21 tiers and ISTA GSQ-RCO's 4 tiers.
+- Validate the community Ada Basalt build on 3090 / 4090 (issue #2 only measured one 4060 Ti 16GB).
+- Restore `assets/bench_matrix/data.json` to make `gen_decision.py` / `gen_bench_matrix.py` usable again; otherwise keep maintaining `decision/data.json` directly.
+- Track Strata 0.2.27+, seppia and oMLX versions - their numbers go stale quickly.
 
-## 11. Update log 2026-12-06
+## 13. Recent update log
 
-- Cross-source sweep added 13 measurements, matrix 18 -> 31 rows; README gained a "find a recipe for your hardware" table so readers can match hardware x engine x quant x flags.
-- **Strata officially supports Qwen4 since 0.2.26**; all stale "unmerged PR" claims were corrected. Basalt upstream is still a PR (sm_120 only), but a community Ada `sm_89` build was contributed with measurements in issue #2 (RTX 4060 Ti 16GB).
-- New personal-repo measurements: `sfumato-ai/seppia` (1M context on one 24GiB card), `tonyd2wild` (2×3090 W4A16 + DFlash2), Mykola Aleksandrov (5090 engine comparison), Gian Luca Bailo (2014 Xeon old card).
-- Metric red line: seppia's 854/598 tok/s and Tech2wild's 329 tok/s are short-prompt peaks with block-diffusion drafting; **never** mix them with llama.cpp long-context decode. llamaperf's 5090 512.9 t/s leaderboard value is a single outlier, not a baseline.
+- 2026-12-06: Directory slimmed to "root with only two READMEs + a single `assets/`"; `.workbuddy/` no longer uploaded; repo renamed lowercase; top charts switched to 2x PNG with repo URL bottom-right; panorama pinned to top, old charts removed from homepage; all real device data merged into the existing speed lookup and one speed chart (sorted by tok/s), Qwen3-30B proxy data and `unified-speed*` deleted.
+- 2026-12-06: Decision explorer launched (54 tiers before the 58-tier update), dual lens A/B; merged PR #1 (@2409324124, matrix 31→35).
+- 2026-12-07: Added the ISTA-DASLab GSQ-RCO panel (54→58 tiers / 8→9 panels); two-layer colors to distinguish publishers; merged issue #2 (@zefstones, matrix 35→38); corrected the stale "Basalt Blackwell-only" claim (upstream sm_120, community Ada build exists but 3090/4090 unvalidated); added real-change authored commits and Provenance for both contributors, and rewrote the bilingual project summary / handoff docs.
