@@ -46,3 +46,7 @@ llama-server \
 ```
 
 For the off baseline, use `--spec-type none` and omit all `--spec-draft-*` flags. For the 16,384-token slot, remove `--n-cpu-moe 4`, use the defaults of f16 K/V for target and draft, and leave Flash Attention on auto. The measured runs used the default logical batch size of 2,048 and microbatch size of 512.
+
+## Provenance
+
+Collected by [@2409324124](https://github.com/2409324124) on 2026-12-06 on a single RTX 3090 24 GiB machine, and contributed via [PR #1](https://github.com/lifeidle/qwen4-35b-a3b-benchmarks/pull/1). The maintainer added cross-links and the hardware-lookup / chart rows; every measurement number above is unchanged from the contributor's original report.
