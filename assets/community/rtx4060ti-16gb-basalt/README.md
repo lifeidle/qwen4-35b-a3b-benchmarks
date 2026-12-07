@@ -97,3 +97,7 @@ All three quantized KV formats lose 6 of 96 rows against `fp16` at long context,
 - [Full BENCHMARKS.md](https://github.com/zefstones/gpu-inference-lab/blob/main/BENCHMARKS.md) · [LIMITATIONS.md](https://github.com/zefstones/gpu-inference-lab/blob/main/LIMITATIONS.md)
 - [Portable engine repo](https://github.com/zefstones/gpu-inference-lab) · [Ada model pack](https://huggingface.co/looch/Qwen4-35B-A3B-UD-Q4_K_XL-Ada-v3)
 - Machine-readable extract: [runs.csv](runs.csv)
+
+## Provenance
+
+Collected by [@zefstones](https://github.com/zefstones) on 2026-12-06 on a single RTX 4060 Ti 16GB (Ada `sm_89`) machine, and contributed via [issue #2](https://github.com/lifeidle/qwen4-35b-a3b-benchmarks/issues/2) on 2026-12-07. The maintainer added cross-links and the hardware-lookup / chart rows; every measurement number above is unchanged from the contributor's original report.
