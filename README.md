@@ -317,6 +317,8 @@ A：上游官方仍不能（仅 Blackwell sm_120，PR #1263 未合并）。社�
 - 2026-12-07：图表改为**双层配色，区分量化机构**：连线/点描边仍按模型着色（保留你原来的"按颜色认模型"），点的**填充色**按机构区分——**Unsloth 橙、GSQ-RCO 紫**、UD@ISTA 浅橙、KLX 蓝、superalesha 绿、LAMQ 青、QUASAR 粉；实心圆/虚线菱形仍表示主/补充机构。静态全景图（明暗 PNG/SVG）与 `decision.html` 的图例同步更新，Qwen4 的 Unsloth 和 GSQ 点不再混淆。
 - 2026-12-07：并入社区 [issue #2](https://github.com/lifeidle/qwen4-35b-a3b-benchmarks/issues/2)（@zefstones）的单卡 **RTX 4060 Ti 16GB Ada `sm_89` + Basalt 0.5.7 社区适配构建 + UD-Q4_K_XL v3** 实测：8K 65.7 / 32K 58.6 / 128K 52.5 / 256K 46.9 / 512K 42.9 tok/s，Hybrid MTP JSON 114.3（depth3）、code 99.6（depth2）；512K SSD 会话恢复 233.89→17.54 s（单次），1M `q4_0` KV 实验 29.3–30.8 tok/s（需校验提示，非可靠性结论），另有 teacher-forced BF16 保真度。原始表格与限制入 `assets/community/rtx4060ti-16gb-basalt/`，矩阵 35→38 行；修正"Basalt 仅 Blackwell"的过时表述——**上游仍仅 sm_120，社区 Ada 构建已可用但 3090/4090 未验证**。
 
+- 2026-12-07：完善贡献者署名——为 [PR #1](https://github.com/lifeidle/qwen4-35b-a3b-benchmarks/pull/1) 的 [@2409324124](https://github.com/2409324124) 与 [issue #2](https://github.com/lifeidle/qwen4-35b-a3b-benchmarks/issues/2) 的 [@zefstones](https://github.com/zefstones) 各补带真实文件改动的署名提交，并在各自资料目录加 `## Provenance` 溯源段。感谢两位贡献的单机实测。
+
 ## 10. 数据来源
 
 - 项目文档：[项目总结](assets/PROJECT_SUMMARY.md) · [AI 交接文档](assets/HANDOFF.md)
