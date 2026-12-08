@@ -1,0 +1,1407 @@
+{
+  "meta": {
+    "title": "Qwen4-35B-A3B 三层分类实测矩阵",
+    "repo": "https://github.com/lifeidle/qwen4-35b-a3b-benchmarks",
+    "updated": "2026-12-08",
+    "layers": {
+      "L1": {
+        "name": "硬件 / 显存层",
+        "nameEn": "Hardware & VRAM",
+        "desc": "设备类型、显存档位、架构平台——决定能装下什么、内存带宽多少"
+      },
+      "L2": {
+        "name": "模型量化层",
+        "nameEn": "Quantization",
+        "desc": "量化族、位宽、发布方——决定质量损失与驻留体积；衍生权重单独标注"
+      },
+      "L3": {
+        "name": "引擎驱动层",
+        "nameEn": "Engine & Technique",
+        "desc": "推理引擎 + 加速技术（MTP / DFlash2 / MoE 缓存 / KV 量化 / PLE 卸载）"
+      }
+    },
+    "hwTiers": [
+      "8GB",
+      "12GB",
+      "16GB",
+      "24GB",
+      "32GB",
+      "48GB+",
+      "统一内存",
+      "服务器"
+    ],
+    "platforms": [
+      "NVIDIA",
+      "AMD",
+      "Apple",
+      "Intel Arc",
+      "服务器卡",
+      "多卡"
+    ],
+    "quantFamilies": [
+      "UD-IQ",
+      "UD-Q",
+      "Q4_K",
+      "NVFP4",
+      "MXFP4",
+      "EXL3",
+      "W4A16",
+      "FP8",
+      "BF16",
+      "INT4",
+      "其他"
+    ],
+    "bitWidths": [
+      "1-bit",
+      "2-bit",
+      "3-bit",
+      "4-bit",
+      "5-bit",
+      "6-bit",
+      "8-bit",
+      "FP",
+      "混合"
+    ],
+    "engines": [
+      "llama.cpp",
+      "Strata",
+      "Basalt",
+      "vLLM",
+      "SGLang",
+      "TokenSpeed",
+      "FreeToken",
+      "inference.rs",
+      "seppia",
+      "MLX",
+      "oMLX",
+      "Splash",
+      "Rapid-MLX",
+      "LM Studio",
+      "exllamav3",
+      "gufo",
+      "hrx-loom",
+      "Infernix",
+      "Unsloth Desktop",
+      "llama.cpp 系"
+    ],
+    "techniques": [
+      "MTP",
+      "DFlash2",
+      "MoE缓存",
+      "KV量化",
+      "PLE卸载",
+      "张量切分",
+      "DFlash",
+      "专家卸载",
+      " speculative",
+      "量化路由",
+      "SSD会话",
+      "Engram-CPU"
+    ],
+    "sourceKinds": {
+      "author": "★ 作者自测",
+      "community": "社区一手实测",
+      "official": "官方/机构"
+    }
+  },
+  "records": [
+    {
+      "id": "★",
+      "hardware": "RTX 5090 Laptop 24GB",
+      "hwTier": "24GB",
+      "platform": "NVIDIA",
+      "quantText": "UD-IQ4_XS + MTP depth 1，Q8 KV",
+      "quantFamily": "UD-IQ",
+      "bits": "4-bit",
+      "engines": [
+        "llama.cpp"
+      ],
+      "engineText": "llama.cpp b12973",
+      "techniques": [
+        "MTP",
+        "KV量化"
+      ],
+      "context": "32K",
+      "decode": "84–157（代码/推理 133–157）",
+      "prefill": "3,391–4,033 @2K–16K；30K 3,766",
+      "quality": "MTP +22.5%，draft 接受约 94.6%",
+      "memory": "20,960 / 24,463 MiB（85.7%）",
+      "source": "作者自测",
+      "sourceUrl": "https://github.com/lifeidle/Qwen4-35B-A3B-5090-Laptop-24GB",
+      "sourceKind": "author",
+      "derivative": false,
+      "lang": "zh"
+    },
+    {
+      "id": "1",
+      "hardware": "B200",
+      "hwTier": "服务器",
+      "platform": "服务器卡",
+      "quantText": "Unsloth UD-IQ4_XS",
+      "quantFamily": "UD-IQ",
+      "bits": "4-bit",
+      "engines": [
+        "llama.cpp"
+      ],
+      "engineText": "llama.cpp",
+      "techniques": [
+        "基线"
+      ],
+      "context": "—",
+      "decode": "172.3 (tg128)",
+      "prefill": "6,148 (pp4096)",
+      "quality": "准确率 95.2%，KLD 0.0532，Top-1 91.83%",
+      "memory": "驻留 20.5 GB",
+      "source": "Unsloth 指南",
+      "sourceUrl": "https://unsloth.ai/docs/models/qwen4",
+      "sourceKind": "official",
+      "derivative": false,
+      "lang": "zh"
+    },
+    {
+      "id": "2",
+      "hardware": "B200",
+      "hwTier": "服务器",
+      "platform": "服务器卡",
+      "quantText": "Unsloth UD-Q4_K_XL",
+      "quantFamily": "UD-Q",
+      "bits": "4-bit",
+      "engines": [
+        "llama.cpp"
+      ],
+      "engineText": "llama.cpp",
+      "techniques": [
+        "基线"
+      ],
+      "context": "—",
+      "decode": "167.3",
+      "prefill": "7,533",
+      "quality": "95.0%，KLD 0.0375，Top-1 93.20%",
+      "memory": "驻留 24.7 GB",
+      "source": "Unsloth 指南",
+      "sourceUrl": "https://unsloth.ai/docs/models/qwen4",
+      "sourceKind": "official",
+      "derivative": false,
+      "lang": "zh"
+    },
+    {
+      "id": "3",
+      "hardware": "RTX 5090 32GB",
+      "hwTier": "32GB",
+      "platform": "NVIDIA",
+      "quantText": "UD-Q4_K_XL + MTP",
+      "quantFamily": "UD-Q",
+      "bits": "4-bit",
+      "engines": [
+        "llama.cpp"
+      ],
+      "engineText": "llama.cpp",
+      "techniques": [
+        "MTP"
+      ],
+      "context": "—",
+      "decode": "224.0 code / 205.3 prose（无 draft 174.9 / 168.6）",
+      "prefill": "—",
+      "quality": "depth 2 接受率 0.68",
+      "memory": "32 GB",
+      "source": "Unsloth 指南",
+      "sourceUrl": "https://unsloth.ai/docs/models/qwen4",
+      "sourceKind": "official",
+      "derivative": false,
+      "lang": "zh"
+    },
+    {
+      "id": "4",
+      "hardware": "RTX 5090 32GB",
+      "hwTier": "32GB",
+      "platform": "NVIDIA",
+      "quantText": "NVFP4 pack + MTP",
+      "quantFamily": "NVFP4",
+      "bits": "FP",
+      "engines": [
+        "Basalt"
+      ],
+      "engineText": "Basalt",
+      "techniques": [
+        "MTP"
+      ],
+      "context": "262K",
+      "decode": "351 对话 / 439 结构化 / 298 散文（MTP 关 242）",
+      "prefill": "16,390 @16.7K",
+      "quality": "KLD 0.0196–0.0230，Top-1 95.2–95.7%",
+      "memory": "全专家驻留",
+      "source": "Basalt PR #1263",
+      "sourceUrl": "https://github.com/jesdga95/basalt/pull/1263",
+      "sourceKind": "community",
+      "derivative": false,
+      "lang": "zh"
+    },
+    {
+      "id": "5",
+      "hardware": "RTX 5090 32GB",
+      "hwTier": "32GB",
+      "platform": "NVIDIA",
+      "quantText": "UD-Q4_K_M GGUF",
+      "quantFamily": "UD-Q",
+      "bits": "4-bit",
+      "engines": [
+        "llama.cpp",
+        "Basalt"
+      ],
+      "engineText": "Basalt / llama.cpp",
+      "techniques": [
+        "基线"
+      ],
+      "context": "512",
+      "decode": "206.4 / 204.6；llama.cpp b12973 187.5 / 190.2，加 MTP 219.9 / 207.3",
+      "prefill": "—",
+      "quality": "生成连贯，未跑质量套件",
+      "memory": "加载 21.4 GiB",
+      "source": "Basalt PR #1258",
+      "sourceUrl": "https://github.com/jesdga95/basalt/pull/1258",
+      "sourceKind": "community",
+      "derivative": false,
+      "lang": "zh"
+    },
+    {
+      "id": "6",
+      "hardware": "RTX 5060 Ti 16GB",
+      "hwTier": "16GB",
+      "platform": "NVIDIA",
+      "quantText": "NVFP4 pack + MTP",
+      "quantFamily": "NVFP4",
+      "bits": "FP",
+      "engines": [
+        "Basalt"
+      ],
+      "engineText": "Basalt",
+      "techniques": [
+        "MTP"
+      ],
+      "context": "—",
+      "decode": "104 对话 / 139 结构化 / 100 散文",
+      "prefill": "—",
+      "quality": "专家命中率 99.5%",
+      "memory": "13.7 GiB 卡上 + 6.0 GiB RAM",
+      "source": "Basalt PR #1263",
+      "sourceUrl": "https://github.com/jesdga95/basalt/pull/1263",
+      "sourceKind": "community",
+      "derivative": false,
+      "lang": "zh"
+    },
+    {
+      "id": "7",
+      "hardware": "RTX 3090 24GB",
+      "hwTier": "24GB",
+      "platform": "NVIDIA",
+      "quantText": "UD-Q4_K_XL，F16 KV，draft-MTP，-cmoe 卸载",
+      "quantFamily": "UD-Q",
+      "bits": "4-bit",
+      "engines": [
+        "llama.cpp"
+      ],
+      "engineText": "llama.cpp",
+      "techniques": [
+        "MTP",
+        "MoE缓存",
+        "KV量化",
+        "专家卸载"
+      ],
+      "context": "35K",
+      "decode": "60.0",
+      "prefill": "—",
+      "quality": "xhigh 思考，opencode 中生成",
+      "memory": "24 GB",
+      "source": "llamaperf 用户报告",
+      "sourceUrl": "https://llamaperf.com/report/61a14a43-e42d-4358-9f70-664768f3463a",
+      "sourceKind": "community",
+      "derivative": false,
+      "lang": "zh"
+    },
+    {
+      "id": "8",
+      "hardware": "RTX 3090 24GB",
+      "hwTier": "24GB",
+      "platform": "NVIDIA",
+      "quantText": "UD-IQ4_XS",
+      "quantFamily": "UD-IQ",
+      "bits": "4-bit",
+      "engines": [
+        "llama.cpp"
+      ],
+      "engineText": "llama.cpp b12973",
+      "techniques": [
+        "MTP"
+      ],
+      "context": "57,344",
+      "decode": "109.6 基线 / 147.6 原生 MTP",
+      "prefill": "2,371 / 2,179",
+      "quality": "96/96 greedy MTP 一致",
+      "memory": "24 GiB + 32 GiB DDR3 RAM",
+      "source": "UnsignedChad/qwen4-freetoken-mtp",
+      "sourceUrl": "https://github.com/UnsignedChad/qwen4-freetoken-mtp",
+      "sourceKind": "official",
+      "derivative": false,
+      "lang": "zh"
+    },
+    {
+      "id": "9",
+      "hardware": "RTX 3090 24GB",
+      "hwTier": "24GB",
+      "platform": "NVIDIA",
+      "quantText": "UD-IQ4_XS + 外部 Q8_0 MTP 头",
+      "quantFamily": "UD-IQ",
+      "bits": "4-bit",
+      "engines": [
+        "FreeToken"
+      ],
+      "engineText": "FreeToken 0.2.3",
+      "techniques": [
+        "MTP"
+      ],
+      "context": "8K / 57K",
+      "decode": "177.0 offload / 198.0 fused",
+      "prefill": "148 / 3,678",
+      "quality": "96/96 greedy 一致，短提示接受 103/168 proposed",
+      "memory": "同上",
+      "source": "同上",
+      "sourceUrl": "https://github.com/UnsignedChad/qwen4-freetoken-mtp",
+      "sourceKind": "official",
+      "derivative": false,
+      "lang": "zh"
+    },
+    {
+      "id": "10",
+      "hardware": "RTX 5080 16GB",
+      "hwTier": "16GB",
+      "platform": "NVIDIA",
+      "quantText": "UD-IQ2_XXS + IQ4_NL Engram",
+      "quantFamily": "UD-IQ",
+      "bits": "2-bit",
+      "engines": [
+        "llama.cpp"
+      ],
+      "engineText": "llama.cpp",
+      "techniques": [
+        "PLE卸载"
+      ],
+      "context": "131K",
+      "decode": "~120",
+      "prefill": "—",
+      "quality": "2-bit，质量下降",
+      "memory": "11.9 GB 权重 + 11.5 GB 表在盘/RAM",
+      "source": "Jfish123 Smart-16GB",
+      "sourceUrl": "https://huggingface.co/Jfish123/Qwen4-35B-A3B-Smart-16GB-GGUF",
+      "sourceKind": "official",
+      "derivative": false,
+      "lang": "zh"
+    },
+    {
+      "id": "11",
+      "hardware": "RTX 5080 16GB",
+      "hwTier": "16GB",
+      "platform": "NVIDIA",
+      "quantText": "UD-IQ1_M + IQ4_NL Engram",
+      "quantFamily": "UD-IQ",
+      "bits": "1-bit",
+      "engines": [
+        "llama.cpp"
+      ],
+      "engineText": "llama.cpp",
+      "techniques": [
+        "PLE卸载"
+      ],
+      "context": "262K",
+      "decode": "~89",
+      "prefill": "~3,900",
+      "quality": "1-bit 类，只为超长上下文",
+      "memory": "10.8 GB + 11.5 GB",
+      "source": "Jfish123 256K-16GB",
+      "sourceUrl": "https://huggingface.co/Jfish123/Qwen4-35B-A3B-256K-16GB-GGUF",
+      "sourceKind": "official",
+      "derivative": false,
+      "lang": "zh"
+    },
+    {
+      "id": "12",
+      "hardware": "3× V100 16GB",
+      "hwTier": "48GB+",
+      "platform": "多卡",
+      "quantText": "UD-Q4_K_M",
+      "quantFamily": "UD-Q",
+      "bits": "4-bit",
+      "engines": [
+        "Strata"
+      ],
+      "engineText": "Strata q4_lite",
+      "techniques": [
+        "基线"
+      ],
+      "context": "32K–1M",
+      "decode": "100.6–104.3；1M 时 110–120",
+      "prefill": "4K 2,550–2,626 / 16K 4,490–4,756 / 长提示 2,883",
+      "quality": "needle 检索正确",
+      "memory": "48 GiB 总显存",
+      "source": "Strata PR #7774",
+      "sourceUrl": "https://github.com/Niko1221/Strata/pull/7774",
+      "sourceKind": "community",
+      "derivative": false,
+      "lang": "zh"
+    },
+    {
+      "id": "13",
+      "hardware": "1× V100 16GB",
+      "hwTier": "16GB",
+      "platform": "NVIDIA",
+      "quantText": "UD-Q4_K_M",
+      "quantFamily": "UD-Q",
+      "bits": "4-bit",
+      "engines": [
+        "Strata"
+      ],
+      "engineText": "Strata q4_lite",
+      "techniques": [
+        "基线"
+      ],
+      "context": "256K",
+      "decode": "77.8",
+      "prefill": "2,498–2,606",
+      "quality": "—",
+      "memory": "16 GiB",
+      "source": "Strata PR #7774",
+      "sourceUrl": "https://github.com/Niko1221/Strata/pull/7774",
+      "sourceKind": "community",
+      "derivative": false,
+      "lang": "zh"
+    },
+    {
+      "id": "14",
+      "hardware": "Mac M5 Ultra 96GB",
+      "hwTier": "统一内存",
+      "platform": "Apple",
+      "quantText": "UD-IQ4_XS",
+      "quantFamily": "UD-IQ",
+      "bits": "4-bit",
+      "engines": [
+        "Strata"
+      ],
+      "engineText": "Strata Metal",
+      "techniques": [
+        "基线"
+      ],
+      "context": "200K",
+      "decode": "~150 无 draft；MTP 147 / 167 / 215 / 230",
+      "prefill": "4,700 @200K",
+      "quality": "200K 口令召回正确",
+      "memory": "23–26 GiB wired",
+      "source": "Strata PR #7774 评论",
+      "sourceUrl": "https://github.com/Niko1221/Strata/pull/7774#issuecomment-7400735313",
+      "sourceKind": "community",
+      "derivative": false,
+      "lang": "zh"
+    },
+    {
+      "id": "15",
+      "hardware": "Mac M5 Max 128GB",
+      "hwTier": "统一内存",
+      "platform": "Apple",
+      "quantText": "Unsloth MLX 4-bit",
+      "quantFamily": "其他",
+      "bits": "4-bit",
+      "engines": [
+        "MLX"
+      ],
+      "engineText": "MLX",
+      "techniques": [
+        "基线"
+      ],
+      "context": "512 / 4,096",
+      "decode": "75 / 69",
+      "prefill": "2,711 / 3,977",
+      "quality": "KLD 0.0432，Top-1 92.80%，PPL +3.94%",
+      "memory": "峰值 35.0 / 36.2 GB",
+      "source": "Unsloth 指南",
+      "sourceUrl": "https://unsloth.ai/docs/models/qwen4",
+      "sourceKind": "official",
+      "derivative": false,
+      "lang": "zh"
+    },
+    {
+      "id": "16",
+      "hardware": "MI355X (gfx950)",
+      "hwTier": "服务器",
+      "platform": "AMD",
+      "quantText": "AMD Quark MXFP4 + monokernel",
+      "quantFamily": "MXFP4",
+      "bits": "FP",
+      "engines": [
+        "TokenSpeed"
+      ],
+      "engineText": "TokenSpeed",
+      "techniques": [
+        "基线"
+      ],
+      "context": "8K/1K",
+      "decode": "673 / user（c1），TTFT 0.115 s",
+      "prefill": "—",
+      "quality": "GSM8K 94.5%，batch16 TPOT 5.0→3.2 ms",
+      "memory": "服务器级",
+      "source": "TokenSpeed PR #4173",
+      "sourceUrl": "https://github.com/lightseekorg/tokenspeed/pull/4173",
+      "sourceKind": "community",
+      "derivative": false,
+      "lang": "zh"
+    },
+    {
+      "id": "17",
+      "hardware": "MI355X",
+      "hwTier": "服务器",
+      "platform": "AMD",
+      "quantText": "BF16 + EAGLE monokernel",
+      "quantFamily": "BF16",
+      "bits": "FP",
+      "engines": [
+        "SGLang"
+      ],
+      "engineText": "SGLang",
+      "techniques": [
+        "基线"
+      ],
+      "context": "ISL 8192 / OSL 1024",
+      "decode": "c1 494.3（+41.6%），c4 1,007.8（+11.1%）",
+      "prefill": "—",
+      "quality": "P90 交互性 +22–28%",
+      "memory": "服务器级",
+      "source": "sgl-amd PR #254",
+      "sourceUrl": "https://github.com/sgl-project/sgl-amd-mono/pull/254",
+      "sourceKind": "community",
+      "derivative": false,
+      "lang": "zh"
+    },
+    {
+      "id": "18",
+      "hardware": "2× B200",
+      "hwTier": "服务器",
+      "platform": "服务器卡",
+      "quantText": "FP8 recipe",
+      "quantFamily": "FP8",
+      "bits": "FP",
+      "engines": [
+        "vLLM"
+      ],
+      "engineText": "vLLM Dynamo",
+      "techniques": [
+        "基线"
+      ],
+      "context": "1M",
+      "decode": "未公开吞吐",
+      "prefill": "—",
+      "quality": "文本/图像/视频/工具调用均通过",
+      "memory": "2×B200",
+      "source": "Dynamo PR #20058",
+      "sourceUrl": "https://github.com/ai-dynamo/dynamo/pull/20058",
+      "sourceKind": "community",
+      "derivative": false,
+      "lang": "zh"
+    },
+    {
+      "id": "19",
+      "hardware": "RTX 4090D 24GB",
+      "hwTier": "24GB",
+      "platform": "NVIDIA",
+      "quantText": "Balanced 22.64GB + PLE-Q4 + MTP",
+      "quantFamily": "其他",
+      "bits": "混合",
+      "engines": [
+        "Strata"
+      ],
+      "engineText": "Strata 0.2.27 q4_lite",
+      "techniques": [
+        "MTP",
+        "PLE卸载"
+      ],
+      "context": "32K / int8 KV",
+      "decode": "132–143 对话，167.7 持续解码",
+      "prefill": "1,572 / 1,581 / 1,490 @512/4K/16K",
+      "quality": "专家驻留 ~97%；MTP +27.6–62.3%；3/3 needle",
+      "memory": "25.45 / 25.76 GB",
+      "source": "中文社区实测",
+      "sourceUrl": "https://mp.weixin.qq.com/s?__biz=MzAxNDMyODIzNA==&mid=2453330553&idx=1&sn=0d2a00ebe72030090615618856dbce3b",
+      "sourceKind": "community",
+      "derivative": false,
+      "lang": "zh"
+    },
+    {
+      "id": "20",
+      "hardware": "RTX 5090 32GB",
+      "hwTier": "32GB",
+      "platform": "NVIDIA",
+      "quantText": ".strata Ultra vs UD-Q4_K_XL",
+      "quantFamily": "UD-Q",
+      "bits": "4-bit",
+      "engines": [
+        "llama.cpp",
+        "Strata"
+      ],
+      "engineText": "Strata 0.2.26 Ultra vs llama.cpp b12977",
+      "techniques": [
+        "基线"
+      ],
+      "context": "256K",
+      "decode": "157/133（Strata） vs 62.8/57.7（llama）",
+      "prefill": "3,520/3,488（llama） vs 3,120/1,920（Strata）",
+      "quality": "同机同 prompt，引擎体验对比；量化方案不同",
+      "memory": "128 GB RAM",
+      "source": "Mykola Aleksandrov",
+      "sourceUrl": "https://www.mykolaaleksandrov.dev/posts/2026/12/strata-vs-llamacpp-qwen4",
+      "sourceKind": "community",
+      "derivative": false,
+      "lang": "zh"
+    },
+    {
+      "id": "21",
+      "hardware": "2× RTX 3090 48GB",
+      "hwTier": "48GB+",
+      "platform": "多卡",
+      "quantText": "FP8 + FP8 KV",
+      "quantFamily": "FP8",
+      "bits": "FP",
+      "engines": [
+        "vLLM"
+      ],
+      "engineText": "vLLM FP8 TP=2 + MTP3",
+      "techniques": [
+        "MTP",
+        "张量切分"
+      ],
+      "context": "262K",
+      "decode": "202.8（48K），192.7 @262K",
+      "prefill": "6,903（48K），6,621 @262K",
+      "quality": "无 MTP 掉到 ~113；4 slot",
+      "memory": "46 GiB VRAM + 42 GiB RAM",
+      "source": "llamaperf",
+      "sourceUrl": "https://llamaperf.com/report/ff85ada4-b70f-41a4-8570-09ee351b8923",
+      "sourceKind": "community",
+      "derivative": false,
+      "lang": "zh"
+    },
+    {
+      "id": "22",
+      "hardware": "2× RTX 3090 48GB",
+      "hwTier": "48GB+",
+      "platform": "多卡",
+      "quantText": "EXL3 5.13 bpw",
+      "quantFamily": "EXL3",
+      "bits": "FP",
+      "engines": [
+        "exllamav3"
+      ],
+      "engineText": "exllamav3/TabbyAPI",
+      "techniques": [
+        "基线"
+      ],
+      "context": "262K",
+      "decode": "150.0（48K），138.5 全深度",
+      "prefill": "7,333 / 6,975",
+      "quality": "同机对照第 21 行",
+      "memory": "—",
+      "source": "同上",
+      "sourceUrl": "https://llamaperf.com/report/ff85ada4-b70f-41a4-8570-09ee351b8923",
+      "sourceKind": "community",
+      "derivative": false,
+      "lang": "zh"
+    },
+    {
+      "id": "23",
+      "hardware": "2× RTX 3090 48GB",
+      "hwTier": "48GB+",
+      "platform": "多卡",
+      "quantText": "Tech2wild W4A16 + FP8 PLE",
+      "quantFamily": "W4A16",
+      "bits": "FP",
+      "engines": [
+        "vLLM"
+      ],
+      "engineText": "vLLM qwen4 + DFlash2",
+      "techniques": [
+        "DFlash2",
+        "PLE卸载"
+      ],
+      "context": "262K / 491K",
+      "decode": "329.4 代码 / 152.2 散文",
+      "prefill": "—",
+      "quality": "NLL 0.979 vs FP8 参考 0.987；Top-1 92.7%",
+      "memory": "12 GiB/卡",
+      "source": "tonyd2wild",
+      "sourceUrl": "https://github.com/tonyd2wild/Qwen4-35B-A3B-RTX3090",
+      "sourceKind": "official",
+      "derivative": false,
+      "lang": "zh"
+    },
+    {
+      "id": "24",
+      "hardware": "RTX 3090 24GB",
+      "hwTier": "24GB",
+      "platform": "NVIDIA",
+      "quantText": "UD-IQ4_XS",
+      "quantFamily": "UD-IQ",
+      "bits": "4-bit",
+      "engines": [
+        "inference.rs"
+      ],
+      "engineText": "inference.rs",
+      "techniques": [
+        "基线"
+      ],
+      "context": "128K",
+      "decode": "141 → MTP2 189 → DFlash2 265",
+      "prefill": "—",
+      "quality": "KLD 0.0652（R1 recipe 0.0610）",
+      "memory": "128 GB DDR4",
+      "source": "llamaperf",
+      "sourceUrl": "https://llamaperf.com/report/94929935-5e8d-4b59-9d07-98228a99f368",
+      "sourceKind": "community",
+      "derivative": false,
+      "lang": "zh"
+    },
+    {
+      "id": "25",
+      "hardware": "RTX 4090 24GB",
+      "hwTier": "24GB",
+      "platform": "NVIDIA",
+      "quantText": "UD-Q4_K_XL + MTP1",
+      "quantFamily": "UD-Q",
+      "bits": "4-bit",
+      "engines": [
+        "llama.cpp"
+      ],
+      "engineText": "llama.cpp b12973",
+      "techniques": [
+        "MTP",
+        "PLE卸载"
+      ],
+      "context": "32K",
+      "decode": "149.6（无 MTP 127.6）",
+      "prefill": "5,233",
+      "quality": "agent 12/12；MTP 在 12GB 5070 上无收益",
+      "memory": "24 GB + 11.5GB engram RAM",
+      "source": "llamaperf",
+      "sourceUrl": "https://llamaperf.com/report/5e26a1ef-0321-4e6a-b057-3aef937a5cdf",
+      "sourceKind": "community",
+      "derivative": false,
+      "lang": "zh"
+    },
+    {
+      "id": "26",
+      "hardware": "RTX 4090 / 3090 24GiB",
+      "hwTier": "24GB",
+      "platform": "NVIDIA",
+      "quantText": "UD-IQ4_XS + DFlash2 + seal2 KV",
+      "quantFamily": "UD-IQ",
+      "bits": "4-bit",
+      "engines": [
+        "seppia"
+      ],
+      "engineText": "seppia v0.5.0",
+      "techniques": [
+        "DFlash2",
+        "KV量化"
+      ],
+      "context": "32K / 512K / 1M",
+      "decode": "峰值 854.3（4090 HumanEval）/ 598.3（3090）；470.0 实时对话",
+      "prefill": "18,891 @4K（4090 fp8）；12,733 @512K（seal2）",
+      "quality": "1M 上下文 23.0/22.4 GiB 装下；needle 2/2；854 是短提示峰值，不可与长上下文比",
+      "memory": "23.0 GiB",
+      "source": "sfumato-ai/seppia",
+      "sourceUrl": "https://github.com/sfumato-ai/seppia",
+      "sourceKind": "official",
+      "derivative": false,
+      "lang": "zh"
+    },
+    {
+      "id": "27",
+      "hardware": "RTX 4070 12GB / 4070+3060",
+      "hwTier": "12GB",
+      "platform": "NVIDIA",
+      "quantText": "ggml-org Q4_K_M",
+      "quantFamily": "Q4_K",
+      "bits": "4-bit",
+      "engines": [
+        "llama.cpp",
+        "Strata"
+      ],
+      "engineText": "Strata 0.2.26 vs llama.cpp b12974",
+      "techniques": [
+        "基线"
+      ],
+      "context": "64K / 256K",
+      "decode": "104（Strata 单卡）vs 46.5（llama）；双卡 75 vs 21",
+      "prefill": "248K prompt：Strata 93 s vs llama 4:49",
+      "quality": "2014 Xeon X99 + 128GB DDR3；Strata 2.9 J/token vs llama 4.5",
+      "memory": "40–52 GB RAM",
+      "source": "Gian Luca Bailo",
+      "sourceUrl": "https://wpnews.pro/news/qwen4-on-a-2014-xeon-reaches-104-tokens-per-second-strata-against-llama-cpp",
+      "sourceKind": "official",
+      "derivative": false,
+      "lang": "zh"
+    },
+    {
+      "id": "28",
+      "hardware": "M5 Max 36GB",
+      "hwTier": "统一内存",
+      "platform": "Apple",
+      "quantText": "oQ4e + MTP",
+      "quantFamily": "其他",
+      "bits": "4-bit",
+      "engines": [
+        "oMLX",
+        "MLX"
+      ],
+      "engineText": "oMLX v0.8.5",
+      "techniques": [
+        "MTP"
+      ],
+      "context": "1K / 16K",
+      "decode": "127.0 @1K，峰值 149.5 @16K",
+      "prefill": "3,138 @4K",
+      "quality": "MTP 关 64.6；oQ3e 58.5",
+      "memory": "21.9–27.3 GB",
+      "source": "RigBase/oMLX",
+      "sourceUrl": "https://getrigbase.com/builds/omlx-m5-max-32c-36gb-qwen4-35b-a3b-oq4e-mtp",
+      "sourceKind": "official",
+      "derivative": false,
+      "lang": "zh"
+    },
+    {
+      "id": "29",
+      "hardware": "2× RTX 3060 12GB",
+      "hwTier": "48GB+",
+      "platform": "多卡",
+      "quantText": "UD-IQ4_XS + q4_0 KV",
+      "quantFamily": "UD-IQ",
+      "bits": "4-bit",
+      "engines": [
+        "llama.cpp"
+      ],
+      "engineText": "llama.cpp master",
+      "techniques": [
+        "KV量化",
+        "专家卸载",
+        "张量切分"
+      ],
+      "context": "8K / 128K",
+      "decode": "89.9 / 58.5",
+      "prefill": "1,190",
+      "quality": "张量切分 85.9；4/40 层 offload 从 77 崩到 12",
+      "memory": "24 GB + 64 GB",
+      "source": "llamaperf",
+      "sourceUrl": "https://llamaperf.com/report/6b8ef608-7fde-4a10-8a79-381994724334",
+      "sourceKind": "community",
+      "derivative": false,
+      "lang": "zh"
+    },
+    {
+      "id": "30",
+      "hardware": "RTX 4090 24GB + 32GB RAM",
+      "hwTier": "24GB",
+      "platform": "NVIDIA",
+      "quantText": "UD-IQ4_XS，q8_0 KV，--n-cpu-moe 6",
+      "quantFamily": "UD-IQ",
+      "bits": "4-bit",
+      "engines": [
+        "LM Studio"
+      ],
+      "engineText": "LM Studio",
+      "techniques": [
+        "MTP",
+        "KV量化",
+        "专家卸载"
+      ],
+      "context": "165,888",
+      "decode": "67–84（中位 76）",
+      "prefill": "—",
+      "quality": "252K 输入（含图）TTFT 76.8 s；MTP 代码 74→93",
+      "memory": "24 GB",
+      "source": "llamaperf",
+      "sourceUrl": "https://llamaperf.com/report/c556d1bd-8f4a-486a-b8d0-8a9dac0b9224",
+      "sourceKind": "community",
+      "derivative": false,
+      "lang": "zh"
+    },
+    {
+      "id": "31",
+      "hardware": "RX 7600 8GB + 60GB RAM",
+      "hwTier": "8GB",
+      "platform": "AMD",
+      "quantText": "Q4_K_XL，q8_0 KV，--n-cpu-moe 99",
+      "quantFamily": "Q4_K",
+      "bits": "4-bit",
+      "engines": [
+        "llama.cpp"
+      ],
+      "engineText": "llama.cpp HIP",
+      "techniques": [
+        "KV量化",
+        "专家卸载"
+      ],
+      "context": "64K",
+      "decode": "24–31",
+      "prefill": "394（batch 2048）",
+      "quality": "16K/33K/61K/130K 召回 4/4；TurboQuant KV 反慢 20%",
+      "memory": "8 GB",
+      "source": "llamaperf",
+      "sourceUrl": "https://llamaperf.com/report/443fac61-2aa9-4480-8975-6ae88be0daa5",
+      "sourceKind": "community",
+      "derivative": false,
+      "lang": "zh"
+    },
+    {
+      "id": "32",
+      "hardware": "RTX 3090 24 GiB",
+      "hwTier": "24GB",
+      "platform": "NVIDIA",
+      "quantText": "ggml-org Q4_K_M，Q8_0 KV，--n-cpu-moe 4，MTP 关闭",
+      "quantFamily": "Q4_K",
+      "bits": "4-bit",
+      "engines": [
+        "llama.cpp"
+      ],
+      "engineText": "llama.cpp b13023 CUDA 12.8",
+      "techniques": [
+        "MTP",
+        "KV量化",
+        "专家卸载"
+      ],
+      "context": "131,072",
+      "decode": "43.627",
+      "prefill": "2081.853",
+      "quality": "256 输出；TTFT 62994.079 ms",
+      "memory": "21533 MiB（采样）/ 62 GiB RAM",
+      "source": "社区实测",
+      "sourceUrl": "community/rtx3090-llamacpp-b13023/README.md",
+      "sourceKind": "community",
+      "derivative": false,
+      "lang": "zh"
+    },
+    {
+      "id": "33",
+      "hardware": "RTX 3090 24 GiB",
+      "hwTier": "24GB",
+      "platform": "NVIDIA",
+      "quantText": "ggml-org Q4_K_M，Q8_0 KV，--n-cpu-moe 4，MTP 1",
+      "quantFamily": "Q4_K",
+      "bits": "4-bit",
+      "engines": [
+        "llama.cpp"
+      ],
+      "engineText": "llama.cpp b13023 CUDA 12.8",
+      "techniques": [
+        "MTP",
+        "KV量化",
+        "专家卸载"
+      ],
+      "context": "131,072",
+      "decode": "66.846",
+      "prefill": "1992.121",
+      "quality": "256 输出；TTFT 65830.922 ms；草稿接受率 83.21%",
+      "memory": "23767 MiB（采样）/ 62 GiB RAM",
+      "source": "社区实测",
+      "sourceUrl": "community/rtx3090-llamacpp-b13023/README.md",
+      "sourceKind": "community",
+      "derivative": false,
+      "lang": "zh"
+    },
+    {
+      "id": "34",
+      "hardware": "RTX 3090 24 GiB",
+      "hwTier": "24GB",
+      "platform": "NVIDIA",
+      "quantText": "ggml-org Q4_K_M，Q8_0 KV，--n-cpu-moe 4，MTP 2",
+      "quantFamily": "Q4_K",
+      "bits": "4-bit",
+      "engines": [
+        "llama.cpp"
+      ],
+      "engineText": "llama.cpp b13023 CUDA 12.8",
+      "techniques": [
+        "MTP",
+        "KV量化",
+        "专家卸载"
+      ],
+      "context": "131,072",
+      "decode": "70.068",
+      "prefill": "1986.161",
+      "quality": "256 输出；TTFT 66027.581 ms；草稿接受率 65.16%",
+      "memory": "23769 MiB（采样）/ 62 GiB RAM",
+      "source": "社区实测",
+      "sourceUrl": "community/rtx3090-llamacpp-b13023/README.md",
+      "sourceKind": "community",
+      "derivative": false,
+      "lang": "zh"
+    },
+    {
+      "id": "35",
+      "hardware": "RTX 3090 24 GiB",
+      "hwTier": "24GB",
+      "platform": "NVIDIA",
+      "quantText": "ggml-org Q4_K_M，Q8_0 KV，--n-cpu-moe 4，MTP 3",
+      "quantFamily": "Q4_K",
+      "bits": "4-bit",
+      "engines": [
+        "llama.cpp"
+      ],
+      "engineText": "llama.cpp b13023 CUDA 12.8",
+      "techniques": [
+        "MTP",
+        "KV量化",
+        "专家卸载"
+      ],
+      "context": "131,072",
+      "decode": "60.058",
+      "prefill": "1975.219",
+      "quality": "256 输出；TTFT 66395.007 ms；草稿接受率 47.77%",
+      "memory": "23769 MiB（采样）/ 62 GiB RAM",
+      "source": "社区实测",
+      "sourceUrl": "community/rtx3090-llamacpp-b13023/README.md",
+      "sourceKind": "community",
+      "derivative": false,
+      "lang": "zh"
+    },
+    {
+      "id": "36",
+      "hardware": "RTX 4060 Ti 16GB（Ada sm_89）",
+      "hwTier": "16GB",
+      "platform": "NVIDIA",
+      "quantText": "UD-Q4_K_XL v3（含 MTP drafter）",
+      "quantFamily": "UD-Q",
+      "bits": "4-bit",
+      "engines": [
+        "Basalt"
+      ],
+      "engineText": "Basalt 0.5.7 社区 Ada 构建",
+      "techniques": [
+        "MTP",
+        "SSD会话"
+      ],
+      "context": "8K/32K/128K/256K/512K",
+      "decode": "65.7 @8K int8；58.6 @32K k8v4；52.5 @128K；46.9 @256K；42.9 @512K",
+      "prefill": "3,214 @8K；2,791 @32K；2,870 @128K；2,683 @256K；2,381.5 @512K",
+      "quality": "Hybrid MTP 8K：code 99.6（depth2）/ json 114.3（depth3）；512K SSD 会话恢复 233.89→17.54 s（单次）",
+      "memory": "峰值 13,893 MiB + 32GB DDR5 RAM",
+      "source": "社区 issue #2",
+      "sourceUrl": "community/rtx4060ti-16gb-basalt/README.md",
+      "sourceKind": "community",
+      "derivative": false,
+      "lang": "zh"
+    },
+    {
+      "id": "37",
+      "hardware": "RTX 4060 Ti 16GB（Ada sm_89）",
+      "hwTier": "16GB",
+      "platform": "NVIDIA",
+      "quantText": "UD-Q4_K_XL v3，q4_0 KV",
+      "quantFamily": "UD-Q",
+      "bits": "4-bit",
+      "engines": [
+        "Basalt"
+      ],
+      "engineText": "Basalt 0.5.7 社区 Ada 构建",
+      "techniques": [
+        "KV量化"
+      ],
+      "context": "1,048K（实验）",
+      "decode": "29.3–30.8",
+      "prefill": "2,043–2,080",
+      "quality": "需短校验提示才 PASS；无提示曾失败；非 1M 可靠性结论",
+      "memory": "同上",
+      "source": "社区 issue #2",
+      "sourceUrl": "community/rtx4060ti-16gb-basalt/README.md",
+      "sourceKind": "community",
+      "derivative": false,
+      "lang": "zh"
+    },
+    {
+      "id": "38",
+      "hardware": "RTX 4060 Ti 16GB（Ada sm_89）",
+      "hwTier": "16GB",
+      "platform": "NVIDIA",
+      "quantText": "UD-Q4_K_XL v3，teacher-forced BF16",
+      "quantFamily": "UD-Q",
+      "bits": "4-bit",
+      "engines": [
+        "Basalt"
+      ],
+      "engineText": "Basalt 0.5.7 社区 Ada 构建",
+      "techniques": [
+        "基线"
+      ],
+      "context": "—",
+      "decode": "—",
+      "prefill": "—",
+      "quality": "KLD 0.068–0.082 / top-1 94.75–95.06%（短）；13–21K KLD 0.114–0.167 / top-1 88.54–89.58%；非\"保留智能百分比\"",
+      "memory": "—",
+      "source": "社区 issue #2",
+      "sourceUrl": "community/rtx4060ti-16gb-basalt/README.md",
+      "sourceKind": "community",
+      "derivative": false,
+      "lang": "zh"
+    },
+    {
+      "id": "N1",
+      "hwTier": "12GB",
+      "platform": "NVIDIA",
+      "quantFamily": "UD-IQ",
+      "bits": "2-bit",
+      "engines": [
+        "llama.cpp"
+      ],
+      "techniques": [
+        "MTP",
+        "MoE缓存",
+        "KV量化",
+        "PLE卸载",
+        "专家卸载"
+      ],
+      "context": "262K 无衰减 / 500K 可用 / 1M 可启动但变慢",
+      "decode": "37 → 60（MoE缓存）→ ~71（KV q8_0/q4_0 + MTP n=1）",
+      "prefill": "—",
+      "quality": "个人 54 题测试集表现优于此前所有本地模型；agent 任务可用",
+      "memory": "12GB 显存 + 32GB RAM",
+      "source": "Jeena 个人博客（作者自测，2026-12-05）",
+      "sourceUrl": "https://jeena.net/qwen4-35b-a3b",
+      "sourceKind": "community",
+      "derivative": false,
+      "lang": "zh",
+      "hardware": "RTX 3060 12GB + i5-14600K + 32GB RAM",
+      "engineText": "llama.cpp master",
+      "quantText": "UD-IQ2_XXS（权重 11.9GB，Engram 留 SSD）"
+    },
+    {
+      "id": "N2",
+      "hwTier": "12GB",
+      "platform": "NVIDIA",
+      "quantFamily": "UD-Q",
+      "bits": "4-bit",
+      "engines": [
+        "llama.cpp"
+      ],
+      "techniques": [
+        "MTP",
+        "MoE缓存",
+        "KV量化",
+        "PLE卸载",
+        "专家卸载"
+      ],
+      "context": "128K（120K 长文 needle 6/6 全中）",
+      "decode": "16.04（默认）→ 28.08（Q8 KV）→ 40.49（n-max2 + b1024 + cache5120）；32K 41.70；256K 21.21",
+      "prefill": "447.9 @120K 长文；12/16GB 卡显存 34–35（无缓存）",
+      "quality": "120K needle 6/6；冷启动读盘 87s；系统内存峰值 25–38GB",
+      "memory": "12,066 MiB 峰值 + 25–38GB 系统内存（建议 48GB+）",
+      "source": "玩客笔记（作者自测，2026-12-04）",
+      "sourceUrl": "https://blog.757688.xyz/qwen4-35b-a3b-local-test-rtx-3060-12gb-40-tps-guide",
+      "sourceKind": "community",
+      "derivative": false,
+      "lang": "zh",
+      "hardware": "RTX 3060 12GB + Ryzen 7 3700X + 96GB DDR4",
+      "engineText": "llama.cpp b12973 CUDA 12.4",
+      "quantText": "UD-Q4_K_M + MTP Q8_0（下载 37.19GB，跳过 21.76GB Engram）"
+    },
+    {
+      "id": "N3",
+      "hwTier": "16GB",
+      "platform": "NVIDIA",
+      "quantFamily": "UD-Q",
+      "bits": "4-bit",
+      "engines": [
+        "llama.cpp"
+      ],
+      "techniques": [
+        "MTP",
+        "MoE缓存",
+        "KV量化",
+        "PLE卸载",
+        "专家卸载"
+      ],
+      "context": "128K / 256K",
+      "decode": "128K 69.47（cache 7424MiB）；256K 55.20（cache 4608MiB）",
+      "prefill": "97.01 短提示（128K）；59.42（256K）",
+      "quality": "MTP 接受率 52–54%；1024 生成预算全用于思考；满长文检索 not_run",
+      "memory": "15,531 / 15,901 MiB 峰值 + 30.3 / 29.9GB 系统内存",
+      "source": "玩客笔记（作者自测，2026-12-04）",
+      "sourceUrl": "https://blog.757688.xyz/qwen4-35b-a3b-local-test-rtx-3060-12gb-40-tps-guide",
+      "sourceKind": "community",
+      "derivative": false,
+      "lang": "zh",
+      "hardware": "Tesla V100-SXM2-16GB（HBM2 900GB/s）+ Ryzen 7 3700X + 96GB DDR4",
+      "engineText": "llama.cpp b12973 CUDA 12.4",
+      "quantText": "UD-Q4_K_M + MTP Q8_0"
+    },
+    {
+      "id": "N4",
+      "hwTier": "16GB",
+      "platform": "NVIDIA",
+      "quantFamily": "Q4_K",
+      "bits": "4-bit",
+      "engines": [
+        "llama.cpp"
+      ],
+      "techniques": [
+        "MTP",
+        "PLE卸载",
+        "专家卸载"
+      ],
+      "context": "128K（needle 9/9）",
+      "decode": "43 基线 → 48–51（MTP n=1，+26%）；草稿 n=3 掉到 31–34（接受率仅 37%）",
+      "prefill": "523 @6K；696 @23K；128K 取针总耗时 219–221s（约 582 tok/s）",
+      "quality": "工具 JSON 格式 10/10；思考 token 273 vs 前代 2292（-88%）；繁中有简体泄漏",
+      "memory": "15,500 MiB 显存 + 18–26GB 系统内存工作集",
+      "source": "CyberQ 赛博Q（作者自测，2026-12-04）",
+      "sourceUrl": "https://cyberq.tw/2026/12/04/qwen4-35b-a3b-real-world-test-16gb",
+      "sourceKind": "community",
+      "derivative": false,
+      "lang": "zh",
+      "hardware": "RTX 5060 Ti 16GB + 128GB RAM（驱动 621.47）",
+      "engineText": "llama.cpp b12977 CUDA 13.5",
+      "quantText": "ggml-org Q4_K_M（36GB），f16 KV，--n-cpu-moe 26"
+    },
+    {
+      "id": "N5",
+      "hwTier": "统一内存",
+      "platform": "Apple",
+      "quantFamily": "UD-IQ",
+      "bits": "2-bit",
+      "engines": [
+        "llama.cpp"
+      ],
+      "techniques": [
+        "PLE卸载",
+        "KV量化"
+      ],
+      "context": "16K（15326 tokens 成功）；超限静默截断",
+      "decode": "29–31（中位 31.0）；长上下文 30.5",
+      "prefill": "309–346 @0.7K–6K；297.7 @15K",
+      "quality": "20 次请求 0 错误；质量 10 项全过；峰值 swap 6.2GB，内存可用仅 7%",
+      "memory": "峰值 wired 12.8GB + swap 6.2GB",
+      "source": "天海沙 / 博客园（作者自测，2026-12-05）",
+      "sourceUrl": "https://www.cnblogs.com/zhaolongisme/p/23881942",
+      "sourceKind": "community",
+      "derivative": false,
+      "lang": "zh",
+      "hardware": "Mac mini M4 16GB 统一内存（macOS 27.0.1, Metal 4）",
+      "engineText": "llama.cpp v1.1.1（编译安装，brew 仅 1.1.0）",
+      "quantText": "UD-IQ2_XXS（23.4GB，Engram 表留 SSD mmap）"
+    },
+    {
+      "id": "N6",
+      "hwTier": "统一内存",
+      "platform": "Apple",
+      "quantFamily": "其他",
+      "bits": "6-bit",
+      "engines": [
+        "Splash"
+      ],
+      "techniques": [
+        "DFlash2",
+        "PLE卸载",
+        "SSD会话",
+        "KV量化"
+      ],
+      "context": "50 万（SSD 会话持久化；128K 另测）",
+      "decode": "193–213（Splash bf16 缓存）；llama.cpp + MTP 95–116",
+      "prefill": "短题 ~4,500；8.5 万 token ~3,900",
+      "quality": "4 道写码题 3 合格 1 基本可用；llama.cpp 同分但内存从 34.9 涨到 49.1GB；SSD 读回 1.1s vs 重算 21.8s",
+      "memory": "锁 40GB（实测 33–36GB）",
+      "source": "人生攻略研究所（作者自测，2026-12-04）",
+      "sourceUrl": "https://lifecheatslab.com/qwen4-35b-uncensored-mac-local-test",
+      "sourceKind": "community",
+      "derivative": true,
+      "lang": "zh",
+      "hardware": "MacBook Pro M5 Max 128GB（Metal，40GB 内存上限）",
+      "engineText": "Splash 1.7.6 + DFlash2 草稿",
+      "quantText": "Heretic Q6_K（51GB，无审查衍生权重）"
+    },
+    {
+      "id": "N7",
+      "hwTier": "32GB",
+      "platform": "NVIDIA",
+      "quantFamily": "UD-Q",
+      "bits": "4-bit",
+      "engines": [
+        "llama.cpp"
+      ],
+      "techniques": [
+        "MTP",
+        "MoE缓存",
+        "KV量化",
+        "PLE卸载",
+        "专家卸载"
+      ],
+      "context": "12K（8K prompt 读 347–2134 tok/s）",
+      "decode": "无缓存 34 → 4GB 41 → 8GB 52 → 16GB 64 → 24GB 65；全放显存 75；+草稿头 98–113",
+      "prefill": "8K prompt 等待 24s→4s（347–2134 tok/s）",
+      "quality": "显存换速度的完整曲线；系统 RAM 32GB（专家 20.4GB + 查找表 10.7GB）",
+      "memory": "3.4GB（无缓存）→ 23.9GB（全放 + 草稿）",
+      "source": "Reddit r/LocalLLaMA（社区实测，2026-12-04）",
+      "sourceUrl": "https://www.reddit.com/r/LocalLLaMA/comments/1ycnndz/qwen435ba3b_4bit_needs_only_34_gb_of_vram_34_toks/",
+      "sourceKind": "community",
+      "derivative": false,
+      "lang": "zh",
+      "hardware": "V100 32GB（Xeon W-2155, DDR4-2666）",
+      "engineText": "llama.cpp",
+      "quantText": "UD-Q4_K_XL（固定占 3.4GB，专家留 RAM，缓存 0/4/8/12/16/24GB）"
+    },
+    {
+      "id": "N8",
+      "hwTier": "24GB",
+      "platform": "NVIDIA",
+      "quantFamily": "混合",
+      "bits": "混合",
+      "engines": [
+        "llama.cpp"
+      ],
+      "techniques": [
+        "PLE卸载",
+        "专家卸载"
+      ],
+      "context": "16K",
+      "decode": "Q4_K_M CUDA smoke test 191.0（提示 159.7）",
+      "prefill": "—",
+      "quality": "WikiText-2 PPL 6.4624 / OOD PPL 2.2102 / KL 0.017159；20.49GiB 显存 + 10.7GiB RAM 查表，优于 28.4GiB IQ4_XS",
+      "memory": "20.49 GiB + 10.7 GiB RAM（查表）",
+      "source": "master-is-six HF（衍生权重，2026-12-04）",
+      "sourceUrl": "https://huggingface.co/master-is-six/Qwen4-35B-A3B-Uncensored-GGUF",
+      "sourceKind": "community",
+      "derivative": true,
+      "lang": "zh",
+      "hardware": "RTX 4090 24GB（单卡）",
+      "engineText": "llama.cpp",
+      "quantText": "DP-20GB-RTX4090-PLE-CPU（敏感感知混合精度，衍生权重）"
+    },
+    {
+      "id": "N9",
+      "hwTier": "统一内存",
+      "platform": "AMD",
+      "quantFamily": "UD-Q",
+      "bits": "4-bit",
+      "engines": [
+        "llama.cpp"
+      ],
+      "techniques": [
+        "KV量化"
+      ],
+      "context": "1M",
+      "decode": "42.56 平均 / 峰值 ~49；TTFT 0.2–0.3s",
+      "prefill": "—",
+      "quality": "1M 上下文下可读；单条视频转述，未独立复核",
+      "memory": "128GB 共享内存（64+64）",
+      "source": "AIPick 转述视频（2026-12-04）",
+      "sourceUrl": "https://aipick.news/items/iu5ghbnaizv4ld6mroteqvacj",
+      "sourceKind": "community",
+      "derivative": false,
+      "lang": "zh",
+      "hardware": "AMD Ryzen AI Max+ 395 128GB 共享内存",
+      "engineText": "llama.cpp",
+      "quantText": "UD-Q4_K_M"
+    }
+  ]
+}
