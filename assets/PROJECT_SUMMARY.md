@@ -16,7 +16,8 @@ Qwen4-35B-A3B 于 2026-12-03 开源：35B 总参 / 3B 激活 MoE，带 20B n-gra
 
 | 内容 | 数量 / 说明 |
 | --- | --- |
-| 硬件实测矩阵 | **38 行**，覆盖 RTX 3090 / 4090 / 4090D / 5090 / 5060 Ti / 5070 Ti / 5080 / 4070 / 4060 Ti / 2080 Ti / RX 7600 / V100 / MI355X / B200，以及 Apple M1/M2/M3/M5、Ryzen AI Max+ PRO 395、R9700、DGX Spark、RTX Spark、ASUS GX10 |
+| 硬件实测矩阵 | **48 行**（原 38 + 2026-12-08 新增 9 条一手本地实测 + ★）：覆盖 RTX 3060 / 3050 / 3090 / 4090 / 4090D / 5090 / 5060 Ti / 5070 Ti / 5080 / 4070 / 4060 Ti / 2080 Ti / RX 7600 / V100 / MI355X / B200，以及 Apple M1/M2/M3/M4/M5、Ryzen AI Max+ PRO 395、R9700、DGX Spark、RTX Spark、ASUS GX10 |
+| 三层分类矩阵 | 每条实测打三个标签（L1 硬件/显存 × L2 量化版本 × L3 引擎驱动技术）；离线交互筛选页 `assets/matrix3d.html` + 静态总览图 + `assets/matrix3d/data.json`（唯一数据源） |
 | 作者自测 | ★ RTX 5090 Laptop 24GB，llama.cpp b12973 + UD-IQ4_XS + MTP depth 1（预填充 3.4–4.0k、解码最高 157.3 tok/s） |
 | 社区贡献 | PR #1（@2409324124，RTX 3090 128K MTP 96 请求原始 CSV）、issue #2（@zefstones，RTX 4060 Ti 16GB Ada Basalt 完整实测）；两人都已计入 Contributors |
 | 量化档位 | Unsloth Dynamic v3.1 全 21 档（体积 / 驻留 / 准确率 / KLD / Top-1）；另有 ggml-org 官方档、Strata 三档包、MLX / EXL3 / W4A16 / NVFP4 / MXFP4 |
@@ -39,7 +40,8 @@ Qwen4-35B-A3B 于 2026-12-03 开源：35B 总参 / 3B 激活 MoE，带 20B n-gra
 ## 文件地图
 
 - `README.md` / `README.en.md`：首页入口。顶部 hero + 全景 + 速度图，「硬件速度速查」表按 tok/s 降序，TL;DR、24GB 选档、按硬件找方案、FAQ、启动示例、更新记录。
-- `assets/BENCHMARKS.md` / `.en.md`：完整数据。第 0 节作者自测，第 1 节 38 行矩阵，第 2 节量化质量基线，第 3 节按引擎细分，第 4 节贡献模板，第 5 节来源清单。
+- `assets/BENCHMARKS.md` / `.en.md`：完整数据。第 0 节作者自测，第 1 节 48 行矩阵（含「三层标签」列），第 2 节量化质量基线，第 3 节按引擎细分，第 4 节贡献模板，第 5 节来源清单。
+- `assets/matrix3d.html` + `assets/matrix3d/data.json`：三层分类交互筛选页及其唯一数据源（48 条 × L1/L2/L3 标签）；静态总览 `assets/matrix3d/overview{,-dark}.{svg,png}`。
 - `assets/decision.html` + `assets/decision/data.json`：选型对决器及其唯一数据源（58 档 / 9 面板）。`data.json` 的 `meta.providerColors` 是机构配色唯一映射。
 - `assets/decision/panorama*.{svg,png}`、`speed-by-hardware*.{svg,png}`：顶部静态图（明暗 / 中英）。
 - `assets/author/`：作者自测图表（明暗 SVG）；`assets/hero-*.{svg,png}`：首页横幅。
