@@ -27,7 +27,10 @@ For the next AI taking over: goals, current state, file responsibilities, workfl
 | Path | Responsibility |
 | --- | --- |
 | `README.md` / `README.en.md` | Homepage. Hero / panorama / speed charts, 38-row lookup sorted by tok/s, TL;DR, 24GB tier choice, "find a recipe for your hardware", FAQ, launch examples, changelog, sources |
-| `assets/BENCHMARKS.md` / `.en.md` | Main data. §0 author's run (★), §1 38-row matrix, §2 quantization quality baseline, §3 by-engine detail, §4 contribution template, §5 sources |
+| `assets/BENCHMARKS.md` / `.en.md` | Main data. §0 author's run (★), §1 48-row matrix (last column "3-layer tags"), §2 quantization quality baseline, §3 by-engine detail, §4 contribution template, §5 sources |
+| `assets/matrix3d.html` | Three-layer filter page (offline). Six tag groups with linked filtering, sortable headers, author/derivative views; data embedded from `matrix3d/data.json` |
+| `assets/matrix3d/data.json` | Three-layer matrix **single data source**: 48 runs x L1 (hwTier/platform) / L2 (quantFamily/bits) / L3 (engines/techniques); `derivative=true` marks non-original weights |
+| `assets/matrix3d/overview*.{svg,png}` | Static three-layer overview (light/dark), referenced at the top of README |
 | `assets/decision.html` | Decision explorer (interactive). Verdict card, dual-lens scatter, 24GB line, any-two-tier duel, raw tables |
 | `assets/decision/data.json` | Explorer's **single data source**: 58 tiers / 9 panels; `meta.providerColors` is the single source of truth for publisher colors |
 | `assets/decision/panorama*.{svg,png}` | Top static panorama (light/dark); color legend and repo URL bottom-right |
@@ -72,6 +75,17 @@ python .workbuddy/tools/gen_speed_chart.py        # hardcoded rows → speed-by-
 python .workbuddy/tools/svg_to_png.py             # 8 SVGs → 2x PNG (Edge headless)
 ```
 
+The three-layer matrix has its own chain (`gen_matrix3d.py` parses old rows from the BENCHMARKS table + `add()` entries in the script → `data.json`; `patch_benchmarks_3d.py` writes tags/new rows back into BENCHMARKS):
+
+```bash
+python .workbuddy/tools/gen_matrix3d.py           # BENCHMARKS.md + add() → assets/matrix3d/data.json
+python .workbuddy/tools/gen_matrix3d_html.py      # data.json → assets/matrix3d.html (offline page)
+python .workbuddy/tools/gen_matrix3d_overview.py  # data.json → overview{,-dark}.svg
+# then render both overview SVGs to 2x PNG via Edge (viewBox 1120x628)
+python .workbuddy/tools/patch_benchmarks_3d.py    # idempotent: tag column + N1-N9 rows into BENCHMARKS
+```
+
+- **Adding a run to the three-layer matrix**: append an `add(...)` entry in `gen_matrix3d.py` (specify hardware/quantText/engineText/decode etc.; set `derivative=True` for non-original weights), rerun the four scripts. `patch_benchmarks_3d.py` only recognizes ids in its `NEW_ZH` dict — add the new id there first.
 - `gen_speed_chart.py` has its data **hardcoded** in a `ROWS` list: add device rows there, not in data.json.
 - `svg_to_png.py` uses Edge at `C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe`, `--force-device-scale-factor=2`, screenshot sized to the viewBox.
 - ⚠️ **Do not run `gen_decision.py` directly**: it reads `assets/bench_matrix/data.json`, which was removed during the directory cleanup, so it raises `FileNotFoundError`. Worse, a successful run would overwrite the 58-tier data. Today `data.json` is authoritative: edit it directly (then rerun the three generators above). Its Qwen4-GSQ inheritance logic is moot unless `bench_matrix/data.json` is restored.
@@ -126,6 +140,8 @@ python .workbuddy/tools/svg_to_png.py             # 8 SVGs → 2x PNG (Edge head
 - Fabricate speed numbers without a public link; present peaks (short prompt + block diffusion) as regular decode.
 - Leave white-background images in dark mode; use SVG for top homepage charts (use PNG).
 - Run `gen_decision.py` directly (see §6).
+- Rank derivative weights (uncensored / Heretic / custom mixed-precision quants) together with official original weights; in the three-layer matrix set `derivative=true` and mark ⚠️ separately.
+- Subtract numbers across layers in the three-layer matrix (changing quant/engine/technique are separate dimensions), or treat second-hand transcriptions (video / aggregators) as author's first-hand runs.
 
 ## 12. Possible next work
 
