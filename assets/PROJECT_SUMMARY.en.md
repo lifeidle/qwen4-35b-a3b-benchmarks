@@ -16,7 +16,8 @@ This repo only **organizes, indexes, and builds selection tools**. It does not b
 
 | Item | Scope |
 | --- | --- |
-| Hardware matrix | **38 rows** covering RTX 3090 / 4090 / 4090D / 5090 / 5060 Ti / 5070 Ti / 5080 / 4070 / 4060 Ti / 2080 Ti / RX 7600 / V100 / MI355X / B200, plus Apple M1/M2/M3/M5, Ryzen AI Max+ PRO 395, R9700, DGX Spark, RTX Spark, ASUS GX10 |
+| Hardware matrix | **48 rows** (38 original + 9 first-hand local runs added 2026-12-08 + ★): covering RTX 3060 / 3050 / 3090 / 4090 / 4090D / 5090 / 5060 Ti / 5070 Ti / 5080 / 4070 / 4060 Ti / 2080 Ti / RX 7600 / V100 / MI355X / B200, plus Apple M1/M2/M3/M4/M5, Ryzen AI Max+ PRO 395, R9700, DGX Spark, RTX Spark, ASUS GX10 |
+| Three-layer matrix | Every run tagged on three axes (L1 hardware/VRAM × L2 quantization × L3 engine/technique); offline filter `assets/matrix3d.html` + static overview + `assets/matrix3d/data.json` (single source) |
 | Author's own run | ★ RTX 5090 Laptop 24GB, llama.cpp b12973 + UD-IQ4_XS + MTP depth 1 (prefill 3.4-4.0k, decode up to 157.3 tok/s) |
 | Community contributions | PR #1 (@2409324124, RTX 3090 128K MTP, 96-request raw CSV) and issue #2 (@zefstones, full RTX 4060 Ti 16GB Ada Basalt measurements); both counted as contributors |
 | Quant tiers | All 21 Unsloth Dynamic v3.1 tiers (size / resident / accuracy / KLD / Top-1); plus ggml-org official tiers, Strata packs, MLX / EXL3 / W4A16 / NVFP4 / MXFP4 |
@@ -39,7 +40,8 @@ This repo only **organizes, indexes, and builds selection tools**. It does not b
 ## File map
 
 - `README.md` / `README.en.md`: homepage. Hero + panorama + speed charts on top, hardware lookup sorted by tok/s, TL;DR, 24GB tier choice, "find a recipe for your hardware", FAQ, launch examples, changelog.
-- `assets/BENCHMARKS.md` / `.en.md`: full data. Section 0 author's run, section 1 the 38-row matrix, section 2 quantization quality baseline, section 3 by-engine breakdown, section 4 contribution template, section 5 sources.
+- `assets/BENCHMARKS.md` / `.en.md`: full data. Section 0 author's run, section 1 the 48-row matrix (with a "3-layer tags" column), section 2 quantization quality baseline, section 3 by-engine breakdown, section 4 contribution template, section 5 sources.
+- `assets/matrix3d.html` + `assets/matrix3d/data.json`: three-layer filter page and its single data source (48 runs x L1/L2/L3 tags); static overview `assets/matrix3d/overview{,-dark}.{svg,png}`.
 - `assets/decision.html` + `assets/decision/data.json`: decision explorer and its single data source (58 tiers / 9 panels). `meta.providerColors` in `data.json` is the single source of truth for publisher colors.
 - `assets/decision/panorama*.{svg,png}`, `speed-by-hardware*.{svg,png}`: top static charts (light/dark, zh/en).
 - `assets/author/`: author-run charts (light/dark SVG); `assets/hero-*.{svg,png}`: homepage banner.
