@@ -23,6 +23,7 @@ Qwen4-35B-A3B 于 2026-12-03 开源：35B 总参 / 3B 激活 MoE，带 20B n-gra
 | 量化档位 | Unsloth Dynamic v3.1 全 21 档（体积 / 驻留 / 准确率 / KLD / Top-1）；另有 ggml-org 官方档、Strata 三档包、MLX / EXL3 / W4A16 / NVFP4 / MXFP4 |
 | 引擎 | llama.cpp、Unsloth Desktop、Basalt、Strata、FreeToken、TokenSpeed、SGLang、vLLM、MLX / oMLX / Rapid-MLX、inference.rs、seppia、gufo、Infernix、hrx-loom 等 |
 | 选型对决器 | `assets/decision.html`：58 档 / 9 个机构面板、双口径（A 任务分保持率拍板、B Unsloth 同源 Top-1 参考）、24GB 竖线、任意两档对决、原始数据表 |
+| 在线 4D 选型 | [模型站量化选型矩阵 4D](https://models.specul.com/benchmark/matrix4d.html)：按任务 × 模型 × 显存档位 × 量化族/位宽 × 发布方口径筛选 54 档估算分；跨口径只判方向。README 顶部与 GitHub About 均有入口 |
 | 顶部静态图 | hero、全景图（体积 × 估算质量）、速度图（硬件 × 引擎）；均为 2 倍 PNG + SVG，中英 × 明暗共 8 张 PNG，右下角带仓库地址与彩色图例 |
 | 文档 | 根目录只有 `README.md` / `README.en.md`；其余全部在 `assets/`：双语 BENCHMARKS、项目总结、AI 交接文档、启动脚本、实测模板 |
 
