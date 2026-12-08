@@ -22,6 +22,16 @@
 
 > 本仓主体是公开实测的「量化档 × 硬件 × 引擎」速查表与明细（见下方及 [BENCHMARKS.md](assets/BENCHMARKS.md)），图表均支持明暗主题。
 
+### 三层分类：看懂每条实测
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/matrix3d/overview-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="assets/matrix3d/overview.png">
+  <img src="assets/matrix3d/overview.png" alt="三层分类总览：硬件/显存 × 量化 × 引擎技术">
+</picture>
+
+> 每条实测同时属于三个维度：**L1 硬件/显存**（装得下什么、带宽多少）、**L2 量化版本**（质量损失与体积）、**L3 引擎驱动**（llama.cpp / Strata / vLLM + MTP / DFlash2 / MoE 缓存等技术）。共 48 条、社区/作者一手 36 条；衍生权重（无审查 / 混合精度定制）标 ⚠️ 并单列，不与官方原版权重混排。按任意维度组合筛选 → [离线交互矩阵](assets/matrix3d.html)（无需联网）；逐条配置与来源 → [BENCHMARKS](assets/BENCHMARKS.md)。
+
 ### 硬件速度速查
 
 <picture>
@@ -318,6 +328,7 @@ A：上游官方仍不能（仅 Blackwell sm_120，PR #1263 未合并）。社�
 - 2026-12-07：并入社区 [issue #2](https://github.com/lifeidle/qwen4-35b-a3b-benchmarks/issues/2)（@zefstones）的单卡 **RTX 4060 Ti 16GB Ada `sm_89` + Basalt 0.5.7 社区适配构建 + UD-Q4_K_XL v3** 实测：8K 65.7 / 32K 58.6 / 128K 52.5 / 256K 46.9 / 512K 42.9 tok/s，Hybrid MTP JSON 114.3（depth3）、code 99.6（depth2）；512K SSD 会话恢复 233.89→17.54 s（单次），1M `q4_0` KV 实验 29.3–30.8 tok/s（需校验提示，非可靠性结论），另有 teacher-forced BF16 保真度。原始表格与限制入 `assets/community/rtx4060ti-16gb-basalt/`，矩阵 35→38 行；修正"Basalt 仅 Blackwell"的过时表述——**上游仍仅 sm_120，社区 Ada 构建已可用但 3090/4090 未验证**。
 
 - 2026-12-07：完善贡献者署名——为 [PR #1](https://github.com/lifeidle/qwen4-35b-a3b-benchmarks/pull/1) 的 [@2409324124](https://github.com/2409324124) 与 [issue #2](https://github.com/lifeidle/qwen4-35b-a3b-benchmarks/issues/2) 的 [@zefstones](https://github.com/zefstones) 各补带真实文件改动的署名提交，并在各自资料目录加 `## Provenance` 溯源段。感谢两位贡献的单机实测。
+- 2026-12-08：新增**三层分类实测矩阵**——每条数据打三个标签：**L1 硬件/显存**（档位×平台）、**L2 量化版本**（量化族×位宽）、**L3 引擎驱动**（引擎×MTP/DFlash2/MoE 缓存等技术），共 48 条。新增离线交互筛选页 `assets/matrix3d.html`（三维勾选联动、排序、只看作者/衍生）、静态总览图（明暗 PNG/SVG）、`assets/matrix3d/data.json` 唯一数据源；BENCHMARKS 双语矩阵每行加「三层标签」列。联网补入 9 条一手本地实测（N1–N9）：Jeena RTX 3060 12GB 37→71 tok/s、玩客笔记 RTX 3060/V100 16GB 消融、CyberQ RTX 5060 Ti MTP 深度对照、Mac mini M4 16GB、Splash+DFlash2 M5 Max、V100 32GB 3.4GB 起跑缓存曲线、混合精度定制量化等；衍生权重标 ⚠️ 单列不混排。
 
 ## 10. 数据来源
 
