@@ -23,6 +23,7 @@ This repo only **organizes, indexes, and builds selection tools**. It does not b
 | Quant tiers | All 21 Unsloth Dynamic v3.1 tiers (size / resident / accuracy / KLD / Top-1); plus ggml-org official tiers, Strata packs, MLX / EXL3 / W4A16 / NVFP4 / MXFP4 |
 | Engines | llama.cpp, Unsloth Desktop, Basalt, Strata, FreeToken, TokenSpeed, SGLang, vLLM, MLX / oMLX / Rapid-MLX, inference.rs, seppia, gufo, Infernix, hrx-loom and more |
 | Decision explorer | `assets/decision.html`: 58 tiers / 9 publisher panels, two lenses (A task-score retention for verdicts, B Unsloth same-source Top-1 for reference), 24GB line, any-two-tier duel, raw tables |
+| Online 4D selector | [Model site Quantization Selection Matrix 4D](https://models.specul.com/benchmark/matrix4d.html): filter 54 tiers by task x model x VRAM tier x quant family/bit width x publisher protocol; cross-protocol results are directional. Linked from README top and GitHub About |
 | Top charts | Hero, panorama (size × estimated quality), speed-by-hardware; 2x PNG + SVG, zh/en × light/dark (8 PNGs), repo URL and color legend bottom-right |
 | Docs | Root has only `README.md` / `README.en.md`; everything else under `assets/`: bilingual BENCHMARKS, project summary, AI handoff, launch scripts, measurement template |
 
