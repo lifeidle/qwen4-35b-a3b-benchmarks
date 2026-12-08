@@ -18,6 +18,8 @@
 
 > **为什么选 Qwen4-35B-A3B？** 上图把四款模型放在同一把尺子上比较：橙线（Qwen4）又靠上又靠左——Q4 档约 20.5GB 拿到 93.2 分，而 Flash-Next 要 66GB+ 才够到 90 分，**同质量下体积小三倍、得分还更高**；千问3.8-27B / Inkling2 Mini 底子低约 22 分，换什么量化都追不上。这是跨评测集的方向性估算，不是精确实测分。**完整数据、任意两档对决、双口径切换 → [decision.html](assets/decision.html)**。
 
+**🔗 在线四维选型（可直接用）→ [量化选型矩阵 4D](https://models.specul.com/benchmark/matrix4d.html)**：点选基准任务，再按模型 / 显存档位 / 量化族 / 位宽 / 发布方口径逐层收窄，54 档「官方分 × 保真度」估算分与点阵图即时联动。跨口径拼接只判方向，不当实测分引用。仓库内的离线对应物是 [decision.html](assets/decision.html)（跨模型质量对决）与 [matrix3d.html](assets/matrix3d.html)（设备实测三维筛选）。
+
 **关键词 / Keywords:** Qwen4-35B-A3B benchmark, quantization matrix, speed and quality comparison, GGUF, Unsloth, llama.cpp, Basalt, Strata, vLLM, SGLang, TokenSpeed, FreeToken, RTX 3090, RTX 5090, RTX 5060 Ti, V100, Mac M5, MI355X, B200, MTP, Engram, 千问4 量化 速度 对比.
 
 > 本仓主体是公开实测的「量化档 × 硬件 × 引擎」速查表与明细（见下方及 [BENCHMARKS.md](assets/BENCHMARKS.md)），图表均支持明暗主题。
@@ -329,6 +331,7 @@ A：上游官方仍不能（仅 Blackwell sm_120，PR #1263 未合并）。社�
 
 - 2026-12-07：完善贡献者署名——为 [PR #1](https://github.com/lifeidle/qwen4-35b-a3b-benchmarks/pull/1) 的 [@2409324124](https://github.com/2409324124) 与 [issue #2](https://github.com/lifeidle/qwen4-35b-a3b-benchmarks/issues/2) 的 [@zefstones](https://github.com/zefstones) 各补带真实文件改动的署名提交，并在各自资料目录加 `## Provenance` 溯源段。感谢两位贡献的单机实测。
 - 2026-12-08：新增**三层分类实测矩阵**——每条数据打三个标签：**L1 硬件/显存**（档位×平台）、**L2 量化版本**（量化族×位宽）、**L3 引擎驱动**（引擎×MTP/DFlash2/MoE 缓存等技术），共 48 条。新增离线交互筛选页 `assets/matrix3d.html`（三维勾选联动、排序、只看作者/衍生）、静态总览图（明暗 PNG/SVG）、`assets/matrix3d/data.json` 唯一数据源；BENCHMARKS 双语矩阵每行加「三层标签」列。联网补入 9 条一手本地实测（N1–N9）：Jeena RTX 3060 12GB 37→71 tok/s、玩客笔记 RTX 3060/V100 16GB 消融、CyberQ RTX 5060 Ti MTP 深度对照、Mac mini M4 16GB、Splash+DFlash2 M5 Max、V100 32GB 3.4GB 起跑缓存曲线、混合精度定制量化等；衍生权重标 ⚠️ 单列不混排。
+- 2026-12-08：README 顶部与 GitHub About 加入可直接使用的[在线「量化选型矩阵 4D」](https://models.specul.com/benchmark/matrix4d.html)——按基准任务 × 模型 × 显存档位 × 量化族 / 位宽 × 发布方口径逐层筛选，54 档估算分即时联动；跨口径结果只判方向。仓库内离线对应物为 `decision.html` 与 `matrix3d.html`。
 
 ## 10. 数据来源
 
