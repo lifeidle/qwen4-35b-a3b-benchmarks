@@ -32,6 +32,7 @@
 | `assets/matrix3d/data.json` | 三层矩阵**唯一数据源**：48 条 × L1（hwTier/platform）/ L2（quantFamily/bits）/ L3（engines/techniques）；`derivative=true` 标衍生权重 |
 | `assets/matrix3d/overview*.{svg,png}` | 静态三层总览图（明暗），README 顶部引用 |
 | `assets/decision.html` | 选型对决器（交互页）。结论卡、双口径散点图、24GB 竖线、任意两档对决、原始数据表 |
+| 外部入口 | 在线 [量化选型矩阵 4D](https://models.specul.com/benchmark/matrix4d.html)（模型站，54 档估算分）由 README 顶部与 GitHub About 指向；它是外部站点，本仓不托管其数据/代码，不要误当离线文件改动 |
 | `assets/decision/data.json` | 决策器**唯一数据源**：58 档 / 9 面板；`meta.providerColors` 是机构配色唯一映射 |
 | `assets/decision/panorama*.{svg,png}` | 顶部静态全景图（明 / 暗）；右下角彩色图例 + 仓库地址 |
 | `assets/decision/speed-by-hardware*.{svg,png}` | 速度图（中英 × 明暗，共 8 文件）；右下角仓库地址 |
