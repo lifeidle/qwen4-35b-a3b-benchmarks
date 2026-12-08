@@ -22,6 +22,16 @@ English · [简体中文](README.md)
 
 > The core of this repo is the public "quant × hardware × engine" speed table and details (below and in [BENCHMARKS.md](assets/BENCHMARKS.md)); charts follow light/dark themes.
 
+### Three-layer view: reading every run
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/matrix3d/overview-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="assets/matrix3d/overview.png">
+  <img src="assets/matrix3d/overview.png" alt="Three-layer overview: hardware/VRAM x quantization x engine technique">
+</picture>
+
+> Every run carries three tags: **L1 hardware/VRAM** (what fits, memory bandwidth), **L2 quantization** (quality loss and size), **L3 engine/driver** (llama.cpp / Strata / vLLM plus MTP / DFlash2 / MoE-cache techniques). 48 runs, 36 first-hand from community/author; derivative weights (uncensored / custom mixed-precision) are marked ⚠️ and kept separate from official original weights. Filter by any combination in the [offline interactive matrix](assets/matrix3d.html) (no network needed); per-run configs and sources are in [BENCHMARKS](assets/BENCHMARKS.md).
+
 ### Hardware speed lookup
 
 <picture>
@@ -318,6 +328,7 @@ A: Upstream still cannot (Blackwell sm_120 only, PR #1263 unmerged). A community
 - 2026-12-07: Merged community [issue #2](https://github.com/lifeidle/qwen4-35b-a3b-benchmarks/issues/2) from @zefstones: single **RTX 4060 Ti 16GB Ada `sm_89` + Basalt 0.5.7 community Ada build + UD-Q4_K_XL v3** — 65.7 tok/s @8K, 58.6 @32K, 52.5 @128K, 46.9 @256K, 42.9 @512K; Hybrid MTP JSON 114.3 (depth 3), code 99.6 (depth 2); 512K SSD session restore 233.89->17.54 s (one run); experimental 1M `q4_0` KV at 29.3-30.8 tok/s (needs a verification hint, not a reliability claim), plus teacher-forced BF16 fidelity. Raw tables and limits in `assets/community/rtx4060ti-16gb-basalt/`; matrix 35->38 rows. Corrected the stale "Basalt Blackwell-only" claim — **upstream is still sm_120 only, but a community Ada build exists; 3090/4090 remain unvalidated**.
 
 - 2026-12-07: Completed contributor attribution — added real-change authored commits for [@2409324124](https://github.com/2409324124) ([PR #1](https://github.com/lifeidle/qwen4-35b-a3b-benchmarks/pull/1)) and [@zefstones](https://github.com/zefstones) ([issue #2](https://github.com/lifeidle/qwen4-35b-a3b-benchmarks/issues/2)), each with a `## Provenance` note in their data directory. Thanks to both for the single-machine measurements.
+- 2026-12-08: Added a **three-layer classified benchmark matrix** — every run carries three tags: **L1 hardware/VRAM** (tier x platform), **L2 quantization** (family x bit width), **L3 engine/driver** (engine x MTP/DFlash2/MoE-cache techniques); 48 runs total. New offline filter page `assets/matrix3d.html` (linked 3D filtering, sorting, author/derivative views), static overview chart (light/dark PNG+SVG), and `assets/matrix3d/data.json` as the single source; BENCHMARKS (both languages) gained a "3-layer tags" column. Added 9 first-hand local runs from a web search (N1-N9): Jeena RTX 3060 12GB 37->71 tok/s, Wanke Notes RTX 3060/V100 16GB ablation, CyberQ RTX 5060 Ti MTP-depth comparison, Mac mini M4 16GB, Splash+DFlash2 on M5 Max, V100 32GB 3.4GB-VRAM cache curve, custom mixed-precision quants. Derivative weights are marked ⚠️ and kept separate from official original weights.
 
 ## 10. Sources
 
