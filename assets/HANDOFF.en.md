@@ -32,6 +32,7 @@ For the next AI taking over: goals, current state, file responsibilities, workfl
 | `assets/matrix3d/data.json` | Three-layer matrix **single data source**: 48 runs x L1 (hwTier/platform) / L2 (quantFamily/bits) / L3 (engines/techniques); `derivative=true` marks non-original weights |
 | `assets/matrix3d/overview*.{svg,png}` | Static three-layer overview (light/dark), referenced at the top of README |
 | `assets/decision.html` | Decision explorer (interactive). Verdict card, dual-lens scatter, 24GB line, any-two-tier duel, raw tables |
+| External link | Online [Quantization Selection Matrix 4D](https://models.specul.com/benchmark/matrix4d.html) (model site, 54 estimated tiers) is linked from the README top and GitHub About. It is an external site — this repo does not host its data/code; do not treat it as an offline file to edit |
 | `assets/decision/data.json` | Explorer's **single data source**: 58 tiers / 9 panels; `meta.providerColors` is the single source of truth for publisher colors |
 | `assets/decision/panorama*.{svg,png}` | Top static panorama (light/dark); color legend and repo URL bottom-right |
 | `assets/decision/speed-by-hardware*.{svg,png}` | Speed chart (zh/en × light/dark, 8 files); repo URL bottom-right |
