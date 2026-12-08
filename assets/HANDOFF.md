@@ -27,7 +27,10 @@
 | 路径 | 职责 |
 | --- | --- |
 | `README.md` / `README.en.md` | 首页。hero / 全景 / 速度图、38 行速查表（按 tok/s 降序）、TL;DR、24GB 选档、按硬件找方案、FAQ、启动示例、changelog、来源 |
-| `assets/BENCHMARKS.md` / `.en.md` | 主数据。§0 作者自测（★）、§1 矩阵 38 行、§2 量化质量基线、§3 按引擎细分、§4 贡献模板、§5 来源 |
+| `assets/BENCHMARKS.md` / `.en.md` | 主数据。§0 作者自测（★）、§1 矩阵 48 行（末列「三层标签」）、§2 量化质量基线、§3 按引擎细分、§4 贡献模板、§5 来源 |
+| `assets/matrix3d.html` | 三层分类交互筛选页（离线）。六组标签勾选联动、表头排序、只看作者/衍生；数据内嵌自 `matrix3d/data.json` |
+| `assets/matrix3d/data.json` | 三层矩阵**唯一数据源**：48 条 × L1（hwTier/platform）/ L2（quantFamily/bits）/ L3（engines/techniques）；`derivative=true` 标衍生权重 |
+| `assets/matrix3d/overview*.{svg,png}` | 静态三层总览图（明暗），README 顶部引用 |
 | `assets/decision.html` | 选型对决器（交互页）。结论卡、双口径散点图、24GB 竖线、任意两档对决、原始数据表 |
 | `assets/decision/data.json` | 决策器**唯一数据源**：58 档 / 9 面板；`meta.providerColors` 是机构配色唯一映射 |
 | `assets/decision/panorama*.{svg,png}` | 顶部静态全景图（明 / 暗）；右下角彩色图例 + 仓库地址 |
@@ -72,6 +75,17 @@ python .workbuddy/tools/gen_speed_chart.py        # 脚本内嵌数据 → speed
 python .workbuddy/tools/svg_to_png.py             # 8 张 SVG → 2 倍 PNG（Edge headless）
 ```
 
+三层分类矩阵另有一套生成器（`gen_matrix3d.py` 从 BENCHMARKS 表格解析旧行 + 脚本内 `add()` 新增行 → `data.json`；`patch_benchmarks_3d.py` 反向给 BENCHMARKS 加标签列和新行）：
+
+```bash
+python .workbuddy/tools/gen_matrix3d.py           # BENCHMARKS.md + add() → assets/matrix3d/data.json
+python .workbuddy/tools/gen_matrix3d_html.py      # data.json → assets/matrix3d.html（离线交互页）
+python .workbuddy/tools/gen_matrix3d_overview.py  # data.json → overview{,-dark}.svg
+# 再用 Edge 把两张 overview.svg 渲染成 2x PNG（viewBox 1120x628）
+python .workbuddy/tools/patch_benchmarks_3d.py    # 幂等：给 BENCHMARKS 双语矩阵加标签列 + 追加 N1-N9
+```
+
+- **加一条新实测到三层矩阵**：在 `gen_matrix3d.py` 的 `add(...)` 段追加一条（写明 hardware/quantText/engineText/decode 等；衍生权重设 `derivative=True`），重跑四个脚本；`patch_benchmarks_3d.py` 只认 `NEW_ZH` 字典里的 id，新 id 要先补进去。
 - `gen_speed_chart.py` 的数据**硬编码在脚本里**（`ROWS` 列表），加设备行要直接改脚本，不是改 data.json。
 - `svg_to_png.py` 用 Edge：`C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe`，`--force-device-scale-factor=2`，按 viewBox 尺寸截图。
 - ⚠️ **`gen_decision.py` 已失效，别直接跑**：它读 `assets/bench_matrix/data.json`，该目录已在目录精简时删除，会 `FileNotFoundError`。而且它重生成会覆盖 58 档数据。当前 `data.json` 是权威数据源，要改档位/配色就直接编辑它（改完再跑上面三个生成器）。脚本里的 Qwen4 GSQ 面板继承逻辑也已无意义——真要恢复得先补回 `bench_matrix/data.json`。
@@ -126,6 +140,8 @@ python .workbuddy/tools/svg_to_png.py             # 8 张 SVG → 2 倍 PNG（Ed
 - 不要为了凑数编造没有公开链接的速度数字；不要把峰值（短提示 + 块扩散）当常规 decode。
 - 不要在暗色主题下留白底图片；首页顶部图必须用 PNG 不用 SVG。
 - 不要直接跑 `gen_decision.py`（见 §6）。
+- 不要把衍生权重（无审查 / Heretic / 混合精度定制量化）与官方 Qwen4 原版权重混排比较；三层矩阵里标 `derivative=true`、页面上标 ⚠️ 单列。
+- 不要在三层矩阵里跨层相减数字（换量化/换引擎/换技术各是一维），也不要把二手转述（视频/聚合站）当成作者一手实测。
 
 ## 12. 可继续的方向
 
