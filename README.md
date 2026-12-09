@@ -58,10 +58,10 @@
 | ≤12GB | RX 7600 8GB + 60GB RAM | llama.cpp HIP | Q4_K_XL + q4_0 KV | 24–31 | 全专家 CPU，64K；prefill 394 | [llamaperf](https://llamaperf.com/report/443fac61-2aa9-4480-8975-6ae88be0daa5) |
 | 16GB | RTX 5070 Ti 16GB | Strata fork | UD-IQ3_XXS + MTP | 180.2 中位 | 128K，8h33m agent 长跑 387 万 token | [llamaperf](https://llamaperf.com/report/93582c93-a393-4de3-b35c-5099193a74f0) |
 | 16GB | RTX 5080 16GB | llama.cpp | UD-IQ2_XXS | ~120 | 128K 上下文 | [Jfish123](https://huggingface.co/Jfish123/Qwen4-35B-A3B-Smart-16GB-GGUF) |
-| 16GB | RTX 4060 Ti 16GB（Ada） | Basalt 0.5.7 社区 Ada 构建 | UD-Q4_K_XL v3 + Hybrid MTP3 | **114.3 JSON**（code depth2 99.6） | 8K int8 KV；单卡单层；社区 issue #2 | [实测](assets/community/rtx4060ti-16gb-basalt/README.md) |
+| 16GB | RTX 4060 Ti 16GB（Ada） | Basalt 0.5.7 社区 Ada 构建 | UD-Q4_K_XL v3 + Hybrid MTP3 | **114.3 JSON**（code depth2 99.6） | 8K int8 KV；单卡单层 | [@zefstones](https://github.com/zefstones) · [issue #2](https://github.com/lifeidle/qwen4-35b-a3b-benchmarks/issues/2) · [实测](assets/community/rtx4060ti-16gb-basalt/README.md) |
 | 16GB | RTX 5060 Ti 16GB | Basalt | NVFP4 + MTP | 104 对话 | 专家命中 99.5% | [PR #1263](https://github.com/jesdga95/basalt/pull/1263) |
-| 16GB ⚠ | RTX 4080 SUPER 16GB | seppia v0.6.3（Windows） | UD-IQ4_XS + Seal2 + DFlash2 | 100.03 端到端 / 127.5 decode | 三轮中位；短提示 32–736 token，需释放主机内存；社区 PR #3 | [实测](assets/community/rtx4080super-seppia/README.md) |
-| 16GB | RTX 4060 Ti 16GB（Ada） | Basalt 0.5.7 社区 Ada 构建 | UD-Q4_K_XL v3 | 65.7 @8K；42.9 @512K | 512K SSD 会话恢复 233.89→17.54 s（单次）；峰值 13.9GB + 32GB RAM | [实测](assets/community/rtx4060ti-16gb-basalt/README.md) |
+| 16GB ⚠ | RTX 4080 SUPER 16GB | seppia v0.6.3（Windows） | UD-IQ4_XS + Seal2 + DFlash2 | 100.03 端到端 / 127.5 decode | 三轮中位；短提示 32–736 token，需释放主机内存 | [@luckiday](https://github.com/luckiday) · [PR #3](https://github.com/lifeidle/qwen4-35b-a3b-benchmarks/pull/3) · [实测](assets/community/rtx4080super-seppia/README.md) |
+| 16GB | RTX 4060 Ti 16GB（Ada） | Basalt 0.5.7 社区 Ada 构建 | UD-Q4_K_XL v3 | 65.7 @8K；42.9 @512K | 512K SSD 会话恢复 233.89→17.54 s（单次）；峰值 13.9GB + 32GB RAM | [@zefstones](https://github.com/zefstones) · [issue #2](https://github.com/lifeidle/qwen4-35b-a3b-benchmarks/issues/2) · [实测](assets/community/rtx4060ti-16gb-basalt/README.md) |
 | 24GB ⚠ | RTX 4090 24GiB | seppia | UD-IQ4_XS + seal2 + DFlash2 | 峰值 **854.3** | 1M 上下文 23.0 GiB；HumanEval 短提示峰值 | [repo](https://github.com/sfumato-ai/seppia) |
 | 24GB ⚠ | RTX 3090 24GiB | seppia | UD-IQ4_XS + seal2 + DFlash2 | 峰值 598.3 | 1M 上下文 22.4 GiB，needle 2/2 | [repo](https://github.com/sfumato-ai/seppia) |
 | 24GB ⚠ | RTX 3090 24GB + 64GB RAM | Magnitude v0.3.20 | NVFP4 44GB，SSD 流式 + DFlash2 | 277（prefill 4,294） | ⚠️开发者自测、对旧版纵向 +214%（非引擎横比）；64K + 投机解码，专家走 SSD | [官方](assets/community/magnitude-v0320-nvfp4/README.md) |
@@ -71,6 +71,7 @@
 | 24GB | RTX 4090 24GB | llama.cpp b12973 | UD-Q4_K_XL + MTP1 | 149.6 | prefill 5,233 @32K | [llamaperf](https://llamaperf.com/report/5e26a1ef-0321-4e6a-b057-3aef937a5cdf) |
 | 24GB | RTX 4090D 24GB | Strata 0.2.27 | Balanced + MTP | 132–143，持续 **167.7** | MTP +27.6–62.3%；显存 25.45/25.76 GB | [实测](https://mp.weixin.qq.com/s?__biz=MzAxNDMyODIzNA==&mid=2453330553&idx=1&sn=0d2a00ebe72030090615618856dbce3b) |
 | 24GB | RTX 3090 24GB | llama.cpp | UD-IQ4_XS | 109.6 | b12973 基线，57K | [repo](https://github.com/UnsignedChad/qwen4-freetoken-mtp) |
+| 24GB | RTX 3090 24GB | llama.cpp b13023 CUDA 12.8 | ggml-org Q4_K_M + Q8_0 KV，`--n-cpu-moe 4` | 43.6 → 70.1（MTP2） | 128K 输入；96 请求 / 32 组合；MTP depth 2 最优，depth 3 回落到 60.1 | [@2409324124](https://github.com/2409324124) · [PR #1](https://github.com/lifeidle/qwen4-35b-a3b-benchmarks/pull/1) · [实测](assets/community/rtx3090-llamacpp-b13023/README.md) |
 | 32GB+ ⚠ | RTX 5090 32GB + 64GB RAM | Magnitude v0.3.20 | NVFP4 44GB，SSD 流式 + DFlash2 | **710**（prefill 14,696） | ⚠️开发者自测、**对旧版纵向 +195%**（非引擎横比）；64K + 投机解码，模型大于显存、专家走 SSD | [官方](assets/community/magnitude-v0320-nvfp4/README.md) |
 | 32GB+ | RTX 5090 32GB | Basalt | NVFP4 + MTP | **351 对话 / 439 结构化** | KLD 0.0196–0.0230 | [PR #1263](https://github.com/jesdga95/basalt/pull/1263) |
 | 32GB+ | RTX 5090 32GB | llama.cpp | UD-Q4_K_XL + MTP | 224.0 code | depth 2 | [Unsloth](https://unsloth.ai/docs/models/qwen4) |
@@ -92,6 +93,8 @@
 | 服务器 / 多卡 | 3× V100 16GB | Strata | UD-Q4_K_M | 104.3 | q4_lite，1M 上下文 | [PR #7774](https://github.com/Niko1221/Strata/pull/7774) |
 
 > 地图里的区间是代表值，不是同一基准；seppia 短提示峰值与 Magnitude SSD 流式自测均标 ⚠ 且不进区间。PRO 495（192GB）未找到公开单流数字。各来源提示词 / KV 精度 / 并发 / 上下文不同，严格对比见 [BENCHMARKS](assets/BENCHMARKS.md)。
+
+> 🤝 **社区实测**：来源列带 `@作者 · PR/issue · 实测` 的行由社区贡献——[@2409324124（PR #1）](https://github.com/lifeidle/qwen4-35b-a3b-benchmarks/pull/1)、[@zefstones（issue #2）](https://github.com/lifeidle/qwen4-35b-a3b-benchmarks/issues/2)、[@luckiday（PR #3）](https://github.com/lifeidle/qwen4-35b-a3b-benchmarks/pull/3)。**欢迎提 Issue / Pull 分享你的实测**，署名与原始数据会一起收录进这张表。
 
 ## TL;DR
 
@@ -348,6 +351,7 @@ A：上游官方仍不能（仅 Blackwell sm_120，PR #1263 未合并）。社�
 - 2026-12-09：收录 [Magnitude v0.3.20 官方开发者自测](https://magnitude.dev/benchmarks#qwen4)（Tom Greenwald 12-08 X 推文，已对官网一手表逐项核实）：RTX 5090 decode **710** / prefill 14,696 tok/s（3090 277、DGX Spark 162、M5/M4/M2 Pro 99/96/36）。⚠️ NVFP4 44GB 模型大于显存、专家从 SSD 流式读取、64K + 投机解码（DFlash2）+ 默认设置、数字取整；「近 3 倍」是对旧版纵向提速（241→710），**非引擎横比、非第三方、无质量指标，不可与驻留显存行混算**，不代表通用速度。BENCHMARKS 加 40–46 行、三层矩阵 49→56、速查表加两行；特殊口径按规则不进速度图。逐项照录表 + Methodology 见 `assets/community/magnitude-v0320-nvfp4/`。
 - 2026-12-09：**硬件速查重做**——旧速度排行榜归档，首页换成 [硬件速查地图](assets/decision/hardware-map.png)：6 档位 × 6 引擎族覆盖矩阵 + 6 组同卡换引擎增益，seppia 峰值 / Magnitude SSD 流式 / 衍生权重标 ⚠ 且不进速度区间。速查表改为「档位路线速查 + 按档位分组的 37 行明细」，并新增 [交互式硬件速查](assets/hardware-guide.html)（点格子看全部 56 条，可按档位 / 引擎 / 量化 / 口径筛选）。
 - 2026-12-09：**首页图表精简**——三层分类总览图与硬件速查地图在「硬件 × 引擎」维度重叠，故从首页顶部撤下图片引用，改为一段文字说明 + [离线交互矩阵](assets/matrix3d.html)入口；静态总览图移到 [BENCHMARKS](assets/BENCHMARKS.md) 顶部（文件保留）。首页逻辑链收敛为「选型全景 → 硬件速查地图 → 明细表」。
+- 2026-12-09：**社区贡献在首页表格署名**——补入 [@2409324124（PR #1）](https://github.com/lifeidle/qwen4-35b-a3b-benchmarks/pull/1) 的 RTX 3090 / llama.cpp b13023 行（此前只在 changelog），并为三笔社区实测的来源列统一署 `@作者 · PR/issue · 实测`：[@zefstones（issue #2）](https://github.com/lifeidle/qwen4-35b-a3b-benchmarks/issues/2)、[@luckiday（PR #3）](https://github.com/lifeidle/qwen4-35b-a3b-benchmarks/pull/3)。表格下方加欢迎提 Issue/PR 的引导；明细 37→38 行。
 
 ## 10. 数据来源
 
