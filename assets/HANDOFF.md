@@ -111,14 +111,15 @@ python .workbuddy/tools/patch_benchmarks_3d.py    # 幂等：给 BENCHMARKS 双�
 
 ## 8. 贡献者署名规则（踩过坑，照做）
 
-- **让贡献者计入 GitHub 网页 Contributor 列表，提交必须包含真实文件改动**。空提交（`tree` 与父提交相同、`stats 0/0`、`files []`）只能骗过 `/contributors` API，UI 不认。
-- 正确做法：在该贡献者的资料目录加一段 `## Provenance`（采集者、贡献渠道、数字未改动），用 Git Data API 生成带这个改动的 commit，`author` / `committer` 都设为对方的 GitHub noreply 邮箱：
-  - `2409324124` → `89211418+2409324124@users.noreply.github.com`
-  - `zefstones` → `219505312+zefstones@users.noreply.github.com`
-- `Co-authored-by: <name> <noreply邮箱>` 写进 commit message 也会让 GitHub 计入 contributor（已验证两人各 +1）。
-- GitHub 算 contributor **只看提交作者邮箱，跟来源是 PR 还是 Issue 无关**。PR / Issue 本身不计数。
-- 首页侧栏的 Contributors 是异步组件，有独立服务端缓存（feature flag `repos_contributors_limited_default_range`）：可能只显示 2 人而详情页显示 3 人，历史变更后最长约 24h 刷新；切默认分支等强制手段当场无效。**数据层到位即可，不要反复补提交让头像来回跳。**
-- 2026-12-09 补充：PR #3 署名提交 `183a8f33` 的 author/committer 已关联到 luckiday（id 6444003），但 `commits?author=luckiday` 与 `/contributors` 当场仍为 0/旧值——GitHub 索引延迟，同 zefstones 当时的情况。判断标准看 `GET commits/{sha}` 的 `author.login`，不要用列表 API 是否即时刷新来决定补提交。
+- **首选：真 merge。** 对 PR，最优做法是让贡献者的原始 commit 作为第二父进入 main 历史——贡献者拿到紫色 Merged 徽章、自己的 commit 原样进历史、contribution graph 正确，这是对贡献者最尊重的方式。即使 PR 显示 `mergeable=dirty`（内容已用别的方式落地、措辞略有差异），也能用 Git Data API 构造 merge commit 绕开：
+  1. `GET commits/main` 取当前 tree sha 与 HEAD sha；`GET pulls/N` 取 `head.sha`。
+  2. `POST /git/commits`，`tree` = 当前 main tree（**内容零改动**），`parents` = `[当前 main HEAD, PR head sha]`，message 用 `Merge pull request #N from <owner>/<branch>`。
+  3. `PATCH /git/refs/heads/main` 指向新 commit。GitHub 检测到 base 含 PR head 的 merge commit 后会在约 3 秒内自动标记 `merged=true`。
+  4. **已验证**：PR #3 → `0d43e326`（第二父 luckiday `c9f8cc39`）、PR #1 → `a3f7a450`（第二父 2409324124 `dbed945f`），tree 前后同为 `4d509031`。
+- **base 过旧不宜直接点合并按钮**：会回退后续结构（三层标签列、N 行等）。上面构造 merge commit 的方式不动 tree，正好规避。
+- **Issue 不能被 merge**（无分支无 diff）。体面收尾 = 在 issue 里评论写明「内容已并入 + commit + 致谢 + issue 无法 merge 的机制」，保持 open 供后续补充；@zefstones 的 issue #2 即如此处理。
+- **备选（无法 merge 时）**：用 Git Data API 生成带真实文件改动的 commit，`author`/`committer` 设为对方 noreply 邮箱，或在 message 写 `Co-authored-by:`。GitHub 算 contributor **只看提交作者邮箱**，与来源是 PR 还是 Issue 无关；PR/Issue 本身不计数。
+- GitHub 索引有延迟：`/contributors` 与 `commits?author=` 是两套缓存，真 merge 后当场可能仍显示旧值（最长约 24h）。**判断标准看 `GET commits/{sha}` 的 `author.login` 与 `/contributors` 最终一致性，不要因列表未即时刷新而反复补提交让头像跳。** 2026-12-09 验证：两个真 merge 后 Contributors API 当场显示四人齐全（lifeidle/2409324124/zefstones/luckiday）。
 
 ## 9. 已知工具限制（少踩坑）
 
@@ -163,6 +164,7 @@ python .workbuddy/tools/patch_benchmarks_3d.py    # 幂等：给 BENCHMARKS 双�
 - 2026-12-07：决策器加 ISTA-DASLab GSQ-RCO 面板（54→58 档 / 8→9 面板）；图表改双层配色区分机构；并入 issue #2（@zefstones，矩阵 35→38）；修正「Basalt 仅 Blackwell」的过时表述（上游 sm_120，社区 Ada 构建存在但 3090/4090 未验证）；为两位贡献者补带真实文件改动的署名提交与 Provenance，并写双语项目总结 / 交接文档。
 - 2026-12-08：新增**三层分类实测矩阵**（48 条，L1 硬件/显存 × L2 量化 × L3 引擎技术）：离线筛选页 `matrix3d.html` + 静态总览 + `matrix3d/data.json` 唯一数据源，BENCHMARKS 双语矩阵加「三层标签」列；补入 9 条一手实测（N1–N9），衍生权重标 ⚠️ 单列。
 - 2026-12-08：README 顶部与 GitHub About 加入在线[量化选型矩阵 4D](https://models.specul.com/benchmark/matrix4d.html)入口；它是外部站点，本仓不托管其数据 / 代码。
-- 2026-12-09：并入社区 [PR #3](https://github.com/lifeidle/qwen4-35b-a3b-benchmarks/pull/3)（@luckiday）RTX 4080 SUPER 16GB + 原生 Windows seppia v0.6.3 + DFlash2 实测：12 条短请求三轮中位端到端 100.03 / decode 127.50 tok/s、TTFT P50 219.6 ms，36 条请求计时入 `assets/community/rtx4080super-seppia/`。矩阵 48→49、速查表 + 速度图 + 三层总览同步；用 Git Data API 以作者本人邮箱署名提交 `183a8f33`，PR 以 closed 状态关闭（内容已并入，非 GitHub merge 按钮）。
+- 2026-12-09：并入社区 [PR #3](https://github.com/lifeidle/qwen4-35b-a3b-benchmarks/pull/3)（@luckiday）RTX 4080 SUPER 16GB + 原生 Windows seppia v0.6.3 + DFlash2 实测：12 条短请求三轮中位端到端 100.03 / decode 127.50 tok/s、TTFT P50 219.6 ms，36 条请求计时入 `assets/community/rtx4080super-seppia/`。矩阵 48→49、速查表 + 速度图 + 三层总览同步。
+- 2026-12-09：把 PR #1 / #3 都改成**真正的 merge**（对贡献者最尊重）：用 Git Data API 构造 merge commit，贡献者原始 commit 作第二父进 main 历史 —— PR #3 `0d43e326`（第二父 luckiday `c9f8cc39`）、PR #1 `a3f7a450`（第二父 2409324124 `dbed945f`），tree 前后都是 `4d509031`、内容零改动；两笔 PR 均显示紫色 Merged 徽章。此前代写署名提交 `183a8f33` 等被子母关系取代。issue #2（@zefstones）无法 merge，留致谢评论并保留 open。Contributors API 当场显示四人齐全。
 - 2026-12-09：修复 `gen_matrix3d.py` 的列偏移 bug——BENCHMARKS 加「三层标签」列后变成 11 列，脚本仍按 9 列取 `cells[1:10]`，把标签串写进 `source`、`sourceUrl` 留空；改为 11 列时取 `cells[10]` 作来源。修复后重跑与远端原有 48 条零字段差异。
 - 2026-12-09：本地目录整理——`.workbuddy/tools/` 从 32 个精简为 8 个活跃生成器，删除 23 个失效 / 过程性脚本（早期 quality / bench_matrix / unsloth_compare / fidelity / est_score / single_metric / model_family 派生链，以及 check_*.js / mockrun_*.js 探索器数据快照、一次性 README 改写脚本）；其数据源目录早已删除，脚本无法再跑。清理 4 个空 `.gitkeep`。`decision/data.json` 为唯一权威源、无上游生成器的口径写入本文档；备份留在系统临时目录，不入库。
