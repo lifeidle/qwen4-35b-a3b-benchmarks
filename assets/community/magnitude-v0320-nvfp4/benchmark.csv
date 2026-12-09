@@ -1,0 +1,8 @@
+hardware,system_memory,storage,prefill_tok_s,decode_tok_s,version,quant,on_disk_gb,drafter,context,speculative_decoding
+RTX 5090 32GB,64GB RAM,PCIe 5.0 SSD,14696,710,v0.3.20,NVFP4 RadixArk ModelOpt,44,DFlash 2,64k,on
+RTX 3090 24GB,64GB RAM,PCIe 4.0 SSD,4294,277,v0.3.20,NVFP4 RadixArk ModelOpt,44,DFlash 2,64k,on
+DGX Spark 128GB,unified memory,internal SSD,3477,162,v0.3.20,NVFP4 RadixArk ModelOpt,44,DFlash 2,64k,on
+Mac mini M5 Pro 48GB,unified memory,internal SSD,2176,99,v0.3.20,NVFP4 RadixArk ModelOpt,44,DFlash 2,64k,on
+Mac mini M4 Pro 48GB,unified memory,internal SSD,922,96,v0.3.20,NVFP4 RadixArk ModelOpt,44,DFlash 2,64k,on
+RTX 3060 12GB,32GB RAM,PCIe 3.0 SSD,1788,77,v0.3.20,NVFP4 RadixArk ModelOpt,44,DFlash 2,64k,on
+Mac mini M2 Pro 32GB,unified memory,internal SSD,531,36,v0.3.16,NVFP4 RadixArk ModelOpt,44,DFlash 2,64k,on

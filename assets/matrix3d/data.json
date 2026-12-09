@@ -82,6 +82,7 @@
       "hrx-loom",
       "Infernix",
       "Unsloth Desktop",
+      "Magnitude",
       "llama.cpp 系"
     ],
     "techniques": [
@@ -96,6 +97,7 @@
       " speculative",
       "量化路由",
       "SSD会话",
+      "SSD流式",
       "Engram-CPU"
     ],
     "sourceKinds": {
@@ -1169,6 +1171,195 @@
       "source": "社区实测",
       "sourceUrl": "community/rtx4080super-seppia/README.md",
       "sourceKind": "community",
+      "derivative": false,
+      "lang": "zh"
+    },
+    {
+      "id": "40",
+      "hardware": "RTX 5090 32GB + 64GB RAM",
+      "hwTier": "32GB",
+      "platform": "NVIDIA",
+      "quantText": "NVFP4（RadixArk ModelOpt）44GB，专家 SSD 流式",
+      "quantFamily": "NVFP4",
+      "bits": "FP",
+      "engines": [
+        "Magnitude"
+      ],
+      "engineText": "Magnitude v0.3.20（开发者自测）",
+      "techniques": [
+        "SSD会话",
+        "SSD流式"
+      ],
+      "context": "64K + 投机解码",
+      "decode": "710（旧版 241，纵向 +195%）",
+      "prefill": "14,696",
+      "quality": "⚠️开发者自测、非第三方；v0.3.20 对旧版纵向提速，非引擎横比；PCIe 5.0 SSD 流式，不可与驻留显存行混算",
+      "memory": "32GB 显存 + 64GB RAM + SSD",
+      "source": "官方 benchmark",
+      "sourceUrl": "community/magnitude-v0320-nvfp4/README.md",
+      "sourceKind": "official",
+      "derivative": false,
+      "lang": "zh"
+    },
+    {
+      "id": "41",
+      "hardware": "RTX 3090 24GB + 64GB RAM",
+      "hwTier": "24GB",
+      "platform": "NVIDIA",
+      "quantText": "NVFP4（RadixArk ModelOpt）44GB，专家 SSD 流式",
+      "quantFamily": "NVFP4",
+      "bits": "FP",
+      "engines": [
+        "Magnitude"
+      ],
+      "engineText": "Magnitude v0.3.20（开发者自测）",
+      "techniques": [
+        "SSD会话",
+        "SSD流式"
+      ],
+      "context": "64K + 投机解码",
+      "decode": "277（旧版 88，纵向 +214%）",
+      "prefill": "4,294",
+      "quality": "⚠️同上口径；PCIe 4.0 SSD 流式，非第三方、非横比",
+      "memory": "24GB 显存 + 64GB RAM + SSD",
+      "source": "官方 benchmark",
+      "sourceUrl": "community/magnitude-v0320-nvfp4/README.md",
+      "sourceKind": "official",
+      "derivative": false,
+      "lang": "zh"
+    },
+    {
+      "id": "42",
+      "hardware": "DGX Spark 128GB",
+      "hwTier": "统一内存",
+      "platform": "NVIDIA",
+      "quantText": "NVFP4（RadixArk ModelOpt）44GB，专家 SSD 流式",
+      "quantFamily": "NVFP4",
+      "bits": "FP",
+      "engines": [
+        "Magnitude"
+      ],
+      "engineText": "Magnitude v0.3.20（开发者自测）",
+      "techniques": [
+        "SSD会话",
+        "SSD流式"
+      ],
+      "context": "64K + 投机解码",
+      "decode": "162（旧版 73，纵向 +122%）",
+      "prefill": "3,477",
+      "quality": "⚠️同上口径；统一内存 + 内置 SSD 流式，非第三方、非横比",
+      "memory": "128GB 统一内存 + SSD",
+      "source": "官方 benchmark",
+      "sourceUrl": "community/magnitude-v0320-nvfp4/README.md",
+      "sourceKind": "official",
+      "derivative": false,
+      "lang": "zh"
+    },
+    {
+      "id": "43",
+      "hardware": "Mac mini M5 Pro 48GB",
+      "hwTier": "统一内存",
+      "platform": "Apple",
+      "quantText": "NVFP4（RadixArk ModelOpt）44GB，专家 SSD 流式",
+      "quantFamily": "NVFP4",
+      "bits": "FP",
+      "engines": [
+        "Magnitude"
+      ],
+      "engineText": "Magnitude v0.3.20（开发者自测）",
+      "techniques": [
+        "SSD会话",
+        "SSD流式"
+      ],
+      "context": "64K + 投机解码",
+      "decode": "99（旧版 75，纵向 +31%）",
+      "prefill": "2,176",
+      "quality": "⚠️同上口径；统一内存 + 内置 SSD 流式，非第三方、非横比",
+      "memory": "48GB 统一内存 + SSD",
+      "source": "官方 benchmark",
+      "sourceUrl": "community/magnitude-v0320-nvfp4/README.md",
+      "sourceKind": "official",
+      "derivative": false,
+      "lang": "zh"
+    },
+    {
+      "id": "44",
+      "hardware": "Mac mini M4 Pro 48GB",
+      "hwTier": "统一内存",
+      "platform": "Apple",
+      "quantText": "NVFP4（RadixArk ModelOpt）44GB，专家 SSD 流式",
+      "quantFamily": "NVFP4",
+      "bits": "FP",
+      "engines": [
+        "Magnitude"
+      ],
+      "engineText": "Magnitude v0.3.20（开发者自测）",
+      "techniques": [
+        "SSD会话",
+        "SSD流式"
+      ],
+      "context": "64K + 投机解码",
+      "decode": "96（旧版 62，纵向 +55%）",
+      "prefill": "922",
+      "quality": "⚠️同上口径；统一内存 + 内置 SSD 流式，非第三方、非横比",
+      "memory": "48GB 统一内存 + SSD",
+      "source": "官方 benchmark",
+      "sourceUrl": "community/magnitude-v0320-nvfp4/README.md",
+      "sourceKind": "official",
+      "derivative": false,
+      "lang": "zh"
+    },
+    {
+      "id": "45",
+      "hardware": "RTX 3060 12GB + 32GB RAM",
+      "hwTier": "12GB",
+      "platform": "NVIDIA",
+      "quantText": "NVFP4（RadixArk ModelOpt）44GB，专家 SSD 流式",
+      "quantFamily": "NVFP4",
+      "bits": "FP",
+      "engines": [
+        "Magnitude"
+      ],
+      "engineText": "Magnitude v0.3.20（开发者自测）",
+      "techniques": [
+        "SSD会话",
+        "SSD流式"
+      ],
+      "context": "64K + 投机解码",
+      "decode": "77（旧版 46，纵向 +67%）",
+      "prefill": "1,788",
+      "quality": "⚠️同上口径；PCIe 3.0 SSD 流式，非第三方、非横比",
+      "memory": "12GB 显存 + 32GB RAM + SSD",
+      "source": "官方 benchmark",
+      "sourceUrl": "community/magnitude-v0320-nvfp4/README.md",
+      "sourceKind": "official",
+      "derivative": false,
+      "lang": "zh"
+    },
+    {
+      "id": "46",
+      "hardware": "Mac mini M2 Pro 32GB",
+      "hwTier": "统一内存",
+      "platform": "Apple",
+      "quantText": "NVFP4（RadixArk ModelOpt）44GB，专家 SSD 流式",
+      "quantFamily": "NVFP4",
+      "bits": "FP",
+      "engines": [
+        "Magnitude"
+      ],
+      "engineText": "Magnitude v0.3.16（开发者自测，旧版）",
+      "techniques": [
+        "SSD会话",
+        "SSD流式"
+      ],
+      "context": "64K + 投机解码",
+      "decode": "36",
+      "prefill": "531",
+      "quality": "⚠️唯一 v0.3.16 条目，不与 v0.3.20 混比；统一内存 + 内置 SSD 流式，非第三方",
+      "memory": "32GB 统一内存 + SSD",
+      "source": "官方 benchmark",
+      "sourceUrl": "community/magnitude-v0320-nvfp4/README.md",
+      "sourceKind": "official",
       "derivative": false,
       "lang": "zh"
     },

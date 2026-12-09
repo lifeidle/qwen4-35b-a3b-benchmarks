@@ -42,15 +42,17 @@
   <img src="assets/decision/speed-by-hardware.png" alt="代表设备解码速度：硬件 × 引擎">
 </picture>
 
-> 按解码 tok/s 降序；各来源提示词、KV 精度、并发与上下文不同，**不是同一基准**，只看量级，严格对比去 BENCHMARKS。PRO 495（192GB）截至 2026-12-06 未找到 Qwen4-35B-A3B 公开单流速度，故未列入。
+> 按解码 tok/s 降序；各来源提示词、KV 精度、并发与上下文不同，**不是同一基准**，只看量级，严格对比去 BENCHMARKS。PRO 495（192GB）截至 2026-12-06 未找到 Qwen4-35B-A3B 公开单流速度，故未列入。Magnitude v0.3.20 的 710/277 tok/s（开发者自测、对旧版纵向提速、NVFP4 44GB SSD 流式 + 64K 投机解码）已在速查表收录但**不画入本图**——口径与常规对话不同，避免误读为跨引擎横向速度。
 
 | 硬件 | 引擎 | 量化 | 解码 tok/s | 质量 / 条件 | 来源 |
 | --- | --- | --- | ---: | --- | --- |
+| RTX 5090 32GB + 64GB RAM | Magnitude v0.3.20 | NVFP4 44GB，SSD 流式 + DFlash2 | **710**（prefill 14,696） | ⚠️开发者自测、**对旧版纵向 +195%**（非引擎横比）；64K + 投机解码，模型大于显存、专家走 SSD | [官方](assets/community/magnitude-v0320-nvfp4/README.md) |
 | RTX 4090 24GiB | seppia | UD-IQ4_XS + seal2 + DFlash2 | 峰值 **854.3** | 1M 上下文 23.0 GiB；HumanEval 短提示峰值 | [repo](https://github.com/sfumato-ai/seppia) |
 | MI355X | TokenSpeed | MXFP4 | **673 / user** | GSM8K 94.5% | [PR #4173](https://github.com/lightseekorg/tokenspeed/pull/4173) |
 | RTX 3090 24GiB | seppia | UD-IQ4_XS + seal2 + DFlash2 | 峰值 598.3 | 1M 上下文 22.4 GiB，needle 2/2 | [repo](https://github.com/sfumato-ai/seppia) |
 | MI355X | SGLang | BF16 + EAGLE | 494.3（c1） | ISL 8192 / OSL 1024 | [PR #254](https://github.com/sgl-project/sgl-amd-mono/pull/254) |
 | RTX 5090 32GB | Basalt | NVFP4 + MTP | **351 对话 / 439 结构化** | KLD 0.0196–0.0230 | [PR #1263](https://github.com/jesdga95/basalt/pull/1263) |
+| RTX 3090 24GB + 64GB RAM | Magnitude v0.3.20 | NVFP4 44GB，SSD 流式 + DFlash2 | 277（prefill 4,294） | ⚠️开发者自测、对旧版纵向 +214%（非引擎横比）；64K + 投机解码，专家走 SSD | [官方](assets/community/magnitude-v0320-nvfp4/README.md) |
 | RTX 3090 24GB | inference.rs | UD-IQ4_XS | 141 → MTP2 189 → DFlash2 **265** | 128K 上下文 | [llamaperf](https://llamaperf.com/report/94929935-5e8d-4b59-9d07-98228a99f368) |
 | RTX 5090 32GB | llama.cpp | UD-Q4_K_XL + MTP | 224.0 code | depth 2 | [Unsloth](https://unsloth.ai/docs/models/qwen4) |
 | 2× RTX 3090 48GB | vLLM FP8 TP2 | FP8 + FP8 KV + MTP3 | **202.8** | prefill 6,903 @262K；DFlash2 代码 329.4 | [llamaperf](https://llamaperf.com/report/ff85ada4-b70f-41a4-8570-09ee351b8923) |
@@ -334,6 +336,7 @@ A：上游官方仍不能（仅 Blackwell sm_120，PR #1263 未合并）。社�
 - 2026-12-08：新增**三层分类实测矩阵**——每条数据打三个标签：**L1 硬件/显存**（档位×平台）、**L2 量化版本**（量化族×位宽）、**L3 引擎驱动**（引擎×MTP/DFlash2/MoE 缓存等技术），共 48 条。新增离线交互筛选页 `assets/matrix3d.html`（三维勾选联动、排序、只看作者/衍生）、静态总览图（明暗 PNG/SVG）、`assets/matrix3d/data.json` 唯一数据源；BENCHMARKS 双语矩阵每行加「三层标签」列。联网补入 9 条一手本地实测（N1–N9）：Jeena RTX 3060 12GB 37→71 tok/s、玩客笔记 RTX 3060/V100 16GB 消融、CyberQ RTX 5060 Ti MTP 深度对照、Mac mini M4 16GB、Splash+DFlash2 M5 Max、V100 32GB 3.4GB 起跑缓存曲线、混合精度定制量化等；衍生权重标 ⚠️ 单列不混排。
 - 2026-12-08：README 顶部与 GitHub About 加入可直接使用的[在线「量化选型矩阵 4D」](https://models.specul.com/benchmark/matrix4d.html)——按基准任务 × 模型 × 显存档位 × 量化族 / 位宽 × 发布方口径逐层筛选，54 档估算分即时联动；跨口径结果只判方向。仓库内离线对应物为 `decision.html` 与 `matrix3d.html`。
 - 2026-12-09：并入社区 [PR #3](https://github.com/lifeidle/qwen4-35b-a3b-benchmarks/pull/3)（@luckiday）RTX 4080 SUPER 16GB + 原生 Windows seppia v0.6.3 + DFlash2 实测：12 条短提示三轮中位端到端 100.03 / decode 127.50 tok/s，TTFT P50 219.6 ms；⚠️ 需释放主机内存、锁页上限 5,600 MiB，输入仅 32–736 token，非长上下文吞吐结论。矩阵 48→49、速查表与速度图同步，原始 CSV 入 `assets/community/rtx4080super-seppia/`。感谢贡献。
+- 2026-12-09：收录 [Magnitude v0.3.20 官方开发者自测](https://magnitude.dev/benchmarks#qwen4)（Tom Greenwald 12-08 X 推文，已对官网一手表逐项核实）：RTX 5090 decode **710** / prefill 14,696 tok/s（3090 277、DGX Spark 162、M5/M4/M2 Pro 99/96/36）。⚠️ NVFP4 44GB 模型大于显存、专家从 SSD 流式读取、64K + 投机解码（DFlash2）+ 默认设置、数字取整；「近 3 倍」是对旧版纵向提速（241→710），**非引擎横比、非第三方、无质量指标，不可与驻留显存行混算**，不代表通用速度。BENCHMARKS 加 40–46 行、三层矩阵 49→56、速查表加两行；特殊口径按规则不进速度图。逐项照录表 + Methodology 见 `assets/community/magnitude-v0320-nvfp4/`。
 
 ## 10. 数据来源
 

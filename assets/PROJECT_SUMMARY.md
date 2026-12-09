@@ -16,7 +16,7 @@ Qwen4-35B-A3B 于 2026-12-03 开源：35B 总参 / 3B 激活 MoE，带 20B n-gra
 
 | 内容 | 数量 / 说明 |
 | --- | --- |
-| 硬件实测矩阵 | **49 行**（原 38 + 2026-12-08 新增 9 条一手本地实测 + ★ + 2026-12-09 PR #3 新增 RTX 4080 SUPER）：覆盖 RTX 3060 / 3050 / 3090 / 4090 / 4090D / 5090 / 5060 Ti / 5070 Ti / 5080 / 4070 / 4060 Ti / 2080 Ti / RX 7600 / V100 / MI355X / B200，以及 Apple M1/M2/M3/M4/M5、Ryzen AI Max+ PRO 395、R9700、DGX Spark、RTX Spark、ASUS GX10 |
+| 硬件实测矩阵 | **56 行**（原 38 + 2026-12-08 新增 9 条一手本地实测 + ★ + 2026-12-09 PR #3 新增 RTX 4080 SUPER + 2026-12-09 Magnitude 官方自测 7 行）：覆盖 RTX 3060 / 3050 / 3090 / 4090 / 4090D / 5090 / 5060 Ti / 5070 Ti / 5080 / 4070 / 4060 Ti / 2080 Ti / RX 7600 / V100 / MI355X / B200，以及 Apple M1/M2/M3/M4/M5、Ryzen AI Max+ PRO 395、R9700、DGX Spark、RTX Spark、ASUS GX10。⚠️ 其中 40–46 行为 Magnitude 纵向自测口径，不与其余行混算 |
 | 三层分类矩阵 | 每条实测打三个标签（L1 硬件/显存 × L2 量化版本 × L3 引擎驱动技术）；离线交互筛选页 `assets/matrix3d.html` + 静态总览图 + `assets/matrix3d/data.json`（唯一数据源） |
 | 作者自测 | ★ RTX 5090 Laptop 24GB，llama.cpp b12973 + UD-IQ4_XS + MTP depth 1（预填充 3.4–4.0k、解码最高 157.3 tok/s） |
 | 社区贡献 | PR #1（@2409324124，RTX 3090 128K MTP 96 请求原始 CSV）、issue #2（@zefstones，RTX 4060 Ti 16GB Ada Basalt 完整实测）、PR #3（@luckiday，RTX 4080 SUPER 16GB Windows seppia 三轮 + 36 条请求计时）；三人都已计入 Contributors。两笔 PR 已转为**真 merge**（贡献者原始 commit 作第二父进 main、紫色 Merged 徽章）；issue 无法 merge，已致谢并保留 open |
@@ -38,27 +38,29 @@ Qwen4-35B-A3B 于 2026-12-03 开源：35B 总参 / 3B 激活 MoE，带 20B n-gra
 7. **服务端数据**：MI355X TokenSpeed MXFP4 673 tok/s/user、SGLang BF16 EAGLE c1 +41.6%；2×3090 vLLM FP8 202.8 tok/s + 6,903 prefill；B200 / DGX Spark 等功能验证已通过。
 8. **跨模型拍板**：官方同尺子基准 × 各家量化保持率，Qwen4 的 Q4 档约 20.5 GB 拿到同侪最高分；Flash-Next 要 66 GB+ 才够到 90 分，27B / Inkling2 Mini 底子低约 22 分。这是**方向性估算**，不是实测绝对分，详情见对决器。
 9. **16GB 卡跑 seppia（社区 PR #3）**：RTX 4080 SUPER 16GB + 原生 Windows seppia v0.6.3 + UD-IQ4_XS + DFlash2，12 条短提示三轮中位端到端 100.03 / decode 127.50 tok/s、TTFT P50 219.6 ms；⚠️ 需释放主机内存并把锁页上限压到 5,600 MiB，恢复后台进程后两次重试均在加载阶段失败，输入仅 32–736 token，非长上下文或常规对话吞吐结论。
+10. **Magnitude 官方自测的 710 tok/s（⚠️ 纵向口径，非引擎横比）**：Magnitude v0.3.20 在 RTX 5090 32GB+64GB RAM 上报告 decode 710 / prefill 14,696 tok/s（3090 277、DGX Spark 162、3 款 Mac 99/96/36），NVFP4 44GB 模型大于显存、专家从 SSD 流式读取、64K 上下文 + 投机解码（DFlash2）+ 默认设置、数字取整；「近 3 倍」是 v0.3.20 对自己旧版（241→710）的纵向提速，开发者自测非第三方，未报告质量指标。**不可与 llama.cpp / Unsloth 的驻留显存数据混算**，不代表 Qwen4-35B-A3B 在这些卡上的通用速度。原始表与 Methodology 见 `assets/community/magnitude-v0320-nvfp4/`。
 
 ## 文件地图
 
 - `README.md` / `README.en.md`：首页入口。顶部 hero + 全景 + 速度图，「硬件速度速查」表按 tok/s 降序，TL;DR、24GB 选档、按硬件找方案、FAQ、启动示例、更新记录。
-- `assets/BENCHMARKS.md` / `.en.md`：完整数据。第 0 节作者自测，第 1 节 49 行矩阵（含「三层标签」列），第 2 节量化质量基线，第 3 节按引擎细分，第 4 节贡献模板，第 5 节来源清单。
-- `assets/matrix3d.html` + `assets/matrix3d/data.json`：三层分类交互筛选页及其唯一数据源（49 条 × L1/L2/L3 标签）；静态总览 `assets/matrix3d/overview{,-dark}.{svg,png}`。
+- `assets/BENCHMARKS.md` / `.en.md`：完整数据。第 0 节作者自测，第 1 节 56 行矩阵（含「三层标签」列），第 2 节量化质量基线，第 3 节按引擎细分，第 4 节贡献模板，第 5 节来源清单。
+- `assets/matrix3d.html` + `assets/matrix3d/data.json`：三层分类交互筛选页及其唯一数据源（56 条 × L1/L2/L3 标签）；静态总览 `assets/matrix3d/overview{,-dark}.{svg,png}`。
 - `assets/decision.html` + `assets/decision/data.json`：选型对决器及其唯一数据源（58 档 / 9 面板）。`data.json` 的 `meta.providerColors` 是机构配色唯一映射。
 - `assets/decision/panorama*.{svg,png}`、`speed-by-hardware*.{svg,png}`：顶部静态图（明暗 / 中英）。
 - `assets/author/`：作者自测图表（明暗 SVG）；`assets/hero-*.{svg,png}`：首页横幅。
 - `assets/community/rtx3090-llamacpp-b13023/`、`assets/community/rtx4060ti-16gb-basalt/`、`assets/community/rtx4080super-seppia/`：社区贡献原始数据、限制条件与溯源说明。
+- `assets/community/magnitude-v0320-nvfp4/`：Magnitude 官方开发者自测逐项照录表（README + benchmark.csv，7 硬件），含 Methodology 全文与「纵向提速 / SSD 流式 / 非第三方」口径警示；⚠️ 非社区投稿，是维护者从官网一手数据录入。
 - `assets/run-24gb.sh` / `.ps1`：默认 UD-IQ4_XS 的一键启动脚本；`assets/benchmarks-README.md`：实测记录模板。
 - `assets/PROJECT_SUMMARY*.md` / `HANDOFF*.md`：本文件与 AI 交接文档。
 - `.workbuddy/tools/`：8 个本地生成器（决策页 / 全景图 / 速度图 / 三层矩阵 / PNG），**不上传 GitHub**；早期质量对比与探索器脚本已随其数据源清理（详见交接文档）。
 
 ## 数据来源
 
-[Unsloth 官方 Qwen4 指南](https://unsloth.ai/docs/models/qwen4)、[Qwen 官方模型卡](https://huggingface.co/Qwen/Qwen4-35B-A3B)、[ggml-org GGUF](https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF)、[Strata PR #7774](https://github.com/Niko1221/Strata/pull/7774)、[Basalt PR #1263](https://github.com/jesdga95/basalt/pull/1263)、[llamaperf](https://llamaperf.com/model/qwen4)、[TokenSpeed PR #4173](https://github.com/lightseekorg/tokenspeed/pull/4173)、[ISTA-DASLab GSQ-RCO](https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF)、[作者自测仓库](https://github.com/lifeidle/Qwen4-35B-A3B-5090-Laptop-24GB)，以及社区贡献的 [PR #1](https://github.com/lifeidle/qwen4-35b-a3b-benchmarks/pull/1) / [issue #2](https://github.com/lifeidle/qwen4-35b-a3b-benchmarks/issues/2) / [PR #3](https://github.com/lifeidle/qwen4-35b-a3b-benchmarks/pull/3)。完整逐条链接见 BENCHMARKS 第 5 节和 README 第 10 节。
+[Unsloth 官方 Qwen4 指南](https://unsloth.ai/docs/models/qwen4)、[Qwen 官方模型卡](https://huggingface.co/Qwen/Qwen4-35B-A3B)、[ggml-org GGUF](https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF)、[Strata PR #7774](https://github.com/Niko1221/Strata/pull/7774)、[Basalt PR #1263](https://github.com/jesdga95/basalt/pull/1263)、[llamaperf](https://llamaperf.com/model/qwen4)、[TokenSpeed PR #4173](https://github.com/lightseekorg/tokenspeed/pull/4173)、[ISTA-DASLab GSQ-RCO](https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF)、[作者自测仓库](https://github.com/lifeidle/Qwen4-35B-A3B-5090-Laptop-24GB)、[Magnitude 官方 benchmark](https://magnitude.dev/benchmarks#qwen4)（⚠️ 开发者自测、纵向提速 + SSD 流式），以及社区贡献的 [PR #1](https://github.com/lifeidle/qwen4-35b-a3b-benchmarks/pull/1) / [issue #2](https://github.com/lifeidle/qwen4-35b-a3b-benchmarks/issues/2) / [PR #3](https://github.com/lifeidle/qwen4-35b-a3b-benchmarks/pull/3)。完整逐条链接见 BENCHMARKS 第 5 节和 README 第 10 节。
 
 ## 状态与下一步
 
-- 当前状态：仓库可用，数据、图表、决策器、双语文档均已同步到 2026-12-09；远端 61 个文件，根目录极简（仅两个 README）；本地与远端字节校验一致。
+- 当前状态：仓库可用，数据、图表、决策器、双语文档均已同步到 2026-12-09；远端 63 个文件，根目录极简（仅两个 README）；本地与远端字节校验一致。
 - 贡献者：lifeidle、@2409324124、@zefstones、@luckiday 四人均在 Contributors API 与详情页在册。PR #1 / #3 已转为真 merge（merge commit `a3f7a450` / `0d43e326`，贡献者原始 commit 作第二父、紫色 Merged 徽章、仓库内容零改动）；issue #2 无法 merge，已致谢并保留 open。/index 类列表 API 偶有 ≤24h 缓存延迟，判据看 `/contributors` 与 commit 的 `author.login`。
 - 待补：Ollama / LiteRT-LM 的公开速度表；更多 24GB 卡（3090/4090 笔记本）实测；3090/4090 上的社区 Ada Basalt 构建验证；正式质量基准（PPL / GSM8K / BFCL）。
 - 注意：数据集中在 12-04 ~ 12-07 发布后一周内，引擎迭代很快；跨来源数字不可混算；峰值（短提示 + 块扩散）≠ 常规 decode。本仓库只收录数据，不负责跑分。

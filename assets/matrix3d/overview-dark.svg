@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 628" width="1120" height="628" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,PingFang SC,Microsoft YaHei,sans-serif">
 <rect width="1120" height="628" fill="#0d1117"/>
 <text x="32" y="42" font-size="22" font-weight="700" fill="#e6edf3">Qwen4-35B-A3B · 三层分类实测矩阵</text>
-<text x="32" y="66" font-size="12" fill="#9198a1">每条实测同时打三个标签：L1 硬件/显存 · L2 量化版本 · L3 引擎驱动技术 ｜ 共 49 条（社区/作者一手 37 条）</text>
+<text x="32" y="66" font-size="12" fill="#9198a1">每条实测同时打三个标签：L1 硬件/显存 · L2 量化版本 · L3 引擎驱动技术 ｜ 共 56 条（社区/作者一手 37 条）</text>
 <rect x="32" y="86" width="336" height="410" rx="10" fill="#161b22" stroke="#30363d"/>
 <rect x="32" y="86" width="4" height="410" rx="2" fill="#58a6ff"/>
 <text x="48" y="114" font-size="15" font-weight="700" fill="#e6edf3">L1 · 硬件 / 显存层</text>
@@ -12,35 +12,35 @@
 <text x="186" y="180" font-size="10" fill="#58a6ff" text-anchor="end">1</text>
 <rect x="200" y="166" width="144" height="20" rx="5" fill="#0d1117" stroke="#30363d"/>
 <text x="206" y="180" font-size="11" fill="#e6edf3">12GB</text>
-<text x="338" y="180" font-size="10" fill="#58a6ff" text-anchor="end">3</text>
+<text x="338" y="180" font-size="10" fill="#58a6ff" text-anchor="end">4</text>
 <rect x="48" y="190" width="144" height="20" rx="5" fill="#0d1117" stroke="#30363d"/>
 <text x="54" y="204" font-size="11" fill="#e6edf3">16GB</text>
 <text x="186" y="204" font-size="10" fill="#58a6ff" text-anchor="end">10</text>
 <rect x="200" y="190" width="144" height="20" rx="5" fill="#0d1117" stroke="#30363d"/>
 <text x="206" y="204" font-size="11" fill="#e6edf3">24GB</text>
-<text x="338" y="204" font-size="10" fill="#58a6ff" text-anchor="end">14</text>
+<text x="338" y="204" font-size="10" fill="#58a6ff" text-anchor="end">15</text>
 <rect x="48" y="214" width="144" height="20" rx="5" fill="#0d1117" stroke="#30363d"/>
 <text x="54" y="228" font-size="11" fill="#e6edf3">32GB</text>
-<text x="186" y="228" font-size="10" fill="#58a6ff" text-anchor="end">5</text>
+<text x="186" y="228" font-size="10" fill="#58a6ff" text-anchor="end">6</text>
 <rect x="200" y="214" width="144" height="20" rx="5" fill="#0d1117" stroke="#30363d"/>
 <text x="206" y="228" font-size="11" fill="#e6edf3">48GB+</text>
 <text x="338" y="228" font-size="10" fill="#58a6ff" text-anchor="end">5</text>
 <rect x="48" y="238" width="144" height="20" rx="5" fill="#0d1117" stroke="#30363d"/>
 <text x="54" y="252" font-size="11" fill="#e6edf3">统一内存</text>
-<text x="186" y="252" font-size="10" fill="#58a6ff" text-anchor="end">6</text>
+<text x="186" y="252" font-size="10" fill="#58a6ff" text-anchor="end">10</text>
 <rect x="200" y="238" width="144" height="20" rx="5" fill="#0d1117" stroke="#30363d"/>
 <text x="206" y="252" font-size="11" fill="#e6edf3">服务器</text>
 <text x="338" y="252" font-size="10" fill="#58a6ff" text-anchor="end">5</text>
 <text x="48" y="286" font-size="11" font-weight="700" fill="#58a6ff">平台</text>
 <rect x="48" y="296" width="144" height="20" rx="5" fill="#0d1117" stroke="#30363d"/>
 <text x="54" y="310" font-size="11" fill="#e6edf3">NVIDIA</text>
-<text x="186" y="310" font-size="10" fill="#58a6ff" text-anchor="end">32</text>
+<text x="186" y="310" font-size="10" fill="#58a6ff" text-anchor="end">36</text>
 <rect x="200" y="296" width="144" height="20" rx="5" fill="#0d1117" stroke="#30363d"/>
 <text x="206" y="310" font-size="11" fill="#e6edf3">AMD</text>
 <text x="338" y="310" font-size="10" fill="#58a6ff" text-anchor="end">4</text>
 <rect x="48" y="320" width="144" height="20" rx="5" fill="#0d1117" stroke="#30363d"/>
 <text x="54" y="334" font-size="11" fill="#e6edf3">Apple</text>
-<text x="186" y="334" font-size="10" fill="#58a6ff" text-anchor="end">5</text>
+<text x="186" y="334" font-size="10" fill="#58a6ff" text-anchor="end">8</text>
 <rect x="200" y="320" width="144" height="20" rx="5" fill="#0d1117" stroke="#30363d"/>
 <text x="206" y="334" font-size="11" fill="#e6edf3">服务器卡</text>
 <text x="338" y="334" font-size="10" fill="#58a6ff" text-anchor="end">3</text>
@@ -63,7 +63,7 @@
 <text x="546" y="204" font-size="10" fill="#3fb950" text-anchor="end">7</text>
 <rect x="560" y="190" width="144" height="20" rx="5" fill="#0d1117" stroke="#30363d"/>
 <text x="566" y="204" font-size="11" fill="#e6edf3">NVFP4</text>
-<text x="698" y="204" font-size="10" fill="#3fb950" text-anchor="end">2</text>
+<text x="698" y="204" font-size="10" fill="#3fb950" text-anchor="end">9</text>
 <rect x="408" y="214" width="144" height="20" rx="5" fill="#0d1117" stroke="#30363d"/>
 <text x="414" y="228" font-size="11" fill="#e6edf3">MXFP4</text>
 <text x="546" y="228" font-size="10" fill="#3fb950" text-anchor="end">1</text>
@@ -97,7 +97,7 @@
 <text x="698" y="358" font-size="10" fill="#3fb950" text-anchor="end">1</text>
 <rect x="408" y="368" width="144" height="20" rx="5" fill="#0d1117" stroke="#30363d"/>
 <text x="414" y="382" font-size="11" fill="#e6edf3">FP</text>
-<text x="546" y="382" font-size="10" fill="#3fb950" text-anchor="end">8</text>
+<text x="546" y="382" font-size="10" fill="#3fb950" text-anchor="end">15</text>
 <rect x="560" y="368" width="144" height="20" rx="5" fill="#0d1117" stroke="#30363d"/>
 <text x="566" y="382" font-size="11" fill="#e6edf3">混合</text>
 <text x="698" y="382" font-size="10" fill="#3fb950" text-anchor="end">2</text>
@@ -148,31 +148,37 @@
 <rect x="920" y="310" width="144" height="20" rx="5" fill="#0d1117" stroke="#30363d"/>
 <text x="926" y="324" font-size="11" fill="#e6edf3">exllamav3</text>
 <text x="1058" y="324" font-size="10" fill="#bc8cff" text-anchor="end">1</text>
-<text x="768" y="358" font-size="11" font-weight="700" fill="#bc8cff">加速技术</text>
-<rect x="768" y="368" width="144" height="20" rx="5" fill="#0d1117" stroke="#30363d"/>
-<text x="774" y="382" font-size="11" fill="#e6edf3">MTP</text>
-<text x="906" y="382" font-size="10" fill="#bc8cff" text-anchor="end">22</text>
-<rect x="920" y="368" width="144" height="20" rx="5" fill="#0d1117" stroke="#30363d"/>
-<text x="926" y="382" font-size="11" fill="#e6edf3">DFlash2</text>
-<text x="1058" y="382" font-size="10" fill="#bc8cff" text-anchor="end">4</text>
+<rect x="768" y="334" width="144" height="20" rx="5" fill="#0d1117" stroke="#30363d"/>
+<text x="774" y="348" font-size="11" fill="#e6edf3">Magnitude</text>
+<text x="906" y="348" font-size="10" fill="#bc8cff" text-anchor="end">7</text>
+<text x="768" y="382" font-size="11" font-weight="700" fill="#bc8cff">加速技术</text>
 <rect x="768" y="392" width="144" height="20" rx="5" fill="#0d1117" stroke="#30363d"/>
-<text x="774" y="406" font-size="11" fill="#e6edf3">MoE缓存</text>
-<text x="906" y="406" font-size="10" fill="#bc8cff" text-anchor="end">5</text>
+<text x="774" y="406" font-size="11" fill="#e6edf3">MTP</text>
+<text x="906" y="406" font-size="10" fill="#bc8cff" text-anchor="end">22</text>
 <rect x="920" y="392" width="144" height="20" rx="5" fill="#0d1117" stroke="#30363d"/>
-<text x="926" y="406" font-size="11" fill="#e6edf3">KV量化</text>
-<text x="1058" y="406" font-size="10" fill="#bc8cff" text-anchor="end">18</text>
+<text x="926" y="406" font-size="11" fill="#e6edf3">DFlash2</text>
+<text x="1058" y="406" font-size="10" fill="#bc8cff" text-anchor="end">4</text>
 <rect x="768" y="416" width="144" height="20" rx="5" fill="#0d1117" stroke="#30363d"/>
-<text x="774" y="430" font-size="11" fill="#e6edf3">PLE卸载</text>
-<text x="906" y="430" font-size="10" fill="#bc8cff" text-anchor="end">13</text>
+<text x="774" y="430" font-size="11" fill="#e6edf3">MoE缓存</text>
+<text x="906" y="430" font-size="10" fill="#bc8cff" text-anchor="end">5</text>
 <rect x="920" y="416" width="144" height="20" rx="5" fill="#0d1117" stroke="#30363d"/>
-<text x="926" y="430" font-size="11" fill="#e6edf3">张量切分</text>
-<text x="1058" y="430" font-size="10" fill="#bc8cff" text-anchor="end">2</text>
+<text x="926" y="430" font-size="11" fill="#e6edf3">KV量化</text>
+<text x="1058" y="430" font-size="10" fill="#bc8cff" text-anchor="end">18</text>
 <rect x="768" y="440" width="144" height="20" rx="5" fill="#0d1117" stroke="#30363d"/>
-<text x="774" y="454" font-size="11" fill="#e6edf3">专家卸载</text>
-<text x="906" y="454" font-size="10" fill="#bc8cff" text-anchor="end">14</text>
+<text x="774" y="454" font-size="11" fill="#e6edf3">PLE卸载</text>
+<text x="906" y="454" font-size="10" fill="#bc8cff" text-anchor="end">13</text>
 <rect x="920" y="440" width="144" height="20" rx="5" fill="#0d1117" stroke="#30363d"/>
-<text x="926" y="454" font-size="11" fill="#e6edf3">SSD会话</text>
+<text x="926" y="454" font-size="11" fill="#e6edf3">张量切分</text>
 <text x="1058" y="454" font-size="10" fill="#bc8cff" text-anchor="end">2</text>
+<rect x="768" y="464" width="144" height="20" rx="5" fill="#0d1117" stroke="#30363d"/>
+<text x="774" y="478" font-size="11" fill="#e6edf3">专家卸载</text>
+<text x="906" y="478" font-size="10" fill="#bc8cff" text-anchor="end">14</text>
+<rect x="920" y="464" width="144" height="20" rx="5" fill="#0d1117" stroke="#30363d"/>
+<text x="926" y="478" font-size="11" fill="#e6edf3">SSD会话</text>
+<text x="1058" y="478" font-size="10" fill="#bc8cff" text-anchor="end">9</text>
+<rect x="768" y="488" width="144" height="20" rx="5" fill="#0d1117" stroke="#30363d"/>
+<text x="774" y="502" font-size="11" fill="#e6edf3">SSD流式</text>
+<text x="906" y="502" font-size="10" fill="#bc8cff" text-anchor="end">7</text>
 <rect x="32" y="512" width="1056" height="72" rx="8" fill="#161b22" stroke="#30363d"/>
 <text x="48" y="536" font-size="12" font-weight="700" fill="#e6edf3">怎么读</text>
 <text x="48" y="556" font-size="11" fill="#9198a1">同层内可横比（如 24GB 档各引擎、4-bit 各量化）；跨层看组合：换量化是质量/体积权衡，换引擎是速度权衡，换技术是同配置内榨取。</text>

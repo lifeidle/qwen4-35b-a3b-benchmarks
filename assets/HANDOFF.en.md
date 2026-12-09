@@ -18,7 +18,7 @@ For the next AI taking over: goals, current state, file responsibilities, workfl
 - Name: `lifeidle/qwen4-35b-a3b-benchmarks` (**lowercase**; do not rename again); default branch `main`; public.
 - Rename history: `qwen4-35b-a3b-5090-24gb` → `Qwen4-35B-A3B-5090-Laptop-24GB` → current name.
 - ⚠️ The old name `Qwen4-35B-A3B-5090-Laptop-24GB` is **now a different repo** (the author's original measurements). Do not confuse the two.
-- **Minimal root: only `README.md` and `README.en.md`**; everything else under a single `assets/` (61 remote files, 59 of them under assets). `.workbuddy/` is local-only and **not uploaded**.
+- **Minimal root: only `README.md` and `README.en.md`**; everything else under a single `assets/` (63 remote files, 61 of them under assets). `.workbuddy/` is local-only and **not uploaded**.
 - Local workspace: `C:\Users\chenhua\Desktop\qwen4-35b-a3b`.
 - Contributors: lifeidle, @2409324124 (PR #1), @zefstones (issue #2) and @luckiday (PR #3) are registered in the API and detail page.
 
@@ -29,7 +29,7 @@ For the next AI taking over: goals, current state, file responsibilities, workfl
 | `README.md` / `README.en.md` | Homepage. Hero / panorama / three-layer overview / speed charts, 34-row hardware lookup sorted by tok/s, TL;DR, 24GB tier choice, "find a recipe for your hardware", FAQ, launch examples, changelog, sources |
 | `assets/BENCHMARKS.md` / `.en.md` | Main data. §0 author's run (★), §1 49-row matrix (last column "3-layer tags"), §2 quantization quality baseline, §3 by-engine detail, §4 contribution template, §5 sources |
 | `assets/matrix3d.html` | Three-layer filter page (offline). Six tag groups with linked filtering, sortable headers, author/derivative views; data embedded from `matrix3d/data.json` |
-| `assets/matrix3d/data.json` | Three-layer matrix **single data source**: 49 runs x L1 (hwTier/platform) / L2 (quantFamily/bits) / L3 (engines/techniques); `derivative=true` marks non-original weights |
+| `assets/matrix3d/data.json` | Three-layer matrix **single data source**: 56 runs x L1 (hwTier/platform) / L2 (quantFamily/bits) / L3 (engines/techniques); `derivative=true` marks non-original weights |
 | `assets/matrix3d/overview*.{svg,png}` | Static three-layer overview (light/dark), referenced at the top of README |
 | `assets/decision.html` | Decision explorer (interactive). Verdict card, dual-lens scatter, 24GB line, any-two-tier duel, raw tables |
 | External link | Online [Quantization Selection Matrix 4D](https://models.specul.com/benchmark/matrix4d.html) (model site, 54 estimated tiers) is linked from the README top and GitHub About. It is an external site — this repo does not host its data/code; do not treat it as an offline file to edit |
@@ -41,6 +41,7 @@ For the next AI taking over: goals, current state, file responsibilities, workfl
 | `assets/community/rtx3090-llamacpp-b13023/` | PR #1 raw data, 96-request CSV, provenance |
 | `assets/community/rtx4060ti-16gb-basalt/` | issue #2 raw data, runs.csv, caveats, provenance |
 | `assets/community/rtx4080super-seppia/` | PR #3 raw data, runs.csv, requests.csv (36), short-prompt caveat, provenance |
+| `assets/community/magnitude-v0320-nvfp4/` | verbatim Magnitude official self-test table (README + benchmark.csv, 7 hardware), full Methodology + longitudinal/SSD-streaming/not-third-party caveats; ⚠️ entered by maintainer from official page, not a community submission |
 | `assets/run-24gb.sh` / `.ps1` | One-click UD-IQ4_XS llama.cpp launchers |
 | `assets/benchmarks-README.md` | Measurement template |
 | `assets/PROJECT_SUMMARY*.md` / `HANDOFF*.md` | Project summary and this handoff |
@@ -91,7 +92,9 @@ python .workbuddy/tools/patch_benchmarks_3d.py    # idempotent: tag column + N1-
 - `gen_speed_chart.py` has its data **hardcoded** in a `ROWS` list: add device rows there, not in data.json.
 - `svg_to_png.py` uses Edge at `C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe`, `--force-device-scale-factor=2`, screenshot sized to the viewBox.
 - ⚠️ **`decision/data.json` is the single authoritative source — there is no upstream generator**: `gen_decision.py`, which derived it from `bench_matrix/data.json`, was removed along with its source directories on 2026-12-09. Edit `data.json` directly to change tiers / colors, then rerun the HTML / panorama / PNG generators above. **Do not try to rebuild the old derivation chain** — all the intermediate directories (quality / bench_matrix / unsloth_compare / fidelity / est_score / single_metric / model_family) are gone, and rebuilding would only overwrite the current 58 tiers.
-- ⚠️ `gen_matrix3d.py` must take the source column by **actual column count**: with 11 columns the source is `cells[10]` (column 10 is "3-layer tags"); the old `cells[9]` write put the tag string into `source` with an empty `sourceUrl`. Fixed 2026-12-09; a rerun should have zero field differences against the 48 existing remote records.
+- ⚠️ `gen_matrix3d.py` must take the source column by **actual column count**: with 11 columns the source is `cells[10]` (column 10 is "3-layer tags"); the old `cells[9]` write put the tag string into `source` with an empty `sourceUrl`. Fixed 2026-12-09; a rerun should have zero field differences against the existing records.
+- A new engine needs three edits: the `ENGINES` list in `gen_matrix3d.py`, the `order` + name map in `detect_engine()`, and `detect_techniques()` (for any new technique). Magnitude, for example, added the `Magnitude` engine and `SSD流式` technique on 2026-12-09, otherwise it would fall into "other".
+- ⚠️ **Official self-tests / special-methodology data (e.g. Magnitude v0.3.20)**: record verbatim under `assets/community/<name>/` (README + CSV + Methodology + caveats), mark ⚠️ in BENCHMARKS and spell out "longitudinal vs own older version, SSD streaming, not third-party, do not mix"; include in the three-layer matrix (filterable per hardware), but **exclude from `gen_speed_chart.py` ROWS** (special methodology stays out of the regular-chat speed chart) — include in the README lookup table with a chart-note explanation. Always label "nearly 3x" claims as self-test speedup vs an older version, not a cross-engine comparison.
 - ⚠️ The HTML output path must be `assets/decision.html` (`gen_decision_html.py`: `path = os.path.join(ROOT, 'assets', 'decision.html')`). It once wrote to root, leaving README pointing at a stale file.
 - After each regeneration, check keyword counts: `qwen4-gsq`, `panelColor`, `线色 = 模型`, 58 tiers / 9 panels.
 
@@ -107,7 +110,7 @@ python .workbuddy/tools/patch_benchmarks_3d.py    # idempotent: tag column + N1-
   ```
 - **Do not read back large PNGs with the contents API** (`IncompleteRead`): download from `https://raw.githubusercontent.com/lifeidle/qwen4-35b-a3b-benchmarks/main/<path>` and compare bytes / SHA-256. Raw has a CDN cache; add `?cb=<timestamp>` if needed.
 - For one commit with many files, use the Git Data API: `git/blobs` → `git/trees` (with `base_tree`) → `git/commits` → `PATCH git/refs/heads/main`.
-- Verify: `GET contents/PATH?ref=main` decoded bytes vs local; `GET git/trees/main?recursive=1` for the file count (61 blobs).
+- Verify: `GET contents/PATH?ref=main` decoded bytes vs local; `GET git/trees/main?recursive=1` for the file count (63 blobs).
 
 ## 8. Contributor attribution (learned the hard way)
 
@@ -168,3 +171,4 @@ python .workbuddy/tools/patch_benchmarks_3d.py    # idempotent: tag column + N1-
 - 2026-12-09: Converted both PR #1 and #3 into **real merges** (most respectful to contributors): built merge commits via Git Data API with each contributor's original commit as second parent — PR #3 `0d43e326` (second parent luckiday `c9f8cc39`), PR #1 `a3f7a450` (second parent 2409324124 `dbed945f`); tree stayed `4d509031` before/after, zero content change. Both PRs now show the purple Merged badge; the earlier authored commit `183a8f33` etc. are superseded. Issue #2 (@zefstones) cannot be merged — left a thank-you comment and kept it open. Contributors API showed all four immediately.
 - 2026-12-09: Fixed a column-offset bug in `gen_matrix3d.py` — after BENCHMARKS gained the "3-layer tags" column (11 columns), the script still read `cells[1:10]` and wrote the tag string into `source` with an empty `sourceUrl`; it now takes `cells[10]` as the source when 11 columns are present. After the fix, a rerun matched all 48 existing remote records with zero field differences.
 - 2026-12-09: Local directory cleanup — `.workbuddy/tools/` slimmed from 32 to 8 active generators; 23 dead / process-only scripts removed (early quality / bench_matrix / unsloth_compare / fidelity / est_score / single_metric / model_family derivation chain, check_*.js / mockrun_*.js explorer snapshots, one-off README rewriters). Their source data directories were already gone, so they could no longer run. Removed 4 empty `.gitkeep` files. Documented that `decision/data.json` is the sole authoritative source with no upstream generator; a backup sits in the OS temp dir, not in the repo.
+- 2026-12-09: Added **Magnitude v0.3.20 official developer self-test** (Tom Greenwald's 12-08 X post / first-party `magnitude.dev/benchmarks` verified): RTX 5090 decode **710** / 3090 277 / DGX Spark 162 / three Macs 99/96/36 tok/s, NVFP4 44GB SSD streaming + 64K + speculative decoding (DFlash2), rounded numbers, M2 Pro on older v0.3.16. ⚠️ "nearly 3x" is speedup vs its own older version (241→710), not cross-engine, not third-party, no quality metrics — **do not mix with resident-VRAM rows**. Verbatim table in `assets/community/magnitude-v0320-nvfp4/` (README + benchmark.csv + Methodology); BENCHMARKS zh/en rows 40-46, three-layer matrix 49→56 (added `Magnitude` engine + `SSD流式` technique), README lookup rows for 5090/3090, **excluded from the speed chart per the special-methodology rule**; the three-place generator edits for a new engine/technique and the official-self-test ingestion rule are documented here.

@@ -88,6 +88,7 @@
 
 > **三层分类视角**：每条实测同时打三个标签——**L1 硬件/显存**（`硬件` 列 + 显存档位）、**L2 量化版本**（`量化` 列 + 位宽）、**L3 引擎驱动**（`引擎` 列 + MTP/DFlash2/MoE 缓存等技术）。表格末列给出机器可读标签；按任意维度筛选请用离线交互页 [matrix3d.html](matrix3d.html)，静态总览见 [overview.png](matrix3d/overview.png)。
 > **2026-12-08 新增 9 条一手本地实测**（N1–N9）：RTX 3060 12GB / V100 16GB / V100 32GB 拆分曲线、RTX 5060 Ti 16GB MTP 深度对照、Mac mini M4 16GB、Splash + DFlash2、混合精度定制量化等；衍生权重已标 ⚠️，**不与官方原版权重混排比较**。
+> **2026-12-09 新增 Magnitude v0.3.20 官方开发者自测 7 行**（40–46）：⚠️ 这一组是 **v0.3.20 对自己旧版的纵向提速**（媒体「近 3 倍」即出于此），非引擎横比；量化为 NVFP4 44GB、模型大于显存、专家从 SSD 流式读取、64K 上下文 + 投机解码 + 引擎默认设置，数字取整。**不可与其余「驻留显存 / 常规对话」行混算**，不代表 Qwen4-35B-A3B 在这些卡上的通用速度。原始数据与 Methodology 见 [社区表](community/magnitude-v0320-nvfp4/README.md)。
 
 | # | 硬件 | 引擎 | 量化 / 精度 | 上下文 | 解码 tok/s | 预填充 tok/s | 质量指标 | 显存 / 内存 | 三层标签 | 来源 |
 | ---: | --- | --- | --- | ---: | --- | ---: | --- | --- | --- | --- |
@@ -131,6 +132,13 @@
 | 37 | RTX 4060 Ti 16GB（Ada sm_89） | Basalt 0.5.7 社区 Ada 构建 | UD-Q4_K_XL v3，`q4_0` KV | 1,048K（实验） | 29.3–30.8 | 2,043–2,080 | 需短校验提示才 PASS；无提示曾失败；非 1M 可靠性结论 | 同上 | L1:16GB·NVIDIA / L2:UD-Q·4-bit / L3:Basalt·KV量化 | [社区 issue #2](community/rtx4060ti-16gb-basalt/README.md) |
 | 38 | RTX 4060 Ti 16GB（Ada sm_89） | Basalt 0.5.7 社区 Ada 构建 | UD-Q4_K_XL v3，teacher-forced BF16 | — | — | — | KLD 0.068–0.082 / top-1 94.75–95.06%（短）；13–21K KLD 0.114–0.167 / top-1 88.54–89.58%；非"保留智能百分比" | — | L1:16GB·NVIDIA / L2:UD-Q·4-bit / L3:Basalt·基线 | [社区 issue #2](community/rtx4060ti-16gb-basalt/README.md) |
 | 39 | RTX 4080 SUPER 16GB | Seppia v0.6.3（Windows 原生） | UD-IQ4_XS + Seal2 + DFlash2；锁页上限 5,600 MiB | 配置 8,192；实测输入 32–736 | 127.50 | 949（短提示） | 三轮端到端中位 100.03 tok/s；首 token P50 219.6 ms；需释放主机内存 | 32 GB RAM；显存峰值 — | L1:16GB·NVIDIA / L2:UD-IQ·4-bit / L3:seppia·DFlash2·MoE缓存 | [社区实测](community/rtx4080super-seppia/README.md) |
+| 40 | RTX 5090 32GB + 64GB RAM | Magnitude v0.3.20（开发者自测） | NVFP4（RadixArk ModelOpt）44GB，专家 SSD 流式 | 64K + 投机解码 | **710**（旧版 241，纵向 +195%） | 14,696 | ⚠️开发者自测、非第三方；v0.3.20 对旧版纵向提速，**非引擎横比**；PCIe 5.0 SSD 流式，不可与驻留显存行混算 | 32GB 显存 + 64GB RAM + SSD | L1:32GB·NVIDIA / L2:NVFP4·FP / L3:Magnitude·DFlash2·SSD流式·投机解码 | [官方 benchmark](community/magnitude-v0320-nvfp4/README.md) |
+| 41 | RTX 3090 24GB + 64GB RAM | Magnitude v0.3.20（开发者自测） | NVFP4（RadixArk ModelOpt）44GB，专家 SSD 流式 | 64K + 投机解码 | 277（旧版 88，纵向 +214%） | 4,294 | ⚠️同上口径；PCIe 4.0 SSD 流式，非第三方、非横比 | 24GB 显存 + 64GB RAM + SSD | L1:24GB·NVIDIA / L2:NVFP4·FP / L3:Magnitude·DFlash2·SSD流式·投机解码 | [官方 benchmark](community/magnitude-v0320-nvfp4/README.md) |
+| 42 | DGX Spark 128GB | Magnitude v0.3.20（开发者自测） | NVFP4（RadixArk ModelOpt）44GB，专家 SSD 流式 | 64K + 投机解码 | 162（旧版 73，纵向 +122%） | 3,477 | ⚠️同上口径；统一内存 + 内置 SSD 流式，非第三方、非横比 | 128GB 统一内存 + SSD | L1:统一内存·NVIDIA / L2:NVFP4·FP / L3:Magnitude·DFlash2·SSD流式·投机解码 | [官方 benchmark](community/magnitude-v0320-nvfp4/README.md) |
+| 43 | Mac mini M5 Pro 48GB | Magnitude v0.3.20（开发者自测） | NVFP4（RadixArk ModelOpt）44GB，专家 SSD 流式 | 64K + 投机解码 | 99（旧版 75，纵向 +31%） | 2,176 | ⚠️同上口径；统一内存 + 内置 SSD 流式，非第三方、非横比 | 48GB 统一内存 + SSD | L1:统一内存·Apple / L2:NVFP4·FP / L3:Magnitude·DFlash2·SSD流式·投机解码 | [官方 benchmark](community/magnitude-v0320-nvfp4/README.md) |
+| 44 | Mac mini M4 Pro 48GB | Magnitude v0.3.20（开发者自测） | NVFP4（RadixArk ModelOpt）44GB，专家 SSD 流式 | 64K + 投机解码 | 96（旧版 62，纵向 +55%） | 922 | ⚠️同上口径；统一内存 + 内置 SSD 流式，非第三方、非横比 | 48GB 统一内存 + SSD | L1:统一内存·Apple / L2:NVFP4·FP / L3:Magnitude·DFlash2·SSD流式·投机解码 | [官方 benchmark](community/magnitude-v0320-nvfp4/README.md) |
+| 45 | RTX 3060 12GB + 32GB RAM | Magnitude v0.3.20（开发者自测） | NVFP4（RadixArk ModelOpt）44GB，专家 SSD 流式 | 64K + 投机解码 | 77（旧版 46，纵向 +67%） | 1,788 | ⚠️同上口径；PCIe 3.0 SSD 流式，非第三方、非横比 | 12GB 显存 + 32GB RAM + SSD | L1:12GB·NVIDIA / L2:NVFP4·FP / L3:Magnitude·DFlash2·SSD流式·投机解码 | [官方 benchmark](community/magnitude-v0320-nvfp4/README.md) |
+| 46 | Mac mini M2 Pro 32GB | Magnitude v0.3.16（开发者自测，旧版） | NVFP4（RadixArk ModelOpt）44GB，专家 SSD 流式 | 64K + 投机解码 | 36 | 531 | ⚠️唯一 v0.3.16 条目，不与 v0.3.20 混比；统一内存 + 内置 SSD 流式，非第三方 | 32GB 统一内存 + SSD | L1:统一内存·Apple / L2:NVFP4·FP / L3:Magnitude·DFlash2·SSD流式·投机解码 | [官方 benchmark](community/magnitude-v0320-nvfp4/README.md) |
 | N1 | RTX 3060 12GB + i5-14600K + 32GB RAM | llama.cpp master | UD-IQ2_XXS（权重 11.9GB，Engram 留 SSD） | 262K 无衰减 / 500K 可用 / 1M 可启动但变慢 | 37 → 60（MoE缓存）→ ~71（KV q8_0/q4_0 + MTP n=1） | — | 个人 54 题测试集表现优于此前所有本地模型；agent 任务可用 | 12GB 显存 + 32GB RAM | L1:12GB·NVIDIA / L2:UD-IQ·2-bit / L3:llama.cpp·MTP·MoE缓存·KV量化 | [Jeena 个人博客（2026-12-05）](https://jeena.net/qwen4-35b-a3b) |
 | N2 | RTX 3060 12GB + Ryzen 7 3700X + 96GB DDR4 | llama.cpp b12973 CUDA 12.4 | UD-Q4_K_M + MTP Q8_0（下载 37.19GB，跳过 21.76GB Engram） | 128K（120K 长文 needle 6/6 全中） | 16.04（默认）→ 28.08（Q8 KV）→ 40.49（n-max2 + b1024 + cache5120）；32K 41.70；256K 21.21 | 447.9 @120K 长文；12/16GB 卡显存 34–35（无缓存） | 120K needle 6/6；冷启动读盘 87s；系统内存峰值 25–38GB | 12,066 MiB 峰值 + 25–38GB 系统内存（建议 48GB+） | L1:12GB·NVIDIA / L2:UD-Q·4-bit / L3:llama.cpp·MTP·MoE缓存·KV量化 | [玩客笔记（2026-12-04）](https://blog.757688.xyz/qwen4-35b-a3b-local-test-rtx-3060-12gb-40-tps-guide) |
 | N3 | Tesla V100-SXM2-16GB（HBM2 900GB/s）+ Ryzen 7 3700X + 96GB DDR4 | llama.cpp b12973 CUDA 12.4 | UD-Q4_K_M + MTP Q8_0 | 128K / 256K | 128K 69.47（cache 7424MiB）；256K 55.20（cache 4608MiB） | 97.01 短提示（128K）；59.42（256K） | MTP 接受率 52–54%；1024 生成预算全用于思考；满长文检索 not_run | 15,531 / 15,901 MiB 峰值 + 30.3 / 29.9GB 系统内存 | L1:16GB·NVIDIA / L2:UD-Q·4-bit / L3:llama.cpp·MTP·MoE缓存·KV量化 | [玩客笔记（2026-12-04）](https://blog.757688.xyz/qwen4-35b-a3b-local-test-rtx-3060-12gb-40-tps-guide) |
@@ -196,6 +204,11 @@ BF16 参考准确率 95.3%。4-bit 已在 1 个百分点噪声内。
 - 12/16 GiB 低显存 via per-expert GPU LRU：16 GiB plain 149 → DFlash2 470.9；12 GiB plain 125.3 → DFlash2 280.9 tok/s，top-1 18/18 一致、KL=0。
 - ⚠️ 854/598 tok/s 是 HumanEval 短提示 + 块扩散草稿峰值，不与常规 decode 直接比较。
 
+**Magnitude（官方开发者自测，⚠️ 纵向口径）**
+- v0.3.20：NVFP4 44GB（RadixArk ModelOpt）+ DFlash2 drafter，模型大于显存、专家从 SSD 流式读取，64K 上下文 + 投机解码 + 默认设置，数字取整。
+- 解码：5090 **710** / 3090 277 / DGX Spark 162 / M5 Pro 99 / M4 Pro 96 / 3060 77 / M2 Pro 36（v0.3.16）tok/s；prefill 14,696 / 4,294 / 3,477 / 2,176 / 922 / 1,788 / 531。
+- ⚠️ 「近 3 倍」是 v0.3.20 对旧版（5090 241→710、3090 88→276）的纵向提速，**不是**对 llama.cpp / Basalt 的横向比较；盘速直接影响 decode，非第三方复现，质量指标未报告。详见 [官方 benchmark](community/magnitude-v0320-nvfp4/README.md)。
+
 **服务端引擎（非消费卡）**
 - TokenSpeed MI355X MXFP4：673 tok/s/user，GSM8K 94.5%。
 - SGLang MI355X BF16 EAGLE monokernel：c1 吞吐 +41.6%，c4 +11.1%；5090 NVFP4 官方 248.7 tok/s。
@@ -229,6 +242,7 @@ BF16 参考准确率 95.3%。4-bit 已在 1 个百分点噪声内。
 - [Jfish123 16GB](https://huggingface.co/Jfish123/Qwen4-35B-A3B-Smart-16GB-GGUF) · [256K](https://huggingface.co/Jfish123/Qwen4-35B-A3B-256K-16GB-GGUF)
 - [llamaperf RTX 3090 报告](https://llamaperf.com/report/61a14a43-e42d-4358-9f70-664768f3463a) · [llamaperf Qwen4 模型页](https://llamaperf.com/model/qwen4)（110+ 社区报告）
 - [TokenSpeed PR #4173](https://github.com/lightseekorg/tokenspeed/pull/4173) · [sgl-amd PR #254](https://github.com/sgl-project/sgl-amd-mono/pull/254) · [Dynamo PR #20058](https://github.com/ai-dynamo/dynamo/pull/20058)
+- **[Magnitude 官方 benchmark（v0.3.20，开发者自测）](https://magnitude.dev/benchmarks#qwen4)** · [GitHub 仓库](https://github.com/magnitudedev/magnitude) · [NVFP4 模型（HF）](https://huggingface.co/magnitudedev/Qwen4-35B-A3B-GGUF) · [本仓逐项照录表](community/magnitude-v0320-nvfp4/README.md)（⚠️ 纵向提速 + SSD 流式口径，非引擎横比）
 
 **2026-12-06 新增来源（个人仓库 / 社区实测）**
 - [sfumato-ai/seppia](https://github.com/sfumato-ai/seppia)（C++20/CUDA，24GiB 单卡 1M 上下文）

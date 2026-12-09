@@ -18,7 +18,7 @@
 - 名称：`lifeidle/qwen4-35b-a3b-benchmarks`（**全小写**，不要再改名）；默认分支 `main`；公开仓库。
 - 改名历史：`qwen4-35b-a3b-5090-24gb` → `Qwen4-35B-A3B-5090-Laptop-24GB` → 现名。
 - ⚠️ 旧名 `Qwen4-35B-A3B-5090-Laptop-24GB` **现在是另一个仓库**（作者原始实测），不要和主库混淆。
-- **根目录极简：只有 `README.md` 和 `README.en.md`**，其余全部在单一 `assets/` 下（远端共 61 个文件，其中 assets 59 个）。`.workbuddy/` 是本地目录，**不上传**。
+- **根目录极简：只有 `README.md` 和 `README.en.md`**，其余全部在单一 `assets/` 下（远端共 63 个文件，其中 assets 61 个）。`.workbuddy/` 是本地目录，**不上传**。
 - 本地工作区：`C:\Users\chenhua\Desktop\qwen4-35b-a3b`。
 - Contributors：lifeidle、@2409324124（PR #1）、@zefstones（issue #2）、@luckiday（PR #3）四人均在 API 与详情页在册。
 
@@ -27,9 +27,9 @@
 | 路径 | 职责 |
 | --- | --- |
 | `README.md` / `README.en.md` | 首页。hero / 全景 / 三层总览 / 速度图、34 行硬件速度速查表（按 tok/s 降序）、TL;DR、24GB 选档、按硬件找方案、FAQ、启动示例、changelog、来源 |
-| `assets/BENCHMARKS.md` / `.en.md` | 主数据。§0 作者自测（★）、§1 矩阵 49 行（末列「三层标签」）、§2 量化质量基线、§3 按引擎细分、§4 贡献模板、§5 来源 |
+| `assets/BENCHMARKS.md` / `.en.md` | 主数据。§0 作者自测（★）、§1 矩阵 56 行（末列「三层标签」）、§2 量化质量基线、§3 按引擎细分、§4 贡献模板、§5 来源 |
 | `assets/matrix3d.html` | 三层分类交互筛选页（离线）。六组标签勾选联动、表头排序、只看作者/衍生；数据内嵌自 `matrix3d/data.json` |
-| `assets/matrix3d/data.json` | 三层矩阵**唯一数据源**：49 条 × L1（hwTier/platform）/ L2（quantFamily/bits）/ L3（engines/techniques）；`derivative=true` 标衍生权重 |
+| `assets/matrix3d/data.json` | 三层矩阵**唯一数据源**：56 条 × L1（hwTier/platform）/ L2（quantFamily/bits）/ L3（engines/techniques）；`derivative=true` 标衍生权重 |
 | `assets/matrix3d/overview*.{svg,png}` | 静态三层总览图（明暗），README 顶部引用 |
 | `assets/decision.html` | 选型对决器（交互页）。结论卡、双口径散点图、24GB 竖线、任意两档对决、原始数据表 |
 | 外部入口 | 在线 [量化选型矩阵 4D](https://models.specul.com/benchmark/matrix4d.html)（模型站，54 档估算分）由 README 顶部与 GitHub About 指向；它是外部站点，本仓不托管其数据/代码，不要误当离线文件改动 |
@@ -41,6 +41,7 @@
 | `assets/community/rtx3090-llamacpp-b13023/` | PR #1 原始数据、96 请求 CSV、Provenance |
 | `assets/community/rtx4060ti-16gb-basalt/` | issue #2 原始数据、runs.csv、限制条件、Provenance |
 | `assets/community/rtx4080super-seppia/` | PR #3 原始数据、runs.csv、requests.csv（36 条）、短提示限制、Provenance |
+| `assets/community/magnitude-v0320-nvfp4/` | Magnitude 官方自测逐项照录（README + benchmark.csv，7 硬件），Methodology 全文 + 纵向/SSD流式/非第三方 caveat；⚠️ 维护者从官网录入，非社区投稿 |
 | `assets/run-24gb.sh` / `.ps1` | 默认 UD-IQ4_XS 的 llama.cpp 启动脚本 |
 | `assets/benchmarks-README.md` | 实测记录模板 |
 | `assets/PROJECT_SUMMARY*.md` / `HANDOFF*.md` | 项目总结与本文档 |
@@ -91,7 +92,9 @@ python .workbuddy/tools/patch_benchmarks_3d.py    # 幂等：给 BENCHMARKS 双�
 - `gen_speed_chart.py` 的数据**硬编码在脚本里**（`ROWS` 列表），加设备行要直接改脚本，不是改 data.json。
 - `svg_to_png.py` 用 Edge：`C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe`，`--force-device-scale-factor=2`，按 viewBox 尺寸截图。
 - ⚠️ **`decision/data.json` 是唯一权威源，没有上游生成器**：早期从 `bench_matrix/data.json` 等目录派生它的 `gen_decision.py` 已随源目录删除而清理（2026-12-09）。要改档位 / 配色就直接编辑 `data.json`，再跑上面的 HTML / 全景图 / PNG 生成器。**不要试图重建旧的派生链**——那些中间目录（quality / bench_matrix / unsloth_compare / fidelity / est_score / single_metric / model_family）都已删除，重建只会覆盖现有 58 档数据。
-- ⚠️ `gen_matrix3d.py` 的 BENCHMARKS 解析必须按**实际列数**取来源：11 列时来源是 `cells[10]`（第 10 列是「三层标签」），旧版误取 `cells[9]` 会把标签写进 `source` 且 `sourceUrl` 为空；2026-12-09 已修，重跑后应与远端 48 条零字段差异。
+- ⚠️ `gen_matrix3d.py` 的 BENCHMARKS 解析必须按**实际列数**取来源：11 列时来源是 `cells[10]`（第 10 列是「三层标签」），旧版误取 `cells[9]` 会把标签写进 `source` 且 `sourceUrl` 为空；2026-12-09 已修，重跑后应与原有记录零字段差异。
+- 新引擎要同时补三处：`gen_matrix3d.py` 的 `ENGINES` 列表、`detect_engine()` 的 `order` + 映射字典、以及 `detect_techniques()`（若要识别新技术）。例如 Magnitude 在 2026-12-09 补了 `Magnitude` 引擎与 `SSD流式` 技术，否则会被归为「其他」。
+- ⚠️ **官方自测 / 特殊口径数据（如 Magnitude v0.3.20）**：逐项照录到 `assets/community/<name>/`（README + CSV + Methodology + caveat），BENCHMARKS 打 ⚠️ 并写清「纵向 vs 旧版、SSD 流式、非第三方、不可混算」；三层矩阵照常收录（按硬件可筛），但 **不进 `gen_speed_chart.py` 的 ROWS**（特殊口径不进常规对话速度图），只在 README 速查表收录并在图注说明。「近 3 倍」类说法一律注明是对旧版自测提速，不是引擎横比。
 - ⚠️ 生成 HTML 的路径必须是 `assets/decision.html`（`gen_decision_html.py` 里 `path = os.path.join(ROOT, 'assets', 'decision.html')`）；曾因写到根目录导致 README 指向旧文件。
 - 每次重生成后，用关键词计数校验：`qwen4-gsq`、`panelColor`、`线色 = 模型`、档数 58 / 面板 9。
 
@@ -107,7 +110,7 @@ python .workbuddy/tools/patch_benchmarks_3d.py    # 幂等：给 BENCHMARKS 双�
   ```
 - **大 PNG 回读不要用 contents API**（`IncompleteRead`）：用 `https://raw.githubusercontent.com/lifeidle/qwen4-35b-a3b-benchmarks/main/<path>` 下载后逐字节 / SHA-256 比对。raw 有 CDN 缓存，必要时加 `?cb=<时间戳>`。
 - 多文件想放进同一个 commit，用 Git Data API：`git/blobs` → `git/trees`（带 `base_tree`）→ `git/commits` → `PATCH git/refs/heads/main`。
-- 校验：`GET contents/PATH?ref=main` 解码后与本地字节比对；`GET git/trees/main?recursive=1` 看文件数（61 个 blob）。
+- 校验：`GET contents/PATH?ref=main` 解码后与本地字节比对；`GET git/trees/main?recursive=1` 看文件数（63 个 blob）。
 
 ## 8. 贡献者署名规则（踩过坑，照做）
 
@@ -168,3 +171,4 @@ python .workbuddy/tools/patch_benchmarks_3d.py    # 幂等：给 BENCHMARKS 双�
 - 2026-12-09：把 PR #1 / #3 都改成**真正的 merge**（对贡献者最尊重）：用 Git Data API 构造 merge commit，贡献者原始 commit 作第二父进 main 历史 —— PR #3 `0d43e326`（第二父 luckiday `c9f8cc39`）、PR #1 `a3f7a450`（第二父 2409324124 `dbed945f`），tree 前后都是 `4d509031`、内容零改动；两笔 PR 均显示紫色 Merged 徽章。此前代写署名提交 `183a8f33` 等被子母关系取代。issue #2（@zefstones）无法 merge，留致谢评论并保留 open。Contributors API 当场显示四人齐全。
 - 2026-12-09：修复 `gen_matrix3d.py` 的列偏移 bug——BENCHMARKS 加「三层标签」列后变成 11 列，脚本仍按 9 列取 `cells[1:10]`，把标签串写进 `source`、`sourceUrl` 留空；改为 11 列时取 `cells[10]` 作来源。修复后重跑与远端原有 48 条零字段差异。
 - 2026-12-09：本地目录整理——`.workbuddy/tools/` 从 32 个精简为 8 个活跃生成器，删除 23 个失效 / 过程性脚本（早期 quality / bench_matrix / unsloth_compare / fidelity / est_score / single_metric / model_family 派生链，以及 check_*.js / mockrun_*.js 探索器数据快照、一次性 README 改写脚本）；其数据源目录早已删除，脚本无法再跑。清理 4 个空 `.gitkeep`。`decision/data.json` 为唯一权威源、无上游生成器的口径写入本文档；备份留在系统临时目录，不入库。
+- 2026-12-09：收录 **Magnitude v0.3.20 官方开发者自测**（Tom Greenwald 12-08 X 推文 / 官网 `magnitude.dev/benchmarks` 一手核实）：RTX 5090 decode **710** / 3090 277 / DGX Spark 162 / 3 款 Mac 99/96/36 tok/s，NVFP4 44GB SSD 流式 + 64K + 投机解码（DFlash2），数字取整，M2 Pro 为旧版 v0.3.16。⚠️ 「近 3 倍」是对旧版纵向提速（241→710），非引擎横比、非第三方、无质量指标，**不可与驻留显存行混算**。逐项照录表入 `assets/community/magnitude-v0320-nvfp4/`（README + benchmark.csv + Methodology）；BENCHMARKS 双语加 40–46 行、三层矩阵 49→56（补 `Magnitude` 引擎 + `SSD流式` 技术）、README 速查表加 5090/3090 两行，**速度图按特殊口径规则不纳入**；新引擎/新技术的三处生成器修改与官方自测收录规则写入本文档。
