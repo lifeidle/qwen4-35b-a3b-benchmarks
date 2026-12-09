@@ -49,7 +49,7 @@ This repo only **organizes, indexes, and builds selection tools**. It does not b
 - `assets/community/rtx3090-llamacpp-b13023/`, `assets/community/rtx4060ti-16gb-basalt/`: community raw data, caveats, and provenance notes.
 - `assets/run-24gb.sh` / `.ps1`: one-click UD-IQ4_XS launch scripts; `assets/benchmarks-README.md`: measurement template.
 - `assets/PROJECT_SUMMARY*.md` / `HANDOFF*.md`: this file and the AI handoff docs.
-- `.workbuddy/tools/`: local generators and check scripts, **not uploaded to GitHub** (see the handoff doc).
+- `.workbuddy/tools/`: 8 local generators (decision / panorama / speed chart / three-layer matrix / PNG), **not uploaded to GitHub**; early quality-comparison and explorer scripts were removed with their source data (see the handoff doc).
 
 ## Sources
 
