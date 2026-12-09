@@ -26,8 +26,8 @@
 
 | 路径 | 职责 |
 | --- | --- |
-| `README.md` / `README.en.md` | 首页。hero / 全景 / 三层总览 / 硬件速查地图；速查区 = 6 档位路线速查 + 37 行按档位分组明细（⚠ 特殊口径），TL;DR、24GB 选档、按硬件找方案、FAQ、启动示例、changelog、来源 |
-| `assets/BENCHMARKS.md` / `.en.md` | 主数据。§0 作者自测（★）、§1 矩阵 56 行（末列「三层标签」）、§2 量化质量基线、§3 按引擎细分、§4 贡献模板、§5 来源 |
+| `README.md` / `README.en.md` | 首页。hero / 全景 / 硬件速查地图（三层总览图已撤到 BENCHMARKS）；速查区 = 6 档位路线速查 + 38 行按档位分组明细（⚠ 特殊口径；社区贡献来源列署 `@作者 · PR/issue · 实测`，表下有提 Issue/PR 引导），TL;DR、24GB 选档、按硬件找方案、FAQ、启动示例、changelog、来源 |
+| `assets/BENCHMARKS.md` / `.en.md` | 主数据。顶部引用三层总览图；§0 作者自测（★）、§1 矩阵 56 行（末列「三层标签」）、§2 量化质量基线、§3 按引擎细分、§4 贡献模板、§5 来源 |
 | `assets/matrix3d.html` | 三层分类交互筛选页（离线）。六组标签勾选联动、表头排序、只看作者/衍生；数据内嵌自 `matrix3d/data.json` |
 | `assets/matrix3d/data.json` | 三层矩阵**唯一数据源**：56 条 × L1（hwTier/platform）/ L2（quantFamily/bits）/ L3（engines/techniques）；`derivative=true` 标衍生权重 |
 | `assets/matrix3d/overview*.{svg,png}` | 静态三层总览图（明暗），README 顶部已撤图改文字入口，静态图移到 BENCHMARKS 双语顶部引用 |
@@ -53,7 +53,7 @@
 
 1. 确认来源链接可访问，提取**原始数值 + 条件**（硬件、显存、内存、驱动、引擎版本、量化、上下文、KV 精度、MTP 深度、批处理、采样）。
 2. 在 `assets/BENCHMARKS.md` / `.en.md` §1 矩阵追加一行；作者自测放 §0 并标 ★；社区贡献同时在 `assets/community/<名字>/` 建目录存原始表格、限制和署名。
-3. 数据进 `matrix3d/data.json` 后，重跑 `gen_hardware_map.py` + `gen_hardware_guide_html.py` + `svg_to_png.py`；首页地图与交互页会自动带上新行。README 速查表用 `rework_readme_quickref.py` 按档位重排（先备份两个 README，脚本不可重复跑在同一版本上）。特殊口径只在 ⚠ 与 caveat 中出现，不进地图区间。
+3. 数据进 `matrix3d/data.json` 后，重跑 `gen_hardware_map.py` + `gen_hardware_guide_html.py` + `svg_to_png.py`；首页地图与交互页会自动带上新行。README 速查表用 `rework_readme_quickref.py` 按档位重排（已做成幂等，连跑两次 diff 为空；仍建议先备份两个 README）。特殊口径只在 ⚠ 与 caveat 中出现，不进地图区间。
 4. 中英两版同步改，数字必须一致。
 5. 按 API 流程推送（§7），最后回读校验字节。
 
@@ -175,5 +175,7 @@ python .workbuddy/tools/patch_benchmarks_3d.py    # 幂等：给 BENCHMARKS 双�
 - 2026-12-09：修复 `gen_matrix3d.py` 的列偏移 bug——BENCHMARKS 加「三层标签」列后变成 11 列，脚本仍按 9 列取 `cells[1:10]`，把标签串写进 `source`、`sourceUrl` 留空；改为 11 列时取 `cells[10]` 作来源。修复后重跑与远端原有 48 条零字段差异。
 - 2026-12-09：本地目录整理——`.workbuddy/tools/` 从 32 个精简为 8 个活跃生成器，删除 23 个失效 / 过程性脚本（早期 quality / bench_matrix / unsloth_compare / fidelity / est_score / single_metric / model_family 派生链，以及 check_*.js / mockrun_*.js 探索器数据快照、一次性 README 改写脚本）；其数据源目录早已删除，脚本无法再跑。清理 4 个空 `.gitkeep`。`decision/data.json` 为唯一权威源、无上游生成器的口径写入本文档；备份留在系统临时目录，不入库。
 - 2026-12-09：收录 **Magnitude v0.3.20 官方开发者自测**（Tom Greenwald 12-08 X 推文 / 官网 `magnitude.dev/benchmarks` 一手核实）：RTX 5090 decode **710** / 3090 277 / DGX Spark 162 / 3 款 Mac 99/96/36 tok/s，NVFP4 44GB SSD 流式 + 64K + 投机解码（DFlash2），数字取整，M2 Pro 为旧版 v0.3.16。⚠️ 「近 3 倍」是对旧版纵向提速（241→710），非引擎横比、非第三方、无质量指标，**不可与驻留显存行混算**。逐项照录表入 `assets/community/magnitude-v0320-nvfp4/`（README + benchmark.csv + Methodology）；BENCHMARKS 双语加 40–46 行、三层矩阵 49→56（补 `Magnitude` 引擎 + `SSD流式` 技术）、README 速查表加 5090/3090 两行，**速度图按特殊口径规则不纳入**；新引擎/新技术的三处生成器修改与官方自测收录规则写入本文档。
-- 2026-12-09：**硬件速查重做**。旧 `speed-by-hardware` 速度排行榜降级为归档，首页换成 `assets/decision/hardware-map*.png`（6 显存档位 × 6 引擎族覆盖矩阵 + 6 组同卡换引擎增益），由 `gen_hardware_map.py` 直接读 `matrix3d/data.json` 生成，seppia 峰值 / Magnitude SSD 流式 / 衍生权重标 ⚠ 且不计入格子区间。README 双语速查表改为「档位路线速查 + 37 行按档位分组明细」，生成器 `rework_readme_quickref.py`（已做成幂等，仍建议先备份）。新增离线交互页 `assets/hardware-guide.html`（生成器 `gen_hardware_guide_html.py`），点格子联动 56 条明细。远端文件从 63 增至 72；已推送、raw 字节回读校验通过。
+- 2026-12-09：**硬件速查重做**。旧 `speed-by-hardware` 速度排行榜降级为归档，首页换成 `assets/decision/hardware-map*.png`（6 显存档位 × 6 引擎族覆盖矩阵 + 6 组同卡换引擎增益），由 `gen_hardware_map.py` 直接读 `matrix3d/data.json` 生成，seppia 峰值 / Magnitude SSD 流式 / 衍生权重标 ⚠ 且不计入格子区间。README 双语速查表改为「档位路线速查 + 明细」（后因补 PR #1 行增至 38 行），生成器 `rework_readme_quickref.py`（已做成幂等，仍建议先备份）。新增离线交互页 `assets/hardware-guide.html`（生成器 `gen_hardware_guide_html.py`），点格子联动 56 条明细。远端文件从 63 增至 72；已推送、树 SHA 字节级校验 72/72 一致（raw 逐文件下载 72 个会卡死，已弃用，见 §7）。
 - 2026-12-09：**首页图表精简**。三层分类总览图与硬件速查地图在硬件 × 引擎维度重叠，README 双语顶部撤下 overview 图片引用、改为文字 + `matrix3d.html` 入口，静态总览图移到 BENCHMARKS 双语顶部（文件保留）。首页逻辑链收敛为「选型全景 → 硬件速查地图 → 明细表」。
+- 2026-12-09：**社区作者在首页表格署名**。用户指出首页表格看不到贡献者：PR #1（@2409324124）整行此前只在 changelog 未进首页表、issue #2/PR #3 行无作者名与 PR/issue 链接。修复：补入 PR #1 的 RTX 3090 / llama.cpp b13023 行（37→38），三笔来源列统一为 `@作者 · PR/issue · 实测` 三段式，表下加「欢迎提 Issue/PR」引导并点名三人。同步生成器 `rework_readme_quickref.py` 的 note 与中文 alt，重跑两次 diff 为空、幂等通过；38 行列数全对、断链 0。推送 2 个 README，树 SHA 校验 72/72 一致。
+- 2026-12-09：**定稿项目总结 / AI 交接文档**（本节与 `PROJECT_SUMMARY`）：修正过时数字（首页明细 38 行、BENCHMARKS 矩阵 56 行、生成器已幂等、raw 校验改树 SHA），与本轮实际状态完全对齐。
