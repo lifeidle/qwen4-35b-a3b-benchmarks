@@ -29,93 +29,96 @@
 <line x1="1060.0" y1="136" x2="1060.0" y2="920" stroke="#30363d" stroke-width="1"/>
 <text x="1060.0" y="130" font-size="11" fill="#8b949e" text-anchor="middle">700</text>
 <text x="736" y="936" font-size="12" fill="#8b949e" text-anchor="middle">tok/s</text>
-<text x="387" y="156.7" font-size="12" fill="#e6edf3" text-anchor="end">MI355X · TokenSpeed</text>
-<rect x="411" y="145.0" width="624.0" height="17.3" rx="4" fill="#f85149" fill-opacity="0.9"/>
-<text x="1043.0" y="156.7" font-size="12" font-weight="700" fill="#f85149">673</text>
-<text x="387" y="183.0" font-size="12" fill="#e6edf3" text-anchor="end">MI355X · SGLang</text>
-<rect x="411" y="171.3" width="458.3" height="17.3" rx="4" fill="#f85149" fill-opacity="0.9"/>
-<text x="877.3" y="183.0" font-size="12" font-weight="700" fill="#f85149">494.3</text>
-<text x="387" y="209.3" font-size="12" fill="#e6edf3" text-anchor="end">RTX 5090 32GB · Basalt</text>
-<rect x="411" y="197.6" width="325.4" height="17.3" rx="4" fill="#d29922" fill-opacity="0.9"/>
-<text x="744.4" y="209.3" font-size="12" font-weight="700" fill="#d29922">351</text>
-<text x="387" y="235.5" font-size="12" fill="#e6edf3" text-anchor="end">RTX 5090 32GB · llama.cpp</text>
-<rect x="411" y="223.8" width="207.7" height="17.3" rx="4" fill="#58a6ff" fill-opacity="0.9"/>
-<text x="626.7" y="235.5" font-size="12" font-weight="700" fill="#58a6ff">224</text>
-<text x="387" y="261.8" font-size="12" fill="#e6edf3" text-anchor="end">2× RTX 3090 48GB · vLLM FP8</text>
-<rect x="411" y="250.1" width="188.0" height="17.3" rx="4" fill="#f85149" fill-opacity="0.9"/>
-<text x="607.0" y="261.8" font-size="12" font-weight="700" fill="#f85149">202.8</text>
-<text x="387" y="288.1" font-size="12" fill="#e6edf3" text-anchor="end">RTX 3090 24GB · FreeToken</text>
-<rect x="411" y="276.4" width="183.6" height="17.3" rx="4" fill="#bc8cff" fill-opacity="0.9"/>
-<text x="602.6" y="288.1" font-size="12" font-weight="700" fill="#bc8cff">198</text>
-<text x="387" y="314.4" font-size="12" fill="#e6edf3" text-anchor="end">Radeon AI PRO R9700 · hrx-loom</text>
-<rect x="411" y="302.7" width="177.1" height="17.3" rx="4" fill="#bc8cff" fill-opacity="0.9"/>
-<text x="596.1" y="314.4" font-size="12" font-weight="700" fill="#bc8cff">191</text>
-<text x="387" y="340.6" font-size="12" fill="#e6edf3" text-anchor="end">RTX 5070 Ti 16GB · Strata fork</text>
-<rect x="411" y="328.9" width="167.1" height="17.3" rx="4" fill="#3fb950" fill-opacity="0.9"/>
-<text x="586.1" y="340.6" font-size="12" font-weight="700" fill="#3fb950">180.2</text>
-<text x="387" y="366.9" font-size="12" fill="#e6edf3" text-anchor="end">B200 · llama.cpp</text>
-<rect x="411" y="355.2" width="159.7" height="17.3" rx="4" fill="#58a6ff" fill-opacity="0.9"/>
-<text x="578.7" y="366.9" font-size="12" font-weight="700" fill="#58a6ff">172.3</text>
-<text x="387" y="393.2" font-size="12" fill="#e6edf3" text-anchor="end">RTX 4090D 24GB · Strata</text>
-<rect x="411" y="381.5" width="155.5" height="17.3" rx="4" fill="#3fb950" fill-opacity="0.9"/>
-<text x="574.5" y="393.2" font-size="12" font-weight="700" fill="#3fb950">167.7</text>
-<text x="387" y="419.5" font-size="12" fill="#e6edf3" text-anchor="end">RTX 5090 Laptop 24GB · llama.cpp</text>
-<rect x="411" y="407.8" width="145.6" height="17.3" rx="4" fill="#58a6ff" fill-opacity="0.9"/>
-<text x="564.6" y="419.5" font-size="12" font-weight="700" fill="#58a6ff">157</text>
-<text x="387" y="445.7" font-size="12" fill="#e6edf3" text-anchor="end">Mac M5 Ultra 96GB · Strata Metal</text>
-<rect x="411" y="434.0" width="139.1" height="17.3" rx="4" fill="#3fb950" fill-opacity="0.9"/>
-<text x="558.1" y="445.7" font-size="12" font-weight="700" fill="#3fb950">150</text>
-<text x="387" y="472.0" font-size="12" fill="#e6edf3" text-anchor="end">RTX 4090 24GB · llama.cpp</text>
-<rect x="411" y="460.3" width="138.7" height="17.3" rx="4" fill="#58a6ff" fill-opacity="0.9"/>
-<text x="557.7" y="472.0" font-size="12" font-weight="700" fill="#58a6ff">149.6</text>
-<text x="387" y="498.3" font-size="12" fill="#e6edf3" text-anchor="end">RTX 3090 24GB · inference.rs</text>
-<rect x="411" y="486.6" width="130.7" height="17.3" rx="4" fill="#bc8cff" fill-opacity="0.9"/>
-<text x="549.7" y="498.3" font-size="12" font-weight="700" fill="#bc8cff">141</text>
-<text x="387" y="524.6" font-size="12" fill="#e6edf3" text-anchor="end">RTX 5080 16GB · llama.cpp</text>
-<rect x="411" y="512.9" width="111.3" height="17.3" rx="4" fill="#58a6ff" fill-opacity="0.9"/>
-<text x="530.3" y="524.6" font-size="12" font-weight="700" fill="#58a6ff">120</text>
-<text x="387" y="550.9" font-size="12" fill="#e6edf3" text-anchor="end">RTX 4060 Ti 16GB · Basalt(Ada)</text>
-<rect x="411" y="539.1" width="106.0" height="17.3" rx="4" fill="#d29922" fill-opacity="0.9"/>
-<text x="525.0" y="550.9" font-size="12" font-weight="700" fill="#d29922">114.3</text>
-<text x="387" y="577.1" font-size="12" fill="#e6edf3" text-anchor="end">ASUS GX10 GB10 · Infernix</text>
-<rect x="411" y="565.4" width="103.9" height="17.3" rx="4" fill="#bc8cff" fill-opacity="0.9"/>
-<text x="522.9" y="577.1" font-size="12" font-weight="700" fill="#bc8cff">112.03</text>
-<text x="387" y="603.4" font-size="12" fill="#e6edf3" text-anchor="end">RTX 3090 24GB · llama.cpp</text>
-<rect x="411" y="591.7" width="101.6" height="17.3" rx="4" fill="#58a6ff" fill-opacity="0.9"/>
-<text x="520.6" y="603.4" font-size="12" font-weight="700" fill="#58a6ff">109.6</text>
-<text x="387" y="629.7" font-size="12" fill="#e6edf3" text-anchor="end">RTX 5060 Ti 16GB · Basalt</text>
-<rect x="411" y="618.0" width="96.4" height="17.3" rx="4" fill="#d29922" fill-opacity="0.9"/>
-<text x="515.4" y="629.7" font-size="12" font-weight="700" fill="#d29922">104</text>
-<text x="387" y="656.0" font-size="12" fill="#e6edf3" text-anchor="end">RTX 4070 12GB · Strata</text>
-<rect x="411" y="644.2" width="96.4" height="17.3" rx="4" fill="#3fb950" fill-opacity="0.9"/>
-<text x="515.4" y="656.0" font-size="12" font-weight="700" fill="#3fb950">104</text>
-<text x="387" y="682.2" font-size="12" fill="#e6edf3" text-anchor="end">Ryzen AI Max+ 395 · hrx-loom</text>
-<rect x="411" y="670.5" width="85.3" height="17.3" rx="4" fill="#bc8cff" fill-opacity="0.9"/>
-<text x="504.3" y="682.2" font-size="12" font-weight="700" fill="#bc8cff">92</text>
-<text x="387" y="708.5" font-size="12" fill="#e6edf3" text-anchor="end">Ryzen AI Max+ 395 · Gufo</text>
-<rect x="411" y="696.8" width="76.1" height="17.3" rx="4" fill="#58a6ff" fill-opacity="0.9"/>
-<text x="495.1" y="708.5" font-size="12" font-weight="700" fill="#58a6ff">82.1</text>
-<text x="387" y="734.8" font-size="12" fill="#e6edf3" text-anchor="end">Mac M2 Max 64GB · oMLX</text>
-<rect x="411" y="723.1" width="67.8" height="17.3" rx="4" fill="#bc8cff" fill-opacity="0.9"/>
-<text x="486.8" y="734.8" font-size="12" font-weight="700" fill="#bc8cff">73.1</text>
-<text x="387" y="761.1" font-size="12" fill="#e6edf3" text-anchor="end">RTX Spark 128GB · llama.cpp+MTP2</text>
-<rect x="411" y="749.3" width="62.4" height="17.3" rx="4" fill="#58a6ff" fill-opacity="0.9"/>
-<text x="481.4" y="761.1" font-size="12" font-weight="700" fill="#58a6ff">67.3</text>
-<text x="387" y="787.3" font-size="12" fill="#e6edf3" text-anchor="end">Mac M3 Ultra 512GB · Rapid-MLX</text>
-<rect x="411" y="775.6" width="61.7" height="17.3" rx="4" fill="#bc8cff" fill-opacity="0.9"/>
-<text x="480.7" y="787.3" font-size="12" font-weight="700" fill="#bc8cff">66.6</text>
-<text x="387" y="813.6" font-size="12" fill="#e6edf3" text-anchor="end">RTX 4060 Ti 16GB · Basalt(Ada)</text>
-<rect x="411" y="801.9" width="60.9" height="17.3" rx="4" fill="#d29922" fill-opacity="0.9"/>
-<text x="479.9" y="813.6" font-size="12" font-weight="700" fill="#d29922">65.7</text>
-<text x="387" y="839.9" font-size="12" fill="#e6edf3" text-anchor="end">DGX Spark GB10 · vLLM/SGLang</text>
-<rect x="411" y="828.2" width="45.5" height="17.3" rx="4" fill="#f85149" fill-opacity="0.9"/>
-<text x="464.5" y="839.9" font-size="12" font-weight="700" fill="#f85149">49.1</text>
-<text x="387" y="866.2" font-size="12" fill="#e6edf3" text-anchor="end">Mac M1 Pro 32GB · oMLX</text>
-<rect x="411" y="854.4" width="34.0" height="17.3" rx="4" fill="#bc8cff" fill-opacity="0.9"/>
-<text x="453.0" y="866.2" font-size="12" font-weight="700" fill="#bc8cff">36.7</text>
-<text x="387" y="892.4" font-size="12" fill="#e6edf3" text-anchor="end">RX 7600 8GB+60GB RAM · llama.cpp HIP</text>
-<rect x="411" y="880.7" width="26.0" height="17.3" rx="4" fill="#58a6ff" fill-opacity="0.9"/>
-<text x="445.0" y="892.4" font-size="12" font-weight="700" fill="#58a6ff">28</text>
+<text x="387" y="156.2" font-size="12" fill="#e6edf3" text-anchor="end">MI355X · TokenSpeed</text>
+<rect x="411" y="145.0" width="624.0" height="16.4" rx="4" fill="#f85149" fill-opacity="0.9"/>
+<text x="1043.0" y="156.2" font-size="12" font-weight="700" fill="#f85149">673</text>
+<text x="387" y="181.6" font-size="12" fill="#e6edf3" text-anchor="end">MI355X · SGLang</text>
+<rect x="411" y="170.4" width="458.3" height="16.4" rx="4" fill="#f85149" fill-opacity="0.9"/>
+<text x="877.3" y="181.6" font-size="12" font-weight="700" fill="#f85149">494.3</text>
+<text x="387" y="207.0" font-size="12" fill="#e6edf3" text-anchor="end">RTX 5090 32GB · Basalt</text>
+<rect x="411" y="195.8" width="325.4" height="16.4" rx="4" fill="#d29922" fill-opacity="0.9"/>
+<text x="744.4" y="207.0" font-size="12" font-weight="700" fill="#d29922">351</text>
+<text x="387" y="232.4" font-size="12" fill="#e6edf3" text-anchor="end">RTX 5090 32GB · llama.cpp</text>
+<rect x="411" y="221.2" width="207.7" height="16.4" rx="4" fill="#58a6ff" fill-opacity="0.9"/>
+<text x="626.7" y="232.4" font-size="12" font-weight="700" fill="#58a6ff">224</text>
+<text x="387" y="257.8" font-size="12" fill="#e6edf3" text-anchor="end">2× RTX 3090 48GB · vLLM FP8</text>
+<rect x="411" y="246.6" width="188.0" height="16.4" rx="4" fill="#f85149" fill-opacity="0.9"/>
+<text x="607.0" y="257.8" font-size="12" font-weight="700" fill="#f85149">202.8</text>
+<text x="387" y="283.2" font-size="12" fill="#e6edf3" text-anchor="end">RTX 3090 24GB · FreeToken</text>
+<rect x="411" y="272.0" width="183.6" height="16.4" rx="4" fill="#bc8cff" fill-opacity="0.9"/>
+<text x="602.6" y="283.2" font-size="12" font-weight="700" fill="#bc8cff">198</text>
+<text x="387" y="308.6" font-size="12" fill="#e6edf3" text-anchor="end">Radeon AI PRO R9700 · hrx-loom</text>
+<rect x="411" y="297.4" width="177.1" height="16.4" rx="4" fill="#bc8cff" fill-opacity="0.9"/>
+<text x="596.1" y="308.6" font-size="12" font-weight="700" fill="#bc8cff">191</text>
+<text x="387" y="334.0" font-size="12" fill="#e6edf3" text-anchor="end">RTX 5070 Ti 16GB · Strata fork</text>
+<rect x="411" y="322.8" width="167.1" height="16.4" rx="4" fill="#3fb950" fill-opacity="0.9"/>
+<text x="586.1" y="334.0" font-size="12" font-weight="700" fill="#3fb950">180.2</text>
+<text x="387" y="359.4" font-size="12" fill="#e6edf3" text-anchor="end">B200 · llama.cpp</text>
+<rect x="411" y="348.2" width="159.7" height="16.4" rx="4" fill="#58a6ff" fill-opacity="0.9"/>
+<text x="578.7" y="359.4" font-size="12" font-weight="700" fill="#58a6ff">172.3</text>
+<text x="387" y="384.8" font-size="12" fill="#e6edf3" text-anchor="end">RTX 4090D 24GB · Strata</text>
+<rect x="411" y="373.6" width="155.5" height="16.4" rx="4" fill="#3fb950" fill-opacity="0.9"/>
+<text x="574.5" y="384.8" font-size="12" font-weight="700" fill="#3fb950">167.7</text>
+<text x="387" y="410.2" font-size="12" fill="#e6edf3" text-anchor="end">RTX 5090 Laptop 24GB · llama.cpp</text>
+<rect x="411" y="399.0" width="145.6" height="16.4" rx="4" fill="#58a6ff" fill-opacity="0.9"/>
+<text x="564.6" y="410.2" font-size="12" font-weight="700" fill="#58a6ff">157</text>
+<text x="387" y="435.6" font-size="12" fill="#e6edf3" text-anchor="end">Mac M5 Ultra 96GB · Strata Metal</text>
+<rect x="411" y="424.4" width="139.1" height="16.4" rx="4" fill="#3fb950" fill-opacity="0.9"/>
+<text x="558.1" y="435.6" font-size="12" font-weight="700" fill="#3fb950">150</text>
+<text x="387" y="461.0" font-size="12" fill="#e6edf3" text-anchor="end">RTX 4090 24GB · llama.cpp</text>
+<rect x="411" y="449.8" width="138.7" height="16.4" rx="4" fill="#58a6ff" fill-opacity="0.9"/>
+<text x="557.7" y="461.0" font-size="12" font-weight="700" fill="#58a6ff">149.6</text>
+<text x="387" y="486.4" font-size="12" fill="#e6edf3" text-anchor="end">RTX 3090 24GB · inference.rs</text>
+<rect x="411" y="475.2" width="130.7" height="16.4" rx="4" fill="#bc8cff" fill-opacity="0.9"/>
+<text x="549.7" y="486.4" font-size="12" font-weight="700" fill="#bc8cff">141</text>
+<text x="387" y="511.8" font-size="12" fill="#e6edf3" text-anchor="end">RTX 5080 16GB · llama.cpp</text>
+<rect x="411" y="500.6" width="111.3" height="16.4" rx="4" fill="#58a6ff" fill-opacity="0.9"/>
+<text x="530.3" y="511.8" font-size="12" font-weight="700" fill="#58a6ff">120</text>
+<text x="387" y="537.2" font-size="12" fill="#e6edf3" text-anchor="end">RTX 4060 Ti 16GB · Basalt(Ada)</text>
+<rect x="411" y="526.0" width="106.0" height="16.4" rx="4" fill="#d29922" fill-opacity="0.9"/>
+<text x="525.0" y="537.2" font-size="12" font-weight="700" fill="#d29922">114.3</text>
+<text x="387" y="562.6" font-size="12" fill="#e6edf3" text-anchor="end">ASUS GX10 GB10 · Infernix</text>
+<rect x="411" y="551.4" width="103.9" height="16.4" rx="4" fill="#bc8cff" fill-opacity="0.9"/>
+<text x="522.9" y="562.6" font-size="12" font-weight="700" fill="#bc8cff">112.03</text>
+<text x="387" y="588.0" font-size="12" fill="#e6edf3" text-anchor="end">RTX 3090 24GB · llama.cpp</text>
+<rect x="411" y="576.8" width="101.6" height="16.4" rx="4" fill="#58a6ff" fill-opacity="0.9"/>
+<text x="520.6" y="588.0" font-size="12" font-weight="700" fill="#58a6ff">109.6</text>
+<text x="387" y="613.4" font-size="12" fill="#e6edf3" text-anchor="end">RTX 5060 Ti 16GB · Basalt</text>
+<rect x="411" y="602.2" width="96.4" height="16.4" rx="4" fill="#d29922" fill-opacity="0.9"/>
+<text x="515.4" y="613.4" font-size="12" font-weight="700" fill="#d29922">104</text>
+<text x="387" y="638.8" font-size="12" fill="#e6edf3" text-anchor="end">RTX 4070 12GB · Strata</text>
+<rect x="411" y="627.6" width="96.4" height="16.4" rx="4" fill="#3fb950" fill-opacity="0.9"/>
+<text x="515.4" y="638.8" font-size="12" font-weight="700" fill="#3fb950">104</text>
+<text x="387" y="664.2" font-size="12" fill="#e6edf3" text-anchor="end">RTX 4080 SUPER 16GB · seppia</text>
+<rect x="411" y="653.0" width="92.7" height="16.4" rx="4" fill="#bc8cff" fill-opacity="0.9"/>
+<text x="511.7" y="664.2" font-size="12" font-weight="700" fill="#bc8cff">100</text>
+<text x="387" y="689.6" font-size="12" fill="#e6edf3" text-anchor="end">Ryzen AI Max+ 395 · hrx-loom</text>
+<rect x="411" y="678.4" width="85.3" height="16.4" rx="4" fill="#bc8cff" fill-opacity="0.9"/>
+<text x="504.3" y="689.6" font-size="12" font-weight="700" fill="#bc8cff">92</text>
+<text x="387" y="715.0" font-size="12" fill="#e6edf3" text-anchor="end">Ryzen AI Max+ 395 · Gufo</text>
+<rect x="411" y="703.8" width="76.1" height="16.4" rx="4" fill="#58a6ff" fill-opacity="0.9"/>
+<text x="495.1" y="715.0" font-size="12" font-weight="700" fill="#58a6ff">82.1</text>
+<text x="387" y="740.4" font-size="12" fill="#e6edf3" text-anchor="end">Mac M2 Max 64GB · oMLX</text>
+<rect x="411" y="729.2" width="67.8" height="16.4" rx="4" fill="#bc8cff" fill-opacity="0.9"/>
+<text x="486.8" y="740.4" font-size="12" font-weight="700" fill="#bc8cff">73.1</text>
+<text x="387" y="765.8" font-size="12" fill="#e6edf3" text-anchor="end">RTX Spark 128GB · llama.cpp+MTP2</text>
+<rect x="411" y="754.6" width="62.4" height="16.4" rx="4" fill="#58a6ff" fill-opacity="0.9"/>
+<text x="481.4" y="765.8" font-size="12" font-weight="700" fill="#58a6ff">67.3</text>
+<text x="387" y="791.2" font-size="12" fill="#e6edf3" text-anchor="end">Mac M3 Ultra 512GB · Rapid-MLX</text>
+<rect x="411" y="780.0" width="61.7" height="16.4" rx="4" fill="#bc8cff" fill-opacity="0.9"/>
+<text x="480.7" y="791.2" font-size="12" font-weight="700" fill="#bc8cff">66.6</text>
+<text x="387" y="816.6" font-size="12" fill="#e6edf3" text-anchor="end">RTX 4060 Ti 16GB · Basalt(Ada)</text>
+<rect x="411" y="805.4" width="60.9" height="16.4" rx="4" fill="#d29922" fill-opacity="0.9"/>
+<text x="479.9" y="816.6" font-size="12" font-weight="700" fill="#d29922">65.7</text>
+<text x="387" y="842.0" font-size="12" fill="#e6edf3" text-anchor="end">DGX Spark GB10 · vLLM/SGLang</text>
+<rect x="411" y="830.8" width="45.5" height="16.4" rx="4" fill="#f85149" fill-opacity="0.9"/>
+<text x="464.5" y="842.0" font-size="12" font-weight="700" fill="#f85149">49.1</text>
+<text x="387" y="867.4" font-size="12" fill="#e6edf3" text-anchor="end">Mac M1 Pro 32GB · oMLX</text>
+<rect x="411" y="856.2" width="34.0" height="16.4" rx="4" fill="#bc8cff" fill-opacity="0.9"/>
+<text x="453.0" y="867.4" font-size="12" font-weight="700" fill="#bc8cff">36.7</text>
+<text x="387" y="892.8" font-size="12" fill="#e6edf3" text-anchor="end">RX 7600 8GB+60GB RAM · llama.cpp HIP</text>
+<rect x="411" y="881.6" width="26.0" height="16.4" rx="4" fill="#58a6ff" fill-opacity="0.9"/>
+<text x="445.0" y="892.8" font-size="12" font-weight="700" fill="#58a6ff">28</text>
 <text x="24" y="948" font-size="11" fill="#8b949e">Note: seppia 598/854 are HumanEval short-prompt peaks (not chat speed), excluded; no public Qwen4 single-stream figure for PRO 495 (192GB). RTX 4060 Ti Ada numbers from issue #2. Data through 2026-12-07.</text>
 <text x="1096" y="976" font-size="11" fill="#8b949e" text-anchor="end">https://github.com/lifeidle/qwen4-35b-a3b-benchmarks</text>
 </svg>

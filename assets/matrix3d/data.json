@@ -2,7 +2,7 @@
   "meta": {
     "title": "Qwen4-35B-A3B 三层分类实测矩阵",
     "repo": "https://github.com/lifeidle/qwen4-35b-a3b-benchmarks",
-    "updated": "2026-12-08",
+    "updated": "2026-12-09",
     "layers": {
       "L1": {
         "name": "硬件 / 显存层",
@@ -1142,6 +1142,32 @@
       "memory": "—",
       "source": "社区 issue #2",
       "sourceUrl": "community/rtx4060ti-16gb-basalt/README.md",
+      "sourceKind": "community",
+      "derivative": false,
+      "lang": "zh"
+    },
+    {
+      "id": "39",
+      "hardware": "RTX 4080 SUPER 16GB",
+      "hwTier": "16GB",
+      "platform": "NVIDIA",
+      "quantText": "UD-IQ4_XS + Seal2 + DFlash2；锁页上限 5,600 MiB",
+      "quantFamily": "UD-IQ",
+      "bits": "4-bit",
+      "engines": [
+        "seppia"
+      ],
+      "engineText": "Seppia v0.6.3（Windows 原生）",
+      "techniques": [
+        "DFlash2"
+      ],
+      "context": "配置 8,192；实测输入 32–736",
+      "decode": "127.50",
+      "prefill": "949（短提示）",
+      "quality": "三轮端到端中位 100.03 tok/s；首 token P50 219.6 ms；需释放主机内存",
+      "memory": "32 GB RAM；显存峰值 —",
+      "source": "社区实测",
+      "sourceUrl": "community/rtx4080super-seppia/README.md",
       "sourceKind": "community",
       "derivative": false,
       "lang": "zh"
