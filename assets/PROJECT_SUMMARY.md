@@ -24,7 +24,7 @@ Qwen4-35B-A3B 于 2026-12-03 开源：35B 总参 / 3B 激活 MoE，带 20B n-gra
 | 引擎 | llama.cpp、Unsloth Desktop、Basalt、Strata、FreeToken、TokenSpeed、SGLang、vLLM、MLX / oMLX / Rapid-MLX、inference.rs、seppia、gufo、Infernix、hrx-loom 等 |
 | 选型对决器 | `assets/decision.html`：58 档 / 9 个机构面板、双口径（A 任务分保持率拍板、B Unsloth 同源 Top-1 参考）、24GB 竖线、任意两档对决、原始数据表 |
 | 在线 4D 选型 | [模型站量化选型矩阵 4D](https://models.specul.com/benchmark/matrix4d.html)：按任务 × 模型 × 显存档位 × 量化族/位宽 × 发布方口径筛选 54 档估算分；跨口径只判方向。README 顶部与 GitHub About 均有入口 |
-| 顶部静态图 | hero、全景图（体积 × 估算质量）、速度图（硬件 × 引擎）；均为 2 倍 PNG + SVG，中英 × 明暗共 8 张 PNG，右下角带仓库地址与彩色图例 |
+| 顶部静态图 | hero、全景图（体积 × 估算质量）、硬件速查地图（6 档位 × 6 引擎族 + 同卡换引擎增益）；均为 2 倍 PNG + SVG，中英 × 明暗共 12 张 PNG，右下角带仓库地址与彩色图例。旧速度排行榜 `speed-by-hardware*` 保留归档、首页不再引用 |
 | 文档 | 根目录只有 `README.md` / `README.en.md`；其余全部在 `assets/`：双语 BENCHMARKS、项目总结、AI 交接文档、启动脚本、实测模板 |
 
 ## 关键结论
@@ -42,17 +42,18 @@ Qwen4-35B-A3B 于 2026-12-03 开源：35B 总参 / 3B 激活 MoE，带 20B n-gra
 
 ## 文件地图
 
-- `README.md` / `README.en.md`：首页入口。顶部 hero + 全景 + 速度图，「硬件速度速查」表按 tok/s 降序，TL;DR、24GB 选档、按硬件找方案、FAQ、启动示例、更新记录。
+- `README.md` / `README.en.md`：首页入口。顶部 hero + 全景 + 硬件速查地图；「硬件速度速查」先给 6 档位路线速查，再给按档位分组、档位内按代表速度降序的 37 行明细（⚠ 标特殊口径），TL;DR、24GB 选档、按硬件找方案、FAQ、启动示例、更新记录。
 - `assets/BENCHMARKS.md` / `.en.md`：完整数据。第 0 节作者自测，第 1 节 56 行矩阵（含「三层标签」列），第 2 节量化质量基线，第 3 节按引擎细分，第 4 节贡献模板，第 5 节来源清单。
 - `assets/matrix3d.html` + `assets/matrix3d/data.json`：三层分类交互筛选页及其唯一数据源（56 条 × L1/L2/L3 标签）；静态总览 `assets/matrix3d/overview{,-dark}.{svg,png}`。
+- `assets/hardware-guide.html`：离线交互式硬件速查页，内嵌同一份 56 条数据；按档位 / 引擎族 / 量化族 / 常规-特殊口径 / 作者自测 / 衍生权重筛选，点地图格子联动明细表；同卡换引擎增益面板独立展示。
 - `assets/decision.html` + `assets/decision/data.json`：选型对决器及其唯一数据源（58 档 / 9 面板）。`data.json` 的 `meta.providerColors` 是机构配色唯一映射。
-- `assets/decision/panorama*.{svg,png}`、`speed-by-hardware*.{svg,png}`：顶部静态图（明暗 / 中英）。
+- `assets/decision/panorama*.{svg,png}`、`hardware-map*.{svg,png}`：顶部静态图（明暗 / 中英）；`speed-by-hardware*.{svg,png}` 为旧排行榜归档，不再进首页。
 - `assets/author/`：作者自测图表（明暗 SVG）；`assets/hero-*.{svg,png}`：首页横幅。
 - `assets/community/rtx3090-llamacpp-b13023/`、`assets/community/rtx4060ti-16gb-basalt/`、`assets/community/rtx4080super-seppia/`：社区贡献原始数据、限制条件与溯源说明。
 - `assets/community/magnitude-v0320-nvfp4/`：Magnitude 官方开发者自测逐项照录表（README + benchmark.csv，7 硬件），含 Methodology 全文与「纵向提速 / SSD 流式 / 非第三方」口径警示；⚠️ 非社区投稿，是维护者从官网一手数据录入。
 - `assets/run-24gb.sh` / `.ps1`：默认 UD-IQ4_XS 的一键启动脚本；`assets/benchmarks-README.md`：实测记录模板。
 - `assets/PROJECT_SUMMARY*.md` / `HANDOFF*.md`：本文件与 AI 交接文档。
-- `.workbuddy/tools/`：8 个本地生成器（决策页 / 全景图 / 速度图 / 三层矩阵 / PNG），**不上传 GitHub**；早期质量对比与探索器脚本已随其数据源清理（详见交接文档）。
+- `.workbuddy/tools/`：11 个本地生成器（决策页 / 全景图 / 速度图 / 硬件速查地图 / 交互速查页 / 三层矩阵 / PNG / README 重排），**不上传 GitHub**；早期质量对比与探索器脚本已随其数据源清理（详见交接文档）。
 
 ## 数据来源
 
@@ -60,7 +61,8 @@ Qwen4-35B-A3B 于 2026-12-03 开源：35B 总参 / 3B 激活 MoE，带 20B n-gra
 
 ## 状态与下一步
 
-- 当前状态：仓库可用，数据、图表、决策器、双语文档均已同步到 2026-12-09；远端 63 个文件，根目录极简（仅两个 README）；本地与远端字节校验一致。
+- 当前状态：数据、图表、决策器、双语文档均已同步到 2026-12-09 并推送远端；共 72 个文件（assets 70 + 根目录 2），根目录极简；硬件速查重做与首页图表精简已上线，raw 字节回读校验通过。
+- 2026-12-09：硬件速查重做——旧「速度排行榜」升级为 `hardware-map`（6 档位 × 6 引擎族覆盖图 + 6 组同卡换引擎增益），seppia 峰值 / Magnitude SSD 流式 / 衍生权重标 ⚠ 且不计入区间；README 双语速查表改为档位速查 + 37 行分组明细；新增离线交互页 `assets/hardware-guide.html`，点格子可联动全部 56 条。
 - 贡献者：lifeidle、@2409324124、@zefstones、@luckiday 四人均在 Contributors API 与详情页在册。PR #1 / #3 已转为真 merge（merge commit `a3f7a450` / `0d43e326`，贡献者原始 commit 作第二父、紫色 Merged 徽章、仓库内容零改动）；issue #2 无法 merge，已致谢并保留 open。/index 类列表 API 偶有 ≤24h 缓存延迟，判据看 `/contributors` 与 commit 的 `author.login`。
 - 待补：Ollama / LiteRT-LM 的公开速度表；更多 24GB 卡（3090/4090 笔记本）实测；3090/4090 上的社区 Ada Basalt 构建验证；正式质量基准（PPL / GSM8K / BFCL）。
 - 注意：数据集中在 12-04 ~ 12-07 发布后一周内，引擎迭代很快；跨来源数字不可混算；峰值（短提示 + 块扩散）≠ 常规 decode。本仓库只收录数据，不负责跑分。
