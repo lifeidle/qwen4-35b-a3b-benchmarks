@@ -1,6 +1,6 @@
 # Qwen4-35B-A3B Benchmark Matrix: Quantization × Hardware × Engine
 
-![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue?style=flat-square) ![Stars](https://img.shields.io/github/stars/lifeidle/qwen4-35b-a3b-benchmarks?style=flat-square) ![Last commit](https://img.shields.io/github/last-commit/lifeidle/qwen4-35b-a3b-benchmarks?style=flat-square) ![31 data rows](https://img.shields.io/badge/18-data%20rows-blue?style=flat-square) ![12 engines](https://img.shields.io/badge/12-engines-purple?style=flat-square) ![9 charts](https://img.shields.io/badge/9-charts-orange?style=flat-square) ![21 quants](https://img.shields.io/badge/21-quants-green?style=flat-square)
+![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue?style=flat-square) ![Stars](https://img.shields.io/github/stars/lifeidle/qwen4-35b-a3b-benchmarks?style=flat-square) ![Last commit](https://img.shields.io/github/last-commit/lifeidle/qwen4-35b-a3b-benchmarks?style=flat-square) ![56 data rows](https://img.shields.io/badge/56-data%20rows-blue?style=flat-square) ![21 engines](https://img.shields.io/badge/21-engines-purple?style=flat-square) ![9 charts](https://img.shields.io/badge/9-charts-orange?style=flat-square) ![11 quant families](https://img.shields.io/badge/11-quant%20families-green?style=flat-square)
 
 English · [简体中文](README.md)
 
@@ -26,63 +26,72 @@ English · [简体中文](README.md)
 
 ### Three-layer view: reading every run
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/matrix3d/overview-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="assets/matrix3d/overview.png">
-  <img src="assets/matrix3d/overview.png" alt="Three-layer overview: hardware/VRAM x quantization x engine technique">
-</picture>
+> Every run carries three tags: **L1 hardware/VRAM** (what fits, memory bandwidth), **L2 quantization** (quality loss and size), **L3 engine/driver** (llama.cpp / Strata / vLLM plus MTP / DFlash2 / MoE-cache techniques). 56 runs, 37 first-hand from community/author, 19 official/institutional; derivative weights (uncensored / custom mixed-precision) are marked ⚠️ and kept separate from official original weights. Filter by any combination in the [offline interactive matrix](assets/matrix3d.html) (no network needed); the static overview chart, per-run configs and sources are in [BENCHMARKS](assets/BENCHMARKS.md).
 
-> Every run carries three tags: **L1 hardware/VRAM** (what fits, memory bandwidth), **L2 quantization** (quality loss and size), **L3 engine/driver** (llama.cpp / Strata / vLLM plus MTP / DFlash2 / MoE-cache techniques). 48 runs, 36 first-hand from community/author; derivative weights (uncensored / custom mixed-precision) are marked ⚠️ and kept separate from official original weights. Filter by any combination in the [offline interactive matrix](assets/matrix3d.html) (no network needed); per-run configs and sources are in [BENCHMARKS](assets/BENCHMARKS.md).
-
-### Hardware speed lookup
+### Hardware quick reference
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/decision/speed-by-hardware-en-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="assets/decision/speed-by-hardware-en.png">
-  <img src="assets/decision/speed-by-hardware-en.png" alt="Decode speed by device and engine">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/decision/hardware-map-en-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="assets/decision/hardware-map-en.png">
+  <img src="assets/decision/hardware-map-en.png" alt="Hardware quick reference map: VRAM tier × engine × speed">
 </picture>
 
-> Sorted by decode tok/s (descending). Sources use different prompts, KV precision, concurrency and context — **not one benchmark**; magnitude only, strict comparison is in BENCHMARKS. No public Qwen4-35B-A3B single-stream figure was found for PRO 495 (192GB) as of 2026-12-06, so it is not listed. Magnitude v0.3.20's 710/277 tok/s (developer self-test, speedup vs its own older version, NVFP4 44GB SSD streaming + 64K speculative decoding) is in the lookup table but **excluded from this chart** — its methodology differs from regular chat, so it must not be read as a cross-engine speed.
+> This map lays all **56 measured runs** out as **6 VRAM tiers × 6 engine families**: each cell shows the record count and a representative decode range, colour = engine family, ⚠ = special methodology (excluded from the range). Below, the same tiers organise the full lookup table. Use the [interactive hardware guide](assets/hardware-guide.html) to filter all 56 runs by tier / engine / quant / caveat.
 
-| Hardware | Engine | Quant | Decode tok/s | Quality / conditions | Source |
-| --- | --- | --- | ---: | --- | --- |
-| RTX 5090 32GB + 64GB RAM | Magnitude v0.3.20 | NVFP4 44GB, SSD streaming + DFlash2 | **710** (prefill 14,696) | ⚠️ developer self-test, **+195% vs its own old version** (not cross-engine); 64K + speculative decoding, model > VRAM, experts on SSD | [official](assets/community/magnitude-v0320-nvfp4/README.md) |
-| RTX 4090 24GiB | seppia | UD-IQ4_XS + seal2 + DFlash2 | peak **854.3** | 1M ctx in 23.0 GiB; HumanEval short-prompt peak | [repo](https://github.com/sfumato-ai/seppia) |
-| MI355X | TokenSpeed | MXFP4 | **673 / user** | GSM8K 94.5% | [PR #4173](https://github.com/lightseekorg/tokenspeed/pull/4173) |
-| RTX 3090 24GiB | seppia | UD-IQ4_XS + seal2 + DFlash2 | peak 598.3 | 1M ctx in 22.4 GiB, needle 2/2 | [repo](https://github.com/sfumato-ai/seppia) |
-| MI355X | SGLang | BF16 + EAGLE | 494.3 (c1) | ISL 8192 / OSL 1024 | [PR #254](https://github.com/sgl-project/sgl-amd-mono/pull/254) |
-| RTX 5090 32GB | Basalt | NVFP4 + MTP | **351 chat / 439 structured** | KLD 0.0196-0.0230 | [PR #1263](https://github.com/jesdga95/basalt/pull/1263) |
-| RTX 3090 24GB + 64GB RAM | Magnitude v0.3.20 | NVFP4 44GB, SSD streaming + DFlash2 | 277 (prefill 4,294) | ⚠️ developer self-test, +214% vs its own old version (not cross-engine); 64K + speculative decoding, experts on SSD | [official](assets/community/magnitude-v0320-nvfp4/README.md) |
-| RTX 3090 24GB | inference.rs | UD-IQ4_XS | 141 -> MTP2 189 -> DFlash2 **265** | 128K context | [llamaperf](https://llamaperf.com/report/94929935-5e8d-4b59-9d07-98228a99f368) |
-| RTX 5090 32GB | llama.cpp | UD-Q4_K_XL + MTP | 224.0 code | depth 2 | [Unsloth](https://unsloth.ai/docs/models/qwen4) |
-| 2× RTX 3090 48GB | vLLM FP8 TP2 | FP8 + FP8 KV + MTP3 | **202.8** | prefill 6,903 @262K; DFlash2 code 329.4 | [llamaperf](https://llamaperf.com/report/ff85ada4-b70f-41a4-8570-09ee351b8923) |
-| RTX 3090 24GB | FreeToken | UD-IQ4_XS + Q8_0 MTP | **198.0** | 96/96 greedy parity | [repo](https://github.com/UnsignedChad/qwen4-freetoken-mtp) |
-| Radeon AI PRO R9700 32GB | hrx-loom 0.3.0 | quantized | 191 | AMD early testing, Windows / Linux | [AMD](https://www.amd.com/en/blogs/2026/run-qwen4-35b-a3b-on-amd-ryzen-ai-max-agentic-and-pcs-radeon-gpus.html) |
-| RTX 5070 Ti 16GB | Strata fork | UD-IQ3_XXS + MTP | 180.2 median | 128K, 8h33m agent run, 3.87M tokens | [llamaperf](https://llamaperf.com/report/93582c93-a393-4de3-b35c-5099193a74f0) |
-| B200 | llama.cpp | UD-IQ4_XS | 172.3 | 95.2% accuracy | [Unsloth](https://unsloth.ai/docs/models/qwen4) |
-| RTX 4090D 24GB | Strata 0.2.27 | Balanced + MTP | 132-143, **167.7 sustained** | MTP +27.6-62.3%; 25.45/25.76 GB VRAM | [test](https://mp.weixin.qq.com/s?__biz=MzAxNDMyODIzNA==&mid=2453330553&idx=1&sn=0d2a00ebe72030090615618856dbce3b) |
-| **RTX 5090 Laptop 24GB** | **llama.cpp b12973 (author run)** | **UD-IQ4_XS + MTP depth 1** | **84-157 (code 133-157)** | 30K prefill 3,766 tok/s; MTP +22.5% | [own measurements](https://github.com/lifeidle/Qwen4-35B-A3B-5090-Laptop-24GB) |
-| RTX 5090 32GB | Strata 0.2.26 Ultra | `.strata` Ultra | 157/133 @44K/176K | 2.3-2.5× tuned llama.cpp; prefill 1.8× slower | [test](https://www.mykolaaleksandrov.dev/posts/2026/12/strata-vs-llamacpp-qwen4) |
-| Mac M5 Ultra 96GB | Strata Metal | UD-IQ4_XS | ~150, 147-230 with MTP | 200K passphrase found | [PR comment](https://github.com/Niko1221/Strata/pull/7774#issuecomment-7400735313) |
-| RTX 4090 24GB | llama.cpp b12973 | UD-Q4_K_XL + MTP1 | 149.6 | prefill 5,233 @32K | [llamaperf](https://llamaperf.com/report/5e26a1ef-0321-4e6a-b057-3aef937a5cdf) |
-| RTX 5080 16GB | llama.cpp | UD-IQ2_XXS | ~120 | 128K context | [Jfish123](https://huggingface.co/Jfish123/Qwen4-35B-A3B-Smart-16GB-GGUF) |
-| RTX 4060 Ti 16GB (Ada) | Basalt 0.5.7 community Ada build | UD-Q4_K_XL v3 + Hybrid MTP3 | **114.3 JSON** (code depth2 99.6) | 8K int8 KV; one card, one stream | [run](assets/community/rtx4060ti-16gb-basalt/README.md) |
-| ASUS Ascent GX10 · GB10 128GB | Infernix | NVFP4 FastQ-RHT16 + MTP1 | **112.03** | 250K recall passed; Qwen3.6 baseline 106.39 | [HF discussion](https://huggingface.co/Qwen/Qwen4-35B-A3B/discussions/70) |
-| RTX 3090 24GB | llama.cpp | UD-IQ4_XS | 109.6 | b12973 baseline, 57K | [repo](https://github.com/UnsignedChad/qwen4-freetoken-mtp) |
-| 3× V100 16GB | Strata | UD-Q4_K_M | 104.3 | q4_lite, 1M context | [PR #7774](https://github.com/Niko1221/Strata/pull/7774) |
-| RTX 5060 Ti 16GB | Basalt | NVFP4 + MTP | 104 chat | 99.5% expert hit rate | [PR #1263](https://github.com/jesdga95/basalt/pull/1263) |
-| RTX 4070 12GB (2014 Xeon) | Strata 0.2.26 | ggml-org Q4_K_M | **104** | llama.cpp on the same card: 46.5; 90.9% expert hit | [test](https://wpnews.pro/news/qwen4-on-a-2014-xeon-reaches-104-tokens-per-second-strata-against-llama-cpp) |
-| RTX 4080 SUPER 16GB | seppia v0.6.3 (Windows) | UD-IQ4_XS + Seal2 + DFlash2 | 100.03 e2e / 127.5 decode | three-run median; short prompts 32–736 tokens, host memory freed; community PR #3 | [test](assets/community/rtx4080super-seppia/README.md) |
-| 8GB + big RAM | Unsloth Desktop | 4-bit + expert cache | 95 | 128GB RAM | [Unsloth](https://unsloth.ai/docs/models/qwen4) |
-| Ryzen AI Max+ PRO 395 128GB | hrx-loom 0.3.0 | quantized | 92 | AMD early testing, Windows / Linux | [AMD](https://www.amd.com/en/blogs/2026/run-qwen4-35b-a3b-on-amd-ryzen-ai-max-agentic-and-pcs-radeon-gpus.html) |
-| Ryzen AI Max+ PRO 395 128GB | Gufo | UD-Q4_K_XL + built-in MTP | **82.1** | 2K prompt / 128 out; llama.cpp ROCm 42.5 AR | [GitHub](https://github.com/gufo-org/gufo/blob/616aafff9f1a7f34e5614e7b950dbad840685812/docs/models/qwen4-35b-a3b.md) |
-| Mac M2 Max 64GB | oMLX v0.8.5 | oQ4e + MTP | 73.1 @1K | 4K 53.1 / 8K 67.8; SSD n-gram offload | [oMLX](https://omlx.ai/benchmarks/performance/4lksohfl) |
-| MSI EdgeMesa N AI+ · RTX Spark 128GB | llama.cpp + MTP2 | Unsloth Q4 23.5 GiB | 57.8 -> **67.3** | MTP energy 0.71->0.49 J/tok; 110K tokens in ~1 min | [Frandroid](https://www.frandroid.com/culture-tech/intelligence-artificielle/3354453_qwen4-face-a-claude-opus-5-5-et-gpt-6-2-jusquou-peut-vraiment-aller-une-ia-gratuite-qui-tourne-sur-votre-ordinateur) |
-| Mac M3 Ultra 512GB | Rapid-MLX 1.1.4 | 4-bit + MTP | 66.6 | median of 5; ~56 without MTP | [changelog](https://rapidmlx.com/changelog/1.1.4) |
-| RTX 4060 Ti 16GB (Ada) | Basalt 0.5.7 community Ada build | UD-Q4_K_XL v3 | 65.7 @8K; 42.9 @512K | 512K SSD session restore 233.89->17.54 s (one run); peak 13.9GB + 32GB RAM | [run](assets/community/rtx4060ti-16gb-basalt/README.md) |
-| DGX Spark GB10 128GB | vLLM / SGLang | RadixArk NVFP4 + MTP1 / DFlash2 | 48.06 / **49.10** single | 4-stream 140.9 / 115.6; 256K, 512-token output | [GitHub](https://github.com/tonyd2wild/Qwen4-35B-A3B-DGX-Spark) |
-| Mac M1 Pro 32GB | oMLX v0.8.5 | oQ3e + MTP | 36.7 @1K | 8K 39.5; SSD n-gram offload | [oMLX](https://omlx.ai/benchmarks/performance/iyvwgal3) |
-| RX 7600 8GB + 60GB RAM | llama.cpp HIP | Q4_K_XL + q4_0 KV | 24-31 | all experts on CPU, 64K; prefill 394 | [llamaperf](https://llamaperf.com/report/443fac61-2aa9-4480-8975-6ae88be0daa5) |
+**Start here: pick a tier**
+
+| Tier | First-choice route | Representative decode | Watch out |
+| --- | --- | --- | --- |
+| **≤12GB** | UD-IQ2_XXS + llama.cpp, Engram on SSD | 24–104 tok/s; 8GB+big RAM 95; Magnitude 77 ⚠ | 2-bit quality loss; most experts on CPU/RAM |
+| **16GB** | UD-Q4_K_XL + llama.cpp / Basalt Ada; seppia short prompt | 43–120 tok/s; Hybrid MTP 114.3 | Ada build is community-only; sensitive to KV / pinned memory |
+| **24GB** | UD-IQ4_XS + llama.cpp/MTP; Strata; FreeToken | 109–198 tok/s; Strata 167.7 | Use llama.cpp for long prefill; tune MTP depth to free VRAM |
+| **32GB+** | NVFP4 + MTP (Basalt); UD-Q4_K_XL + MTP | 224–351 tok/s | Chat vs structured prompt differ; do not mix with short-prompt peaks |
+| **Unified RAM** | Strata Metal / oMLX / Splash; Magnitude ⚠ | 36–230 tok/s | SSD session / mmap depends on host memory |
+| **Server / multi-GPU** | TokenSpeed MXFP4, SGLang+EAGLE, vLLM FP8 TP2 | 172–673 tok/s | Concurrency and ISL/OSL differ; not a single-stream race |
+
+**Full lookup, grouped by tier (fastest first within each tier)**
+
+| Tier | Hardware | Engine | Quant | Decode tok/s | Quality / conditions | Source |
+| --- | --- | --- | --- | ---: | --- | --- |
+| ≤12GB | RTX 4070 12GB (2014 Xeon) | Strata 0.2.26 | ggml-org Q4_K_M | **104** | llama.cpp on the same card: 46.5; 90.9% expert hit | [test](https://wpnews.pro/news/qwen4-on-a-2014-xeon-reaches-104-tokens-per-second-strata-against-llama-cpp) |
+| ≤12GB | 8GB + big RAM | Unsloth Desktop | 4-bit + expert cache | 95 | 128GB RAM | [Unsloth](https://unsloth.ai/docs/models/qwen4) |
+| ≤12GB | RX 7600 8GB + 60GB RAM | llama.cpp HIP | Q4_K_XL + q4_0 KV | 24-31 | all experts on CPU, 64K; prefill 394 | [llamaperf](https://llamaperf.com/report/443fac61-2aa9-4480-8975-6ae88be0daa5) |
+| 16GB | RTX 5070 Ti 16GB | Strata fork | UD-IQ3_XXS + MTP | 180.2 median | 128K, 8h33m agent run, 3.87M tokens | [llamaperf](https://llamaperf.com/report/93582c93-a393-4de3-b35c-5099193a74f0) |
+| 16GB | RTX 5080 16GB | llama.cpp | UD-IQ2_XXS | ~120 | 128K context | [Jfish123](https://huggingface.co/Jfish123/Qwen4-35B-A3B-Smart-16GB-GGUF) |
+| 16GB | RTX 4060 Ti 16GB (Ada) | Basalt 0.5.7 community Ada build | UD-Q4_K_XL v3 + Hybrid MTP3 | **114.3 JSON** (code depth2 99.6) | 8K int8 KV; one card, one stream | [run](assets/community/rtx4060ti-16gb-basalt/README.md) |
+| 16GB | RTX 5060 Ti 16GB | Basalt | NVFP4 + MTP | 104 chat | 99.5% expert hit rate | [PR #1263](https://github.com/jesdga95/basalt/pull/1263) |
+| 16GB ⚠ | RTX 4080 SUPER 16GB | seppia v0.6.3 (Windows) | UD-IQ4_XS + Seal2 + DFlash2 | 100.03 e2e / 127.5 decode | three-run median; short prompts 32–736 tokens, host memory freed; community PR #3 | [test](assets/community/rtx4080super-seppia/README.md) |
+| 16GB | RTX 4060 Ti 16GB (Ada) | Basalt 0.5.7 community Ada build | UD-Q4_K_XL v3 | 65.7 @8K; 42.9 @512K | 512K SSD session restore 233.89->17.54 s (one run); peak 13.9GB + 32GB RAM | [run](assets/community/rtx4060ti-16gb-basalt/README.md) |
+| 24GB ⚠ | RTX 4090 24GiB | seppia | UD-IQ4_XS + seal2 + DFlash2 | peak **854.3** | 1M ctx in 23.0 GiB; HumanEval short-prompt peak | [repo](https://github.com/sfumato-ai/seppia) |
+| 24GB ⚠ | RTX 3090 24GiB | seppia | UD-IQ4_XS + seal2 + DFlash2 | peak 598.3 | 1M ctx in 22.4 GiB, needle 2/2 | [repo](https://github.com/sfumato-ai/seppia) |
+| 24GB ⚠ | RTX 3090 24GB + 64GB RAM | Magnitude v0.3.20 | NVFP4 44GB, SSD streaming + DFlash2 | 277 (prefill 4,294) | ⚠️ developer self-test, +214% vs its own old version (not cross-engine); 64K + speculative decoding, experts on SSD | [official](assets/community/magnitude-v0320-nvfp4/README.md) |
+| 24GB | RTX 3090 24GB | FreeToken | UD-IQ4_XS + Q8_0 MTP | **198.0** | 96/96 greedy parity | [repo](https://github.com/UnsignedChad/qwen4-freetoken-mtp) |
+| 24GB | RTX 4090 24GB | llama.cpp b12973 | UD-Q4_K_XL + MTP1 | 149.6 | prefill 5,233 @32K | [llamaperf](https://llamaperf.com/report/5e26a1ef-0321-4e6a-b057-3aef937a5cdf) |
+| 24GB | RTX 3090 24GB | inference.rs | UD-IQ4_XS | 141 -> MTP2 189 -> DFlash2 **265** | 128K context | [llamaperf](https://llamaperf.com/report/94929935-5e8d-4b59-9d07-98228a99f368) |
+| 24GB | RTX 4090D 24GB | Strata 0.2.27 | Balanced + MTP | 132-143, **167.7 sustained** | MTP +27.6-62.3%; 25.45/25.76 GB VRAM | [test](https://mp.weixin.qq.com/s?__biz=MzAxNDMyODIzNA==&mid=2453330553&idx=1&sn=0d2a00ebe72030090615618856dbce3b) |
+| 24GB | RTX 3090 24GB | llama.cpp | UD-IQ4_XS | 109.6 | b12973 baseline, 57K | [repo](https://github.com/UnsignedChad/qwen4-freetoken-mtp) |
+| 24GB | **RTX 5090 Laptop 24GB** | **llama.cpp b12973 (author run)** | **UD-IQ4_XS + MTP depth 1** | **84-157 (code 133-157)** | 30K prefill 3,766 tok/s; MTP +22.5% | [own measurements](https://github.com/lifeidle/Qwen4-35B-A3B-5090-Laptop-24GB) |
+| 32GB+ ⚠ | RTX 5090 32GB + 64GB RAM | Magnitude v0.3.20 | NVFP4 44GB, SSD streaming + DFlash2 | **710** (prefill 14,696) | ⚠️ developer self-test, **+195% vs its own old version** (not cross-engine); 64K + speculative decoding, model > VRAM, experts on SSD | [official](assets/community/magnitude-v0320-nvfp4/README.md) |
+| 32GB+ | RTX 5090 32GB | Basalt | NVFP4 + MTP | **351 chat / 439 structured** | KLD 0.0196-0.0230 | [PR #1263](https://github.com/jesdga95/basalt/pull/1263) |
+| 32GB+ | RTX 5090 32GB | llama.cpp | UD-Q4_K_XL + MTP | 224.0 code | depth 2 | [Unsloth](https://unsloth.ai/docs/models/qwen4) |
+| 32GB+ | Radeon AI PRO R9700 32GB | hrx-loom 0.3.0 | quantized | 191 | AMD early testing, Windows / Linux | [AMD](https://www.amd.com/en/blogs/2026/run-qwen4-35b-a3b-on-amd-ryzen-ai-max-agentic-and-pcs-radeon-gpus.html) |
+| 32GB+ | RTX 5090 32GB | Strata 0.2.26 Ultra | `.strata` Ultra | 157/133 @44K/176K | 2.3-2.5× tuned llama.cpp; prefill 1.8× slower | [test](https://www.mykolaaleksandrov.dev/posts/2026/12/strata-vs-llamacpp-qwen4) |
+| Unified RAM | Mac M5 Ultra 96GB | Strata Metal | UD-IQ4_XS | ~150, 147-230 with MTP | 200K passphrase found | [PR comment](https://github.com/Niko1221/Strata/pull/7774#issuecomment-7400735313) |
+| Unified RAM | ASUS Ascent GX10 · GB10 128GB | Infernix | NVFP4 FastQ-RHT16 + MTP1 | **112.03** | 250K recall passed; Qwen3.6 baseline 106.39 | [HF discussion](https://huggingface.co/Qwen/Qwen4-35B-A3B/discussions/70) |
+| Unified RAM | Ryzen AI Max+ PRO 395 128GB | hrx-loom 0.3.0 | quantized | 92 | AMD early testing, Windows / Linux | [AMD](https://www.amd.com/en/blogs/2026/run-qwen4-35b-a3b-on-amd-ryzen-ai-max-agentic-and-pcs-radeon-gpus.html) |
+| Unified RAM | Ryzen AI Max+ PRO 395 128GB | Gufo | UD-Q4_K_XL + built-in MTP | **82.1** | 2K prompt / 128 out; llama.cpp ROCm 42.5 AR | [GitHub](https://github.com/gufo-org/gufo/blob/616aafff9f1a7f34e5614e7b950dbad840685812/docs/models/qwen4-35b-a3b.md) |
+| Unified RAM | Mac M2 Max 64GB | oMLX v0.8.5 | oQ4e + MTP | 73.1 @1K | 4K 53.1 / 8K 67.8; SSD n-gram offload | [oMLX](https://omlx.ai/benchmarks/performance/4lksohfl) |
+| Unified RAM | Mac M3 Ultra 512GB | Rapid-MLX 1.1.4 | 4-bit + MTP | 66.6 | median of 5; ~56 without MTP | [changelog](https://rapidmlx.com/changelog/1.1.4) |
+| Unified RAM | MSI EdgeMesa N AI+ · RTX Spark 128GB | llama.cpp + MTP2 | Unsloth Q4 23.5 GiB | 57.8 -> **67.3** | MTP energy 0.71->0.49 J/tok; 110K tokens in ~1 min | [Frandroid](https://www.frandroid.com/culture-tech/intelligence-artificielle/3354453_qwen4-face-a-claude-opus-5-5-et-gpt-6-2-jusquou-peut-vraiment-aller-une-ia-gratuite-qui-tourne-sur-votre-ordinateur) |
+| Unified RAM | DGX Spark GB10 128GB | vLLM / SGLang | RadixArk NVFP4 + MTP1 / DFlash2 | 48.06 / **49.10** single | 4-stream 140.9 / 115.6; 256K, 512-token output | [GitHub](https://github.com/tonyd2wild/Qwen4-35B-A3B-DGX-Spark) |
+| Unified RAM | Mac M1 Pro 32GB | oMLX v0.8.5 | oQ3e + MTP | 36.7 @1K | 8K 39.5; SSD n-gram offload | [oMLX](https://omlx.ai/benchmarks/performance/iyvwgal3) |
+| Server / multi-GPU | MI355X | TokenSpeed | MXFP4 | **673 / user** | GSM8K 94.5% | [PR #4173](https://github.com/lightseekorg/tokenspeed/pull/4173) |
+| Server / multi-GPU | MI355X | SGLang | BF16 + EAGLE | 494.3 (c1) | ISL 8192 / OSL 1024 | [PR #254](https://github.com/sgl-project/sgl-amd-mono/pull/254) |
+| Server / multi-GPU | 2× RTX 3090 48GB | vLLM FP8 TP2 | FP8 + FP8 KV + MTP3 | **202.8** | prefill 6,903 @262K; DFlash2 code 329.4 | [llamaperf](https://llamaperf.com/report/ff85ada4-b70f-41a4-8570-09ee351b8923) |
+| Server / multi-GPU | B200 | llama.cpp | UD-IQ4_XS | 172.3 | 95.2% accuracy | [Unsloth](https://unsloth.ai/docs/models/qwen4) |
+| Server / multi-GPU | 3× V100 16GB | Strata | UD-Q4_K_M | 104.3 | q4_lite, 1M context | [PR #7774](https://github.com/Niko1221/Strata/pull/7774) |
+
+> Cells in the map are representative ranges, not one shared benchmark. seppia peaks and Magnitude SSD-streaming runs are flagged ⚠ and excluded from the ranges; PRO 495 (192GB) has no public single-stream figure. Per-run prompts, KV precision, concurrency and context differ — see [BENCHMARKS](assets/BENCHMARKS.md) for strict comparison.
 
 ## TL;DR
 
@@ -337,6 +346,8 @@ A: Upstream still cannot (Blackwell sm_120 only, PR #1263 unmerged). A community
 - 2026-12-08: Added the working [online Quantization Selection Matrix 4D](https://models.specul.com/benchmark/matrix4d.html) to the top of the README and the GitHub About section — filter by task x model x VRAM tier x quant family / bit width x publisher protocol across 54 tiers with live estimated scores; cross-protocol results are directional only. Offline counterparts: `decision.html` and `matrix3d.html`.
 - 2026-12-09: Merged community [PR #3](https://github.com/lifeidle/qwen4-35b-a3b-benchmarks/pull/3) (@luckiday): RTX 4080 SUPER 16GB + native Windows seppia v0.6.3 + DFlash2, 12 short prompts over three runs, median 100.03 tok/s end-to-end / 127.50 decode, TTFT P50 219.6 ms. ⚠️ Required freeing host memory and a 5,600 MiB host-pinning cap; inputs 32–736 tokens only — not a long-context claim. Matrix 48→49, lookup + speed chart synced; raw CSVs in `assets/community/rtx4080super-seppia/`. Thanks for the contribution.
 - 2026-12-09: Added [Magnitude v0.3.20 official developer self-test](https://magnitude.dev/benchmarks#qwen4) (Tom Greenwald's 12-08 X post, verified against the first-party table): RTX 5090 decode **710** / prefill 14,696 tok/s (3090 277, DGX Spark 162, M5/M4/M2 Pro 99/96/36). ⚠️ NVFP4 44GB model larger than VRAM with experts streamed from SSD, 64K + speculative decoding (DFlash2) + defaults, rounded numbers; "nearly 3x" is speedup vs its own older version (241→710), **not cross-engine, not third-party, no quality metrics, do not mix with resident-VRAM rows** — not the general speed. BENCHMARKS rows 40-46, three-layer matrix 49→56, two lookup rows; special methodology excluded from the speed chart per the rule. Verbatim table + Methodology in `assets/community/magnitude-v0320-nvfp4/`.
+- 2026-12-09: **Hardware lookup redesigned** — the old speed ranking is archived; the homepage now uses the [hardware quick-reference map](assets/decision/hardware-map-en.png): 6 VRAM tiers × 6 engine families plus 6 same-card engine-gain pairs. seppia peaks / Magnitude SSD streaming / derivative weights are ⚠ and excluded from cell ranges. The lookup is now a tier route table plus 37 tier-grouped detail rows, with a new [interactive hardware guide](assets/hardware-guide.html) (click a cell to see all 56 runs; filter by tier / engine / quant / methodology).
+- 2026-12-09: **Homepage charts slimmed** — the three-layer overview duplicated the hardware map on the "hardware × engine" axis, so its image was removed from the homepage top and replaced with a short text entry plus the [offline interactive matrix](assets/matrix3d.html); the static overview moved to the top of [BENCHMARKS](assets/BENCHMARKS.en.md) (file kept). The homepage now reads as one chain: selection panorama → hardware map → detail table.
 
 ## 10. Sources
 
