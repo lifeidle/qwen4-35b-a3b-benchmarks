@@ -118,6 +118,7 @@ python .workbuddy/tools/patch_benchmarks_3d.py    # idempotent: tag column + N1-
 - `Co-authored-by: <name> <noreply email>` in the commit message also registers the contributor (verified: both got +1).
 - GitHub counts contributors **by commit author email, not by whether the source was a PR or an Issue**. PRs / Issues alone do not count.
 - The homepage sidebar Contributors is an async component with its own server-side cache (feature flag `repos_contributors_limited_default_range`): it may show 2 people while the detail page shows 3. History changes can take up to ~24h to refresh, and forcing a default-branch switch did not help immediately. **Once the data layer is correct, stop - do not keep adding commits that make the avatars flip back and forth.**
+- 2026-12-09: PR #3's authored commit `183a8f33` has author/committer linked to luckiday (id 6444003), yet `commits?author=luckiday` and `/contributors` still showed 0 / stale values immediately — GitHub indexing delay, same as with zefstones. Check `GET commits/{sha}` → `author.login` as the source of truth; do not use list-API freshness to decide whether to add more commits.
 
 ## 9. Known tool limits (avoid these traps)
 
