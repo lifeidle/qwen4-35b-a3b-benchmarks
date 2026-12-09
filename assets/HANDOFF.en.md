@@ -18,7 +18,7 @@ For the next AI taking over: goals, current state, file responsibilities, workfl
 - Name: `lifeidle/qwen4-35b-a3b-benchmarks` (**lowercase**; do not rename again); default branch `main`; public.
 - Rename history: `qwen4-35b-a3b-5090-24gb` → `Qwen4-35B-A3B-5090-Laptop-24GB` → current name.
 - ⚠️ The old name `Qwen4-35B-A3B-5090-Laptop-24GB` is **now a different repo** (the author's original measurements). Do not confuse the two.
-- **Minimal root: only `README.md` and `README.en.md`**; everything else under a single `assets/` (about 50 remote files). `.workbuddy/` is local-only and **not uploaded**.
+- **Minimal root: only `README.md` and `README.en.md`**; everything else under a single `assets/` (58 remote files, 56 of them under assets). `.workbuddy/` is local-only and **not uploaded**.
 - Local workspace: `C:\Users\chenhua\Desktop\qwen4-35b-a3b`.
 - Contributors: lifeidle, @2409324124 (PR #1) and @zefstones (issue #2) are registered in the API and detail page.
 
@@ -26,7 +26,7 @@ For the next AI taking over: goals, current state, file responsibilities, workfl
 
 | Path | Responsibility |
 | --- | --- |
-| `README.md` / `README.en.md` | Homepage. Hero / panorama / speed charts, 38-row lookup sorted by tok/s, TL;DR, 24GB tier choice, "find a recipe for your hardware", FAQ, launch examples, changelog, sources |
+| `README.md` / `README.en.md` | Homepage. Hero / panorama / three-layer overview / speed charts, 34-row hardware lookup sorted by tok/s, TL;DR, 24GB tier choice, "find a recipe for your hardware", FAQ, launch examples, changelog, sources |
 | `assets/BENCHMARKS.md` / `.en.md` | Main data. §0 author's run (★), §1 48-row matrix (last column "3-layer tags"), §2 quantization quality baseline, §3 by-engine detail, §4 contribution template, §5 sources |
 | `assets/matrix3d.html` | Three-layer filter page (offline). Six tag groups with linked filtering, sortable headers, author/derivative views; data embedded from `matrix3d/data.json` |
 | `assets/matrix3d/data.json` | Three-layer matrix **single data source**: 48 runs x L1 (hwTier/platform) / L2 (quantFamily/bits) / L3 (engines/techniques); `derivative=true` marks non-original weights |
@@ -105,7 +105,7 @@ python .workbuddy/tools/patch_benchmarks_3d.py    # idempotent: tag column + N1-
   ```
 - **Do not read back large PNGs with the contents API** (`IncompleteRead`): download from `https://raw.githubusercontent.com/lifeidle/qwen4-35b-a3b-benchmarks/main/<path>` and compare bytes / SHA-256. Raw has a CDN cache; add `?cb=<timestamp>` if needed.
 - For one commit with many files, use the Git Data API: `git/blobs` → `git/trees` (with `base_tree`) → `git/commits` → `PATCH git/refs/heads/main`.
-- Verify: `GET contents/PATH?ref=main` decoded bytes vs local; `GET git/trees/main?recursive=1` for the file count (~50).
+- Verify: `GET contents/PATH?ref=main` decoded bytes vs local; `GET git/trees/main?recursive=1` for the file count (58 blobs).
 
 ## 8. Contributor attribution (learned the hard way)
 
@@ -158,4 +158,6 @@ python .workbuddy/tools/patch_benchmarks_3d.py    # idempotent: tag column + N1-
 - 2026-12-06: Directory slimmed to "root with only two READMEs + a single `assets/`"; `.workbuddy/` no longer uploaded; repo renamed lowercase; top charts switched to 2x PNG with repo URL bottom-right; panorama pinned to top, old charts removed from homepage; all real device data merged into the existing speed lookup and one speed chart (sorted by tok/s), Qwen3-30B proxy data and `unified-speed*` deleted.
 - 2026-12-06: Decision explorer launched (54 tiers before the 58-tier update), dual lens A/B; merged PR #1 (@2409324124, matrix 31→35).
 - 2026-12-07: Added the ISTA-DASLab GSQ-RCO panel (54→58 tiers / 8→9 panels); two-layer colors to distinguish publishers; merged issue #2 (@zefstones, matrix 35→38); corrected the stale "Basalt Blackwell-only" claim (upstream sm_120, community Ada build exists but 3090/4090 unvalidated); added real-change authored commits and Provenance for both contributors, and rewrote the bilingual project summary / handoff docs.
+- 2026-12-08: Added the **three-layer measurement matrix** (48 runs, L1 hardware/VRAM × L2 quant × L3 engine/technique): offline filter `matrix3d.html` + static overview + `matrix3d/data.json` single source; BENCHMARKS matrix gained a "3-layer tags" column in both languages; 9 first-hand runs added (N1-N9), derivative weights marked ⚠️ separately.
+- 2026-12-08: Added the online [Quantization Selection Matrix 4D](https://models.specul.com/benchmark/matrix4d.html) entry to the README top and GitHub About; it is an external site — this repo hosts none of its data/code.
 - 2026-12-09: Local directory cleanup — `.workbuddy/tools/` slimmed from 32 to 8 active generators; 23 dead / process-only scripts removed (early quality / bench_matrix / unsloth_compare / fidelity / est_score / single_metric / model_family derivation chain, check_*.js / mockrun_*.js explorer snapshots, one-off README rewriters). Their source data directories were already gone, so they could no longer run. Removed 4 empty `.gitkeep` files. Documented that `decision/data.json` is the sole authoritative source with no upstream generator; a backup sits in the OS temp dir, not in the repo.
