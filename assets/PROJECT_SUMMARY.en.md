@@ -16,10 +16,10 @@ This repo only **organizes, indexes, and builds selection tools**. It does not b
 
 | Item | Scope |
 | --- | --- |
-| Hardware matrix | **48 rows** (38 original + 9 first-hand local runs added 2026-12-08 + ★): covering RTX 3060 / 3050 / 3090 / 4090 / 4090D / 5090 / 5060 Ti / 5070 Ti / 5080 / 4070 / 4060 Ti / 2080 Ti / RX 7600 / V100 / MI355X / B200, plus Apple M1/M2/M3/M4/M5, Ryzen AI Max+ PRO 395, R9700, DGX Spark, RTX Spark, ASUS GX10 |
+| Hardware matrix | **49 rows** (38 original + 9 first-hand local runs added 2026-12-08 + ★ + PR #3 RTX 4080 SUPER added 2026-12-09): covering RTX 3060 / 3050 / 3090 / 4090 / 4090D / 5090 / 5060 Ti / 5070 Ti / 5080 / 4070 / 4060 Ti / 2080 Ti / RX 7600 / V100 / MI355X / B200, plus Apple M1/M2/M3/M4/M5, Ryzen AI Max+ PRO 395, R9700, DGX Spark, RTX Spark, ASUS GX10 |
 | Three-layer matrix | Every run tagged on three axes (L1 hardware/VRAM × L2 quantization × L3 engine/technique); offline filter `assets/matrix3d.html` + static overview + `assets/matrix3d/data.json` (single source) |
 | Author's own run | ★ RTX 5090 Laptop 24GB, llama.cpp b12973 + UD-IQ4_XS + MTP depth 1 (prefill 3.4-4.0k, decode up to 157.3 tok/s) |
-| Community contributions | PR #1 (@2409324124, RTX 3090 128K MTP, 96-request raw CSV) and issue #2 (@zefstones, full RTX 4060 Ti 16GB Ada Basalt measurements); both counted as contributors |
+| Community contributions | PR #1 (@2409324124, RTX 3090 128K MTP, 96-request raw CSV), issue #2 (@zefstones, full RTX 4060 Ti 16GB Ada Basalt measurements) and PR #3 (@luckiday, RTX 4080 SUPER 16GB native Windows seppia, three runs + 36 request timings); all three counted as contributors |
 | Quant tiers | All 21 Unsloth Dynamic v3.1 tiers (size / resident / accuracy / KLD / Top-1); plus ggml-org official tiers, Strata packs, MLX / EXL3 / W4A16 / NVFP4 / MXFP4 |
 | Engines | llama.cpp, Unsloth Desktop, Basalt, Strata, FreeToken, TokenSpeed, SGLang, vLLM, MLX / oMLX / Rapid-MLX, inference.rs, seppia, gufo, Infernix, hrx-loom and more |
 | Decision explorer | `assets/decision.html`: 58 tiers / 9 publisher panels, two lenses (A task-score retention for verdicts, B Unsloth same-source Top-1 for reference), 24GB line, any-two-tier duel, raw tables |
@@ -37,16 +37,17 @@ This repo only **organizes, indexes, and builds selection tools**. It does not b
 6. **1M context on a single card is feasible**: seppia (bare C++ engine) + UD-IQ4_XS + seal2 KV fits 1M on a 24 GiB card (4090 23.0 / 3090 22.4 GiB), needle 2/2. ⚠️ Its 854 / 598 tok/s are HumanEval short-prompt + DFlash2 peaks, not regular chat speed.
 7. **Server-side numbers**: MI355X TokenSpeed MXFP4 673 tok/s/user, SGLang BF16 EAGLE c1 +41.6%; 2×3090 vLLM FP8 202.8 tok/s + 6,903 prefill; B200 / DGX Spark functionally verified.
 8. **Cross-model verdict**: official same-yardstick benchmarks × each publisher's quantization retention - Qwen4's Q4 tier lands at the top of its peer group around 20.5 GB; Flash-Next needs 66 GB+ to reach 90 points, and 27B / Inkling2 Mini start ~22 points lower. This is a **directional estimate**, not a measured absolute score; see the explorer.
+9. **seppia on a 16GB card (community PR #3)**: RTX 4080 SUPER 16GB + native Windows seppia v0.6.3 + UD-IQ4_XS + DFlash2, 12 short prompts over three runs, median 100.03 tok/s end-to-end / 127.50 decode, TTFT P50 219.6 ms. ⚠️ Required freeing host memory and a 5,600 MiB host-pinning cap; with normal background processes, both retries failed during load. Inputs were 32–736 tokens — not a long-context or regular-chat throughput claim.
 
 ## File map
 
 - `README.md` / `README.en.md`: homepage. Hero + panorama + speed charts on top, hardware lookup sorted by tok/s, TL;DR, 24GB tier choice, "find a recipe for your hardware", FAQ, launch examples, changelog.
-- `assets/BENCHMARKS.md` / `.en.md`: full data. Section 0 author's run, section 1 the 48-row matrix (with a "3-layer tags" column), section 2 quantization quality baseline, section 3 by-engine breakdown, section 4 contribution template, section 5 sources.
-- `assets/matrix3d.html` + `assets/matrix3d/data.json`: three-layer filter page and its single data source (48 runs x L1/L2/L3 tags); static overview `assets/matrix3d/overview{,-dark}.{svg,png}`.
+- `assets/BENCHMARKS.md` / `.en.md`: full data. Section 0 author's run, section 1 the 49-row matrix (with a "3-layer tags" column), section 2 quantization quality baseline, section 3 by-engine breakdown, section 4 contribution template, section 5 sources.
+- `assets/matrix3d.html` + `assets/matrix3d/data.json`: three-layer filter page and its single data source (49 runs x L1/L2/L3 tags); static overview `assets/matrix3d/overview{,-dark}.{svg,png}`.
 - `assets/decision.html` + `assets/decision/data.json`: decision explorer and its single data source (58 tiers / 9 panels). `meta.providerColors` in `data.json` is the single source of truth for publisher colors.
 - `assets/decision/panorama*.{svg,png}`, `speed-by-hardware*.{svg,png}`: top static charts (light/dark, zh/en).
 - `assets/author/`: author-run charts (light/dark SVG); `assets/hero-*.{svg,png}`: homepage banner.
-- `assets/community/rtx3090-llamacpp-b13023/`, `assets/community/rtx4060ti-16gb-basalt/`: community raw data, caveats, and provenance notes.
+- `assets/community/rtx3090-llamacpp-b13023/`, `assets/community/rtx4060ti-16gb-basalt/`, `assets/community/rtx4080super-seppia/`: community raw data, caveats, and provenance notes.
 - `assets/run-24gb.sh` / `.ps1`: one-click UD-IQ4_XS launch scripts; `assets/benchmarks-README.md`: measurement template.
 - `assets/PROJECT_SUMMARY*.md` / `HANDOFF*.md`: this file and the AI handoff docs.
 - `.workbuddy/tools/`: 8 local generators (decision / panorama / speed chart / three-layer matrix / PNG), **not uploaded to GitHub**; early quality-comparison and explorer scripts were removed with their source data (see the handoff doc).
@@ -57,7 +58,7 @@ This repo only **organizes, indexes, and builds selection tools**. It does not b
 
 ## Status and next steps
 
-- Current state: data, charts, explorer and bilingual docs all synced to 2026-12-09; 58 files on the remote, minimal root (two READMEs only); local and remote verified byte-identical.
-- Contributors: lifeidle, @2409324124 and @zefstones are all registered in the Contributors API and the detail page; the homepage sidebar count has a GitHub server-side cache delay (up to 24h).
+- Current state: data, charts, explorer and bilingual docs all synced to 2026-12-09; 61 files on the remote, minimal root (two READMEs only); local and remote verified byte-identical.
+- Contributors: lifeidle, @2409324124, @zefstones and @luckiday are all registered in the Contributors API and the detail page; the homepage sidebar count has a GitHub server-side cache delay (up to 24h).
 - Still missing: Ollama / LiteRT-LM public speed tables; more 24GB cards (3090/4090 laptop); validation of the community Ada Basalt build on 3090/4090; formal quality benchmarks (PPL / GSM8K / BFCL).
 - Caveats: data was collected in the week after 12-04 and engines are moving fast; never mix numbers across sources; peaks (short prompt + block diffusion) are not regular decode. This repo indexes data only - benchmarking happens elsewhere.
