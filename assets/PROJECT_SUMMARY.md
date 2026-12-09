@@ -49,7 +49,7 @@ Qwen4-35B-A3B 于 2026-12-03 开源：35B 总参 / 3B 激活 MoE，带 20B n-gra
 - `assets/community/rtx3090-llamacpp-b13023/`、`assets/community/rtx4060ti-16gb-basalt/`：社区贡献原始数据、限制条件与溯源说明。
 - `assets/run-24gb.sh` / `.ps1`：默认 UD-IQ4_XS 的一键启动脚本；`assets/benchmarks-README.md`：实测记录模板。
 - `assets/PROJECT_SUMMARY*.md` / `HANDOFF*.md`：本文件与 AI 交接文档。
-- `.workbuddy/tools/`：本地生成器与校验脚本，**不上传 GitHub**（详见交接文档）。
+- `.workbuddy/tools/`：8 个本地生成器（决策页 / 全景图 / 速度图 / 三层矩阵 / PNG），**不上传 GitHub**；早期质量对比与探索器脚本已随其数据源清理（详见交接文档）。
 
 ## 数据来源
 
