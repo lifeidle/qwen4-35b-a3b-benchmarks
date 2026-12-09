@@ -57,7 +57,7 @@ This repo only **organizes, indexes, and builds selection tools**. It does not b
 
 ## Status and next steps
 
-- Current state: data, charts, explorer and bilingual docs all synced to 2026-12-07; about 50 files on the remote, minimal root; local and remote verified byte-identical.
+- Current state: data, charts, explorer and bilingual docs all synced to 2026-12-09; 58 files on the remote, minimal root (two READMEs only); local and remote verified byte-identical.
 - Contributors: lifeidle, @2409324124 and @zefstones are all registered in the Contributors API and the detail page; the homepage sidebar count has a GitHub server-side cache delay (up to 24h).
 - Still missing: Ollama / LiteRT-LM public speed tables; more 24GB cards (3090/4090 laptop); validation of the community Ada Basalt build on 3090/4090; formal quality benchmarks (PPL / GSM8K / BFCL).
 - Caveats: data was collected in the week after 12-04 and engines are moving fast; never mix numbers across sources; peaks (short prompt + block diffusion) are not regular decode. This repo indexes data only - benchmarking happens elsewhere.
