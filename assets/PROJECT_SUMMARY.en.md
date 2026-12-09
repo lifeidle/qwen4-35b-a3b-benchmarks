@@ -24,7 +24,7 @@ This repo only **organizes, indexes, and builds selection tools**. It does not b
 | Engines | llama.cpp, Unsloth Desktop, Basalt, Strata, FreeToken, TokenSpeed, SGLang, vLLM, MLX / oMLX / Rapid-MLX, inference.rs, seppia, gufo, Infernix, hrx-loom and more |
 | Decision explorer | `assets/decision.html`: 58 tiers / 9 publisher panels, two lenses (A task-score retention for verdicts, B Unsloth same-source Top-1 for reference), 24GB line, any-two-tier duel, raw tables |
 | Online 4D selector | [Model site Quantization Selection Matrix 4D](https://models.specul.com/benchmark/matrix4d.html): filter 54 tiers by task x model x VRAM tier x quant family/bit width x publisher protocol; cross-protocol results are directional. Linked from README top and GitHub About |
-| Top charts | Hero, panorama (size × estimated quality), speed-by-hardware; 2x PNG + SVG, zh/en × light/dark (8 PNGs), repo URL and color legend bottom-right |
+| Top charts | Hero, panorama (size × estimated quality), hardware quick-reference map (6 VRAM tiers × 6 engine families + same-card engine gains); 2x PNG + SVG, zh/en × light/dark (12 PNGs), repo URL and color legend bottom-right. The old `speed-by-hardware*` ranking is kept as an archive and no longer referenced on the homepage |
 | Docs | Root has only `README.md` / `README.en.md`; everything else under `assets/`: bilingual BENCHMARKS, project summary, AI handoff, launch scripts, measurement template |
 
 ## Key conclusions
@@ -42,17 +42,18 @@ This repo only **organizes, indexes, and builds selection tools**. It does not b
 
 ## File map
 
-- `README.md` / `README.en.md`: homepage. Hero + panorama + speed charts on top, hardware lookup sorted by tok/s, TL;DR, 24GB tier choice, "find a recipe for your hardware", FAQ, launch examples, changelog.
+- `README.md` / `README.en.md`: homepage. Hero + panorama + hardware map on top; the lookup section starts with a 6-tier route table, then 37 tier-grouped detail rows (⚠ marks special methodologies), followed by TL;DR, 24GB tier choice, "find a recipe for your hardware", FAQ, launch examples, changelog.
 - `assets/BENCHMARKS.md` / `.en.md`: full data. Section 0 author's run, section 1 the 49-row matrix (with a "3-layer tags" column), section 2 quantization quality baseline, section 3 by-engine breakdown, section 4 contribution template, section 5 sources.
 - `assets/matrix3d.html` + `assets/matrix3d/data.json`: three-layer filter page and its single data source (56 runs x L1/L2/L3 tags); static overview `assets/matrix3d/overview{,-dark}.{svg,png}`.
+- `assets/hardware-guide.html`: offline interactive hardware guide with the same 56 runs embedded; filters by tier / engine family / quant family / normal-vs-special / author / derivative, clicking a map cell links to the matching detail rows; same-card engine gains shown separately.
 - `assets/decision.html` + `assets/decision/data.json`: decision explorer and its single data source (58 tiers / 9 panels). `meta.providerColors` in `data.json` is the single source of truth for publisher colors.
-- `assets/decision/panorama*.{svg,png}`, `speed-by-hardware*.{svg,png}`: top static charts (light/dark, zh/en).
+- `assets/decision/panorama*.{svg,png}`, `hardware-map*.{svg,png}`: top static charts (light/dark, zh/en); `speed-by-hardware*.{svg,png}` is the archived ranking, no longer used on the homepage.
 - `assets/author/`: author-run charts (light/dark SVG); `assets/hero-*.{svg,png}`: homepage banner.
 - `assets/community/rtx3090-llamacpp-b13023/`, `assets/community/rtx4060ti-16gb-basalt/`, `assets/community/rtx4080super-seppia/`: community raw data, caveats, and provenance notes.
 - `assets/community/magnitude-v0320-nvfp4/`: verbatim Magnitude official developer self-test table (README + benchmark.csv, 7 hardware rows), full Methodology and "longitudinal / SSD streaming / not third-party" caveats; ⚠️ not a community submission — entered by the maintainer from the official first-party page.
 - `assets/run-24gb.sh` / `.ps1`: one-click UD-IQ4_XS launch scripts; `assets/benchmarks-README.md`: measurement template.
 - `assets/PROJECT_SUMMARY*.md` / `HANDOFF*.md`: this file and the AI handoff docs.
-- `.workbuddy/tools/`: 8 local generators (decision / panorama / speed chart / three-layer matrix / PNG), **not uploaded to GitHub**; early quality-comparison and explorer scripts were removed with their source data (see the handoff doc).
+- `.workbuddy/tools/`: 11 local generators (decision / panorama / hardware map / interactive guide / speed chart / three-layer matrix / PNG / README rework), **not uploaded to GitHub**; early quality-comparison and explorer scripts were removed with their source data (see the handoff doc).
 
 ## Sources
 
@@ -60,7 +61,8 @@ This repo only **organizes, indexes, and builds selection tools**. It does not b
 
 ## Status and next steps
 
-- Current state: data, charts, explorer and bilingual docs all synced to 2026-12-09; 63 files on the remote, minimal root (two READMEs only); local and remote verified byte-identical.
+- Current state: data, charts, explorer and bilingual docs synced to 2026-12-09 and pushed to the remote; 72 files (70 under assets + 2 root READMEs), minimal root. The hardware rework and homepage chart slimming are live, raw byte verification passed.
+- 2026-12-09: hardware lookup redesigned — the old speed ranking became `hardware-map` (6 VRAM tiers x 6 engine families + 6 same-card engine comparisons). seppia peaks / Magnitude SSD streaming / derivative weights are flagged ⚠ and excluded from cell ranges. Both README lookup sections now have a tier route table plus 37 tier-grouped detail rows; the new offline `assets/hardware-guide.html` links map cells to all 56 runs.
 - Contributors: lifeidle, @2409324124, @zefstones and @luckiday are all registered in the Contributors API and the detail page. PR #1 / #3 are now real merges (merge commits `a3f7a450` / `0d43e326`, each contributor's original commit as second parent, purple Merged badge, zero content change); issue #2 cannot be merged, so it was thanked and left open. List APIs may have a ≤24h cache delay — source of truth is `/contributors` and each commit's `author.login`.
 - Still missing: Ollama / LiteRT-LM public speed tables; more 24GB cards (3090/4090 laptop); validation of the community Ada Basalt build on 3090/4090; formal quality benchmarks (PPL / GSM8K / BFCL).
 - Caveats: data was collected in the week after 12-04 and engines are moving fast; never mix numbers across sources; peaks (short prompt + block diffusion) are not regular decode. This repo indexes data only - benchmarking happens elsewhere.
