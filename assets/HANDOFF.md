@@ -18,7 +18,7 @@
 - 名称：`lifeidle/qwen4-35b-a3b-benchmarks`（**全小写**，不要再改名）；默认分支 `main`；公开仓库。
 - 改名历史：`qwen4-35b-a3b-5090-24gb` → `Qwen4-35B-A3B-5090-Laptop-24GB` → 现名。
 - ⚠️ 旧名 `Qwen4-35B-A3B-5090-Laptop-24GB` **现在是另一个仓库**（作者原始实测），不要和主库混淆。
-- **根目录极简：只有 `README.md` 和 `README.en.md`**，其余全部在单一 `assets/` 下（约 50 个远端文件）。`.workbuddy/` 是本地目录，**不上传**。
+- **根目录极简：只有 `README.md` 和 `README.en.md`**，其余全部在单一 `assets/` 下（远端共 58 个文件，其中 assets 56 个）。`.workbuddy/` 是本地目录，**不上传**。
 - 本地工作区：`C:\Users\chenhua\Desktop\qwen4-35b-a3b`。
 - Contributors：lifeidle、@2409324124（PR #1）、@zefstones（issue #2）三人均在 API 与详情页在册。
 
@@ -26,7 +26,7 @@
 
 | 路径 | 职责 |
 | --- | --- |
-| `README.md` / `README.en.md` | 首页。hero / 全景 / 速度图、38 行速查表（按 tok/s 降序）、TL;DR、24GB 选档、按硬件找方案、FAQ、启动示例、changelog、来源 |
+| `README.md` / `README.en.md` | 首页。hero / 全景 / 三层总览 / 速度图、34 行硬件速度速查表（按 tok/s 降序）、TL;DR、24GB 选档、按硬件找方案、FAQ、启动示例、changelog、来源 |
 | `assets/BENCHMARKS.md` / `.en.md` | 主数据。§0 作者自测（★）、§1 矩阵 48 行（末列「三层标签」）、§2 量化质量基线、§3 按引擎细分、§4 贡献模板、§5 来源 |
 | `assets/matrix3d.html` | 三层分类交互筛选页（离线）。六组标签勾选联动、表头排序、只看作者/衍生；数据内嵌自 `matrix3d/data.json` |
 | `assets/matrix3d/data.json` | 三层矩阵**唯一数据源**：48 条 × L1（hwTier/platform）/ L2（quantFamily/bits）/ L3（engines/techniques）；`derivative=true` 标衍生权重 |
@@ -105,7 +105,7 @@ python .workbuddy/tools/patch_benchmarks_3d.py    # 幂等：给 BENCHMARKS 双�
   ```
 - **大 PNG 回读不要用 contents API**（`IncompleteRead`）：用 `https://raw.githubusercontent.com/lifeidle/qwen4-35b-a3b-benchmarks/main/<path>` 下载后逐字节 / SHA-256 比对。raw 有 CDN 缓存，必要时加 `?cb=<时间戳>`。
 - 多文件想放进同一个 commit，用 Git Data API：`git/blobs` → `git/trees`（带 `base_tree`）→ `git/commits` → `PATCH git/refs/heads/main`。
-- 校验：`GET contents/PATH?ref=main` 解码后与本地字节比对；`GET git/trees/main?recursive=1` 看文件数（约 50）。
+- 校验：`GET contents/PATH?ref=main` 解码后与本地字节比对；`GET git/trees/main?recursive=1` 看文件数（58 个 blob）。
 
 ## 8. 贡献者署名规则（踩过坑，照做）
 
@@ -158,4 +158,6 @@ python .workbuddy/tools/patch_benchmarks_3d.py    # 幂等：给 BENCHMARKS 双�
 - 2026-12-06：目录精简为「根目录只有两个 README + 单一 `assets/`」，`.workbuddy/` 不上传；仓库改名全小写；顶部图改 2 倍 PNG，右下角加仓库地址；全景图置顶、旧图移出首页；所有真实设备数据并入原速查表和同一张速度图（按 tok/s 降序），删除 Qwen3-30B 代理数据和 `unified-speed*`。
 - 2026-12-06：决策器上线（58 档前的 54 档版本），双口径 A/B；并入 PR #1（@2409324124，矩阵 31→35）。
 - 2026-12-07：决策器加 ISTA-DASLab GSQ-RCO 面板（54→58 档 / 8→9 面板）；图表改双层配色区分机构；并入 issue #2（@zefstones，矩阵 35→38）；修正「Basalt 仅 Blackwell」的过时表述（上游 sm_120，社区 Ada 构建存在但 3090/4090 未验证）；为两位贡献者补带真实文件改动的署名提交与 Provenance，并写双语项目总结 / 交接文档。
+- 2026-12-08：新增**三层分类实测矩阵**（48 条，L1 硬件/显存 × L2 量化 × L3 引擎技术）：离线筛选页 `matrix3d.html` + 静态总览 + `matrix3d/data.json` 唯一数据源，BENCHMARKS 双语矩阵加「三层标签」列；补入 9 条一手实测（N1–N9），衍生权重标 ⚠️ 单列。
+- 2026-12-08：README 顶部与 GitHub About 加入在线[量化选型矩阵 4D](https://models.specul.com/benchmark/matrix4d.html)入口；它是外部站点，本仓不托管其数据 / 代码。
 - 2026-12-09：本地目录整理——`.workbuddy/tools/` 从 32 个精简为 8 个活跃生成器，删除 23 个失效 / 过程性脚本（早期 quality / bench_matrix / unsloth_compare / fidelity / est_score / single_metric / model_family 派生链，以及 check_*.js / mockrun_*.js 探索器数据快照、一次性 README 改写脚本）；其数据源目录早已删除，脚本无法再跑。清理 4 个空 `.gitkeep`。`decision/data.json` 为唯一权威源、无上游生成器的口径写入本文档；备份留在系统临时目录，不入库。
