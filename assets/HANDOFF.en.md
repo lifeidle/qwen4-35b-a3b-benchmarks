@@ -2,7 +2,7 @@
 
 [简体中文](HANDOFF.md) · English · [Project summary](PROJECT_SUMMARY.en.md)
 
-For the next AI taking over: goals, current state, file responsibilities, workflow and known traps. After reading this you should not need to ask what this repo is for or where things live. Last updated: 2026-12-07.
+For the next AI taking over: goals, current state, file responsibilities, workflow and known traps. After reading this you should not need to ask what this repo is for or where things live. Last updated: 2026-12-09.
 
 ## 1. Goal and scope
 
@@ -43,7 +43,7 @@ For the next AI taking over: goals, current state, file responsibilities, workfl
 | `assets/run-24gb.sh` / `.ps1` | One-click UD-IQ4_XS llama.cpp launchers |
 | `assets/benchmarks-README.md` | Measurement template |
 | `assets/PROJECT_SUMMARY*.md` / `HANDOFF*.md` | Project summary and this handoff |
-| `.workbuddy/tools/*.py` | Local generators / check scripts, **not uploaded** |
+| `.workbuddy/tools/*.py` (8 files) | Local generators, **not uploaded**: `gen_decision_html.py`, `gen_panorama_svg.py`, `gen_speed_chart.py`, `svg_to_png.py`, `gen_matrix3d.py`, `gen_matrix3d_html.py`, `gen_matrix3d_overview.py`, `patch_benchmarks_3d.py`. Early quality-comparison / explorer scripts were removed in 2026-12-09 once their source data directories were gone |
 
 ## 4. Workflow for adding a row
 
@@ -89,7 +89,7 @@ python .workbuddy/tools/patch_benchmarks_3d.py    # idempotent: tag column + N1-
 - **Adding a run to the three-layer matrix**: append an `add(...)` entry in `gen_matrix3d.py` (specify hardware/quantText/engineText/decode etc.; set `derivative=True` for non-original weights), rerun the four scripts. `patch_benchmarks_3d.py` only recognizes ids in its `NEW_ZH` dict — add the new id there first.
 - `gen_speed_chart.py` has its data **hardcoded** in a `ROWS` list: add device rows there, not in data.json.
 - `svg_to_png.py` uses Edge at `C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe`, `--force-device-scale-factor=2`, screenshot sized to the viewBox.
-- ⚠️ **Do not run `gen_decision.py` directly**: it reads `assets/bench_matrix/data.json`, which was removed during the directory cleanup, so it raises `FileNotFoundError`. Worse, a successful run would overwrite the 58-tier data. Today `data.json` is authoritative: edit it directly (then rerun the three generators above). Its Qwen4-GSQ inheritance logic is moot unless `bench_matrix/data.json` is restored.
+- ⚠️ **`decision/data.json` is the single authoritative source — there is no upstream generator**: `gen_decision.py`, which derived it from `bench_matrix/data.json`, was removed along with its source directories on 2026-12-09. Edit `data.json` directly to change tiers / colors, then rerun the HTML / panorama / PNG generators above. **Do not try to rebuild the old derivation chain** — all the intermediate directories (quality / bench_matrix / unsloth_compare / fidelity / est_score / single_metric / model_family) are gone, and rebuilding would only overwrite the current 58 tiers.
 - ⚠️ The HTML output path must be `assets/decision.html` (`gen_decision_html.py`: `path = os.path.join(ROOT, 'assets', 'decision.html')`). It once wrote to root, leaving README pointing at a stale file.
 - After each regeneration, check keyword counts: `qwen4-gsq`, `panelColor`, `线色 = 模型`, 58 tiers / 9 panels.
 
@@ -140,7 +140,7 @@ python .workbuddy/tools/patch_benchmarks_3d.py    # idempotent: tag column + N1-
 - Present the author's runs as public data; always mark ★.
 - Fabricate speed numbers without a public link; present peaks (short prompt + block diffusion) as regular decode.
 - Leave white-background images in dark mode; use SVG for top homepage charts (use PNG).
-- Run `gen_decision.py` directly (see §6).
+- Look for / rebuild `gen_decision.py` or any `bench_matrix` derivation script (removed; see §6); edit `decision/data.json` directly instead.
 - Rank derivative weights (uncensored / Heretic / custom mixed-precision quants) together with official original weights; in the three-layer matrix set `derivative=true` and mark ⚠️ separately.
 - Subtract numbers across layers in the three-layer matrix (changing quant/engine/technique are separate dimensions), or treat second-hand transcriptions (video / aggregators) as author's first-hand runs.
 
@@ -150,7 +150,7 @@ python .workbuddy/tools/patch_benchmarks_3d.py    # idempotent: tag column + N1-
 - Append more 24GB configs (MTP depth 2/3, vision, 64K+) from the author's benchmark repo to BENCHMARKS §0.
 - Add formal quality baselines (PPL / GSM8K / BFCL); quality data today is mainly Unsloth's 21 tiers and ISTA GSQ-RCO's 4 tiers.
 - Validate the community Ada Basalt build on 3090 / 4090 (issue #2 only measured one 4060 Ti 16GB).
-- Restore `assets/bench_matrix/data.json` to make `gen_decision.py` / `gen_bench_matrix.py` usable again; otherwise keep maintaining `decision/data.json` directly.
+- (Closed) Restore the `bench_matrix` data chain: related scripts were removed on 2026-12-09; keep maintaining `decision/data.json` directly.
 - Track Strata 0.2.27+, seppia and oMLX versions - their numbers go stale quickly.
 
 ## 13. Recent update log
@@ -158,3 +158,4 @@ python .workbuddy/tools/patch_benchmarks_3d.py    # idempotent: tag column + N1-
 - 2026-12-06: Directory slimmed to "root with only two READMEs + a single `assets/`"; `.workbuddy/` no longer uploaded; repo renamed lowercase; top charts switched to 2x PNG with repo URL bottom-right; panorama pinned to top, old charts removed from homepage; all real device data merged into the existing speed lookup and one speed chart (sorted by tok/s), Qwen3-30B proxy data and `unified-speed*` deleted.
 - 2026-12-06: Decision explorer launched (54 tiers before the 58-tier update), dual lens A/B; merged PR #1 (@2409324124, matrix 31→35).
 - 2026-12-07: Added the ISTA-DASLab GSQ-RCO panel (54→58 tiers / 8→9 panels); two-layer colors to distinguish publishers; merged issue #2 (@zefstones, matrix 35→38); corrected the stale "Basalt Blackwell-only" claim (upstream sm_120, community Ada build exists but 3090/4090 unvalidated); added real-change authored commits and Provenance for both contributors, and rewrote the bilingual project summary / handoff docs.
+- 2026-12-09: Local directory cleanup — `.workbuddy/tools/` slimmed from 32 to 8 active generators; 23 dead / process-only scripts removed (early quality / bench_matrix / unsloth_compare / fidelity / est_score / single_metric / model_family derivation chain, check_*.js / mockrun_*.js explorer snapshots, one-off README rewriters). Their source data directories were already gone, so they could no longer run. Removed 4 empty `.gitkeep` files. Documented that `decision/data.json` is the sole authoritative source with no upstream generator; a backup sits in the OS temp dir, not in the repo.
