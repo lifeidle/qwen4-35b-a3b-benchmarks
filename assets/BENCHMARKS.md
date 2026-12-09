@@ -4,6 +4,15 @@
 
 > 口径：所有数字均来自公开的 GitHub / Hugging Face 仓库、官方模型卡或社区实测，按来源原样记录，**不跨来源混算**。tok/s 越大越好；质量列保留原报告的准确率 / KLD / Top-1 / 一致性口径。
 > 不同来源的提示词长度、KV 精度、思考档位、批处理大小都可能不同，比较时请看「条件」列。
+> 想按硬件档位 / 引擎 / 量化筛选并点图看全部 56 条 → [交互式硬件速查](hardware-guide.html)；首页静态图见 [硬件速查地图](decision/hardware-map.png)。
+
+> 每条实测同时打三个标签：**L1 硬件/显存 × L2 量化版本 × L3 引擎驱动技术**。静态总览（各标签覆盖条数）如下；按任意维度组合筛选请用 [离线交互矩阵](matrix3d.html)。
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="matrix3d/overview-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="matrix3d/overview.png">
+  <img src="matrix3d/overview.png" alt="三层分类总览：硬件/显存 × 量化 × 引擎技术">
+</picture>
 
 ## 0. 作者自测：RTX 5090 Laptop 24GB
 
