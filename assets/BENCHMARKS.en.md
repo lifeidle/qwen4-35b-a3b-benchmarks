@@ -4,6 +4,15 @@
 
 > Method: every number is taken from a public GitHub / Hugging Face repo, official model card or community report and kept as reported - **no cross-source recalculation**. Higher tok/s is better. Quality columns keep each source's own metric (accuracy / KLD / Top-1 / agreement).
 > Prompt length, KV precision, reasoning effort and batch size differ between sources; check the "Context / conditions" column before comparing.
+> To filter all 56 runs by VRAM tier / engine / quant and click the map → [interactive hardware guide](hardware-guide.html); static homepage chart: [hardware map](decision/hardware-map-en.png).
+
+> Every run carries three tags: **L1 hardware/VRAM × L2 quantization × L3 engine/driver technique**. The static overview (record count per tag) is below; filter by any dimension in the [offline interactive matrix](matrix3d.html).
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="matrix3d/overview-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="matrix3d/overview.png">
+  <img src="matrix3d/overview.png" alt="Three-layer overview: hardware/VRAM x quantization x engine technique">
+</picture>
 
 ## 0. Author's own run: RTX 5090 Laptop 24GB
 
