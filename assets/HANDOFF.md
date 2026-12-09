@@ -118,6 +118,7 @@ python .workbuddy/tools/patch_benchmarks_3d.py    # 幂等：给 BENCHMARKS 双�
 - `Co-authored-by: <name> <noreply邮箱>` 写进 commit message 也会让 GitHub 计入 contributor（已验证两人各 +1）。
 - GitHub 算 contributor **只看提交作者邮箱，跟来源是 PR 还是 Issue 无关**。PR / Issue 本身不计数。
 - 首页侧栏的 Contributors 是异步组件，有独立服务端缓存（feature flag `repos_contributors_limited_default_range`）：可能只显示 2 人而详情页显示 3 人，历史变更后最长约 24h 刷新；切默认分支等强制手段当场无效。**数据层到位即可，不要反复补提交让头像来回跳。**
+- 2026-12-09 补充：PR #3 署名提交 `183a8f33` 的 author/committer 已关联到 luckiday（id 6444003），但 `commits?author=luckiday` 与 `/contributors` 当场仍为 0/旧值——GitHub 索引延迟，同 zefstones 当时的情况。判断标准看 `GET commits/{sha}` 的 `author.login`，不要用列表 API 是否即时刷新来决定补提交。
 
 ## 9. 已知工具限制（少踩坑）
 
