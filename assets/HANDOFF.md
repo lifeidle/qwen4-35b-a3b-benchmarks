@@ -2,7 +2,7 @@
 
 [English](HANDOFF.en.md) · 简体中文 · [项目总结](PROJECT_SUMMARY.md)
 
-这份文档给下一个接手的 AI：目标、现状、文件职责、操作方式、已知坑。读完不应该再问「这仓库是干嘛的」或「东西放哪」。最后更新：2026-12-07。
+这份文档给下一个接手的 AI：目标、现状、文件职责、操作方式、已知坑。读完不应该再问「这仓库是干嘛的」或「东西放哪」。最后更新：2026-12-09。
 
 ## 1. 目标与边界
 
@@ -43,7 +43,7 @@
 | `assets/run-24gb.sh` / `.ps1` | 默认 UD-IQ4_XS 的 llama.cpp 启动脚本 |
 | `assets/benchmarks-README.md` | 实测记录模板 |
 | `assets/PROJECT_SUMMARY*.md` / `HANDOFF*.md` | 项目总结与本文档 |
-| `.workbuddy/tools/*.py` | 本地生成器 / 校验脚本，**不上传 GitHub** |
+| `.workbuddy/tools/*.py`（8 个） | 本地生成器，**不上传 GitHub**：`gen_decision_html.py`、`gen_panorama_svg.py`、`gen_speed_chart.py`、`svg_to_png.py`、`gen_matrix3d.py`、`gen_matrix3d_html.py`、`gen_matrix3d_overview.py`、`patch_benchmarks_3d.py`。早期质量对比 / 探索器时代的脚本已在其数据源删除后一并清理 |
 
 ## 4. 加一条数据的流程
 
@@ -89,7 +89,7 @@ python .workbuddy/tools/patch_benchmarks_3d.py    # 幂等：给 BENCHMARKS 双�
 - **加一条新实测到三层矩阵**：在 `gen_matrix3d.py` 的 `add(...)` 段追加一条（写明 hardware/quantText/engineText/decode 等；衍生权重设 `derivative=True`），重跑四个脚本；`patch_benchmarks_3d.py` 只认 `NEW_ZH` 字典里的 id，新 id 要先补进去。
 - `gen_speed_chart.py` 的数据**硬编码在脚本里**（`ROWS` 列表），加设备行要直接改脚本，不是改 data.json。
 - `svg_to_png.py` 用 Edge：`C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe`，`--force-device-scale-factor=2`，按 viewBox 尺寸截图。
-- ⚠️ **`gen_decision.py` 已失效，别直接跑**：它读 `assets/bench_matrix/data.json`，该目录已在目录精简时删除，会 `FileNotFoundError`。而且它重生成会覆盖 58 档数据。当前 `data.json` 是权威数据源，要改档位/配色就直接编辑它（改完再跑上面三个生成器）。脚本里的 Qwen4 GSQ 面板继承逻辑也已无意义——真要恢复得先补回 `bench_matrix/data.json`。
+- ⚠️ **`decision/data.json` 是唯一权威源，没有上游生成器**：早期从 `bench_matrix/data.json` 等目录派生它的 `gen_decision.py` 已随源目录删除而清理（2026-12-09）。要改档位 / 配色就直接编辑 `data.json`，再跑上面的 HTML / 全景图 / PNG 生成器。**不要试图重建旧的派生链**——那些中间目录（quality / bench_matrix / unsloth_compare / fidelity / est_score / single_metric / model_family）都已删除，重建只会覆盖现有 58 档数据。
 - ⚠️ 生成 HTML 的路径必须是 `assets/decision.html`（`gen_decision_html.py` 里 `path = os.path.join(ROOT, 'assets', 'decision.html')`）；曾因写到根目录导致 README 指向旧文件。
 - 每次重生成后，用关键词计数校验：`qwen4-gsq`、`panelColor`、`线色 = 模型`、档数 58 / 面板 9。
 
@@ -140,7 +140,7 @@ python .workbuddy/tools/patch_benchmarks_3d.py    # 幂等：给 BENCHMARKS 双�
 - 不要把作者自测伪装成公开数据；始终标 ★。
 - 不要为了凑数编造没有公开链接的速度数字；不要把峰值（短提示 + 块扩散）当常规 decode。
 - 不要在暗色主题下留白底图片；首页顶部图必须用 PNG 不用 SVG。
-- 不要直接跑 `gen_decision.py`（见 §6）。
+- 不要寻找 / 重建 `gen_decision.py` 或任何 `bench_matrix` 派生脚本（已清理，见 §6）；`decision/data.json` 直接编辑即可。
 - 不要把衍生权重（无审查 / Heretic / 混合精度定制量化）与官方 Qwen4 原版权重混排比较；三层矩阵里标 `derivative=true`、页面上标 ⚠️ 单列。
 - 不要在三层矩阵里跨层相减数字（换量化/换引擎/换技术各是一维），也不要把二手转述（视频/聚合站）当成作者一手实测。
 
@@ -150,7 +150,7 @@ python .workbuddy/tools/patch_benchmarks_3d.py    # 幂等：给 BENCHMARKS 双�
 - 等作者自测仓库跑出更多 24GB 配置（MTP depth 2/3、视觉、64K+）后追加到 BENCHMARKS §0。
 - 补正式质量基准（PPL / GSM8K / BFCL）；目前质量数据主要来自 Unsloth 21 档和 ISTA GSQ-RCO 4 档。
 - 验证社区 Ada Basalt 构建在 3090 / 4090 上是否可用（issue #2 只在 4060 Ti 16GB 单机验证过）。
-- 恢复 `assets/bench_matrix/data.json` 才能让 `gen_decision.py` / `gen_bench_matrix.py` 重新可用；否则继续直接维护 `decision/data.json`。
+- （已关闭）恢复 `bench_matrix` 数据链：相关脚本已在 2026-12-09 清理，继续直接维护 `decision/data.json`。
 - 追踪 Strata 0.2.27+、seppia、oMLX 的版本迭代；数字容易过时。
 
 ## 13. 近期更新记录
@@ -158,3 +158,4 @@ python .workbuddy/tools/patch_benchmarks_3d.py    # 幂等：给 BENCHMARKS 双�
 - 2026-12-06：目录精简为「根目录只有两个 README + 单一 `assets/`」，`.workbuddy/` 不上传；仓库改名全小写；顶部图改 2 倍 PNG，右下角加仓库地址；全景图置顶、旧图移出首页；所有真实设备数据并入原速查表和同一张速度图（按 tok/s 降序），删除 Qwen3-30B 代理数据和 `unified-speed*`。
 - 2026-12-06：决策器上线（58 档前的 54 档版本），双口径 A/B；并入 PR #1（@2409324124，矩阵 31→35）。
 - 2026-12-07：决策器加 ISTA-DASLab GSQ-RCO 面板（54→58 档 / 8→9 面板）；图表改双层配色区分机构；并入 issue #2（@zefstones，矩阵 35→38）；修正「Basalt 仅 Blackwell」的过时表述（上游 sm_120，社区 Ada 构建存在但 3090/4090 未验证）；为两位贡献者补带真实文件改动的署名提交与 Provenance，并写双语项目总结 / 交接文档。
+- 2026-12-09：本地目录整理——`.workbuddy/tools/` 从 32 个精简为 8 个活跃生成器，删除 23 个失效 / 过程性脚本（早期 quality / bench_matrix / unsloth_compare / fidelity / est_score / single_metric / model_family 派生链，以及 check_*.js / mockrun_*.js 探索器数据快照、一次性 README 改写脚本）；其数据源目录早已删除，脚本无法再跑。清理 4 个空 `.gitkeep`。`decision/data.json` 为唯一权威源、无上游生成器的口径写入本文档；备份留在系统临时目录，不入库。
