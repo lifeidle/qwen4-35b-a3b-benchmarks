@@ -16,10 +16,10 @@ Qwen4-35B-A3B 于 2026-12-03 开源：35B 总参 / 3B 激活 MoE，带 20B n-gra
 
 | 内容 | 数量 / 说明 |
 | --- | --- |
-| 硬件实测矩阵 | **48 行**（原 38 + 2026-12-08 新增 9 条一手本地实测 + ★）：覆盖 RTX 3060 / 3050 / 3090 / 4090 / 4090D / 5090 / 5060 Ti / 5070 Ti / 5080 / 4070 / 4060 Ti / 2080 Ti / RX 7600 / V100 / MI355X / B200，以及 Apple M1/M2/M3/M4/M5、Ryzen AI Max+ PRO 395、R9700、DGX Spark、RTX Spark、ASUS GX10 |
+| 硬件实测矩阵 | **49 行**（原 38 + 2026-12-08 新增 9 条一手本地实测 + ★ + 2026-12-09 PR #3 新增 RTX 4080 SUPER）：覆盖 RTX 3060 / 3050 / 3090 / 4090 / 4090D / 5090 / 5060 Ti / 5070 Ti / 5080 / 4070 / 4060 Ti / 2080 Ti / RX 7600 / V100 / MI355X / B200，以及 Apple M1/M2/M3/M4/M5、Ryzen AI Max+ PRO 395、R9700、DGX Spark、RTX Spark、ASUS GX10 |
 | 三层分类矩阵 | 每条实测打三个标签（L1 硬件/显存 × L2 量化版本 × L3 引擎驱动技术）；离线交互筛选页 `assets/matrix3d.html` + 静态总览图 + `assets/matrix3d/data.json`（唯一数据源） |
 | 作者自测 | ★ RTX 5090 Laptop 24GB，llama.cpp b12973 + UD-IQ4_XS + MTP depth 1（预填充 3.4–4.0k、解码最高 157.3 tok/s） |
-| 社区贡献 | PR #1（@2409324124，RTX 3090 128K MTP 96 请求原始 CSV）、issue #2（@zefstones，RTX 4060 Ti 16GB Ada Basalt 完整实测）；两人都已计入 Contributors |
+| 社区贡献 | PR #1（@2409324124，RTX 3090 128K MTP 96 请求原始 CSV）、issue #2（@zefstones，RTX 4060 Ti 16GB Ada Basalt 完整实测）、PR #3（@luckiday，RTX 4080 SUPER 16GB Windows seppia 三轮 + 36 条请求计时）；三人都已计入 Contributors |
 | 量化档位 | Unsloth Dynamic v3.1 全 21 档（体积 / 驻留 / 准确率 / KLD / Top-1）；另有 ggml-org 官方档、Strata 三档包、MLX / EXL3 / W4A16 / NVFP4 / MXFP4 |
 | 引擎 | llama.cpp、Unsloth Desktop、Basalt、Strata、FreeToken、TokenSpeed、SGLang、vLLM、MLX / oMLX / Rapid-MLX、inference.rs、seppia、gufo、Infernix、hrx-loom 等 |
 | 选型对决器 | `assets/decision.html`：58 档 / 9 个机构面板、双口径（A 任务分保持率拍板、B Unsloth 同源 Top-1 参考）、24GB 竖线、任意两档对决、原始数据表 |
@@ -37,16 +37,17 @@ Qwen4-35B-A3B 于 2026-12-03 开源：35B 总参 / 3B 激活 MoE，带 20B n-gra
 6. **单卡 1M 上下文已可行**：seppia（C++ 裸引擎）+ UD-IQ4_XS + seal2 KV，24 GiB 卡装下 1M（4090 23.0 / 3090 22.4 GiB），needle 2/2。⚠️ 公布的 854 / 598 tok/s 是 HumanEval 短提示 + DFlash2 峰值，不是常规对话速度。
 7. **服务端数据**：MI355X TokenSpeed MXFP4 673 tok/s/user、SGLang BF16 EAGLE c1 +41.6%；2×3090 vLLM FP8 202.8 tok/s + 6,903 prefill；B200 / DGX Spark 等功能验证已通过。
 8. **跨模型拍板**：官方同尺子基准 × 各家量化保持率，Qwen4 的 Q4 档约 20.5 GB 拿到同侪最高分；Flash-Next 要 66 GB+ 才够到 90 分，27B / Inkling2 Mini 底子低约 22 分。这是**方向性估算**，不是实测绝对分，详情见对决器。
+9. **16GB 卡跑 seppia（社区 PR #3）**：RTX 4080 SUPER 16GB + 原生 Windows seppia v0.6.3 + UD-IQ4_XS + DFlash2，12 条短提示三轮中位端到端 100.03 / decode 127.50 tok/s、TTFT P50 219.6 ms；⚠️ 需释放主机内存并把锁页上限压到 5,600 MiB，恢复后台进程后两次重试均在加载阶段失败，输入仅 32–736 token，非长上下文或常规对话吞吐结论。
 
 ## 文件地图
 
 - `README.md` / `README.en.md`：首页入口。顶部 hero + 全景 + 速度图，「硬件速度速查」表按 tok/s 降序，TL;DR、24GB 选档、按硬件找方案、FAQ、启动示例、更新记录。
-- `assets/BENCHMARKS.md` / `.en.md`：完整数据。第 0 节作者自测，第 1 节 48 行矩阵（含「三层标签」列），第 2 节量化质量基线，第 3 节按引擎细分，第 4 节贡献模板，第 5 节来源清单。
-- `assets/matrix3d.html` + `assets/matrix3d/data.json`：三层分类交互筛选页及其唯一数据源（48 条 × L1/L2/L3 标签）；静态总览 `assets/matrix3d/overview{,-dark}.{svg,png}`。
+- `assets/BENCHMARKS.md` / `.en.md`：完整数据。第 0 节作者自测，第 1 节 49 行矩阵（含「三层标签」列），第 2 节量化质量基线，第 3 节按引擎细分，第 4 节贡献模板，第 5 节来源清单。
+- `assets/matrix3d.html` + `assets/matrix3d/data.json`：三层分类交互筛选页及其唯一数据源（49 条 × L1/L2/L3 标签）；静态总览 `assets/matrix3d/overview{,-dark}.{svg,png}`。
 - `assets/decision.html` + `assets/decision/data.json`：选型对决器及其唯一数据源（58 档 / 9 面板）。`data.json` 的 `meta.providerColors` 是机构配色唯一映射。
 - `assets/decision/panorama*.{svg,png}`、`speed-by-hardware*.{svg,png}`：顶部静态图（明暗 / 中英）。
 - `assets/author/`：作者自测图表（明暗 SVG）；`assets/hero-*.{svg,png}`：首页横幅。
-- `assets/community/rtx3090-llamacpp-b13023/`、`assets/community/rtx4060ti-16gb-basalt/`：社区贡献原始数据、限制条件与溯源说明。
+- `assets/community/rtx3090-llamacpp-b13023/`、`assets/community/rtx4060ti-16gb-basalt/`、`assets/community/rtx4080super-seppia/`：社区贡献原始数据、限制条件与溯源说明。
 - `assets/run-24gb.sh` / `.ps1`：默认 UD-IQ4_XS 的一键启动脚本；`assets/benchmarks-README.md`：实测记录模板。
 - `assets/PROJECT_SUMMARY*.md` / `HANDOFF*.md`：本文件与 AI 交接文档。
 - `.workbuddy/tools/`：8 个本地生成器（决策页 / 全景图 / 速度图 / 三层矩阵 / PNG），**不上传 GitHub**；早期质量对比与探索器脚本已随其数据源清理（详见交接文档）。
@@ -57,7 +58,7 @@ Qwen4-35B-A3B 于 2026-12-03 开源：35B 总参 / 3B 激活 MoE，带 20B n-gra
 
 ## 状态与下一步
 
-- 当前状态：仓库可用，数据、图表、决策器、双语文档均已同步到 2026-12-09；远端 58 个文件，根目录极简（仅两个 README）；本地与远端字节校验一致。
-- 贡献者：lifeidle、@2409324124、@zefstones 三人均在 Contributors API 与详情页在册；首页侧栏计数有 GitHub 服务端缓存延迟（≤24h）。
+- 当前状态：仓库可用，数据、图表、决策器、双语文档均已同步到 2026-12-09；远端 61 个文件，根目录极简（仅两个 README）；本地与远端字节校验一致。
+- 贡献者：lifeidle、@2409324124、@zefstones、@luckiday 四人均在 Contributors API 与详情页在册；首页侧栏计数有 GitHub 服务端缓存延迟（≤24h）。
 - 待补：Ollama / LiteRT-LM 的公开速度表；更多 24GB 卡（3090/4090 笔记本）实测；3090/4090 上的社区 Ada Basalt 构建验证；正式质量基准（PPL / GSM8K / BFCL）。
 - 注意：数据集中在 12-04 ~ 12-07 发布后一周内，引擎迭代很快；跨来源数字不可混算；峰值（短提示 + 块扩散）≠ 常规 decode。本仓库只收录数据，不负责跑分。
