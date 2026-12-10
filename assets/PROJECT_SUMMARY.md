@@ -44,8 +44,8 @@ Qwen4-35B-A3B 于 2026-12-03 开源：35B 总参 / 3B 激活 MoE，带 20B n-gra
 
 - `README.md` / `README.en.md`：首页入口。顶部 hero + 全景 + 硬件速查地图；「硬件速度速查」先给 6 档位路线速查，再给按档位分组、档位内按代表速度降序的 38 行明细（⚠ 标特殊口径；三笔社区贡献的来源列直接署 `@作者 · PR/issue · 实测` 三段式，作者、链接、内容一眼可见，表下附「欢迎提 Issue/PR」引导），TL;DR、24GB 选档、按硬件找方案、FAQ、启动示例、更新记录。
 - `assets/BENCHMARKS.md` / `.en.md`：完整数据。第 0 节作者自测，第 1 节 56 行矩阵（含「三层标签」列），第 2 节量化质量基线，第 3 节按引擎细分，第 4 节贡献模板，第 5 节来源清单。
-- `assets/matrix3d.html` + `assets/matrix3d/data.json`：三层分类交互筛选页及其唯一数据源（56 条 × L1/L2/L3 标签）；静态总览 `assets/matrix3d/overview{,-dark}.{svg,png}`。
-- `assets/hardware-guide.html`：离线交互式硬件速查页，内嵌同一份 56 条数据；按档位 / 引擎族 / 量化族 / 常规-特殊口径 / 作者自测 / 衍生权重筛选，点地图格子联动明细表；同卡换引擎增益面板独立展示。
+- `assets/matrix3d.html` + `assets/matrix3d/data.json`：三层分类交互筛选页及其唯一数据源（64 条 × L1/L2/L3 标签）；静态总览 `assets/matrix3d/overview{,-dark}.{svg,png}`。
+- `assets/hardware-guide.html`：离线交互式硬件速查页，内嵌同一份 64 条数据；按档位 / 引擎族 / 量化族 / 常规-特殊口径 / 作者自测 / 衍生权重筛选，点地图格子联动明细表；同卡换引擎增益面板独立展示。
 - `assets/decision.html` + `assets/decision/data.json`：选型对决器及其唯一数据源（58 档 / 9 面板）。`data.json` 的 `meta.providerColors` 是机构配色唯一映射。
 - `assets/decision/panorama*.{svg,png}`、`hardware-map*.{svg,png}`：顶部静态图（明暗 / 中英）；`speed-by-hardware*.{svg,png}` 为旧排行榜归档，不再进首页。
 - `assets/author/`：作者自测图表（明暗 SVG）；`assets/hero-*.{svg,png}`：首页横幅。
