@@ -1,6 +1,6 @@
 # Qwen4-35B-A3B 实测矩阵：量化 × 硬件 × 引擎
 
-![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue?style=flat-square) ![Stars](https://img.shields.io/github/stars/lifeidle/qwen4-35b-a3b-benchmarks?style=flat-square) ![Last commit](https://img.shields.io/github/last-commit/lifeidle/qwen4-35b-a3b-benchmarks?style=flat-square) ![56 data rows](https://img.shields.io/badge/56-data%20rows-blue?style=flat-square) ![21 engines](https://img.shields.io/badge/21-engines-purple?style=flat-square) ![9 charts](https://img.shields.io/badge/9-charts-orange?style=flat-square) ![11 quant families](https://img.shields.io/badge/11-quant%20families-green?style=flat-square)
+![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue?style=flat-square) ![Stars](https://img.shields.io/github/stars/lifeidle/qwen4-35b-a3b-benchmarks?style=flat-square) ![Last commit](https://img.shields.io/github/last-commit/lifeidle/qwen4-35b-a3b-benchmarks?style=flat-square) ![64 data rows](https://img.shields.io/badge/64-data%20rows-blue?style=flat-square) ![23 engines](https://img.shields.io/badge/23-engines-purple?style=flat-square) ![9 charts](https://img.shields.io/badge/9-charts-orange?style=flat-square) ![11 quant families](https://img.shields.io/badge/11-quant%20families-green?style=flat-square)
 
 [English](README.en.md) · 简体中文
 
@@ -20,13 +20,13 @@
 
 **🔗 在线四维选型（可直接用）→ [量化选型矩阵 4D](https://models.specul.com/benchmark/matrix4d.html)**：点选基准任务，再按模型 / 显存档位 / 量化族 / 位宽 / 发布方口径逐层收窄，54 档「官方分 × 保真度」估算分与点阵图即时联动。跨口径拼接只判方向，不当实测分引用。仓库内的离线对应物是 [decision.html](assets/decision.html)（跨模型质量对决）与 [matrix3d.html](assets/matrix3d.html)（设备实测三维筛选）。
 
-**关键词 / Keywords:** Qwen4-35B-A3B benchmark, quantization matrix, speed and quality comparison, GGUF, Unsloth, llama.cpp, Basalt, Strata, vLLM, SGLang, TokenSpeed, FreeToken, RTX 3090, RTX 5090, RTX 5060 Ti, V100, Mac M5, MI355X, B200, MTP, Engram, 千问4 量化 速度 对比.
+**关键词 / Keywords:** Qwen4-35B-A3B benchmark, quantization matrix, speed and quality comparison, GGUF, Unsloth, llama.cpp, Basalt, Strata, vLLM, SGLang, TokenSpeed, FreeToken, RTX 3090, RTX 5090, RTX 5060 Ti, V100, Mac M5, MI355X, B200, MTP, Engram, HIP EP, Emerald, Strix Halo, 千问4 量化 速度 对比.
 
 > 本仓主体是公开实测的「量化档 × 硬件 × 引擎」速查表与明细（见下方及 [BENCHMARKS.md](assets/BENCHMARKS.md)），图表均支持明暗主题。
 
 ### 三层分类：看懂每条实测
 
-> 每条实测同时打三个标签：**L1 硬件/显存**（装得下什么、带宽多少）、**L2 量化版本**（质量损失与体积）、**L3 引擎驱动**（llama.cpp / Strata / vLLM + MTP / DFlash2 / MoE 缓存等技术）。共 56 条、社区/作者一手 37 条、官方/机构 19 条；衍生权重（无审查 / 混合精度定制）标 ⚠️ 并单列，不与官方原版权重混排。按任意维度组合筛选 → [离线交互矩阵](assets/matrix3d.html)（无需联网）；静态分类总览图、逐条配置与来源 → [BENCHMARKS](assets/BENCHMARKS.md)。
+> 每条实测同时打三个标签：**L1 硬件/显存**（装得下什么、带宽多少）、**L2 量化版本**（质量损失与体积）、**L3 引擎驱动**（llama.cpp / Strata / vLLM + MTP / DFlash2 / MoE 缓存等技术）。共 64 条、社区/作者一手 43 条、官方/机构 21 条；衍生权重（无审查 / 混合精度定制）标 ⚠️ 并单列，不与官方原版权重混排。按任意维度组合筛选 → [离线交互矩阵](assets/matrix3d.html)（无需联网）；静态分类总览图、逐条配置与来源 → [BENCHMARKS](assets/BENCHMARKS.md)。
 
 ### 硬件速度速查
 
@@ -36,7 +36,7 @@
   <img src="assets/decision/hardware-map.png" alt="硬件速查地图：显存档位 × 引擎族 × 速度区间">
 </picture>
 
-> 上图把全部 **56 条实测**按 **6 个显存档位 × 6 个引擎族**铺开：每格是条数与代表速度区间，颜色是引擎族，⚠ 特殊口径不进区间。下方表格改用同一套档位重排；要看全部 56 条可按档位 / 引擎 / 量化筛选 → [交互式硬件速查](assets/hardware-guide.html)。
+> 上图把全部 **64 条实测**按 **6 个显存档位 × 6 个引擎族**铺开：每格是条数与代表速度区间，颜色是引擎族，⚠ 特殊口径不进区间。下方表格改用同一套档位重排；要看全部 64 条可按档位 / 引擎 / 量化筛选 → [交互式硬件速查](assets/hardware-guide.html)。
 
 **先看这张：按档位选路线**
 
@@ -44,10 +44,10 @@
 | --- | --- | --- | --- |
 | **≤12GB** | UD-IQ2_XXS + llama.cpp，Engram 表留 SSD | 24–104 tok/s；8GB+大内存 95；Magnitude 77 ⚠ | 2-bit 质量下降；专家多数落 CPU/RAM |
 | **16GB** | UD-Q4_K_XL + llama.cpp / Basalt Ada；seppia 短提示 | 43–120 tok/s；Hybrid MTP 114.3 | Ada 构建非上游；受 KV 与锁页上限影响 |
-| **24GB** | UD-IQ4_XS + llama.cpp/MTP；Strata；FreeToken | 109–198 tok/s；Strata 167.7 | 长 prefill 用 llama.cpp；MTP 深度按显存余量调 |
+| **24GB** | UD-IQ4_XS + llama.cpp/MTP；Strata；Basalt NVFP4；FreeToken | 109–344 tok/s；Basalt 344 / Strata 265（5090 Laptop 同机） | 长 prefill 用 llama.cpp；8 并发聚合勿与单流混算 |
 | **32GB+** | NVFP4 + MTP（Basalt）；UD-Q4_K_XL + MTP | 224–351 tok/s | 对话/结构化口径不同，别和短提示峰值混算 |
-| **统一内存** | Strata Metal / oMLX / Splash；Magnitude ⚠ | 36–230 tok/s | SSD 会话与 mmap 依赖主机内存 |
-| **服务器 / 多卡** | TokenSpeed MXFP4、SGLang+EAGLE、vLLM FP8 TP2 | 172–673 tok/s | 并发与 ISL/OSL 不同，非单流横比 |
+| **统一内存** | Strata Metal / oMLX / Splash / Emerald / HIP EP；Magnitude ⚠ | 36–230 tok/s；Emerald solo 208–213 | SSD 会话与 mmap 依赖主机内存 |
+| **服务器 / 多卡** | TokenSpeed MXFP4、SGLang+EAGLE、vLLM FP8 TP2；2×5060 Ti Strata | 153–673 tok/s | 并发与 ISL/OSL 不同，非单流横比 |
 
 **完整明细（按档位分组，档位内按代表速度降序）**
 
@@ -64,11 +64,15 @@
 | 16GB | RTX 4060 Ti 16GB（Ada） | Basalt 0.5.7 社区 Ada 构建 | UD-Q4_K_XL v3 | 65.7 @8K；42.9 @512K | 512K SSD 会话恢复 233.89→17.54 s（单次）；峰值 13.9GB + 32GB RAM | [@zefstones](https://github.com/zefstones) · [issue #2](https://github.com/lifeidle/qwen4-35b-a3b-benchmarks/issues/2) · [实测](assets/community/rtx4060ti-16gb-basalt/README.md) |
 | 24GB ⚠ | RTX 4090 24GiB | seppia | UD-IQ4_XS + seal2 + DFlash2 | 峰值 **854.3** | 1M 上下文 23.0 GiB；HumanEval 短提示峰值 | [repo](https://github.com/sfumato-ai/seppia) |
 | 24GB ⚠ | RTX 3090 24GiB | seppia | UD-IQ4_XS + seal2 + DFlash2 | 峰值 598.3 | 1M 上下文 22.4 GiB，needle 2/2 | [repo](https://github.com/sfumato-ai/seppia) |
+| 24GB ⚠ | RTX 4090 24GB | Strata（qwen4-opt 分支） | ⚠ Kvark-Sparkle-2.0 衍生微调 + IQ4_XS graft | 380.0 单流（thinking off，512 输出） | 衍生微调：median thinking token -47%、AIME 精度略降；int8 KV 128K | [llamaperf](https://llamaperf.com/report/b89df61f-6e41-46b0-98f7-262d41b67132) |
+| 24GB | **RTX 5090 Laptop 24GB** | **Basalt 0.7.2（作者自测）** | calibrated NVFP4 + int8 dense + DFlash2 | **344.0** 代码·推理 off / 335.5 high | 16K prefill 15,736；8 并发 spec6 聚合 829.5 ⚠勿与单流混排；1M token 通过（decode 113.9） | [自测仓库](https://github.com/lifeidle/Qwen4-35B-A3B-5090-Laptop-24GB/blob/main/docs/basalt-matrix.md) |
 | 24GB ⚠ | RTX 3090 24GB + 64GB RAM | Magnitude v0.3.20 | NVFP4 44GB，SSD 流式 + DFlash2 | 277（prefill 4,294） | ⚠️开发者自测、对旧版纵向 +214%（非引擎横比）；64K + 投机解码，专家走 SSD | [官方](assets/community/magnitude-v0320-nvfp4/README.md) |
 | 24GB | RTX 3090 24GB | inference.rs | UD-IQ4_XS | 141 → MTP2 189 → DFlash2 **265** | 128K 上下文 | [llamaperf](https://llamaperf.com/report/94929935-5e8d-4b59-9d07-98228a99f368) |
+| 24GB | **RTX 5090 Laptop 24GB** | **Strata 0.2.29（作者自测）** | 同目录 UD-IQ4_XS + MTP sidecar | **265.0** 代码·推理 high / 258.7 off | 16K prefill 5,819；4 并发聚合 190.8；同机四引擎横评见 BENCHMARKS §0.1 | [自测仓库](https://github.com/lifeidle/Qwen4-35B-A3B-5090-Laptop-24GB/blob/main/docs/engine-benchmarks.md) |
 | 24GB | RTX 3090 24GB | FreeToken | UD-IQ4_XS + Q8_0 MTP | **198.0** | 96/96 greedy 一致 | [repo](https://github.com/UnsignedChad/qwen4-freetoken-mtp) |
 | 24GB | **RTX 5090 Laptop 24GB** | **llama.cpp b12973（作者自测）** | **UD-IQ4_XS + MTP depth 1** | **84–157（代码 133–157）** | 30K 预填充 3,766 tok/s；MTP +22.5% | [自测仓库](https://github.com/lifeidle/Qwen4-35B-A3B-5090-Laptop-24GB) |
 | 24GB | RTX 4090 24GB | llama.cpp b12973 | UD-Q4_K_XL + MTP1 | 149.6 | prefill 5,233 @32K | [llamaperf](https://llamaperf.com/report/5e26a1ef-0321-4e6a-b057-3aef937a5cdf) |
+| 24GB | RTX 5090 Laptop 24GB | Magnitude 0.3.23（作者自测） | NVFP4（专家 NVFP4 + Q8_0 核心）+ DFlash2 | 137.0 high / 4 并发聚合 90.8 | 官方估 ~192 未复现；本机不推荐 | [自测仓库](https://github.com/lifeidle/Qwen4-35B-A3B-5090-Laptop-24GB/blob/main/docs/engine-benchmarks.md) |
 | 24GB | RTX 4090D 24GB | Strata 0.2.27 | Balanced + MTP | 132–143，持续 **167.7** | MTP +27.6–62.3%；显存 25.45/25.76 GB | [实测](https://mp.weixin.qq.com/s?__biz=MzAxNDMyODIzNA==&mid=2453330553&idx=1&sn=0d2a00ebe72030090615618856dbce3b) |
 | 24GB | RTX 3090 24GB | llama.cpp | UD-IQ4_XS | 109.6 | b12973 基线，57K | [repo](https://github.com/UnsignedChad/qwen4-freetoken-mtp) |
 | 24GB | RTX 3090 24GB | llama.cpp b13023 CUDA 12.8 | ggml-org Q4_K_M + Q8_0 KV，`--n-cpu-moe 4` | 43.6 → 70.1（MTP2） | 128K 输入；96 请求 / 32 组合；MTP depth 2 最优，depth 3 回落到 60.1 | [@2409324124](https://github.com/2409324124) · [PR #1](https://github.com/lifeidle/qwen4-35b-a3b-benchmarks/pull/1) · [实测](assets/community/rtx3090-llamacpp-b13023/README.md) |
@@ -77,12 +81,16 @@
 | 32GB+ | RTX 5090 32GB | llama.cpp | UD-Q4_K_XL + MTP | 224.0 code | depth 2 | [Unsloth](https://unsloth.ai/docs/models/qwen4) |
 | 32GB+ | Radeon AI PRO R9700 32GB | hrx-loom 0.3.0 | quantized | 191 | AMD 早期测试，Windows / Linux | [AMD](https://www.amd.com/en/blogs/2026/run-qwen4-35b-a3b-on-amd-ryzen-ai-max-agentic-and-pcs-radeon-gpus.html) |
 | 32GB+ | RTX 5090 32GB | Strata 0.2.26 Ultra | `.strata` Ultra | 157/133 @44K/176K | 比调优 llama.cpp 快 2.3–2.5×；prefill 反过来慢 1.8× | [实测](https://www.mykolaaleksandrov.dev/posts/2026/12/strata-vs-llamacpp-qwen4) |
+| 32GB+ / 多卡 | 2× RTX 5060 Ti 16GB（32GB 总显存） | Strata / vLLM / llama.cpp | llama.cpp 张量切分 + MTP1；对照 NVFP4 | Strata **153** JSON / 107 散文；vLLM 147/103；llama.cpp 135/123 | 233K prompt：Strata 38s；524K 窗口 421K prompt 78s；vLLM day-0 recipe 放不下 | [gshell.dev](https://gshell.dev/blog/qwen4-35b-rtx-5060-ti/) |
 | 统一内存 | Mac M5 Ultra 96GB | Strata Metal | UD-IQ4_XS | ~150，MTP 后 147–230 | 200K 召回正确 | [PR 评论](https://github.com/Niko1221/Strata/pull/7774#issuecomment-7400735313) |
+| 统一内存 | RTX Spark N1X 64GB（Windows on Arm） | Emerald v0.4.0 | Emerald 专用构建（CUDA 13 / sm_121） | solo 代码 **208–213** / 散文 98–109；4 并发代码聚合 369–386 | 47–50W / 0.13 J/tok；262K 上下文；多 agent 201 tok/s 零专家驱逐 | [NVIDIA 论坛](https://forums.developer.nvidia.com/t/391223) |
 | 统一内存 | ASUS Ascent GX10 · GB10 128GB | Infernix | NVFP4 FastQ-RHT16 + MTP1 | **112.03** | 250K 召回通过；Qwen3.6 基线 106.39 | [HF 讨论](https://huggingface.co/Qwen/Qwen4-35B-A3B/discussions/70) |
+| 统一内存 | Ryzen AI Max+ 395（Strix Halo）128GB | HIP EP v0.5.4（ONNX Runtime） | amd INT4 包（19GB n-gram 表留磁盘） | 63.8 plain / 95.9 MTP / **109.5 DFlash2** | AMD 官方 Day-0；GPU 峰值 21–24GB；32K TTFT 14.5s | [AMD 官方](https://www.amd.com/en/developer/resources/technical-articles/2026/day-0-qwen4-35b-a3b-on-amd-ryzen-ai-max.html) |
 | 统一内存 | Ryzen AI Max+ PRO 395 128GB | hrx-loom 0.3.0 | quantized | 92 | AMD 官方早期测试，Windows / Linux | [AMD](https://www.amd.com/en/blogs/2026/run-qwen4-35b-a3b-on-amd-ryzen-ai-max-agentic-and-pcs-radeon-gpus.html) |
 | 统一内存 | Ryzen AI Max+ PRO 395 128GB | Gufo | UD-Q4_K_XL + 内置 MTP | **82.1** | 2K prompt / 128 out；llama.cpp ROCm 42.5 AR | [GitHub](https://github.com/gufo-org/gufo/blob/616aafff9f1a7f34e5614e7b950dbad840685812/docs/models/qwen4-35b-a3b.md) |
 | 统一内存 | Mac M2 Max 64GB | oMLX v0.8.5 | oQ4e + MTP | 73.1 @1K | 4K 53.1 / 8K 67.8；SSD n-gram offload | [oMLX](https://omlx.ai/benchmarks/performance/4lksohfl) |
 | 统一内存 | MSI EdgeMesa N AI+ · RTX Spark 128GB | llama.cpp + MTP2 | Unsloth Q4 23.5 GiB | 57.8 → **67.3** | MTP 降耗 0.71→0.49 J/tok；110K token 约 1 分钟 | [Frandroid](https://www.frandroid.com/culture-tech/intelligence-artificielle/3354453_qwen4-face-a-claude-opus-5-5-et-gpt-6-2-jusquou-peut-vraiment-aller-une-ia-gratuite-qui-tourne-sur-votre-ordinateur) |
+| 统一内存 | Ryzen AI Max+ PRO 495（Gorgon Halo）192GB | HIP EP v0.5.4 | 同 amd INT4 包 | 62.6 @16K | 补上此前「PRO 495 无公开单流数字」的空缺；TTFT 0.82s @2K | [AMD 官方](https://www.amd.com/en/developer/resources/technical-articles/2026/day-0-qwen4-35b-a3b-on-amd-ryzen-ai-max.html) |
 | 统一内存 | Mac M3 Ultra 512GB | Rapid-MLX 1.1.4 | 4-bit + MTP | 66.6 | 5 次中位；无 MTP 约 56 | [changelog](https://rapidmlx.com/changelog/1.1.4) |
 | 统一内存 | DGX Spark GB10 128GB | vLLM / SGLang | RadixArk NVFP4 + MTP1 / DFlash2 | 48.06 / **49.10** 单流 | 4 并发 140.9 / 115.6；256K，512-token 输出 | [GitHub](https://github.com/tonyd2wild/Qwen4-35B-A3B-DGX-Spark) |
 | 统一内存 | Mac M1 Pro 32GB | oMLX v0.8.5 | oQ3e + MTP | 36.7 @1K | 8K 39.5；SSD n-gram offload | [oMLX](https://omlx.ai/benchmarks/performance/iyvwgal3) |
@@ -92,15 +100,15 @@
 | 服务器 / 多卡 | B200 | llama.cpp | UD-IQ4_XS | 172.3 | 准确率 95.2% | [Unsloth](https://unsloth.ai/docs/models/qwen4) |
 | 服务器 / 多卡 | 3× V100 16GB | Strata | UD-Q4_K_M | 104.3 | q4_lite，1M 上下文 | [PR #7774](https://github.com/Niko1221/Strata/pull/7774) |
 
-> 地图里的区间是代表值，不是同一基准；seppia 短提示峰值与 Magnitude SSD 流式自测均标 ⚠ 且不进区间。PRO 495（192GB）未找到公开单流数字。各来源提示词 / KV 精度 / 并发 / 上下文不同，严格对比见 [BENCHMARKS](assets/BENCHMARKS.md)。
+> 地图里的区间是代表值，不是同一基准；seppia 短提示峰值与 Magnitude SSD 流式自测均标 ⚠ 且不进区间。PRO 495（192GB）已有 AMD Day-0 实测 62.6 @16K（HIP EP INT4）。各来源提示词 / KV 精度 / 并发 / 上下文不同，严格对比见 [BENCHMARKS](assets/BENCHMARKS.md)。
 
 > 🤝 **社区实测**：来源列带 `@作者 · PR/issue · 实测` 的行由社区贡献——[@2409324124（PR #1）](https://github.com/lifeidle/qwen4-35b-a3b-benchmarks/pull/1)、[@zefstones（issue #2）](https://github.com/lifeidle/qwen4-35b-a3b-benchmarks/issues/2)、[@luckiday（PR #3）](https://github.com/lifeidle/qwen4-35b-a3b-benchmarks/pull/3)。**欢迎提 Issue / Pull 分享你的实测**，署名与原始数据会一起收录进这张表。
 
 ## TL;DR
 
 - **24GB 选 `UD-IQ4_XS`**：驻留 20.5 GB、准确率 95.2%（BF16 95.3%），开专家缓存 131–138 tok/s。
-- **引擎差异可达 2 倍**：同一张 3090 上 llama.cpp 109.6 → FreeToken fused 198.0 tok/s；作者自测 5090 Laptop 24GB 最高 **157.3 tok/s**，MTP 增益 +22.5%。
-- **同硬件换引擎收益更大**：Strata 0.2.26+ 在 4090D 上 167.7 tok/s（llama.cpp 同卡 53–63）；2014 Xeon + RTX 4070 上 104 vs llama.cpp 46.5。**长 prefill / RAG 场景反过来用 llama.cpp**（交叉点约 50K token）。
+- **引擎差异可达 2 倍**：同一张 3090 上 llama.cpp 109.6 → FreeToken fused 198.0 tok/s；5090 Laptop 24GB 同机四引擎 llama.cpp 157.3 → Strata 265.0 → **Basalt NVFP4 344.0 tok/s**（权重方案不同，见 [BENCHMARKS §0.1](assets/BENCHMARKS.md)）。
+- **同硬件换引擎收益更大**：5090 Laptop 同机 Basalt NVFP4 344.0 vs llama.cpp 157.3（+119%，权重方案不同）；Strata 0.2.26+ 在 4090D 上 167.7 tok/s（llama.cpp 同卡 53–63）；2014 Xeon + RTX 4070 上 104 vs llama.cpp 46.5。**长 prefill / RAG 场景反过来用 llama.cpp**（交叉点约 50K token）。
 - **Strata 已正式支持 Qwen4**（0.2.26 起，不再是 PR）：Compact 11.49GB / Balanced 22.64GB / Ultra 28.08GB 三档，PLE 查表独立放内存。
 - **1M 上下文已能在单张 24GB 卡跑通**：[seppia](https://github.com/sfumato-ai/seppia) 用 UD-IQ4_XS + seal2 KV，4090 占 23.0 GiB、3090 占 22.4 GiB，needle 2/2。⚠️ 它公布的 854/598 tok/s 是 HumanEval 短提示 + DFlash2 块扩散峰值，不能当常规对话速度。
 
@@ -223,6 +231,7 @@ Mean KLD / Top-1 是对 BF16 的统计；越小/越大越好。
 | 16GB + 64GB RAM | llama.cpp | UD-Q4_K_XL + MTP | 256K ctx，q8 KV；MTP 在 12GB 卡上无收益 | 45 tok/s（Cline，代码库无幻觉） | 长上下文 |
 | 24GB（3090/4090） | llama.cpp | **UD-IQ4_XS**，Q8 KV | `--moe-cache-mib`、`--load-mode none`、MTP depth 2 | 131–170 tok/s，专家缓存约 2× | 日常主力 |
 | 24GB（4090D） | **Strata 0.2.27 q4_lite** | Balanced 22.64GB + PLE-Q4 | `--kv int8 --mtp on --context 32k`，专家驻留 ~97% | 132–143 对话，167.7 持续解码 | 要速度 |
+| 24GB Laptop（5090 Laptop） | **Basalt 0.7.2 / Strata 0.2.29** | calibrated NVFP4 + DFlash2 / UD-IQ4_XS + MTP sidecar | 同机同提示词 32K 单次、四引擎横评 | Basalt **344.0** / Strata 265.0 / llama.cpp 157.3 tok/s；Basalt 8 并发聚合 829.5 ⚠ | 极限解码 |
 | 24GB + 大内存 | **seppia** | UD-IQ4_XS + seal2 KV | `--embed-host --quant kv=seal2 --ctx 1048576` + DFlash2 | **1M 上下文 23.0 GiB**，needle 2/2 | 超长上下文 |
 | 32GB（5090） | llama.cpp | UD-Q4_K_XL + MTP | depth 2，全专家驻留 | 224 code tok/s | 高质量 |
 | 32GB（5090） | Strata 0.2.26 Ultra | `.strata` Ultra + Q8_0 PLE | 一条 `launch` 命令，int8 KV | 157/133 tok/s；比调优 llama.cpp 快 2.3–2.5× | 不想调参 |
@@ -352,6 +361,7 @@ A：上游官方仍不能（仅 Blackwell sm_120，PR #1263 未合并）。社�
 - 2026-12-09：**硬件速查重做**——旧速度排行榜归档，首页换成 [硬件速查地图](assets/decision/hardware-map.png)：6 档位 × 6 引擎族覆盖矩阵 + 6 组同卡换引擎增益，seppia 峰值 / Magnitude SSD 流式 / 衍生权重标 ⚠ 且不进速度区间。速查表改为「档位路线速查 + 按档位分组的 37 行明细」，并新增 [交互式硬件速查](assets/hardware-guide.html)（点格子看全部 56 条，可按档位 / 引擎 / 量化 / 口径筛选）。
 - 2026-12-09：**首页图表精简**——三层分类总览图与硬件速查地图在「硬件 × 引擎」维度重叠，故从首页顶部撤下图片引用，改为一段文字说明 + [离线交互矩阵](assets/matrix3d.html)入口；静态总览图移到 [BENCHMARKS](assets/BENCHMARKS.md) 顶部（文件保留）。首页逻辑链收敛为「选型全景 → 硬件速查地图 → 明细表」。
 - 2026-12-09：**社区贡献在首页表格署名**——补入 [@2409324124（PR #1）](https://github.com/lifeidle/qwen4-35b-a3b-benchmarks/pull/1) 的 RTX 3090 / llama.cpp b13023 行（此前只在 changelog），并为三笔社区实测的来源列统一署 `@作者 · PR/issue · 实测`：[@zefstones（issue #2）](https://github.com/lifeidle/qwen4-35b-a3b-benchmarks/issues/2)、[@luckiday（PR #3）](https://github.com/lifeidle/qwen4-35b-a3b-benchmarks/pull/3)。表格下方加欢迎提 Issue/PR 的引导；明细 37→38 行。
+- 2026-12-10：矩阵 56→**64 条**（47–54）：5090 Laptop 同机四引擎横评入速查（Strata 0.2.29 **265.0** / Basalt 0.7.2 NVFP4 **344.0** / Magnitude 0.3.23 137.0，作者自测，[BENCHMARKS §0.1](assets/BENCHMARKS.md)）；Basalt 72 组全矩阵 + 1M 上下文（§0.2，8 并发聚合 829.5 ⚠ 单列不混排）；AMD 官方 Day-0 HIP EP v0.5.4（Strix Halo 395 **109.5** DFlash2、Gorgon Halo PRO 495 **62.6**，补上 PRO 495 空缺）；gshell.dev 双 RTX 5060 Ti 三引擎（Strata 153 JSON）；Emerald v0.4.0 RTX Spark N1X（solo 代码 208–213）；llamaperf 4090 Kvark-Sparkle 衍生（380.0 ⚠）。硬件速查地图与交互页重生成 64 条，新引擎 HIP EP / Emerald 归入「其他引擎 / MLX」族，同卡换引擎增益新增 5090 Laptop 157.3→344.0（+119%，权重方案不同）；三层总览图加高容纳新引擎标签。
 
 ## 10. 数据来源
 
@@ -369,4 +379,4 @@ A：上游官方仍不能（仅 Blackwell sm_120，PR #1263 未合并）。社�
 - 同测试分数矩阵数据源：[ISTA 27B GSQ-RCO](https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF) · [ISTA Flash-Next GSQ-RCO](https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF) · [Unsloth 对 ISTA 的反驳](https://unsloth.ai/docs/models/qwen3.8.md) · [KLX 27B（个人仓库）](https://huggingface.co/KarLexAI/Qwen3.8-27B-GGUF) · [LAMQ Inkling 5.4GB（个人仓库）](https://huggingface.co/shinmegamiboson/Inkling-2-Mini-LookAtMyQuant-5.4GB) · [27B 300 任务 + Agentic 评测](https://vramcalculator.com/qwen-3-8-27b-quantization) · [GSQ-RCO 完整表格转载](https://eogee.com/article/226)
 - 骨架/引擎状态：Strata 0.2.26+ 已正式支持；Basalt 仍是 [PR #1263](https://github.com/jesdga95/basalt/pull/1263)
 
-> 数据核对时间：2026-12-04，2026-12-06 增补。引擎和量化档更新很快，引用数字请以链接原文为准。⚠️ 峰值（短提示 + 块扩散草稿）不等于常规解码速度。
+> 数据核对时间：2026-12-04，2026-12-10 增补。引擎和量化档更新很快，引用数字请以链接原文为准。⚠️ 峰值（短提示 + 块扩散草稿）不等于常规解码速度。
