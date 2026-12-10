@@ -4,7 +4,7 @@
 
 > Method: every number is taken from a public GitHub / Hugging Face repo, official model card or community report and kept as reported - **no cross-source recalculation**. Higher tok/s is better. Quality columns keep each source's own metric (accuracy / KLD / Top-1 / agreement).
 > Prompt length, KV precision, reasoning effort and batch size differ between sources; check the "Context / conditions" column before comparing.
-> To filter all 56 runs by VRAM tier / engine / quant and click the map → [interactive hardware guide](hardware-guide.html); static homepage chart: [hardware map](decision/hardware-map-en.png).
+> To filter all 64 runs by VRAM tier / engine / quant and click the map → [interactive hardware guide](hardware-guide.html); static homepage chart: [hardware map](decision/hardware-map-en.png).
 
 > Every run carries three tags: **L1 hardware/VRAM × L2 quantization × L3 engine/driver technique**. The static overview (record count per tag) is below; filter by any dimension in the [offline interactive matrix](matrix3d.html).
 
@@ -91,13 +91,39 @@ Takeaway: on a 24GB laptop 5090 you do **not** need to fit all 30GB into VRAM - 
 </picture>
 *Comparison with public numbers (different hardware and methods - indicative only).*
 
-**Not tested**: partial expert offload with `--moe-cache-mib`, MTP depth 2/3, vision `mmproj`, 64K+ context, Q4 KV, multi-GPU, formal quality benchmarks (PPL / GSM8K / BFCL). Raw JSON and repro scripts: [source repo](https://github.com/lifeidle/Qwen4-35B-A3B-5090-Laptop-24GB/tree/main/benchmarks).
+**Not tested**: partial expert offload with `--moe-cache-mib`, MTP depth 2/3, vision `mmproj`, 64K+ context, Q4 KV, multi-GPU, formal quality benchmarks (PPL / GSM8K / BFCL). Raw JSON and repro scripts: [source repo](https://github.com/lifeidle/Qwen4-35B-A3B-5090-Laptop-24GB).
+
+### 0.1 Four-engine benchmark on the same laptop (2026-12-09)
+
+Same machine, same `run_bench.py` and prompts, 32K context, single runs. The four combinations use **different weight recipes**, so the speed gaps are engine + weight recipe, not a pure engine A/B.
+
+| Combination | Weight / quant | Code·reasoning high | 16K prefill | 4-slot aggregate | Peak VRAM |
+| --- | --- | ---: | ---: | ---: | ---: |
+| llama.cpp b12973 | Unsloth UD-IQ4_XS + MTP depth 1 | 157.3 | 4,009 | 156.3 | 20,960 MiB |
+| **Strata 0.2.29** | same-dir UD-IQ4_XS + MTP sidecar | 265.0 | 5,819 | 190.8 | 22,024 MiB |
+| **Basalt 0.7.2** | calibrated NVFP4 + int8 dense + DFlash2 | **344.0** (off) / 335.5 (high) | **15,736** | **325.7** | 22,214 MiB |
+| Magnitude 0.3.23 | NVFP4 (NVFP4 experts + Q8_0 core) + DFlash2 | 137.0 | 2,795 | 90.8 | 22,290 MiB |
+
+Selection: **switch weight packs → Basalt (fastest); keep UD-IQ4_XS → Strata; want simplicity → llama.cpp; Magnitude not recommended here** (official ~192 tok/s estimate not reproduced). On quality, Basalt NVFP4 over 417 conversations: KLD 0.0711 / Top-1 93.67% / code 97.62% / reasoning 97.79% / chat 91.36% — strong on code/reasoning, slightly weaker on chat/multilingual.
+
+### 0.2 Basalt NVFP4 full matrix (2026-12-10, 72 configs + long context)
+
+8 concurrency × 9 spec levels = 72 configs, 5 rounds each:
+
+- **8 concurrent / DFlash2 spec 6: 829.5 tok/s aggregate** (5-round range 719.3–844.3). ⚠️ This is 8-slot aggregate throughput, **do not rank it together with single-stream numbers above**.
+- Single request / DFlash2 spec 8: 374.4 tok/s aggregate; in-engine decode median 438.6.
+- MTP control: 315.8 single / 527.0 at 8 concurrent, both below DFlash2.
+- Long context: 32K / 64K / 128K / 256K / 512K all pass; **a 1,048,446-token request: TTFT 117.6s, prefill 8,912, decode 113.9 tok/s**.
+- Basalt MXFP8 is closer to BF16 (KLD 0.0390 / Top-1 95.37%) but 61.9GB — impractical on a 24GB machine.
+
+Full matrix, stability metrics and charts: [source repo basalt-matrix.md](https://github.com/lifeidle/Qwen4-35B-A3B-5090-Laptop-24GB/blob/main/docs/basalt-matrix.md).
 
 ## 1. Matrix overview
 
 > **Three-layer view**: every run carries three tags — **L1 hardware/VRAM** (hardware column + VRAM tier), **L2 quantization** (quant column + bit width), **L3 engine/technique** (engine column + MTP/DFlash2/MoE-cache etc.). The last table column gives machine-readable tags; filter by any dimension in the offline [matrix3d.html](matrix3d.html), or see the static [overview.png](matrix3d/overview.png).
 > **9 new first-hand local runs (2026-12-08, N1-N9)**: RTX 3060 12GB / V100 16GB / V100 32GB cache curves, RTX 5060 Ti 16GB MTP-depth comparison, Mac mini M4 16GB, Splash + DFlash2, custom mixed-precision quants. Derivative weights are marked ⚠️ and **never ranked together with official original weights**.
 > **7 Magnitude v0.3.20 official developer self-test rows added 2026-12-09 (40-46)**: ⚠️ these are **v0.3.20 vs its own older version** (the media "nearly 3x" comes from this), not a cross-engine comparison. Quant is NVFP4 44GB, model larger than VRAM with experts streamed from SSD, 64K context + speculative decoding + engine defaults, numbers rounded. **Do not mix with the "resident VRAM / regular chat" rows** — these are not the general speed of Qwen4-35B-A3B on those cards. Raw data and Methodology: [community table](community/magnitude-v0320-nvfp4/README.md).
+> **8 rows added 2026-12-10 (47-54)**: same-laptop four-engine cross-check on the 5090 Laptop (Strata 0.2.29 / Basalt 0.7.2 NVFP4 / Magnitude 0.3.23, rows 47-49, incl. Basalt's 72-config full matrix and 1M context), AMD official Day-0 HIP EP v0.5.4 (Strix Halo 395 + Gorgon Halo PRO 495, 50-51), gshell.dev dual RTX 5060 Ti three engines (52), Emerald v0.4.0 on RTX Spark N1X (53), llamaperf 4090 Kvark-Sparkle derivative (54, ⚠️ derivative). Rows 47-49 are author self-tests on one machine; **829.5 is 8-slot aggregate throughput** and must not be ranked with single-stream numbers.
 
 | # | Hardware | Engine | Quant / precision | Context | Decode tok/s | Prefill tok/s | Quality | VRAM / RAM | 3-layer tags | Source |
 | ---: | --- | --- | --- | ---: | --- | ---: | --- | --- | --- | --- |
@@ -157,6 +183,14 @@ Takeaway: on a 24GB laptop 5090 you do **not** need to fit all 30GB into VRAM - 
 | N7 | V100 32GB（Xeon W-2155, DDR4-2666） | llama.cpp | UD-Q4_K_XL（固定占 3.4GB，专家留 RAM，缓存 0/4/8/12/16/24GB） | 12K（8K prompt 读 347–2134 tok/s） | 无缓存 34 → 4GB 41 → 8GB 52 → 16GB 64 → 24GB 65；全放显存 75；+草稿头 98–113 | 8K prompt 等待 24s→4s（347–2134 tok/s） | 显存换速度的完整曲线；系统 RAM 32GB（专家 20.4GB + 查找表 10.7GB） | 3.4GB（无缓存）→ 23.9GB（全放 + 草稿） | L1:32GB·NVIDIA / L2:UD-Q·4-bit / L3:llama.cpp·MTP·MoE缓存·KV量化 | [Reddit r/LocalLLaMA（2026-12-04）](https://www.reddit.com/r/LocalLLaMA/comments/1ycnndz/qwen435ba3b_4bit_needs_only_34_gb_of_vram_34_toks/) |
 | N8 | RTX 4090 24GB（单卡） | llama.cpp | DP-20GB-RTX4090-PLE-CPU（敏感感知混合精度，衍生权重） | 16K | Q4_K_M CUDA smoke test 191.0（提示 159.7） | — | WikiText-2 PPL 6.4624 / OOD PPL 2.2102 / KL 0.017159；20.49GiB 显存 + 10.7GiB RAM 查表，优于 28.4GiB IQ4_XS | 20.49 GiB + 10.7 GiB RAM（查表） | ⚠️衍生 · L1:24GB·NVIDIA / L2:混合·混合 / L3:llama.cpp·PLE卸载·专家卸载 | [master-is-six HF（2026-12-04）](https://huggingface.co/master-is-six/Qwen4-35B-A3B-Uncensored-GGUF) |
 | N9 | AMD Ryzen AI Max+ 395 128GB 共享内存 | llama.cpp | UD-Q4_K_M | 1M | 42.56 平均 / 峰值 ~49；TTFT 0.2–0.3s | — | 1M 上下文下可读；单条视频转述，未独立复核 | 128GB 共享内存（64+64） | L1:统一内存·AMD / L2:UD-Q·4-bit / L3:llama.cpp·KV量化 | [AIPick 转述视频（2026-12-04）](https://aipick.news/items/iu5ghbnaizv4ld6mroteqvacj) |
+| 47 | RTX 5090 Laptop 24GB | Strata 0.2.29 + q4-lite 0.1.77 | same-dir Unsloth UD-IQ4_XS + MTP sidecar | 32K | 84–265 (code/reasoning high 265.0; off 258.7) | 4,960–5,926 @2K–30K | same-machine four-engine cross-check, best choice when keeping current weights; short-warm 214.4 (only 23–31 output tokens, noisy) | 22,024 MiB peak; raw GGUF dir, no conversion | L1:24GB·NVIDIA / L2:UD-IQ·4-bit / L3:Strata·MTP | [Author's own run](https://github.com/lifeidle/Qwen4-35B-A3B-5090-Laptop-24GB/blob/main/docs/engine-benchmarks.md) |
+| 48 | RTX 5090 Laptop 24GB | Basalt 0.7.2 | calibrated NVFP4 + int8 dense + DFlash2 | 32K / 1M | 163–344 (code/reasoning off 344.0; 4-slot aggregate 325.7; 8-slot spec6 aggregate 829.5) | 8,549–15,736 @2K–30K | 417 conversations: KLD 0.0711 / Top-1 93.67% / code 97.62% / reasoning 97.79% / chat 91.36%; 1M-token request passes (TTFT 117.6s / decode 113.9) | 22,214 MiB peak; 19.1GB GPU + 10.7GB PLE in RAM | L1:24GB·NVIDIA / L2:NVFP4·FP / L3:Basalt·DFlash2 | [Author's own run](https://github.com/lifeidle/Qwen4-35B-A3B-5090-Laptop-24GB/blob/main/docs/basalt-matrix.md) |
+| 49 | RTX 5090 Laptop 24GB | Magnitude 0.3.23 | NVFP4 (NVFP4 experts + Q8_0 core) + DFlash2 | 32K | 58–137 (code/reasoning high 137.0; 4-slot aggregate 90.8) | 1,331–3,566 @2K–30K | ⚠️ official ~192 tok/s estimate not reproduced locally; GSM8K 98.5% / AIME 2025 88.33% (RadixArk upstream); not recommended here | 22,290 MiB peak; 22.1GB shard1 + 21.8GB shard2 | L1:24GB·NVIDIA / L2:NVFP4·FP / L3:Magnitude·DFlash2 | [Author's own run](https://github.com/lifeidle/Qwen4-35B-A3B-5090-Laptop-24GB/blob/main/docs/engine-benchmarks.md) |
+| 50 | AMD Ryzen AI Max+ 395 (Strix Halo) 128GB shared | HIP EP v0.5.4 (ONNX Runtime / FastFlow) | amd INT4 (`amd/Qwen4-35B-A3B-fp16-ve-fp16-int4-rtn-gs32`, 19GB n-gram table on disk) | 16K (32K TTFT separate) | 63.8 plain / 95.9 MTP / **109.5 DFlash2** (thinking off 101.27) | 32K TTFT 14.54s; 16K TTFT 7.13s (9.2s with image) | Day-0 support; drafter RadixArk/Qwen4-35B-A3B-Dflash2; GPU peak 21–24GB + CPU ~1.2GB | GPU 21–24GB + CPU ~1.2GB | L1:统一内存·AMD / L2:INT4·4-bit / L3:HIP EP·DFlash2·MTP | [AMD official Day-0 article (2026-12-09)](https://www.amd.com/en/developer/resources/technical-articles/2026/day-0-qwen4-35b-a3b-on-amd-ryzen-ai-max.html) |
+| 51 | AMD Ryzen AI Max+ PRO 495 (Gorgon Halo) 192GB | HIP EP v0.5.4 | same amd INT4 pack | 16K | 62.6 @16K | TTFT 0.82s @2K / 6.29s @16K | fills the previous "no public single-stream number for PRO 495" gap; same pack and engine as 395 | 192GB shared memory | L1:统一内存·AMD / L2:INT4·4-bit / L3:HIP EP·基线 | [AMD official Day-0 article (2026-12-09)](https://www.amd.com/en/developer/resources/technical-articles/2026/day-0-qwen4-35b-a3b-on-amd-ryzen-ai-max.html) |
+| 52 | 2× RTX 5060 Ti 16GB (32GB total VRAM) | llama.cpp / vLLM / Strata | llama.cpp tensor split + MTP1; vLLM NVFP4 / Strata for comparison | 233K–524K (Strata) | llama.cpp 123/135; vLLM NVFP4 103/147; Strata 107/153 (prose/JSON) | 233K prompt: Strata 38s / vLLM 49s; 524K window, 421K prompt 78s | vLLM day-0 recipe does not fit 2×16GB (fixed KV size + prefill shrunk to 512); agent tasks level with best earlier profiles | 2× 16GB | L1:48GB+·多卡 / L2:NVFP4·FP / L3:llama.cpp·vLLM·Strata·MTP·张量切分 | [gshell.dev author self-test (2026-12-05)](https://gshell.dev/blog/qwen4-35b-rtx-5060-ti/) |
+| 53 | RTX Spark N1X (Windows on Arm, 64GB) | Emerald v0.4.0 | Emerald dedicated build (CUDA 13 / sm_121) | 262K | solo code 208–213 / prose 98–109; 4-slot code aggregate 369–386; mixed 185–193 | ~7,100 @70K (9.9s); ~6,500 @193K (29–30s); cached follow-ups start in 0.17s | 47–50W GPU / 0.13 J/tok; multi-agent stress 201 tok/s with zero expert eviction; Qwen3.8-27B solo 89–90 on same engine | 64GB unified memory, 100% Blackwell GPU | L1:统一内存·NVIDIA / L2:其他·混合 / L3:Emerald·2-bit screened verify | [NVIDIA developer forums release post (2026-12-05)](https://forums.developer.nvidia.com/t/391223) |
+| 54 | RTX 4090 24GB (single) | Strata (qwen4-opt branch) | ⚠️ derivative: Kvark-Sparkle-2.0 reasoning-compression tune + IQ4_XS graft | 128K | 380.0 single stream (thinking off, 512 output); TTFT ~4.8s @10K | — | ⚠️ derivative tune: median thinking tokens -47%, slightly lower AIME accuracy; Reddit user report via llamaperf | 24GB; int8 KV | ⚠️衍生 · L1:24GB·NVIDIA / L2:其他·4-bit / L3:Strata·MTP | [llamaperf user report (2026-12-06)](https://llamaperf.com/report/b89df61f-6e41-46b0-98f7-262d41b67132) |
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="dark/qwen4-rtx3090-freetoken.png">
