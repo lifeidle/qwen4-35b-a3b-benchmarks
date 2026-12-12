@@ -1,6 +1,6 @@
 # Qwen4-35B-A3B Benchmark Matrix: Quantization × Hardware × Engine
 
-![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue?style=flat-square) ![Stars](https://img.shields.io/github/stars/lifeidle/qwen4-35b-a3b-benchmarks?style=flat-square) ![Last commit](https://img.shields.io/github/last-commit/lifeidle/qwen4-35b-a3b-benchmarks?style=flat-square) ![64 data rows](https://img.shields.io/badge/64-data%20rows-blue?style=flat-square) ![23 engines](https://img.shields.io/badge/23-engines-purple?style=flat-square) ![9 charts](https://img.shields.io/badge/9-charts-orange?style=flat-square) ![11 quant families](https://img.shields.io/badge/11-quant%20families-green?style=flat-square)
+![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue?style=flat-square) ![Stars](https://img.shields.io/github/stars/lifeidle/qwen4-35b-a3b-benchmarks?style=flat-square) ![Last commit](https://img.shields.io/github/last-commit/lifeidle/qwen4-35b-a3b-benchmarks?style=flat-square) ![74 data rows](https://img.shields.io/badge/74-data%20rows-blue?style=flat-square) ![27 engines](https://img.shields.io/badge/27-engines-purple?style=flat-square) ![9 charts](https://img.shields.io/badge/9-charts-orange?style=flat-square) ![11 quant families](https://img.shields.io/badge/11-quant%20families-green?style=flat-square)
 
 English · [简体中文](README.md)
 
@@ -26,7 +26,7 @@ English · [简体中文](README.md)
 
 ### Three-layer view: reading every run
 
-> Every run carries three tags: **L1 hardware/VRAM** (what fits, memory bandwidth), **L2 quantization** (quality loss and size), **L3 engine/driver** (llama.cpp / Strata / vLLM plus MTP / DFlash2 / MoE-cache techniques). 64 runs, 43 first-hand from community/author, 21 official/institutional; derivative weights (uncensored / custom mixed-precision) are marked ⚠️ and kept separate from official original weights. Filter by any combination in the [offline interactive matrix](assets/matrix3d.html) (no network needed); the static overview chart, per-run configs and sources are in [BENCHMARKS](assets/BENCHMARKS.md).
+> Every run carries three tags: **L1 hardware/VRAM** (what fits, memory bandwidth), **L2 quantization** (quality loss and size), **L3 engine/driver** (llama.cpp / Strata / vLLM plus MTP / DFlash2 / MoE-cache techniques). 74 runs, 53 first-hand from community/author, 21 official/institutional; derivative weights (uncensored / custom mixed-precision) are marked ⚠️ and kept separate from official original weights. Filter by any combination in the [offline interactive matrix](assets/matrix3d.html) (no network needed); the static overview chart, per-run configs and sources are in [BENCHMARKS](assets/BENCHMARKS.md).
 
 ### Hardware quick reference
 
@@ -36,7 +36,7 @@ English · [简体中文](README.md)
   <img src="assets/decision/hardware-map-en.png" alt="Hardware quick reference map: VRAM tier × engine × speed">
 </picture>
 
-> This map lays all **64 measured runs** out as **6 VRAM tiers × 6 engine families**: each cell shows the record count and a representative decode range, colour = engine family, ⚠ = special methodology (excluded from the range). Below, the same tiers organise the full lookup table. Use the [interactive hardware guide](assets/hardware-guide.html) to filter all 64 runs by tier / engine / quant / caveat.
+> This map lays all **74 measured runs** out as **6 VRAM tiers × 6 engine families**: each cell shows the record count and a representative decode range, colour = engine family, ⚠ = special methodology (excluded from the range). Below, the same tiers organise the full lookup table. Use the [interactive hardware guide](assets/hardware-guide.html) to filter all 74 runs by tier / engine / quant / caveat.
 
 **Start here: pick a tier**
 
@@ -362,6 +362,7 @@ A: Upstream still cannot (Blackwell sm_120 only, PR #1263 unmerged). A community
 - 2026-12-09: **Homepage charts slimmed** — the three-layer overview duplicated the hardware map on the "hardware × engine" axis, so its image was removed from the homepage top and replaced with a short text entry plus the [offline interactive matrix](assets/matrix3d.html); the static overview moved to the top of [BENCHMARKS](assets/BENCHMARKS.en.md) (file kept). The homepage now reads as one chain: selection panorama → hardware map → detail table.
 - 2026-12-09: **Community contributions attributed in the homepage table** — added [@2409324124's (PR #1)](https://github.com/lifeidle/qwen4-35b-a3b-benchmarks/pull/1) RTX 3090 / llama.cpp b13023 row (previously only in the changelog) and gave all three community runs a `@author · PR/issue · run` Source column: [@zefstones (issue #2)](https://github.com/lifeidle/qwen4-35b-a3b-benchmarks/issues/2), [@luckiday (PR #3)](https://github.com/lifeidle/qwen4-35b-a3b-benchmarks/pull/3). Added an "open an Issue/PR" callout below the table; detail rows 37 → 38.
 - 2026-12-10: Matrix 56→**64 runs** (47–54): the 5090 Laptop four-engine same-box check entered the lookup (Strata 0.2.29 **265.0** / Basalt 0.7.2 NVFP4 **344.0** / Magnitude 0.3.23 137.0, author runs, [BENCHMARKS §0.1](assets/BENCHMARKS.en.md)); Basalt's 72-config full matrix + 1M context (§0.2; 8-stream aggregate 829.5 ⚠ kept separate); AMD official Day-0 HIP EP v0.5.4 (Strix Halo 395 **109.5** DFlash2, Gorgon Halo PRO 495 **62.6** — fills the PRO 495 gap); gshell.dev dual RTX 5060 Ti three-engine (Strata 153 JSON); Emerald v0.4.0 on RTX Spark N1X (solo code 208–213); llamaperf 4090 Kvark-Sparkle derivative (380.0 ⚠). Hardware map + interactive guide regenerated with 64 runs; new engines HIP EP / Emerald join the "Other / MLX" family; same-card gains add 5090 Laptop 157.3→344.0 (+119%, different weight recipes); the three-layer overview grew taller for the new engine tags.
+- 2026-12-12: Matrix 64→**74 runs** (55–64): radeon-arena AMD three-device full-engine matrix (R9700 single/dual/quad Radiance IQ8R **187.4** single / 945 @32 slots, SGLang RDNA4 **64.0**, W7900 Radiance **98.6**, Strix Halo **45.5**, rows 55–59, leaderboard method, speed only); GPUwerk DGX Spark first-hand (llama.cpp MTP **64.4** / vLLM FP8 **38.2**, rows 60–61, ⚠ concurrency is aggregate); RTX 5090 desktop tuning (HF blog Abdelkareem: stock 204.3 → tuned **275.1** +34.6%, adaptive spec 809.8 / 1007.9, row 62); dev.to 5090 first-hand (UD-Q4_K_M 8K **197–202**, 250K 150.3, row 63); llamaperf 5090 basalt (**512.9** single, 8-slot aggregate 1,258.5 ⚠ not mixed, row 64). New engines Radiance / LexiEngine / Betelgeuse / Polystrata registered in the "Other / MLX" family; hardware map + interactive guide regenerated with 74 runs.
 
 ## 10. Sources
 
@@ -379,4 +380,4 @@ A: Upstream still cannot (Blackwell sm_120 only, PR #1263 unmerged). A community
 - Same-benchmark matrix sources: [ISTA 27B GSQ-RCO](https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF) · [ISTA Flash-Next GSQ-RCO](https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF) · [Unsloth's rebuttal of ISTA](https://unsloth.ai/docs/models/qwen3.8.md) · [KLX 27B (personal repo)](https://huggingface.co/KarLexAI/Qwen3.8-27B-GGUF) · [LAMQ Inkling 5.4GB (personal repo)](https://huggingface.co/shinmegamiboson/Inkling-2-Mini-LookAtMyQuant-5.4GB) · [27B 300-task + agentic](https://vramcalculator.com/qwen-3-8-27b-quantization) · [GSQ-RCO table mirror](https://eogee.com/article/226)
 - Engine status: Strata officially supported since 0.2.26; Basalt is still [PR #1263](https://github.com/jesdga95/basalt/pull/1263)
 
-> Checked 2026-12-04, extended through 2026-12-10. Engines and quants move fast; refer to the linked sources. ⚠️ Short-prompt peaks with block-diffusion drafting are not the same as sustained decode.
+> Checked 2026-12-04, extended through 2026-12-10 / 2026-12-12. Engines and quants move fast; refer to the linked sources. ⚠️ Short-prompt peaks with block-diffusion drafting are not the same as sustained decode.
