@@ -29,7 +29,7 @@
 | `README.md` / `README.en.md` | 首页。hero / 全景 / 硬件速查地图（三层总览图已撤到 BENCHMARKS）；速查区 = 6 档位路线速查 + 38 行按档位分组明细（⚠ 特殊口径；社区贡献来源列署 `@作者 · PR/issue · 实测`，表下有提 Issue/PR 引导），TL;DR、24GB 选档、按硬件找方案、FAQ、启动示例、changelog、来源 |
 | `assets/BENCHMARKS.md` / `.en.md` | 主数据。顶部引用三层总览图；§0 作者自测（★）、§1 矩阵 56 行（末列「三层标签」）、§2 量化质量基线、§3 按引擎细分、§4 贡献模板、§5 来源 |
 | `assets/matrix3d.html` | 三层分类交互筛选页（离线）。六组标签勾选联动、表头排序、只看作者/衍生；数据内嵌自 `matrix3d/data.json` |
-| `assets/matrix3d/data.json` | 三层矩阵**唯一数据源**：64 条 × L1（hwTier/platform）/ L2（quantFamily/bits）/ L3（engines/techniques）；`derivative=true` 标衍生权重 |
+| `assets/matrix3d/data.json` | 三层矩阵**唯一数据源**：74 条 × L1（hwTier/platform）/ L2（quantFamily/bits）/ L3（engines/techniques）；`derivative=true` 标衍生权重 |
 | `assets/matrix3d/overview*.{svg,png}` | 静态三层总览图（明暗），README 顶部已撤图改文字入口，静态图移到 BENCHMARKS 双语顶部引用 |
 | `assets/decision.html` | 选型对决器（交互页）。结论卡、双口径散点图、24GB 竖线、任意两档对决、原始数据表 |
 | 外部入口 | 在线 [量化选型矩阵 4D](https://models.specul.com/benchmark/matrix4d.html)（模型站，54 档估算分）由 README 顶部与 GitHub About 指向；它是外部站点，本仓不托管其数据/代码，不要误当离线文件改动 |
@@ -37,7 +37,7 @@
 | `assets/decision/panorama*.{svg,png}` | 顶部静态全景图（明 / 暗）；右下角彩色图例 + 仓库地址 |
 | `assets/decision/hardware-map*.{svg,png}` | **首页现行硬件速查图**（中英 × 明暗，共 8 文件）：6 档位 × 6 引擎族覆盖矩阵 + 6 组同卡换引擎增益；⚠ 特殊口径不进区间。生成器 `gen_hardware_map.py`，数据源 `matrix3d/data.json` |
 | `assets/decision/speed-by-hardware*.{svg,png}` | 旧速度排行榜（中英 × 明暗，共 8 文件），已被 hardware-map 取代、保留归档；**首页不再引用** |
-| `assets/hardware-guide.html` | 离线交互硬件速查页：内嵌 64 条数据，档位 / 引擎族 / 量化族 / 特殊口径 / 作者 / 衍生筛选，点地图格子联动明细表；生成器 `gen_hardware_guide_html.py` |
+| `assets/hardware-guide.html` | 离线交互硬件速查页：内嵌 74 条数据，档位 / 引擎族 / 量化族 / 特殊口径 / 作者 / 衍生筛选，点地图格子联动明细表；生成器 `gen_hardware_guide_html.py` |
 | `assets/author/` | 作者自测图表（明暗 SVG）；`assets/dark/` 只放 qwen4-rtx3090-freetoken 暗版 |
 | `assets/hero-*.{svg,png}` | 首页横幅 |
 | `assets/community/rtx3090-llamacpp-b13023/` | PR #1 原始数据、96 请求 CSV、Provenance |
@@ -91,7 +91,7 @@ python .workbuddy/tools/patch_benchmarks_3d.py    # 幂等：给 BENCHMARKS 双�
 ```
 
 - **加一条新实测到三层矩阵**：在 `gen_matrix3d.py` 的 `add(...)` 段追加一条（写明 hardware/quantText/engineText/decode 等；衍生权重设 `derivative=True`），重跑四个脚本；`patch_benchmarks_3d.py` 只认 `NEW_ZH` 字典里的 id，新 id 要先补进去。
-- `gen_speed_chart.py` 是旧排行榜生成器（数据硬编码在 `ROWS`），**首页已不再引用**；现行首页图走 `gen_hardware_map.py`，直接读 `matrix3d/data.json` 的 64 条，档位/引擎族/特殊口径映射都在脚本顶部，新增引擎要补 `FAMILIES`/`LEGEND` 与 `family_of()`。
+- `gen_speed_chart.py` 是旧排行榜生成器（数据硬编码在 `ROWS`），**首页已不再引用**；现行首页图走 `gen_hardware_map.py`，直接读 `matrix3d/data.json` 的 74 条，档位/引擎族/特殊口径映射都在脚本顶部，新增引擎要补 `FAMILIES`/`LEGEND` 与 `family_of()`。
 - `gen_hardware_guide_html.py` 把 `matrix3d/data.json` 内嵌成 `assets/hardware-guide.html`；改数据后重跑即可，无需手改 HTML。交互页与静态图共用同一套引擎族/档位语义，改分类时两边都要改。
 - `svg_to_png.py` 用 Edge：`C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe`，`--force-device-scale-factor=2`，按 viewBox 尺寸截图。
 - ⚠️ **`decision/data.json` 是唯一权威源，没有上游生成器**：早期从 `bench_matrix/data.json` 等目录派生它的 `gen_decision.py` 已随源目录删除而清理（2026-12-09）。要改档位 / 配色就直接编辑 `data.json`，再跑上面的 HTML / 全景图 / PNG 生成器。**不要试图重建旧的派生链**——那些中间目录（quality / bench_matrix / unsloth_compare / fidelity / est_score / single_metric / model_family）都已删除，重建只会覆盖现有 58 档数据。
