@@ -6,6 +6,8 @@
 
 Measured 2026-12-08. Successful runs required temporarily freeing Windows host memory. With the usual background processes restored, both 5,600 MiB retries failed to load the model during MoE allocation.
 
+See the [768-token streaming follow-up](streaming/README.md) for a separate experiment with a modified Seppia build and longer outputs.
+
 ## Results
 
 | Run | Prefill for 12 requests (s) | Decode (tok/s) | End-to-end (tok/s) | TTFT P50 / P90 (ms) |
