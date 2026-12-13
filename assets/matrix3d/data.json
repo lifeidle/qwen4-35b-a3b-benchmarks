@@ -2097,6 +2097,85 @@
    "hardware": "AMD Ryzen AI Max+ 395 128GB 共享内存",
    "engineText": "llama.cpp",
    "quantText": "UD-Q4_K_M"
+  },
+  {
+   "id": "65",
+   "hardware": "Apple M3 Ultra 96GB（Mac Studio，60 核 GPU）",
+   "hwTier": "统一内存",
+   "platform": "Apple",
+   "quantText": "Inco Splash Q6_K GGUF + DFlash2 投机",
+   "quantFamily": "Q6_K",
+   "bits": "6-bit",
+   "engines": [
+    "Splash"
+   ],
+   "engineText": "Inco Splash（Q6_K + DFlash2）",
+   "techniques": [
+    "MTP"
+   ],
+   "context": "短上下文 / 长上下文 262K–943K",
+   "decode": "199.0 短上下文；长上下文 185.8 @262K / 150.6 @524K / 159.5 @786K / 117.5 @943K",
+   "prefill": "—",
+   "quality": "5/5 检索准确率（262K–943K 均保持）；Ollama NVFP4 对照 83–95 tok/s",
+   "memory": "96GB 统一内存",
+   "source": "llamaperf 用户报告（2026-12-12）",
+   "sourceUrl": "https://llamaperf.com/report/cb50fc7d-0793-4921-8a98-59d7df2a0738",
+   "sourceKind": "community",
+   "derivative": false,
+   "lang": "zh"
+  },
+  {
+   "id": "66",
+   "hardware": "2× NVIDIA RTX Pro 4000 Blackwell SFF（24GB，70W，i7-7700T + 64GB DDR4）",
+   "hwTier": "24GB",
+   "platform": "NVIDIA",
+   "quantText": "Basalt NVFP4 4-bit（双卡）",
+   "quantFamily": "NVFP4",
+   "bits": "FP",
+   "engines": [
+    "Basalt"
+   ],
+   "engineText": "Basalt NVFP4（双卡）",
+   "techniques": [
+    "基线"
+   ],
+   "context": "长上下文 / 工具使用",
+   "decode": "185.0 平均（单卡 70W）；单调用峰值 387",
+   "prefill": "—",
+   "quality": "错误率 0.75–2.0 / 10 答（15 组 3 引擎 5 模型对照）；同硬件 Strata 84 / llama.cpp 71",
+   "memory": "2× 24GB（70W/卡）",
+   "source": "llamaperf 用户报告（2026-12-12）",
+   "sourceUrl": "https://llamaperf.com/report/ad9c1ac8-bbc8-4438-8540-15817789eb0c",
+   "sourceKind": "community",
+   "derivative": false,
+   "lang": "zh"
+  },
+  {
+   "id": "67",
+   "hardware": "AMD RX 9070 XT 16GB（RDNA4 gfx1201，Ryzen 7 7800X3D + 96GB DDR5）",
+   "hwTier": "16GB",
+   "platform": "AMD",
+   "quantText": "gostar77 IQ5R-DF2（5-bit + BF16 PLE，63.3 GiB）",
+   "quantFamily": "其他",
+   "bits": "5-bit",
+   "engines": [
+    "Radiance"
+   ],
+   "engineText": "Radiance 2.9.0 [EXP]（--draft-hybrid-agree 1 + DFlash2）",
+   "techniques": [
+    "DFlash2",
+    "MTP"
+   ],
+   "context": "HumanEval+ 164 任务 / AIME 2025 / 并发",
+   "decode": "373.7 HumanEval+ 平均 / 553.6 峰值；16 并发聚合 944.2（318.2W，0 错误）",
+   "prefill": "9,545 @4K",
+   "quality": "AIME 2025 93.33%（28/30 @268.5 tok/s）；评分 5/5；数据集 iamodder99.pages.dev",
+   "memory": "16GB 显存 + 96GB 系统内存",
+   "source": "llamaperf 用户报告（2026-12-12）",
+   "sourceUrl": "https://llamaperf.com/report/d772e82c-bb71-47a5-a62d-8c8c168fe34e",
+   "sourceKind": "community",
+   "derivative": false,
+   "lang": "zh"
   }
  ]
 }
