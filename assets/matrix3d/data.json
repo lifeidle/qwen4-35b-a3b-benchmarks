@@ -90,7 +90,11 @@
    "LexiEngine",
    "Betelgeuse",
    "Polystrata",
-   "Atomic Engine"
+   "Atomic Engine",
+   "DankAttn",
+   "NInfer-all",
+   "qwengine",
+   "tqLLM"
   ],
   "techniques": [
    "MTP",
@@ -2253,6 +2257,216 @@
    "source": "dev.to 8gblab 实测（2026-12-08）",
    "sourceUrl": "https://dev.to/8gblab/qwen4-35b-a3b-hits-704-toks-on-8gb-vram-swapping-the-engine-not-the-quantization-gave-a-14x-40ce",
    "sourceKind": "community",
+   "derivative": false,
+   "lang": "zh"
+  },
+  {
+   "id": "81",
+   "hardware": "RTX 5090 32GB（sm_120a，CUDA 13.4）",
+   "hwTier": "32GB",
+   "platform": "NVIDIA",
+   "quantText": "NVFP4（40 层路由专家常驻显存 16.88 GiB + FP8 稠密 2.20 GiB；PLE 表 mmap 进内存）",
+   "quantFamily": "NVFP4",
+   "bits": "FP",
+   "engines": [
+    "qwengine"
+   ],
+   "engineText": "qwengine（satellitedown C++20/CUDA，DFlash2 块扩散投机）",
+   "techniques": [
+    "DFlash2",
+    "MTP"
+   ],
+   "context": "256K，coding-turn1 贪心",
+   "decode": "无投机 395.8 → MTP 765.8 → DFlash2 1,144.6（草稿接受 4.57）；pp4096+tg256 1,274.4 / pp32768+tg256 1,448.7",
+   "prefill": "—",
+   "quality": "⚠ 代码任务峰值，prose 掉到 ~410；冷启动 4.1–4.3s；8K–33K 显存 21.19–21.45 GiB；仅 Blackwell + Linux",
+   "memory": "23.85 GiB（DFlash2 @256K，比 MTP 省 0.44 GiB）",
+   "source": "qwengine README 官方基准（satellitedown）",
+   "sourceUrl": "https://github.com/satellitedown/qwengine",
+   "sourceKind": "official",
+   "derivative": false,
+   "lang": "zh"
+  },
+  {
+   "id": "82",
+   "hardware": "RTX 4090 24GB（PCIE x4，48GB RAM，WSL）",
+   "hwTier": "24GB",
+   "platform": "NVIDIA",
+   "quantText": "Unsloth UD-IQ4_XS + IQ4_NL Engram（系统内存）+ DFlash2 drafter Q8_0",
+   "quantFamily": "UD-Q",
+   "bits": "4-bit",
+   "engines": [
+    "NInfer-all"
+   ],
+   "engineText": "NInfer-all 2026-12-06.2（commit bd957138，DFlash2 草稿深度 4）",
+   "techniques": [
+    "DFlash2",
+    "MTP"
+   ],
+   "context": "128K 生产 / 256K 实验",
+   "decode": "短 prompt 378.3 / 4K 352.1 / 32K 363.6 / 128K 362.7；同硬件 Strata 现役 309.4、固定 MTP 322.7",
+   "prefill": "短 prompt 6,262；冷启动 128K TTFT 13.84s（命中缓存 268ms）",
+   "quality": "35 分钟持续负载零崩溃（1,054 fixture / 5,898 工具调用 / 0 OOM）；峰值显存 22,934 MiB",
+   "memory": "22,934 MiB 峰值；PSS ~20.2 GiB",
+   "source": "ai-pulse-lab 一手实测（2026-12-07）",
+   "sourceUrl": "https://ai-pulse-lab.com/articles/2026-12-07/running-qwen435ba3b-udiq4-xs-on-a-single-rtx-4090",
+   "sourceKind": "community",
+   "derivative": false,
+   "lang": "zh"
+  },
+  {
+   "id": "83",
+   "hardware": "RTX 3090 24GB（sm_86，单卡）",
+   "hwTier": "24GB",
+   "platform": "NVIDIA",
+   "quantText": "UD-IQ4_XS + MTP1207 d6（TQ GGUF 内置 MTP 草稿层）",
+   "quantFamily": "UD-Q",
+   "bits": "4-bit",
+   "engines": [
+    "tqLLM"
+   ],
+   "engineText": "tqLLM 3.0.0（YTan2000，内置 tqChat UI + 循环自投机）",
+   "techniques": [
+    "MTP"
+   ],
+   "context": "262144 原生上下文",
+   "decode": "峰值 514.1（DFlash2 Q8）/ 中位 445.9（MTP d6）；2K 173.2 / 16K 202.7 / 128K 193.2 / 261K 165.8–172.5",
+   "prefill": "5,589 tok/s @128K（261K in 47.3–48.1s）",
+   "quality": "100% --exact parity（5 SHA）；vs 2.0.0 提速 2.36×（2K wall）/ 1.54×（10 轮 agent）",
+   "memory": "24GB 单卡",
+   "source": "tqLLM performance 页官方基准（YTan2000）",
+   "sourceUrl": "https://tqllm.com/performance.html",
+   "sourceKind": "official",
+   "derivative": false,
+   "lang": "zh"
+  },
+  {
+   "id": "84",
+   "hardware": "Tesla V100 16GB（sm_70，单卡）",
+   "hwTier": "16GB",
+   "platform": "NVIDIA",
+   "quantText": "TQ_XS（FNT-512，25.32 GiB）+ MTP d5",
+   "quantFamily": "其他",
+   "bits": "4-bit",
+   "engines": [
+    "tqLLM"
+   ],
+   "engineText": "tqLLM 3.0.0（YTan2000）",
+   "techniques": [
+    "MTP"
+   ],
+   "context": "8K / 128K（105.6K→256t）",
+   "decode": "157.7 @8K / 127.8 @128K；峰值 237.1",
+   "prefill": "3,303 tok/s @128K（31.97s）",
+   "quality": "vs 2.0.0 提速 2.97×（128K decode 2.10× / wall 1.89×）；100% --exact parity",
+   "memory": "16GB 单卡",
+   "source": "tqLLM performance 页官方基准（YTan2000）",
+   "sourceUrl": "https://tqllm.com/performance.html",
+   "sourceKind": "official",
+   "derivative": false,
+   "lang": "zh"
+  },
+  {
+   "id": "85",
+   "hardware": "RTX 5060 Ti 16GB（sm_120，31 GiB RAM）",
+   "hwTier": "16GB",
+   "platform": "NVIDIA",
+   "quantText": "TQT（4.125 bpw，29.21 GiB）+ MTP",
+   "quantFamily": "其他",
+   "bits": "4-bit",
+   "engines": [
+    "tqLLM"
+   ],
+   "engineText": "tqLLM 3.0.0（YTan2000）",
+   "techniques": [
+    "MTP"
+   ],
+   "context": "2K / 7K / 27K / 80.3K",
+   "decode": "79.7–84.9 @2K / 71.3–74.4 @7K / 40.8–43.0 @27K；峰值 239.8（DFlash2）",
+   "prefill": "3,624 tok/s @80K（22.16s）",
+   "quality": "vs 2.0.0 提速 1.40×（7K decode）；16GB DFlash2 多轮 0 Xid/OOM",
+   "memory": "16GB 显存 + 31 GiB 系统内存",
+   "source": "tqLLM performance 页官方基准（YTan2000）",
+   "sourceUrl": "https://tqllm.com/performance.html",
+   "sourceKind": "official",
+   "derivative": false,
+   "lang": "zh"
+  },
+  {
+   "id": "86",
+   "hardware": "Mac Studio M5 Ultra（96GB 统一内存）",
+   "hwTier": "统一内存",
+   "platform": "Apple",
+   "quantText": "4-bit 文本检查点（PLE 表从 SSD 流式读取）",
+   "quantFamily": "其他",
+   "bits": "4-bit",
+   "engines": [
+    "DankAttn"
+   ],
+   "engineText": "DankAttn（Dankpaws 从零 Metal 4 引擎，Burst Speculative Editing PR #4）",
+   "techniques": [
+    "DFlash2"
+   ],
+   "context": "编辑任务 32K–927 tok",
+   "decode": "Burst 编辑峰值 914.1（YAML）/ 908.0（32K MD）/ 879.5（runbook）；vs DFlash2-only 1.90–3.08×",
+   "prefill": "—",
+   "quality": "⚠ 仅编辑已有文本提速（逐位一致），从零写作不变速 ~170–350；M5 Ultra 投机解码官方宣称 237.8",
+   "memory": "PLE 11.9GB 从 SSD 流式，内存仅留 128MB 缓存",
+   "source": "DankAttn 作者实测（Dankpaws，2026-12-07）",
+   "sourceUrl": "https://github.com/Dankpaws/DankAttn",
+   "sourceKind": "community",
+   "derivative": false,
+   "lang": "zh"
+  },
+  {
+   "id": "87",
+   "hardware": "M5 MacBook Pro 32GB 统一内存（Apple10 GPU）",
+   "hwTier": "统一内存",
+   "platform": "Apple",
+   "quantText": "4-bit（PLE 表 SSD 流式，128MB 内存缓存）",
+   "quantFamily": "其他",
+   "bits": "4-bit",
+   "engines": [
+    "DankAttn"
+   ],
+   "engineText": "DankAttn（Dankpaws Metal 4 引擎，开 MTP）",
+   "techniques": [
+    "MTP"
+   ],
+   "context": "常规对话",
+   "decode": "42.7–91.3 tok/s（开 MTP）；M5 Ultra 单请求 186.8",
+   "prefill": "—",
+   "quality": "⚠ M4 上输出乱码（GPU 无神经加速器，matmul2d 无硬件加速）；仅 Apple10（M5）可用",
+   "memory": "32GB 统一内存",
+   "source": "@bebuu_ai 实测（X，2026-12-04）",
+   "sourceUrl": "https://x.com/bebuu_ai/status/2128789544317460672",
+   "sourceKind": "community",
+   "derivative": false,
+   "lang": "zh"
+  },
+  {
+   "id": "88",
+   "hardware": "RTX 5090 32GB（sm_120a，qwengine 并发）",
+   "hwTier": "32GB",
+   "platform": "NVIDIA",
+   "quantText": "NVFP4 + DFlash2（block_size 8，滑动窗口 KV 环 2048）",
+   "quantFamily": "NVFP4",
+   "bits": "FP",
+   "engines": [
+    "qwengine"
+   ],
+   "engineText": "qwengine（satellitedown，CUDA Graph 单步 T=1 3080µs）",
+   "techniques": [
+    "DFlash2"
+   ],
+   "context": "256K，--kv k8v8",
+   "decode": "pp4096+tg256 1,274.4 / pp32768+tg256 1,448.7（⚠ 长 prefill 峰值口径，勿与单流混排）",
+   "prefill": "—",
+   "quality": "冷加载 ~4.0s（直接读 safetensors）；OpenAI 兼容 HTTP 服务；仅 Blackwell + Linux + 驱动 ≥580",
+   "memory": "21.19–21.45 GiB @8K–33K",
+   "source": "qwengine README 官方基准（satellitedown）",
+   "sourceUrl": "https://github.com/satellitedown/qwengine",
+   "sourceKind": "official",
    "derivative": false,
    "lang": "zh"
   }
