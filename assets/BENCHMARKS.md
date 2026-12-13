@@ -4,7 +4,7 @@
 
 > 口径：所有数字均来自公开的 GitHub / Hugging Face 仓库、官方模型卡或社区实测，按来源原样记录，**不跨来源混算**。tok/s 越大越好；质量列保留原报告的准确率 / KLD / Top-1 / 一致性口径。
 > 不同来源的提示词长度、KV 精度、思考档位、批处理大小都可能不同，比较时请看「条件」列。
-> 想按硬件档位 / 引擎 / 量化筛选并点图看全部 74 条 → [交互式硬件速查](hardware-guide.html)；首页静态图见 [硬件速查地图](decision/hardware-map.png)。
+> 想按硬件档位 / 引擎 / 量化筛选并点图看全部 77 条 → [交互式硬件速查](hardware-guide.html)；首页静态图见 [硬件速查地图](decision/hardware-map.png)。
 
 > 每条实测同时打三个标签：**L1 硬件/显存 × L2 量化版本 × L3 引擎驱动技术**。静态总览（各标签覆盖条数）如下；按任意维度组合筛选请用 [离线交互矩阵](matrix3d.html)。
 
@@ -125,6 +125,7 @@
 > **2026-12-09 新增 Magnitude v0.3.20 官方开发者自测 7 行**（40–46）：⚠️ 这一组是 **v0.3.20 对自己旧版的纵向提速**（媒体「近 3 倍」即出于此），非引擎横比；量化为 NVFP4 44GB、模型大于显存、专家从 SSD 流式读取、64K 上下文 + 投机解码 + 引擎默认设置，数字取整。**不可与其余「驻留显存 / 常规对话」行混算**，不代表 Qwen4-35B-A3B 在这些卡上的通用速度。原始数据与 Methodology 见 [社区表](community/magnitude-v0320-nvfp4/README.md)。
 > **2026-12-10 新增 8 行**（47–54）：5090 Laptop 四引擎同机横评（Strata 0.2.29 / Basalt 0.7.2 NVFP4 / Magnitude 0.3.23，47–49，含 Basalt 72 组全矩阵与 1M 上下文）、AMD 官方 Day-0 HIP EP v0.5.4（Strix Halo 395 + Gorgon Halo PRO 495，50–51）、gshell.dev 双 RTX 5060 Ti 三引擎（52）、Emerald v0.4.0 RTX Spark N1X（53）、llamaperf 4090 Kvark-Sparkle 衍生（54，⚠️衍生）。5090 三行为作者自测同机横比，**829.5 是 8 并发聚合吞吐**，不可与单流混排。
 > **2026-12-12 新增 10 行**（55–64）：radeon-arena AMD 三设备全引擎矩阵（R9700 单/双/四卡、W7900、Strix Halo；Radiance / SGLang RDNA4 / Strata / llama.cpp / vLLM，55–59，榜单测法 tg512，只测速度未测质量）、GPUwerk DGX Spark 一手实测（llama.cpp + vLLM，60–61）、RTX 5090 桌面调优（HF blog Abdelkareem，62）、dev.to 5090 一手（63）、llamaperf 5090 basalt 512.9（64，⚠ 8 并发聚合 1,258.5 单列不混排）。**55–59 与 60–61 的并发数字是聚合口径，勿与单流混排。**
+> **2026-12-13 新增 3 行**（65–67）：llamaperf 12-12 一手补入——M3 Ultra 96GB Inco Splash（65）、2× RTX Pro 4000 SFF Blackwell Basalt（66）、RX 9070 XT 16GB Radiance（67，⚠ 16 并发聚合 944.2 单列不混排）。
 
 | # | 硬件 | 引擎 | 量化 / 精度 | 上下文 | 解码 tok/s | 预填充 tok/s | 质量指标 | 显存 / 内存 | 三层标签 | 来源 |
 | ---: | --- | --- | --- | ---: | --- | ---: | --- | --- | --- | --- |
@@ -202,6 +203,9 @@
 | 62 | RTX 5090 32GB + Ryzen 9 9950X | llama.cpp 调优（CCD pin + L2 GDN 驻留 + QSA indexer bypass #33873） | UD-Q4_K_XL + q8_0 KV | 256K 全上下文 | stock 204.3 → 调优 275.1（+34.6%，64/64 exact）；adaptive spec 809.8（推理）/ 1007.9（代码编辑） | 5,380 → 10,853（pp512，2.02×） | 64/64 greedy parity 硬门槛；256K 无 swap 27.87 GiB；128K TTFT 15.4s → 92.9ms（166×）；DFloat11 kernel-only 超 GDDR7 峰值 | 27.87 GiB（256K，q8_0 KV） | L1:32GB·NVIDIA / L2:UD-Q·4-bit / L3:llama.cpp·MTP·KV量化 | [HF blog Abdelkareem（2026-12-06）](https://huggingface.co/blog/Abdelkareem/qwen4-35b-a3b-at-the-silicon-limit-32-gb-rtx-5090) |
 | 63 | RTX 5090 32GB（AutoDL 云，CUDA 12.8） | llama.cpp 自编译（sm_120） | Unsloth UD-Q4_K_M（23.7G 权重 + 11.5G engram 表，-ot 推 CPU） | 8K / 250K | 8K 三任务 196.7–202.0；250K 深上下文 150.3（≈8K 的 75%）；MTP n=2：技术 238.6（+19%）/ 散文 229.6 / 短 casual 188.3（−7%） | 146–3,951 @8K；250K 冷填 7,514（33.5s） | KV ≈20KB/token；显存峰值 22,894 MiB @8K / 29,950 MiB @250K；MTP 对短 casual 文本负收益 | 22.9 GiB @8K；29.9 GiB @250K | L1:32GB·NVIDIA / L2:UD-Q·4-bit / L3:llama.cpp·MTP·PLE卸载 | [dev.to engine7 一手实测（2026-12-11）](https://dev.to/engine7/35b-into-a-32g-card-qwen4-35b-a3b-local-deployment-on-rtx-5090-197-tokenss-3enn) |
 | 64 | RTX 5090 32GB（桌面，575W stock） | basalt 引擎（sm_120 补丁，CUDA 13.0.88） | NVFP4（basalt sm_120 5 文件补丁） | 8K / 32K / 131K | 512.9 单流；8 并发聚合 1,258.5（⚠ 聚合口径勿与单流混排） | 20,980 @8K / 21,530 @32K / 19,730 @131K | 补丁 vs baseline：c=1 +8.4% / c=8 +17.6%；4,352/4,352 bit-exact greedy parity | 22.9 GiB 峰值 | L1:32GB·NVIDIA / L2:NVFP4·FP / L3:Basalt·基线 | [llamaperf 用户报告（2026-12-05）](https://llamaperf.com/report/96ee3073-a503-4fd9-8f80-17b9a651ee35) |
+| 65 | Apple M3 Ultra 96GB（Mac Studio，60 核 GPU） | Inco Splash | Q6_K GGUF + DFlash2 | 短上下文 / 262K–943K | 199.0 短上下文；长上下文 185.8 @262K / 150.6 @524K / 159.5 @786K / 117.5 @943K | — | 5/5 检索准确率（262K–943K 保持）；Ollama NVFP4 对照 83–95 tok/s | 96GB 统一内存 | L1:统一内存·Apple / L2:Q6_K·6-bit / L3:Splash·MTP | [llamaperf 用户报告（2026-12-12）](https://llamaperf.com/report/cb50fc7d-0793-4921-8a98-59d7df2a0738) |
+| 66 | 2× NVIDIA RTX Pro 4000 Blackwell SFF（24GB，70W） | Basalt | NVFP4 4-bit（双卡） | 长上下文 / 工具 | 185.0 平均（单卡 70W）；单调用峰值 387 | — | 错误率 0.75–2.0 / 10 答（15 组对照）；同硬件 Strata 84 / llama.cpp 71 | 2× 24GB（70W/卡） | L1:24GB·NVIDIA / L2:NVFP4·FP / L3:Basalt·基线 | [llamaperf 用户报告（2026-12-12）](https://llamaperf.com/report/ad9c1ac8-bbc8-4438-8540-15817789eb0c) |
+| 67 | AMD RX 9070 XT 16GB（RDNA4，Ryzen 7 7800X3D + 96GB DDR5） | Radiance 2.9.0 [EXP] | gostar77 IQ5R-DF2（5-bit + BF16 PLE，63.3 GiB） | HumanEval+ 164 任务 / AIME / 并发 | 373.7 HumanEval+ 平均 / 553.6 峰值；16 并发聚合 944.2（318.2W，0 错误） | 9,545 @4K | AIME 2025 93.33%（28/30 @268.5 tok/s）；评分 5/5 | 16GB 显存 + 96GB 系统内存 | L1:16GB·AMD / L2:其他·5-bit / L3:Radiance·DFlash2·MTP | [llamaperf 用户报告（2026-12-12）](https://llamaperf.com/report/d772e82c-bb71-47a5-a62d-8c8c168fe34e) |
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="dark/qwen4-rtx3090-freetoken.png">
