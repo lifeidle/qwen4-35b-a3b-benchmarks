@@ -2,7 +2,7 @@
  "meta": {
   "title": "Qwen4-35B-A3B 三层分类实测矩阵",
   "repo": "https://github.com/lifeidle/qwen4-35b-a3b-benchmarks",
-  "updated": "2026-12-12",
+  "updated": "2026-12-13",
   "layers": {
    "L1": {
     "name": "硬件 / 显存层",
@@ -89,7 +89,8 @@
    "Radiance",
    "LexiEngine",
    "Betelgeuse",
-   "Polystrata"
+   "Polystrata",
+   "Atomic Engine"
   ],
   "techniques": [
    "MTP",
@@ -2173,6 +2174,84 @@
    "memory": "16GB 显存 + 96GB 系统内存",
    "source": "llamaperf 用户报告（2026-12-12）",
    "sourceUrl": "https://llamaperf.com/report/d772e82c-bb71-47a5-a62d-8c8c168fe34e",
+   "sourceKind": "community",
+   "derivative": false,
+   "lang": "zh"
+  },
+  {
+   "id": "68",
+   "hardware": "RTX 4070 Laptop 8GB + 16GB RAM",
+   "hwTier": "8GB",
+   "platform": "NVIDIA",
+   "quantText": "AD-IQ2_XS（AtomicChat 量化，31GB AD-IQ3_S 为官方基准用档）",
+   "quantFamily": "其他",
+   "bits": "2-bit",
+   "engines": [
+    "Atomic Engine"
+   ],
+   "engineText": "Atomic Engine（PolyStrata fork，rev d4e2ec90f）",
+   "techniques": [
+    "MTP"
+   ],
+   "context": "2K / 32K",
+   "decode": "62.8 @2K / 58.5 @32K（IQ2_XS）；IQ3_S 39.7/37.6；Q4_K_M-Compact 31.4/27.1",
+   "prefill": "—",
+   "quality": "官方基准：thinking off，temp 0，512 输出；vs llama.cpp 8GB/12GB 卡快 2.6–3.1×；TTFT 2.54s @2K / 31.85s @32K",
+   "memory": "8GB VRAM + 16GB RAM",
+   "source": "Atomic Chat README 官方基准（rev d4e2ec90f）",
+   "sourceUrl": "https://github.com/atomicbot-ai/atomic-chat",
+   "sourceKind": "official",
+   "derivative": false,
+   "lang": "zh"
+  },
+  {
+   "id": "69",
+   "hardware": "RTX 5090 Laptop 24GB + 32GB RAM",
+   "hwTier": "24GB",
+   "platform": "NVIDIA",
+   "quantText": "AD-IQ2_XS / IQ3_S / Q4_K_M-Compact",
+   "quantFamily": "其他",
+   "bits": "2-bit",
+   "engines": [
+    "Atomic Engine"
+   ],
+   "engineText": "Atomic Engine（PolyStrata fork，rev d4e2ec90f）",
+   "techniques": [
+    "MTP"
+   ],
+   "context": "2K / 32K",
+   "decode": "IQ2_XS 158.6 @2K / 154.6 @32K；IQ3_S 151.6/156.5；Q4_K_M-Compact 142.8/121.5",
+   "prefill": "—",
+   "quality": "官方基准：thinking off，temp 0，512 输出；vs llama.cpp 24GB/32GB 卡快约 2×；TTFT 1.72s @2K / 11.53s @32K（IQ2_XS）",
+   "memory": "24GB VRAM + 32GB RAM",
+   "source": "Atomic Chat README 官方基准（rev d4e2ec90f）",
+   "sourceUrl": "https://github.com/atomicbot-ai/atomic-chat",
+   "sourceKind": "official",
+   "derivative": false,
+   "lang": "zh"
+  },
+  {
+   "id": "70",
+   "hardware": "RTX 3070 Ti 8GB + 32GB RAM",
+   "hwTier": "8GB",
+   "platform": "NVIDIA",
+   "quantText": "Q4_K_M（同 UD-Q4_K_M 文件换引擎）",
+   "quantFamily": "UD-Q",
+   "bits": "4-bit",
+   "engines": [
+    "Atomic Engine"
+   ],
+   "engineText": "Atomic Engine r3（strata-poly 0.1.66）vs Strata plain",
+   "techniques": [
+    "MTP"
+   ],
+   "context": "32K，temp 0，512 生成",
+   "decode": "Atomic 70.4（HTTP）/ 79.85–82（直接）vs Strata plain 51.22；1.4×",
+   "prefill": "≈1,000 @26.8K 长文档",
+   "quality": "MTP 接受率 ~98%（代码任务 251/257）；单请求串行；官方 74.2 用更低量化 AD-IQ3_S 不可直接比",
+   "memory": "6.6–7.1GB VRAM",
+   "source": "dev.to 8gblab 实测（2026-12-08）",
+   "sourceUrl": "https://dev.to/8gblab/qwen4-35b-a3b-hits-704-toks-on-8gb-vram-swapping-the-engine-not-the-quantization-gave-a-14x-40ce",
    "sourceKind": "community",
    "derivative": false,
    "lang": "zh"
