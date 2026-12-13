@@ -29,7 +29,7 @@
 | `README.md` / `README.en.md` | 首页。hero / 全景 / 硬件速查地图（三层总览图已撤到 BENCHMARKS）；速查区 = 6 档位路线速查 + 38 行按档位分组明细（⚠ 特殊口径；社区贡献来源列署 `@作者 · PR/issue · 实测`，表下有提 Issue/PR 引导），TL;DR、24GB 选档、按硬件找方案、FAQ、启动示例、changelog、来源 |
 | `assets/BENCHMARKS.md` / `.en.md` | 主数据。顶部引用三层总览图；§0 作者自测（★）、§1 矩阵 56 行（末列「三层标签」）、§2 量化质量基线、§3 按引擎细分、§4 贡献模板、§5 来源 |
 | `assets/matrix3d.html` | 三层分类交互筛选页（离线）。六组标签勾选联动、表头排序、只看作者/衍生；数据内嵌自 `matrix3d/data.json` |
-| `assets/matrix3d/data.json` | 三层矩阵**唯一数据源**：74 条 × L1（hwTier/platform）/ L2（quantFamily/bits）/ L3（engines/techniques）；`derivative=true` 标衍生权重 |
+| `assets/matrix3d/data.json` | 三层矩阵**唯一数据源**：77 条 × L1（hwTier/platform）/ L2（quantFamily/bits）/ L3（engines/techniques）；`derivative=true` 标衍生权重 |
 | `assets/matrix3d/overview*.{svg,png}` | 静态三层总览图（明暗），README 顶部已撤图改文字入口，静态图移到 BENCHMARKS 双语顶部引用 |
 | `assets/decision.html` | 选型对决器（交互页）。结论卡、双口径散点图、24GB 竖线、任意两档对决、原始数据表 |
 | 外部入口 | 在线 [量化选型矩阵 4D](https://models.specul.com/benchmark/matrix4d.html)（模型站，54 档估算分）由 README 顶部与 GitHub About 指向；它是外部站点，本仓不托管其数据/代码，不要误当离线文件改动 |
@@ -37,7 +37,7 @@
 | `assets/decision/panorama*.{svg,png}` | 顶部静态全景图（明 / 暗）；右下角彩色图例 + 仓库地址 |
 | `assets/decision/hardware-map*.{svg,png}` | **首页现行硬件速查图**（中英 × 明暗，共 8 文件）：6 档位 × 6 引擎族覆盖矩阵 + 6 组同卡换引擎增益；⚠ 特殊口径不进区间。生成器 `gen_hardware_map.py`，数据源 `matrix3d/data.json` |
 | `assets/decision/speed-by-hardware*.{svg,png}` | 旧速度排行榜（中英 × 明暗，共 8 文件），已被 hardware-map 取代、保留归档；**首页不再引用** |
-| `assets/hardware-guide.html` | 离线交互硬件速查页：内嵌 74 条数据，档位 / 引擎族 / 量化族 / 特殊口径 / 作者 / 衍生筛选，点地图格子联动明细表；生成器 `gen_hardware_guide_html.py` |
+| `assets/hardware-guide.html` | 离线交互硬件速查页：内嵌 77 条数据，档位 / 引擎族 / 量化族 / 特殊口径 / 作者 / 衍生筛选，点地图格子联动明细表；生成器 `gen_hardware_guide_html.py` |
 | `assets/author/` | 作者自测图表（明暗 SVG）；`assets/dark/` 只放 qwen4-rtx3090-freetoken 暗版 |
 | `assets/hero-*.{svg,png}` | 首页横幅 |
 | `assets/community/rtx3090-llamacpp-b13023/` | PR #1 原始数据、96 请求 CSV、Provenance |
