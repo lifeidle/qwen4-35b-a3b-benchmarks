@@ -4,7 +4,7 @@
 
 > 口径：所有数字均来自公开的 GitHub / Hugging Face 仓库、官方模型卡或社区实测，按来源原样记录，**不跨来源混算**。tok/s 越大越好；质量列保留原报告的准确率 / KLD / Top-1 / 一致性口径。
 > 不同来源的提示词长度、KV 精度、思考档位、批处理大小都可能不同，比较时请看「条件」列。
-> 想按硬件档位 / 引擎 / 量化筛选并点图看全部 80 条 → [交互式硬件速查](hardware-guide.html)；首页静态图见 [硬件速查地图](decision/hardware-map.png)。
+> 想按硬件档位 / 引擎 / 量化筛选并点图看全部 88 条 → [交互式硬件速查](hardware-guide.html)；首页静态图见 [硬件速查地图](decision/hardware-map.png)。
 
 > 每条实测同时打三个标签：**L1 硬件/显存 × L2 量化版本 × L3 引擎驱动技术**。静态总览（各标签覆盖条数）如下；按任意维度组合筛选请用 [离线交互矩阵](matrix3d.html)。
 
@@ -127,6 +127,7 @@
 > **2026-12-12 新增 10 行**（55–64）：radeon-arena AMD 三设备全引擎矩阵（R9700 单/双/四卡、W7900、Strix Halo；Radiance / SGLang RDNA4 / Strata / llama.cpp / vLLM，55–59，榜单测法 tg512，只测速度未测质量）、GPUwerk DGX Spark 一手实测（llama.cpp + vLLM，60–61）、RTX 5090 桌面调优（HF blog Abdelkareem，62）、dev.to 5090 一手（63）、llamaperf 5090 basalt 512.9（64，⚠ 8 并发聚合 1,258.5 单列不混排）。**55–59 与 60–61 的并发数字是聚合口径，勿与单流混排。**
 > **2026-12-13 新增 3 行**（65–67）：llamaperf 12-12 一手补入——M3 Ultra 96GB Inco Splash（65）、2× RTX Pro 4000 SFF Blackwell Basalt（66）、RX 9070 XT 16GB Radiance（67，⚠ 16 并发聚合 944.2 单列不混排）。
 > **2026-12-13 新增 3 行**（68–70）：新引擎 **Atomic Engine**（Atomic Chat 自研，PolyStrata fork）——官方基准 4070 Laptop 8GB / 5090 Laptop 24GB（68–69），dev.to 3070 Ti 8GB 同文件换引擎实测（70）。Atomic Engine 归入「其他引擎 / MLX」族。
+> **2026-12-13 新增 8 行**（81–88）：再挖 5 个独立新引擎——qwengine（81/88，5090 NVFP4 DFlash2）、NInfer-all（82，4090）、tqLLM（83–85，3090/V100/5060 Ti）、DankAttn（86–87，M5 Ultra/M5 MBP）。qwengine 88 为长 prefill 峰值口径（⚠ 不混排），DankAttn 86 为编辑任务峰值（⚠ 仅编辑提速）。
 
 | # | 硬件 | 引擎 | 量化 / 精度 | 上下文 | 解码 tok/s | 预填充 tok/s | 质量指标 | 显存 / 内存 | 三层标签 | 来源 |
 | ---: | --- | --- | --- | ---: | --- | ---: | --- | --- | --- | --- |
@@ -210,6 +211,14 @@
 | 68 | RTX 4070 Laptop 8GB + 16GB RAM | Atomic Engine（PolyStrata fork） | AD-IQ2_XS（官方基准用 AD-IQ3_S 31GB） | 2K / 32K | 62.8 @2K / 58.5 @32K（IQ2_XS）；Q4_K_M-Compact 31.4/27.1 | — | 官方基准 thinking off/temp 0/512 输出；vs llama.cpp 8GB/12GB 卡快 2.6–3.1×；TTFT 2.54s @2K | 8GB VRAM + 16GB RAM | L1:8GB·NVIDIA / L2:其他·2-bit / L3:Atomic Engine·MTP | [Atomic Chat README 官方基准](https://github.com/atomicbot-ai/atomic-chat) |
 | 69 | RTX 5090 Laptop 24GB + 32GB RAM | Atomic Engine（PolyStrata fork） | AD-IQ2_XS / IQ3_S / Q4_K_M-Compact | 2K / 32K | IQ2_XS 158.6 @2K / 154.6 @32K；Q4_K_M-Compact 142.8/121.5 | — | 官方基准；vs llama.cpp 24GB/32GB 卡快约 2×；TTFT 1.72s @2K（IQ2_XS） | 24GB VRAM + 32GB RAM | L1:24GB·NVIDIA / L2:其他·2-bit / L3:Atomic Engine·MTP | [Atomic Chat README 官方基准](https://github.com/atomicbot-ai/atomic-chat) |
 | 70 | RTX 3070 Ti 8GB + 32GB RAM | Atomic Engine r3（strata-poly 0.1.66） | Q4_K_M（同 UD-Q4_K_M 文件换引擎） | 32K，temp 0，512 生成 | Atomic 70.4（HTTP）/ 79.85–82（直接）vs Strata plain 51.22；1.4× | ≈1,000 @26.8K 长文档 | MTP 接受率 ~98%；单请求串行；官方 74.2 用更低量化不可直接比 | 6.6–7.1GB VRAM | L1:8GB·NVIDIA / L2:UD-Q·4-bit / L3:Atomic Engine·MTP | [dev.to 8gblab 实测（2026-12-08）](https://dev.to/8gblab/qwen4-35b-a3b-hits-704-toks-on-8gb-vram-swapping-the-engine-not-the-quantization-gave-a-14x-40ce) |
+| 81 | RTX 5090 32GB（sm_120a，CUDA 13.4） | qwengine（satellitedown C++20/CUDA） | NVFP4（专家 16.88 GiB 常驻 + FP8 稠密；PLE mmap 进内存） | 256K，coding-turn1 贪心 | 无投机 395.8 → MTP 765.8 → DFlash2 1,144.6（接受 4.57）；pp32768+tg256 1,448.7 | — | ⚠ 代码任务峰值，prose 掉到 ~410；冷启动 4.1–4.3s；仅 Blackwell + Linux | 23.85 GiB（DFlash2 @256K） | L1:32GB·NVIDIA / L2:NVFP4·FP / L3:qwengine·DFlash2·MTP | [qwengine README 官方基准](https://github.com/satellitedown/qwengine) |
+| 82 | RTX 4090 24GB（PCIE x4，48GB RAM，WSL） | NInfer-all 2026-12-06.2 | UD-IQ4_XS + IQ4_NL Engram + DFlash2 Q8_0 | 128K 生产 / 256K 实验 | 短 prompt 378.3 / 32K 363.6 / 128K 362.7；同硬件 Strata 309.4、固定 MTP 322.7 | 短 prompt 6,262；冷启 128K TTFT 13.84s（缓存命中 268ms） | 35 分钟持续负载零崩溃（1,054 fixture / 5,898 工具调用 / 0 OOM） | 22,934 MiB 峰值 | L1:24GB·NVIDIA / L2:UD-Q·4-bit / L3:NInfer-all·DFlash2·MTP | [ai-pulse-lab 一手实测（2026-12-07）](https://ai-pulse-lab.com/articles/2026-12-07/running-qwen435ba3b-udiq4-xs-on-a-single-rtx-4090) |
+| 83 | RTX 3090 24GB（sm_86，单卡） | tqLLM 3.0.0（YTan2000） | UD-IQ4_XS + MTP1207 d6（GGUF 内置 MTP） | 262144 原生上下文 | 峰值 514.1（DFlash2 Q8）/ 中位 445.9；2K 173.2 / 16K 202.7 / 261K 165.8–172.5 | 5,589 tok/s @128K | 100% --exact parity；vs 2.0.0 提速 2.36×（2K wall）/ 1.54×（10 轮 agent） | 24GB 单卡 | L1:24GB·NVIDIA / L2:UD-Q·4-bit / L3:tqLLM·MTP | [tqLLM performance 页](https://tqllm.com/performance.html) |
+| 84 | Tesla V100 16GB（sm_70，单卡） | tqLLM 3.0.0（YTan2000） | TQ_XS（FNT-512，25.32 GiB）+ MTP d5 | 8K / 128K | 157.7 @8K / 127.8 @128K；峰值 237.1 | 3,303 tok/s @128K（31.97s） | vs 2.0.0 提速 2.97×（128K decode 2.10×）；100% --exact parity | 16GB 单卡 | L1:16GB·NVIDIA / L2:其他·4-bit / L3:tqLLM·MTP | [tqLLM performance 页](https://tqllm.com/performance.html) |
+| 85 | RTX 5060 Ti 16GB（sm_120，31 GiB RAM） | tqLLM 3.0.0（YTan2000） | TQT（4.125 bpw，29.21 GiB）+ MTP | 2K / 7K / 27K / 80.3K | 79.7–84.9 @2K / 71.3–74.4 @7K / 40.8–43.0 @27K；峰值 239.8 | 3,624 tok/s @80K（22.16s） | vs 2.0.0 提速 1.40×（7K decode）；16GB DFlash2 多轮 0 Xid/OOM | 16GB 显存 + 31 GiB 内存 | L1:16GB·NVIDIA / L2:其他·4-bit / L3:tqLLM·MTP | [tqLLM performance 页](https://tqllm.com/performance.html) |
+| 86 | Mac Studio M5 Ultra（96GB 统一内存） | DankAttn（Dankpaws Metal 4） | 4-bit（PLE 表 SSD 流式读取） | 编辑任务 32K–927 tok | Burst 编辑峰值 914.1（YAML）/ 908.0（32K MD）/ 879.5（runbook）；vs DFlash2-only 1.90–3.08× | — | ⚠ 仅编辑已有文本提速（逐位一致），从零写作 ~170–350；M5 Ultra 投机解码官方宣称 237.8 | PLE 11.9GB SSD 流式，内存留 128MB | L1:统一内存·Apple / L2:其他·4-bit / L3:DankAttn·DFlash2 | [DankAttn 作者实测（2026-12-07）](https://github.com/Dankpaws/DankAttn) |
+| 87 | M5 MacBook Pro 32GB 统一内存（Apple10 GPU） | DankAttn（Dankpaws Metal 4，开 MTP） | 4-bit（PLE SSD 流式，128MB 缓存） | 常规对话 | 42.7–91.3 tok/s（开 MTP）；M5 Ultra 单请求 186.8 | — | ⚠ M4 上输出乱码（GPU 无神经加速器）；仅 Apple10（M5）可用 | 32GB 统一内存 | L1:统一内存·Apple / L2:其他·4-bit / L3:DankAttn·MTP | [@bebuu_ai 实测（X，2026-12-04）](https://x.com/bebuu_ai/status/2128789544317460672) |
+| 88 | RTX 5090 32GB（qwengine 并发/长 prefill） | qwengine（satellitedown，CUDA Graph） | NVFP4 + DFlash2（block 8，滑动窗口 KV 环 2048） | 256K，--kv k8v8 | pp4096+tg256 1,274.4 / pp32768+tg256 1,448.7（⚠ 长 prefill 峰值口径，勿与单流混排） | — | 冷加载 ~4.0s（直接读 safetensors）；仅 Blackwell + Linux + 驱动 ≥580 | 21.19–21.45 GiB @8K–33K | L1:32GB·NVIDIA / L2:NVFP4·FP / L3:qwengine·DFlash2 | [qwengine README 官方基准](https://github.com/satellitedown/qwengine) |
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="dark/qwen4-rtx3090-freetoken.png">
