@@ -1,6 +1,6 @@
 # Qwen4-35B-A3B Benchmark Matrix: Quantization × Hardware × Engine
 
-![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue?style=flat-square) ![Stars](https://img.shields.io/github/stars/lifeidle/qwen4-35b-a3b-benchmarks?style=flat-square) ![Last commit](https://img.shields.io/github/last-commit/lifeidle/qwen4-35b-a3b-benchmarks?style=flat-square) ![80 data rows](https://img.shields.io/badge/80-data%20rows-blue?style=flat-square) ![27 engines](https://img.shields.io/badge/27-engines-purple?style=flat-square) ![9 charts](https://img.shields.io/badge/9-charts-orange?style=flat-square) ![11 quant families](https://img.shields.io/badge/11-quant%20families-green?style=flat-square)
+![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue?style=flat-square) ![Stars](https://img.shields.io/github/stars/lifeidle/qwen4-35b-a3b-benchmarks?style=flat-square) ![Last commit](https://img.shields.io/github/last-commit/lifeidle/qwen4-35b-a3b-benchmarks?style=flat-square) ![88 data rows](https://img.shields.io/badge/88-data%20rows-blue?style=flat-square) ![27 engines](https://img.shields.io/badge/27-engines-purple?style=flat-square) ![9 charts](https://img.shields.io/badge/9-charts-orange?style=flat-square) ![11 quant families](https://img.shields.io/badge/11-quant%20families-green?style=flat-square)
 
 English · [简体中文](README.md)
 
@@ -26,7 +26,7 @@ English · [简体中文](README.md)
 
 ### Three-layer view: reading every run
 
-> Every run carries three tags: **L1 hardware/VRAM** (what fits, memory bandwidth), **L2 quantization** (quality loss and size), **L3 engine/driver** (llama.cpp / Strata / vLLM plus MTP / DFlash2 / MoE-cache techniques). 80 runs, 58 first-hand from community/author, 21 official/institutional; derivative weights (uncensored / custom mixed-precision) are marked ⚠️ and kept separate from official original weights. Filter by any combination in the [offline interactive matrix](assets/matrix3d.html) (no network needed); the static overview chart, per-run configs and sources are in [BENCHMARKS](assets/BENCHMARKS.md).
+> Every run carries three tags: **L1 hardware/VRAM** (what fits, memory bandwidth), **L2 quantization** (quality loss and size), **L3 engine/driver** (llama.cpp / Strata / vLLM plus MTP / DFlash2 / MoE-cache techniques). 88 runs, 64 first-hand from community/author, 21 official/institutional; derivative weights (uncensored / custom mixed-precision) are marked ⚠️ and kept separate from official original weights. Filter by any combination in the [offline interactive matrix](assets/matrix3d.html) (no network needed); the static overview chart, per-run configs and sources are in [BENCHMARKS](assets/BENCHMARKS.md).
 
 ### Hardware quick reference
 
@@ -36,7 +36,7 @@ English · [简体中文](README.md)
   <img src="assets/decision/hardware-map-en.png" alt="Hardware quick reference map: VRAM tier × engine × speed">
 </picture>
 
-> This map lays all **80 measured runs** out as **6 VRAM tiers × 6 engine families**: each cell shows the record count and a representative decode range, colour = engine family, ⚠ = special methodology (excluded from the range). Below, the same tiers organise the full lookup table. Use the [interactive hardware guide](assets/hardware-guide.html) to filter all 80 runs by tier / engine / quant / caveat.
+> This map lays all **88 measured runs** out as **6 VRAM tiers × 6 engine families**: each cell shows the record count and a representative decode range, colour = engine family, ⚠ = special methodology (excluded from the range). Below, the same tiers organise the full lookup table. Use the [interactive hardware guide](assets/hardware-guide.html) to filter all 88 runs by tier / engine / quant / caveat.
 
 **Start here: pick a tier**
 
@@ -365,6 +365,7 @@ A: Upstream still cannot (Blackwell sm_120 only, PR #1263 unmerged). A community
 - 2026-12-12: Matrix 64→**74 runs** (55–64): radeon-arena AMD three-device full-engine matrix (R9700 single/dual/quad Radiance IQ8R **187.4** single / 945 @32 slots, SGLang RDNA4 **64.0**, W7900 Radiance **98.6**, Strix Halo **45.5**, rows 55–59, leaderboard method, speed only); GPUwerk DGX Spark first-hand (llama.cpp MTP **64.4** / vLLM FP8 **38.2**, rows 60–61, ⚠ concurrency is aggregate); RTX 5090 desktop tuning (HF blog Abdelkareem: stock 204.3 → tuned **275.1** +34.6%, adaptive spec 809.8 / 1007.9, row 62); dev.to 5090 first-hand (UD-Q4_K_M 8K **197–202**, 250K 150.3, row 63); llamaperf 5090 basalt (**512.9** single, 8-slot aggregate 1,258.5 ⚠ not mixed, row 64). New engines Radiance / LexiEngine / Betelgeuse / Polystrata registered in the "Other / MLX" family; hardware map + interactive guide regenerated with 74 runs.
 - 2026-12-13: Matrix 74→**77 runs** (65–67): three 12-12 first-hand additions via llamaperf — M3 Ultra 96GB Inco Splash Q6_K+DFlash2 (**199.0** short ctx; 185.8/150.6/159.5/117.5 at 262K–943K, 5/5 retrieval); 2× RTX Pro 4000 SFF Blackwell 70W Basalt NVFP4 (**185.0** average, peak 387; Strata 84 / llama.cpp 71 on the same hardware); RX 9070 XT 16GB Radiance 2.9.0 IQ5R-DF2 (HumanEval+ **373.7** avg / 553.6 peak, 16-slot aggregate 944.2, AIME 2025 93.33%). Charts and interactive guide regenerated with 77 runs.
 - 2026-12-13: Matrix 77→**80 runs** (68–70): new engine **Atomic Engine** (Atomic Chat's own, a PolyStrata fork, `AtomicBot-ai/atomic-engine`) enters the lookup — official bench RTX 4070 Laptop 8GB **62.8** @2K / RTX 5090 Laptop 24GB **158.6** @2K (2.6–3.1× vs llama.cpp on 8GB/12GB cards, ~2× on 24GB/32GB); dev.to RTX 3070 Ti 8GB same-file engine swap **70.4** vs Strata plain 51.22 (1.4×, MTP acceptance ~98%). Also notes the Atomic Llama.cpp TurboQuant fork (KV cache up to 4.3× smaller). Charts and interactive guide regenerated with 80 runs.
+- 2026-12-13: Matrix 80→**88 runs** (81–88): five more genuinely independent new engines entered the lookup — **qwengine** (satellitedown C++20/CUDA, 5090 DFlash2 **1,144.6** @coding-turn1, pp32768 peak 1,448.7 ⚠ code-peak methodology), **NInfer-all** (iamwavecut, 4090 UD-IQ4_XS+DFlash2 **378.3**, 35-min sustained load zero crash), **tqLLM** (YTan2000, 3090 peak 514.1 / V100 2.97× / 5060 Ti 1.40×, 100% --exact parity), **DankAttn** (Dankpaws from-scratch Metal 4 engine, M5 Ultra Burst edit peak **914.1**, ⚠ only speeds up editing existing text). Engines 28→32, all join the "Other / MLX" family. Charts and interactive guide regenerated with 88 runs.
 
 ## 10. Sources
 
