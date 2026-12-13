@@ -4,7 +4,7 @@
 
 > 口径：所有数字均来自公开的 GitHub / Hugging Face 仓库、官方模型卡或社区实测，按来源原样记录，**不跨来源混算**。tok/s 越大越好；质量列保留原报告的准确率 / KLD / Top-1 / 一致性口径。
 > 不同来源的提示词长度、KV 精度、思考档位、批处理大小都可能不同，比较时请看「条件」列。
-> 想按硬件档位 / 引擎 / 量化筛选并点图看全部 77 条 → [交互式硬件速查](hardware-guide.html)；首页静态图见 [硬件速查地图](decision/hardware-map.png)。
+> 想按硬件档位 / 引擎 / 量化筛选并点图看全部 80 条 → [交互式硬件速查](hardware-guide.html)；首页静态图见 [硬件速查地图](decision/hardware-map.png)。
 
 > 每条实测同时打三个标签：**L1 硬件/显存 × L2 量化版本 × L3 引擎驱动技术**。静态总览（各标签覆盖条数）如下；按任意维度组合筛选请用 [离线交互矩阵](matrix3d.html)。
 
@@ -126,6 +126,7 @@
 > **2026-12-10 新增 8 行**（47–54）：5090 Laptop 四引擎同机横评（Strata 0.2.29 / Basalt 0.7.2 NVFP4 / Magnitude 0.3.23，47–49，含 Basalt 72 组全矩阵与 1M 上下文）、AMD 官方 Day-0 HIP EP v0.5.4（Strix Halo 395 + Gorgon Halo PRO 495，50–51）、gshell.dev 双 RTX 5060 Ti 三引擎（52）、Emerald v0.4.0 RTX Spark N1X（53）、llamaperf 4090 Kvark-Sparkle 衍生（54，⚠️衍生）。5090 三行为作者自测同机横比，**829.5 是 8 并发聚合吞吐**，不可与单流混排。
 > **2026-12-12 新增 10 行**（55–64）：radeon-arena AMD 三设备全引擎矩阵（R9700 单/双/四卡、W7900、Strix Halo；Radiance / SGLang RDNA4 / Strata / llama.cpp / vLLM，55–59，榜单测法 tg512，只测速度未测质量）、GPUwerk DGX Spark 一手实测（llama.cpp + vLLM，60–61）、RTX 5090 桌面调优（HF blog Abdelkareem，62）、dev.to 5090 一手（63）、llamaperf 5090 basalt 512.9（64，⚠ 8 并发聚合 1,258.5 单列不混排）。**55–59 与 60–61 的并发数字是聚合口径，勿与单流混排。**
 > **2026-12-13 新增 3 行**（65–67）：llamaperf 12-12 一手补入——M3 Ultra 96GB Inco Splash（65）、2× RTX Pro 4000 SFF Blackwell Basalt（66）、RX 9070 XT 16GB Radiance（67，⚠ 16 并发聚合 944.2 单列不混排）。
+> **2026-12-13 新增 3 行**（68–70）：新引擎 **Atomic Engine**（Atomic Chat 自研，PolyStrata fork）——官方基准 4070 Laptop 8GB / 5090 Laptop 24GB（68–69），dev.to 3070 Ti 8GB 同文件换引擎实测（70）。Atomic Engine 归入「其他引擎 / MLX」族。
 
 | # | 硬件 | 引擎 | 量化 / 精度 | 上下文 | 解码 tok/s | 预填充 tok/s | 质量指标 | 显存 / 内存 | 三层标签 | 来源 |
 | ---: | --- | --- | --- | ---: | --- | ---: | --- | --- | --- | --- |
@@ -206,6 +207,9 @@
 | 65 | Apple M3 Ultra 96GB（Mac Studio，60 核 GPU） | Inco Splash | Q6_K GGUF + DFlash2 | 短上下文 / 262K–943K | 199.0 短上下文；长上下文 185.8 @262K / 150.6 @524K / 159.5 @786K / 117.5 @943K | — | 5/5 检索准确率（262K–943K 保持）；Ollama NVFP4 对照 83–95 tok/s | 96GB 统一内存 | L1:统一内存·Apple / L2:Q6_K·6-bit / L3:Splash·MTP | [llamaperf 用户报告（2026-12-12）](https://llamaperf.com/report/cb50fc7d-0793-4921-8a98-59d7df2a0738) |
 | 66 | 2× NVIDIA RTX Pro 4000 Blackwell SFF（24GB，70W） | Basalt | NVFP4 4-bit（双卡） | 长上下文 / 工具 | 185.0 平均（单卡 70W）；单调用峰值 387 | — | 错误率 0.75–2.0 / 10 答（15 组对照）；同硬件 Strata 84 / llama.cpp 71 | 2× 24GB（70W/卡） | L1:24GB·NVIDIA / L2:NVFP4·FP / L3:Basalt·基线 | [llamaperf 用户报告（2026-12-12）](https://llamaperf.com/report/ad9c1ac8-bbc8-4438-8540-15817789eb0c) |
 | 67 | AMD RX 9070 XT 16GB（RDNA4，Ryzen 7 7800X3D + 96GB DDR5） | Radiance 2.9.0 [EXP] | gostar77 IQ5R-DF2（5-bit + BF16 PLE，63.3 GiB） | HumanEval+ 164 任务 / AIME / 并发 | 373.7 HumanEval+ 平均 / 553.6 峰值；16 并发聚合 944.2（318.2W，0 错误） | 9,545 @4K | AIME 2025 93.33%（28/30 @268.5 tok/s）；评分 5/5 | 16GB 显存 + 96GB 系统内存 | L1:16GB·AMD / L2:其他·5-bit / L3:Radiance·DFlash2·MTP | [llamaperf 用户报告（2026-12-12）](https://llamaperf.com/report/d772e82c-bb71-47a5-a62d-8c8c168fe34e) |
+| 68 | RTX 4070 Laptop 8GB + 16GB RAM | Atomic Engine（PolyStrata fork） | AD-IQ2_XS（官方基准用 AD-IQ3_S 31GB） | 2K / 32K | 62.8 @2K / 58.5 @32K（IQ2_XS）；Q4_K_M-Compact 31.4/27.1 | — | 官方基准 thinking off/temp 0/512 输出；vs llama.cpp 8GB/12GB 卡快 2.6–3.1×；TTFT 2.54s @2K | 8GB VRAM + 16GB RAM | L1:8GB·NVIDIA / L2:其他·2-bit / L3:Atomic Engine·MTP | [Atomic Chat README 官方基准](https://github.com/atomicbot-ai/atomic-chat) |
+| 69 | RTX 5090 Laptop 24GB + 32GB RAM | Atomic Engine（PolyStrata fork） | AD-IQ2_XS / IQ3_S / Q4_K_M-Compact | 2K / 32K | IQ2_XS 158.6 @2K / 154.6 @32K；Q4_K_M-Compact 142.8/121.5 | — | 官方基准；vs llama.cpp 24GB/32GB 卡快约 2×；TTFT 1.72s @2K（IQ2_XS） | 24GB VRAM + 32GB RAM | L1:24GB·NVIDIA / L2:其他·2-bit / L3:Atomic Engine·MTP | [Atomic Chat README 官方基准](https://github.com/atomicbot-ai/atomic-chat) |
+| 70 | RTX 3070 Ti 8GB + 32GB RAM | Atomic Engine r3（strata-poly 0.1.66） | Q4_K_M（同 UD-Q4_K_M 文件换引擎） | 32K，temp 0，512 生成 | Atomic 70.4（HTTP）/ 79.85–82（直接）vs Strata plain 51.22；1.4× | ≈1,000 @26.8K 长文档 | MTP 接受率 ~98%；单请求串行；官方 74.2 用更低量化不可直接比 | 6.6–7.1GB VRAM | L1:8GB·NVIDIA / L2:UD-Q·4-bit / L3:Atomic Engine·MTP | [dev.to 8gblab 实测（2026-12-08）](https://dev.to/8gblab/qwen4-35b-a3b-hits-704-toks-on-8gb-vram-swapping-the-engine-not-the-quantization-gave-a-14x-40ce) |
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="dark/qwen4-rtx3090-freetoken.png">
