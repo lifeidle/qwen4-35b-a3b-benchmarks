@@ -2,7 +2,7 @@
  "meta": {
   "title": "Qwen4-35B-A3B 三层分类实测矩阵",
   "repo": "https://github.com/lifeidle/qwen4-35b-a3b-benchmarks",
-  "updated": "2026-12-13",
+  "updated": "2026-12-14",
   "layers": {
    "L1": {
     "name": "硬件 / 显存层",
@@ -94,7 +94,8 @@
    "DankAttn",
    "NInfer-all",
    "qwengine",
-   "tqLLM"
+   "tqLLM",
+   "invram-run"
   ],
   "techniques": [
    "MTP",
@@ -2467,6 +2468,113 @@
    "source": "qwengine README 官方基准（satellitedown）",
    "sourceUrl": "https://github.com/satellitedown/qwengine",
    "sourceKind": "official",
+   "derivative": false,
+   "lang": "zh"
+  },
+  {
+   "id": "89",
+   "hardware": "RTX 3060 12GB + 16GB DDR4",
+   "hwTier": "12GB",
+   "platform": "NVIDIA",
+   "quantText": "Gauss8D 2.13-bit experts（10.25GB GPU 权重 + 0.95GiB embeddings + 10.56GB INT4 Engram 在系统内存）",
+   "quantFamily": "其他",
+   "bits": "2-bit",
+   "engines": [
+    "invram-run"
+   ],
+   "engineText": "invram-run runtime（Gauss8D 量化 + MTP+SAM 投机）",
+   "techniques": [
+    "MTP",
+    "SSD流式"
+   ],
+   "context": "1M token（128K 时 VRAM 峰值 11.55GB / 514K 时系统内存 12.84GiB）",
+   "decode": "86.5 平均（32 floor–136 peak）；plain ~73；MTP+SAM：config edits 121 / math 106 / JSON 90 / prose 77 / code 71",
+   "prefill": "—",
+   "quality": "⚠ 2.13-bit 极限量化：WikiText-2 KLD 0.57（大量化 0.05–0.26）；HumanEval 86.0% 等为 5090 上跑的质量参考；作者建议 16–24GB 卡用 llama.cpp/Unsloth/ISTA-DASLab",
+   "memory": "11.55GB VRAM @128K + 12.84GiB RAM @514K",
+   "source": "llamaperf 用户报告（Reddit 一手，2026-12-13）",
+   "sourceUrl": "https://llamaperf.com/report/93da2d0b-0f54-4929-889d-2d3a35fb0ea8",
+   "sourceKind": "community",
+   "derivative": false,
+   "lang": "zh"
+  },
+  {
+   "id": "90",
+   "hardware": "AMD Strix Halo 128GB（统一内存）",
+   "hwTier": "统一内存",
+   "platform": "AMD",
+   "quantText": "Q8_0（GGUF，~52GB）；对照 Q4_K_M ~36GB",
+   "quantFamily": "Q8_K",
+   "bits": "8-bit",
+   "engines": [
+    "llama.cpp"
+   ],
+   "engineText": "llama.cpp b13084（Vulkan backend，128K 上下文，4 并行 slots）",
+   "techniques": [
+    "基线"
+   ],
+   "context": "131072，4 并行 slots",
+   "decode": "Q8_0 42.0；Q4_K_M 46 @8K；对照 Flash-Next 25 / Qwen3.8-27B 12（同机）",
+   "prefill": "—",
+   "quality": "同机对照：Flash-Next TED 0.943 最佳但慢一半且占满整机；thinking 约翻倍耗时不涨准确率；F1/TED 不可与 CORD 榜直接比",
+   "memory": "Q8_0 ~52GB / Q4_K_M ~36GB（128GB 统一内存）",
+   "source": "llamaperf 用户报告（Reddit 一手，2026-12-13）",
+   "sourceUrl": "https://llamaperf.com/report/f49ab031-3b9e-4798-8dc3-8503a82188d4",
+   "sourceKind": "community",
+   "derivative": false,
+   "lang": "zh"
+  },
+  {
+   "id": "91",
+   "hardware": "RTX 3080 10GB + i7-14700K + 64GB RAM（Windows）",
+   "hwTier": "10GB",
+   "platform": "NVIDIA",
+   "quantText": "Heretic v3 UD-Q4_K_XL（⚠ 衍生量化变体）；35B 装不下 10GB 卡，部分权重从系统内存跑",
+   "quantFamily": "UD-Q",
+   "bits": "4-bit",
+   "engines": [
+    "Strata"
+   ],
+   "engineText": "Strata（MTP 投机解码开）",
+   "techniques": [
+    "MTP",
+    "专家卸载"
+   ],
+   "context": "短 393 / ~3,054 / 16,549 token 提示",
+   "decode": "134.4 中位；短提示 103.2–109.3 write / 781.7–852.8 read；~3,054 提示 108.3–118.3 write / 2,629.8–2,699.8 read；16,549 提示 3,262 read",
+   "prefill": "781.7–3,262（按提示长度）",
+   "quality": "⚠ 衍生量化（Heretic v3）；每提示用全新随机 id 排除缓存；10GB 卡装不下需系统内存",
+   "memory": "10GB VRAM + 64GB RAM 部分卸载",
+   "source": "llamaperf 用户报告（Reddit 一手，2026-12-13）",
+   "sourceUrl": "https://llamaperf.com/report/db3beee3-4e1c-4c24-b956-1e4c2101740a",
+   "sourceKind": "community",
+   "derivative": true,
+   "lang": "zh"
+  },
+  {
+   "id": "92",
+   "hardware": "Mac M5 Max 128GB（High Power Mode）",
+   "hwTier": "统一内存",
+   "platform": "Apple",
+   "quantText": "UD-Q8_K_XL（GGUF）",
+   "quantFamily": "UD-Q",
+   "bits": "8-bit",
+   "engines": [
+    "oMLX",
+    "Splash"
+   ],
+   "engineText": "oMLX 0.8.5 + Splash 1.8.0（external engine）",
+   "techniques": [
+    "基线"
+   ],
+   "context": "单请求 / 多 subagent 并行",
+   "decode": "单请求 ~150；多 subagent 并行 70–80 per agent / ~300 total（⚠ 聚合口径勿与单流混排）",
+   "prefill": "—",
+   "quality": "作者评：单请求本地模型最快，但挂 harness 后只到 Qwen3.8 Medium 水平、未超 XHigh；主力仍用 Flash-Next",
+   "memory": "128GB 统一内存",
+   "source": "llamaperf 用户报告（Reddit 一手，2026-12-13）",
+   "sourceUrl": "https://llamaperf.com/report/8e0be482-aa15-40c6-be89-97c0dc9ae472",
+   "sourceKind": "community",
    "derivative": false,
    "lang": "zh"
   }
