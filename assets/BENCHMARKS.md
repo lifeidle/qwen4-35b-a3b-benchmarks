@@ -4,7 +4,7 @@
 
 > 口径：所有数字均来自公开的 GitHub / Hugging Face 仓库、官方模型卡或社区实测，按来源原样记录，**不跨来源混算**。tok/s 越大越好；质量列保留原报告的准确率 / KLD / Top-1 / 一致性口径。
 > 不同来源的提示词长度、KV 精度、思考档位、批处理大小都可能不同，比较时请看「条件」列。
-> 想按硬件档位 / 引擎 / 量化筛选并点图看全部 88 条 → [交互式硬件速查](hardware-guide.html)；首页静态图见 [硬件速查地图](decision/hardware-map.png)。
+> 想按硬件档位 / 引擎 / 量化筛选并点图看全部 92 条 → [交互式硬件速查](hardware-guide.html)；首页静态图见 [硬件速查地图](decision/hardware-map.png)。
 
 > 每条实测同时打三个标签：**L1 硬件/显存 × L2 量化版本 × L3 引擎驱动技术**。静态总览（各标签覆盖条数）如下；按任意维度组合筛选请用 [离线交互矩阵](matrix3d.html)。
 
@@ -128,6 +128,7 @@
 > **2026-12-13 新增 3 行**（65–67）：llamaperf 12-12 一手补入——M3 Ultra 96GB Inco Splash（65）、2× RTX Pro 4000 SFF Blackwell Basalt（66）、RX 9070 XT 16GB Radiance（67，⚠ 16 并发聚合 944.2 单列不混排）。
 > **2026-12-13 新增 3 行**（68–70）：新引擎 **Atomic Engine**（Atomic Chat 自研，PolyStrata fork）——官方基准 4070 Laptop 8GB / 5090 Laptop 24GB（68–69），dev.to 3070 Ti 8GB 同文件换引擎实测（70）。Atomic Engine 归入「其他引擎 / MLX」族。
 > **2026-12-13 新增 8 行**（81–88）：再挖 5 个独立新引擎——qwengine（81/88，5090 NVFP4 DFlash2）、NInfer-all（82，4090）、tqLLM（83–85，3090/V100/5060 Ti）、DankAttn（86–87，M5 Ultra/M5 MBP）。qwengine 88 为长 prefill 峰值口径（⚠ 不混排），DankAttn 86 为编辑任务峰值（⚠ 仅编辑提速）。
+> **2026-12-14 新增 4 行**（89–92）：12-13 Reddit 一手——Gauss8D 3060（89，⚠ 极限量化）、Strix Halo Q8_0（90）、Heretic v3 3080（91，⚠ 衍生量化）、M5 Max oMLX+Splash（92，⚠ 聚合口径）。
 
 | # | 硬件 | 引擎 | 量化 / 精度 | 上下文 | 解码 tok/s | 预填充 tok/s | 质量指标 | 显存 / 内存 | 三层标签 | 来源 |
 | ---: | --- | --- | --- | ---: | --- | ---: | --- | --- | --- | --- |
@@ -219,6 +220,10 @@
 | 86 | Mac Studio M5 Ultra（96GB 统一内存） | DankAttn（Dankpaws Metal 4） | 4-bit（PLE 表 SSD 流式读取） | 编辑任务 32K–927 tok | Burst 编辑峰值 914.1（YAML）/ 908.0（32K MD）/ 879.5（runbook）；vs DFlash2-only 1.90–3.08× | — | ⚠ 仅编辑已有文本提速（逐位一致），从零写作 ~170–350；M5 Ultra 投机解码官方宣称 237.8 | PLE 11.9GB SSD 流式，内存留 128MB | L1:统一内存·Apple / L2:其他·4-bit / L3:DankAttn·DFlash2 | [DankAttn 作者实测（2026-12-07）](https://github.com/Dankpaws/DankAttn) |
 | 87 | M5 MacBook Pro 32GB 统一内存（Apple10 GPU） | DankAttn（Dankpaws Metal 4，开 MTP） | 4-bit（PLE SSD 流式，128MB 缓存） | 常规对话 | 42.7–91.3 tok/s（开 MTP）；M5 Ultra 单请求 186.8 | — | ⚠ M4 上输出乱码（GPU 无神经加速器）；仅 Apple10（M5）可用 | 32GB 统一内存 | L1:统一内存·Apple / L2:其他·4-bit / L3:DankAttn·MTP | [@bebuu_ai 实测（X，2026-12-04）](https://x.com/bebuu_ai/status/2128789544317460672) |
 | 88 | RTX 5090 32GB（qwengine 并发/长 prefill） | qwengine（satellitedown，CUDA Graph） | NVFP4 + DFlash2（block 8，滑动窗口 KV 环 2048） | 256K，--kv k8v8 | pp4096+tg256 1,274.4 / pp32768+tg256 1,448.7（⚠ 长 prefill 峰值口径，勿与单流混排） | — | 冷加载 ~4.0s（直接读 safetensors）；仅 Blackwell + Linux + 驱动 ≥580 | 21.19–21.45 GiB @8K–33K | L1:32GB·NVIDIA / L2:NVFP4·FP / L3:qwengine·DFlash2 | [qwengine README 官方基准](https://github.com/satellitedown/qwengine) |
+| 89 | RTX 3060 12GB + 16GB DDR4 | invram-run（Gauss8D 量化 + MTP+SAM） | Gauss8D 2.13-bit experts（10.25GB GPU + embeddings/Engram 在内存） | 1M token（128K VRAM 峰值 11.55GB） | 86.5 平均（32–136）；plain ~73；MTP+SAM：config 121 / math 106 / JSON 90 / prose 77 / code 71 | — | ⚠ 2.13-bit 极限量化：KLD 0.57；HumanEval 86% 等为 5090 质量参考；作者建议 16–24GB 卡用常规量化 | 11.55GB VRAM + 12.84GiB RAM | L1:12GB·NVIDIA / L2:其他·2-bit / L3:invram-run·MTP·SSD流式 | [llamaperf 用户报告（2026-12-13）](https://llamaperf.com/report/93da2d0b-0f54-4929-889d-2d3a35fb0ea8) |
+| 90 | AMD Strix Halo 128GB（统一内存） | llama.cpp b13084（Vulkan，4 slots） | Q8_0（~52GB）；对照 Q4_K_M ~36GB | 131072，4 并行 slots | Q8_0 42.0；Q4_K_M 46 @8K；同机 Flash-Next 25 / Qwen3.8-27B 12 | — | 同机对照：Flash-Next TED 0.943 最佳但慢一半占满整机；thinking 翻倍耗时不涨准确率 | Q8_0 ~52GB / Q4_K_M ~36GB | L1:统一内存·AMD / L2:Q8_K·8-bit / L3:llama.cpp·基线 | [llamaperf 用户报告（2026-12-13）](https://llamaperf.com/report/f49ab031-3b9e-4798-8dc3-8503a82188d4) |
+| 91 | RTX 3080 10GB + i7-14700K + 64GB RAM（Windows） | Strata（MTP 开） | Heretic v3 UD-Q4_K_XL（⚠ 衍生量化）；部分权重在系统内存 | 短 393 / ~3,054 / 16,549 token | 134.4 中位；短提示 103.2–109.3 write / 781.7–852.8 read；16,549 提示 3,262 read | 781.7–3,262 | ⚠ 衍生量化（Heretic v3）；全新随机 id 排除缓存；10GB 装不下需系统内存 | 10GB VRAM + 64GB RAM 卸载 | L1:10GB·NVIDIA / L2:UD-Q·4-bit / L3:Strata·MTP·专家卸载 | [llamaperf 用户报告（2026-12-13）](https://llamaperf.com/report/db3beee3-4e1c-4c24-b956-1e4c2101740a) |
+| 92 | Mac M5 Max 128GB（High Power Mode） | oMLX 0.8.5 + Splash 1.8.0 | UD-Q8_K_XL（GGUF） | 单请求 / 多 subagent 并行 | 单请求 ~150；多 subagent 70–80 per agent / ~300 total（⚠ 聚合口径勿混排） | — | 作者评：单请求本地最快，挂 harness 后只到 Qwen3.8 Medium、未超 XHigh | 128GB 统一内存 | L1:统一内存·Apple / L2:UD-Q·8-bit / L3:oMLX·Splash·基线 | [llamaperf 用户报告（2026-12-13）](https://llamaperf.com/report/8e0be482-aa15-40c6-be89-97c0dc9ae472) |
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="dark/qwen4-rtx3090-freetoken.png">
