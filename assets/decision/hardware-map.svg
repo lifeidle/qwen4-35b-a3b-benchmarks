@@ -2,7 +2,7 @@
 <rect width="1200" height="1150" fill="#ffffff"/>
 <text x="24" y="36" font-size="21" font-weight="700" fill="#1f2328">硬件速查地图：显存档位 × 引擎 × 实测速度（Qwen4-35B-A3B）</text>
 <text x="24" y="60" font-size="11.5" fill="#656d76">每格 = 该档位 × 引擎族的实测条数 / 代表解码速度区间（tok/s）；颜色按引擎族，⚠ 为特殊口径，跨格不可直接相减</text>
-<text x="24" y="82" font-size="11" fill="#656d76">88 条实测 / 6 档位 / 6 引擎族 · 数据源 matrix3d/data.json（2026-12-13）</text>
+<text x="24" y="82" font-size="11" fill="#656d76">92 条实测 / 6 档位 / 6 引擎族 · 数据源 matrix3d/data.json（2026-12-14）</text>
 <rect x="24" y="99" width="12" height="10" rx="2" fill="#0969da"/>
 <text x="42" y="108" font-size="10.5" fill="#1f2328">llama.cpp / GGUF 系</text>
 <rect x="196.8" y="99" width="12" height="10" rx="2" fill="#1a7f37"/>
@@ -30,7 +30,7 @@
 <text x="896" y="163" font-size="11" font-weight="700" fill="#656d76">档位首选（代表路线）</text>
 <rect x="24" y="178" width="144" height="69" rx="6" fill="#f0f3f6"/>
 <text x="34" y="204" font-size="12.5" font-weight="700" fill="#1f2328">≤12GB</text>
-<text x="34" y="221" font-size="10" fill="#656d76">n = 7</text>
+<text x="34" y="221" font-size="10" fill="#656d76">n = 8</text>
 <rect x="179" y="178" width="112" height="69" rx="6" fill="#0969da" fill-opacity="0.11" stroke="#0969da" stroke-opacity="0.5"/>
 <text x="235.0" y="204" font-size="14" font-weight="700" fill="#0969da" text-anchor="middle">16–71</text>
 <text x="235.0" y="221" font-size="9.5" fill="#656d76" text-anchor="middle">n=3</text>
@@ -46,10 +46,10 @@
 <rect x="533" y="178" width="112" height="69" rx="6" fill="#f0f3f6" fill-opacity="0.5"/>
 <text x="589.0" y="210" font-size="13" fill="#656d76" text-anchor="middle">—</text>
 <rect x="651" y="178" width="112" height="69" rx="6" fill="#8250df" fill-opacity="0.11" stroke="#8250df" stroke-opacity="0.5"/>
-<text x="707.0" y="204" font-size="14" font-weight="700" fill="#8250df" text-anchor="middle">62.8–82</text>
-<text x="707.0" y="221" font-size="9.5" fill="#656d76" text-anchor="middle">n=2</text>
+<text x="707.0" y="204" font-size="14" font-weight="700" fill="#8250df" text-anchor="middle">62.8–86.5</text>
+<text x="707.0" y="221" font-size="9.5" fill="#656d76" text-anchor="middle">n=3</text>
 <text x="707.0" y="234" font-size="9" fill="#656d76" text-anchor="middle">其他 2b / UD-Q 4b</text>
-<rect x="659" y="240" width="11.2" height="3" rx="1.5" fill="#8250df" fill-opacity="0.8"/>
+<rect x="659" y="240" width="11.9" height="3" rx="1.5" fill="#8250df" fill-opacity="0.8"/>
 <rect x="769" y="178" width="112" height="69" rx="6" fill="#bf3989" fill-opacity="0.11" stroke="#bf3989" stroke-opacity="0.5" stroke-dasharray="4 3"/>
 <text x="825.0" y="204" font-size="14" font-weight="700" fill="#bf3989" text-anchor="middle">77</text>
 <text x="825.0" y="221" font-size="9.5" fill="#656d76" text-anchor="middle">n=1</text>
@@ -170,10 +170,10 @@
 <text x="897" y="461" font-size="10.5" fill="#1f2328">2×5060 Ti Strata 153</text>
 <rect x="24" y="482" width="144" height="69" rx="6" fill="#f0f3f6"/>
 <text x="34" y="508" font-size="12.5" font-weight="700" fill="#1f2328">统一内存</text>
-<text x="34" y="525" font-size="10" fill="#656d76">n = 19</text>
+<text x="34" y="525" font-size="10" fill="#656d76">n = 21</text>
 <rect x="179" y="482" width="112" height="69" rx="6" fill="#0969da" fill-opacity="0.11" stroke="#0969da" stroke-opacity="0.5"/>
 <text x="235.0" y="508" font-size="14" font-weight="700" fill="#0969da" text-anchor="middle">29–64.4</text>
-<text x="235.0" y="525" font-size="9.5" fill="#656d76" text-anchor="middle">n=3</text>
+<text x="235.0" y="525" font-size="9.5" fill="#656d76" text-anchor="middle">n=4</text>
 <text x="235.0" y="538" font-size="9" fill="#656d76" text-anchor="middle">Q4_K 4b / UD-IQ 2b…</text>
 <rect x="187" y="544" width="8.8" height="3" rx="1.5" fill="#0969da" fill-opacity="0.8"/>
 <rect x="297" y="482" width="112" height="69" rx="6" fill="#1a7f37" fill-opacity="0.11" stroke="#1a7f37" stroke-opacity="0.5"/>
@@ -190,7 +190,7 @@
 <rect x="541" y="544" width="5.2" height="3" rx="1.5" fill="#cf222e" fill-opacity="0.8"/>
 <rect x="651" y="482" width="112" height="69" rx="6" fill="#8250df" fill-opacity="0.11" stroke="#8250df" stroke-opacity="0.5" stroke-dasharray="4 3"/>
 <text x="707.0" y="508" font-size="14" font-weight="700" fill="#8250df" text-anchor="middle">1.9–213</text>
-<text x="707.0" y="525" font-size="9.5" fill="#656d76" text-anchor="middle">n=10</text>
+<text x="707.0" y="525" font-size="9.5" fill="#656d76" text-anchor="middle">n=11</text>
 <text x="707.0" y="538" font-size="9" fill="#656d76" text-anchor="middle">其他 4b / INT4 4b…</text>
 <rect x="659" y="544" width="29.2" height="3" rx="1.5" fill="#8250df" fill-opacity="0.8"/>
 <text x="755" y="496" font-size="10" fill="#bf3989" text-anchor="end">⚠</text>
@@ -282,6 +282,6 @@
 <text x="432.9" y="1067" font-size="11" font-weight="700" fill="#0969da">71</text>
 <text x="1176" y="1056" font-size="11" font-weight="700" fill="#0969da" text-anchor="end">+92% · MoE缓存+KV+MTP</text>
 <text x="24" y="1099" font-size="10.5" fill="#656d76">注：格子区间只统计常规口径；seppia 854/598 为 HumanEval 短提示峰值、Magnitude 为开发者自测 SSD 流式 + 64K 投机解码，均标 ⚠、不计入区间也不参与横比。</text>
-<text x="24" y="1118" font-size="10.5" fill="#656d76">长 prefill / RAG 场景 llama.cpp 反而更快（5090 上 prefill 1.8× 于 Strata）；PRO 495（192GB）AMD Day-0 实测 62.6 @16K（HIP EP INT4）。数据截至 2026-12-13。</text>
+<text x="24" y="1118" font-size="10.5" fill="#656d76">长 prefill / RAG 场景 llama.cpp 反而更快（5090 上 prefill 1.8× 于 Strata）；PRO 495（192GB）AMD Day-0 实测 62.6 @16K（HIP EP INT4）。数据截至 2026-12-14。</text>
 <text x="1176" y="1134" font-size="10.5" fill="#656d76" text-anchor="end">https://github.com/lifeidle/qwen4-35b-a3b-benchmarks</text>
 </svg>
