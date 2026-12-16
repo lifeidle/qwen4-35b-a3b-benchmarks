@@ -2,7 +2,7 @@
  "meta": {
   "title": "Qwen4-35B-A3B 三层分类实测矩阵",
   "repo": "https://github.com/lifeidle/qwen4-35b-a3b-benchmarks",
-  "updated": "2026-12-14",
+  "updated": "2026-12-16",
   "layers": {
    "L1": {
     "name": "硬件 / 显存层",
@@ -2574,6 +2574,86 @@
    "memory": "128GB 统一内存",
    "source": "llamaperf 用户报告（Reddit 一手，2026-12-13）",
    "sourceUrl": "https://llamaperf.com/report/8e0be482-aa15-40c6-be89-97c0dc9ae472",
+   "sourceKind": "community",
+   "derivative": false,
+   "lang": "zh"
+  },
+  {
+   "id": "93",
+   "hardware": "Apple M1 Pro 16GB（14 核 GPU，200GB/s，Metal wired 12,124MiB，无 sudo）",
+   "hwTier": "16GB",
+   "platform": "Apple",
+   "quantText": "⚠ 衍生：Qwen4-35B-A3B-Unbound v1.4 动态 2-bit（IQ2_XS/XXS 专家 + Q5_K/Q6_K/Q8_0 其余，256/256 专家完整，9.76GiB GPU）+ 自训 EnCode DFlash2 Q4_0 drafter（222.8MiB）",
+   "quantFamily": "其他",
+   "bits": "2-bit",
+   "engines": [
+    "llama.cpp"
+   ],
+   "engineText": "llama.cpp patched（what-name mac-16gb-v2，含 Metal sparse FA PR #34806）",
+   "techniques": [
+    "DFlash2",
+    "SSD流式"
+   ],
+   "context": "131072 分配（-c 131072，q4_0 KV，-ncmoe 2，256 输出，temp 0，seed 42）",
+   "decode": "DFlash2 off 28.23 → on 35.10（+24.3%，python 36.70）@1K；4K 27.35→30.06（+9.7%，python +28.0%）；32K 28.26；高思考 math 峰值 40.51",
+   "prefill": "236.2–275.4 @1K–4K；220.6 @16K / 221.4 @32K",
+   "quality": "⚠ 衍生无审查量化（不可与官方原版权重混排）；DFlash2 采纳 62–68%；3/3 质量门禁；HumanEval 90.9% / GPQA-D 72.2% / MMLU-300 74.0%（同 GGUF 能力测试）",
+   "memory": "wired 峰值 12.72–13.08GB（16GB 统一内存）",
+   "source": "@what-name 社区实测（2026-12-16，PR #5）",
+   "sourceUrl": "https://github.com/lifeidle/qwen4-35b-a3b-benchmarks/pull/5",
+   "sourceKind": "community",
+   "derivative": true,
+   "lang": "zh"
+  },
+  {
+   "id": "94",
+   "hardware": "2× RTX 5060 Ti 16GB（PCIe TP2 + P2P 补丁驱动，180W/卡）",
+   "hwTier": "32GB",
+   "platform": "NVIDIA",
+   "quantText": "NVFP4 + int8 KV（--ple-io ram）",
+   "quantFamily": "NVFP4",
+   "bits": "FP",
+   "engines": [
+    "Basalt"
+   ],
+   "engineText": "basalt（tensor parallelism，DFlash2 spec 8）",
+   "techniques": [
+    "DFlash2",
+    "张量切分"
+   ],
+   "context": "262144，--max-running 1",
+   "decode": "315.5 对话 / 712.0 结构化（93.8% accept，draft 6.83）/ 253.7 prose；262K 服务 ~300 tok/s（cached TTFT 2.2s，accept 67–71%）",
+   "prefill": "10,993 tok/s @16384",
+   "quality": "⚠ tensor 列是单次 smoke pass，ABBA 中位数待测；P2P 补丁驱动非 stock",
+   "memory": "2× 16GB（180W/卡）",
+   "source": "llamaperf 用户报告（Reddit 一手，2026-12-15）",
+   "sourceUrl": "https://llamaperf.com/report/d60f996c-226c-4d52-9484-1c6bc624e1bf",
+   "sourceKind": "community",
+   "derivative": false,
+   "lang": "zh"
+  },
+  {
+   "id": "95",
+   "hardware": "AMD Instinct MI50 32GB（单卡）",
+   "hwTier": "32GB",
+   "platform": "AMD",
+   "quantText": "Q6_K_XL + INT8 KV，MTP 投机",
+   "quantFamily": "Q6_K",
+   "bits": "6-bit",
+   "engines": [
+    "Strata"
+   ],
+   "engineText": "Strata 0.1.74 custom V4.0（MTP on）",
+   "techniques": [
+    "MTP"
+   ],
+   "context": "524288 配置（实测 582 输入 / 256 输出）",
+   "decode": "89.96 tok/s（5 次中位数，并发 1）；TTFT 1264.50ms",
+   "prefill": "460.27 tok/s",
+   "quality": "5 次中位数；老卡 GFX906；同卡对照 Ornith1.5 108.9 / Qwen3.8-27B Q8 22.8",
+   "memory": "32GB 显存",
+   "source": "llamaperf 用户报告（2026-12-15）",
+   "sourceUrl": "https://llamaperf.com/report/2aa35fc2-20ab-40d0-b985-a03483faaaf7",
    "sourceKind": "community",
    "derivative": false,
    "lang": "zh"
