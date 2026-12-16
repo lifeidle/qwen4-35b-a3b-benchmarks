@@ -4,7 +4,7 @@
 
 > 口径：所有数字均来自公开的 GitHub / Hugging Face 仓库、官方模型卡或社区实测，按来源原样记录，**不跨来源混算**。tok/s 越大越好；质量列保留原报告的准确率 / KLD / Top-1 / 一致性口径。
 > 不同来源的提示词长度、KV 精度、思考档位、批处理大小都可能不同，比较时请看「条件」列。
-> 想按硬件档位 / 引擎 / 量化筛选并点图看全部 95 条 → [交互式硬件速查](hardware-guide.html)；首页静态图见 [硬件速查地图](decision/hardware-map.png)。
+> 想按硬件档位 / 引擎 / 量化筛选并点图看全部 97 条 → [交互式硬件速查](hardware-guide.html)；首页静态图见 [硬件速查地图](decision/hardware-map.png)。
 
 > 每条实测同时打三个标签：**L1 硬件/显存 × L2 量化版本 × L3 引擎驱动技术**。静态总览（各标签覆盖条数）如下；按任意维度组合筛选请用 [离线交互矩阵](matrix3d.html)。
 
@@ -130,6 +130,7 @@
 > **2026-12-13 新增 8 行**（81–88）：再挖 5 个独立新引擎——qwengine（81/88，5090 NVFP4 DFlash2）、NInfer-all（82，4090）、tqLLM（83–85，3090/V100/5060 Ti）、DankAttn（86–87，M5 Ultra/M5 MBP）。qwengine 88 为长 prefill 峰值口径（⚠ 不混排），DankAttn 86 为编辑任务峰值（⚠ 仅编辑提速）。
 > **2026-12-14 新增 4 行**（89–92）：12-13 Reddit 一手——Gauss8D 3060（89，⚠ 极限量化）、Strix Halo Q8_0（90）、Heretic v3 3080（91，⚠ 衍生量化）、M5 Max oMLX+Splash（92，⚠ 聚合口径）。
 > **2026-12-16 新增 3 行**（93–95）：PR #5 Apple M1 Pro 16GB 衍生 2-bit（93，⚠ 衍生）；2× 5060 Ti Basalt NVFP4 TP2（94，⚠ 单次 smoke）；AMD MI50 32GB Strata（95）。
+> **2026-12-17 新增 2 行**（96–97）：12-16 llamaperf 一手——3060 abliterated（96，⚠ 衍生）、5090 Apex MXFP8（97，⚠ 衍生微调模型，峰值 776.9）。
 
 | # | 硬件 | 引擎 | 量化 / 精度 | 上下文 | 解码 tok/s | 预填充 tok/s | 质量指标 | 显存 / 内存 | 三层标签 | 来源 |
 | ---: | --- | --- | --- | ---: | --- | ---: | --- | --- | --- | --- |
@@ -228,6 +229,8 @@
 | 93 | Apple M1 Pro 16GB（14 核 GPU，macOS 27.2.1，默认锁页上限） | llama.cpp `mac-16gb-v2`（Metal PR `#34806` + `#33695` + `#34202` + `#34165`） | 16GB-EnCode 动态 2-bit（`Unbound v1.4`，⚠ 衍生无审查量化，256/256 全专家）+ 定制 `EnCode` DFlash2 Q4_0，`q4_0` KV，`-ncmoe 2` | 131,072 槽位（冷缓存实测 1K–32K） | 1K 35.1（代码 36.7，关草稿 28.2）；4K 30.1（代码 35.4，关草稿 27.3）；16K 27.5；32K 28.3；高思考数学峰值 40.5 | 1K 249.1 / 4K 236.3 / 16K 220.6 / 32K 221.4 | ⚠ 衍生无审查量化；3/3 质量门全过；HumanEval 90.9%、Tool-Eval Hard 86.7%、MMLU-300 74.0%、GPQA 72.2%；DFlash2 接受率 62–76% | 整机 wired 12.99–13.08 GB（主权重 10.26 GiB + PLE 留 SSD） | ⚠️衍生 · L1:统一内存·Apple / L2:其他·2-bit / L3:llama.cpp·DFlash2·PLE卸载·KV量化·专家卸载 | [社区实测（@what-name）](community/m1pro-16gb-llamacpp-encode-dflash2/README.md) |
 | 94 | 2× RTX 5060 Ti 16GB（PCIe TP2 + P2P 补丁驱动，180W/卡） | Basalt（DFlash2 spec 8） | NVFP4 + int8 KV（--ple-io ram） | 262144，--max-running 1 | 315.5 对话 / 712.0 结构化（93.8% accept，draft 6.83）/ 253.7 prose；262K 服务 ~300 tok/s | 10,993 @16384 | ⚠ tensor 列单次 smoke pass，ABBA 中位数待测；P2P 补丁驱动非 stock | 2× 16GB | L1:32GB·NVIDIA / L2:NVFP4·FP / L3:Basalt·DFlash2·张量切分 | [llamaperf 用户报告（2026-12-15）](https://llamaperf.com/report/d60f996c-226c-4d52-9484-1c6bc624e1bf) |
 | 95 | AMD Instinct MI50 32GB（单卡） | Strata 0.1.74 custom V4.0（MTP on） | Q6_K_XL + INT8 KV | 524288 配置（582 输入/256 输出） | 89.96 tok/s（5 次中位数，并发 1）；TTFT 1264.50ms | 460.27 tok/s | 老卡 GFX906；同卡对照 Ornith1.5 108.9 / Qwen3.8-27B Q8 22.8 | 32GB 显存 | L1:32GB·AMD / L2:Q6_K·6-bit / L3:Strata·MTP | [llamaperf 用户报告（2026-12-15）](https://llamaperf.com/report/2aa35fc2-20ab-40d0-b985-a03483faaaf7) |
+| 96 | RTX 3060 12GB + 32GB DDR4 | Basalt（MTP 4 draft） | UD-Q4_K_XL（⚠ abliterated 无审查微调权重） | 512000 | 75.0 tok/s gen | 2,000 tok/s | ⚠ 衍生权重；用户推荐配置，无详细方法/质量评测 | 12GB VRAM + 32GB RAM | ⚠衍生 · L1:12GB·NVIDIA / L2:UD-Q·4-bit / L3:Basalt·MTP | [llamaperf 用户报告（2026-12-16）](https://llamaperf.com/report/4b1396af-d58c-4f9c-a5d4-561527b44e1a) |
+| 97 | RTX 5090 32GB（28.3GiB 权重 + 5.5GiB RAM） | basalt（custom DFlash2） | MXFP8（⚠ Apex：BF16 MoE post-training 微调衍生模型） | 262144 max | 峰值 776.9；coding 650；@2 slots 730 | — | ⚠ 衍生微调模型；vs stock GPQA-D +5.56 / ScreenSpot +18.75 / AIME25 +6.67，但 IFEval -0.80 / HumanEval+ -1.22 | 28.3 GiB VRAM + 5.5 GiB RAM | ⚠衍生 · L1:32GB·NVIDIA / L2:MXFP8·FP / L3:Basalt·DFlash2 | [llamaperf 用户报告（2026-12-16）](https://llamaperf.com/report/a1c753c3-ccfb-4a45-b3ad-201f0144b644) |
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="dark/qwen4-rtx3090-freetoken.png">
