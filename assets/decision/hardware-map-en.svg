@@ -2,7 +2,7 @@
 <rect width="1200" height="1150" fill="#ffffff"/>
 <text x="24" y="36" font-size="21" font-weight="700" fill="#1f2328">Hardware map: VRAM tier × engine × measured speed (Qwen4-35B-A3B)</text>
 <text x="24" y="60" font-size="11.5" fill="#656d76">Each cell = record count / representative decode range (tok/s); colour = engine family, ⚠ = special methodology — do not subtract across cells</text>
-<text x="24" y="82" font-size="11" fill="#656d76">92 records / 6 tiers / 6 engine families · source matrix3d/data.json (2026-12-14)</text>
+<text x="24" y="82" font-size="11" fill="#656d76">95 records / 6 tiers / 6 engine families · source matrix3d/data.json (2026-12-16)</text>
 <rect x="24" y="99" width="12" height="10" rx="2" fill="#0969da"/>
 <text x="42" y="108" font-size="10.5" fill="#1f2328">llama.cpp / GGUF</text>
 <rect x="180.4" y="99" width="12" height="10" rx="2" fill="#1a7f37"/>
@@ -62,12 +62,13 @@
 <text x="897" y="233" font-size="10.5" fill="#1f2328">Magnitude SSD 77 (special).</text>
 <rect x="24" y="254" width="144" height="69" rx="6" fill="#f0f3f6"/>
 <text x="34" y="280" font-size="12.5" font-weight="700" fill="#1f2328">16GB</text>
-<text x="34" y="297" font-size="10" fill="#656d76">n = 13</text>
-<rect x="179" y="254" width="112" height="69" rx="6" fill="#0969da" fill-opacity="0.11" stroke="#0969da" stroke-opacity="0.5"/>
+<text x="34" y="297" font-size="10" fill="#656d76">n = 14</text>
+<rect x="179" y="254" width="112" height="69" rx="6" fill="#0969da" fill-opacity="0.11" stroke="#0969da" stroke-opacity="0.5" stroke-dasharray="4 3"/>
 <text x="235.0" y="280" font-size="14" font-weight="700" fill="#0969da" text-anchor="middle">43–120</text>
-<text x="235.0" y="297" font-size="9.5" fill="#656d76" text-anchor="middle">n=4</text>
+<text x="235.0" y="297" font-size="9.5" fill="#656d76" text-anchor="middle">n=5</text>
 <text x="235.0" y="310" font-size="9" fill="#656d76" text-anchor="middle">UD-IQ 2b / UD-IQ 1b…</text>
 <rect x="187" y="316" width="16.5" height="3" rx="1.5" fill="#0969da" fill-opacity="0.8"/>
+<text x="283" y="268" font-size="10" fill="#bf3989" text-anchor="end">⚠</text>
 <rect x="297" y="254" width="112" height="69" rx="6" fill="#1a7f37" fill-opacity="0.11" stroke="#1a7f37" stroke-opacity="0.5"/>
 <text x="353.0" y="280" font-size="14" font-weight="700" fill="#1a7f37" text-anchor="middle">77.8</text>
 <text x="353.0" y="297" font-size="9.5" fill="#656d76" text-anchor="middle">n=1</text>
@@ -132,20 +133,20 @@
 <text x="897" y="385" font-size="10.5" fill="#1f2328">FreeToken 198</text>
 <rect x="24" y="406" width="144" height="69" rx="6" fill="#f0f3f6"/>
 <text x="34" y="432" font-size="12.5" font-weight="700" fill="#1f2328">32GB / multi</text>
-<text x="34" y="449" font-size="10" fill="#656d76">n = 21</text>
+<text x="34" y="449" font-size="10" fill="#656d76">n = 23</text>
 <rect x="179" y="406" width="112" height="69" rx="6" fill="#0969da" fill-opacity="0.11" stroke="#0969da" stroke-opacity="0.5"/>
 <text x="235.0" y="432" font-size="14" font-weight="700" fill="#0969da" text-anchor="middle">34–1008</text>
 <text x="235.0" y="449" font-size="9.5" fill="#656d76" text-anchor="middle">n=6</text>
 <text x="235.0" y="462" font-size="9" fill="#656d76" text-anchor="middle">UD-Q 4b / UD-IQ 4b</text>
 <rect x="187" y="468" width="96.0" height="3" rx="1.5" fill="#0969da" fill-opacity="0.8"/>
 <rect x="297" y="406" width="112" height="69" rx="6" fill="#1a7f37" fill-opacity="0.11" stroke="#1a7f37" stroke-opacity="0.5"/>
-<text x="353.0" y="432" font-size="14" font-weight="700" fill="#1a7f37" text-anchor="middle">101–157</text>
-<text x="353.0" y="449" font-size="9.5" fill="#656d76" text-anchor="middle">n=3</text>
-<text x="353.0" y="462" font-size="9" fill="#656d76" text-anchor="middle">UD-Q 4b / NVFP4 FP</text>
+<text x="353.0" y="432" font-size="14" font-weight="700" fill="#1a7f37" text-anchor="middle">90–157</text>
+<text x="353.0" y="449" font-size="9.5" fill="#656d76" text-anchor="middle">n=4</text>
+<text x="353.0" y="462" font-size="9" fill="#656d76" text-anchor="middle">UD-Q 4b / NVFP4 FP…</text>
 <rect x="305" y="468" width="21.5" height="3" rx="1.5" fill="#1a7f37" fill-opacity="0.8"/>
 <rect x="415" y="406" width="112" height="69" rx="6" fill="#9a6700" fill-opacity="0.11" stroke="#9a6700" stroke-opacity="0.5"/>
 <text x="471.0" y="432" font-size="14" font-weight="700" fill="#9a6700" text-anchor="middle">206–513</text>
-<text x="471.0" y="449" font-size="9.5" fill="#656d76" text-anchor="middle">n=3</text>
+<text x="471.0" y="449" font-size="9.5" fill="#656d76" text-anchor="middle">n=4</text>
 <text x="471.0" y="462" font-size="9" fill="#656d76" text-anchor="middle">NVFP4 FP / UD-Q 4b</text>
 <rect x="423" y="468" width="70.3" height="3" rx="1.5" fill="#9a6700" fill-opacity="0.8"/>
 <rect x="533" y="406" width="112" height="69" rx="6" fill="#cf222e" fill-opacity="0.11" stroke="#cf222e" stroke-opacity="0.5"/>
@@ -283,6 +284,6 @@
 <text x="1176" y="1056" font-size="11" font-weight="700" fill="#0969da" text-anchor="end">+92% · MoE缓存+KV+MTP</text>
 <text x="24" y="1099" font-size="10.5" fill="#656d76">Note: cell ranges exclude special methodologies; seppia 854/598 are HumanEval short-prompt peaks, Magnitude is developer-reported SSD streaming + 64K speculative decoding — both flagged ⚠,</text>
 <text x="24" y="1114" font-size="10.5" fill="#656d76">outside the range and cross-engine comparison.</text>
-<text x="24" y="1133" font-size="10.5" fill="#656d76">For long prefill / RAG, llama.cpp is faster (1.8× Strata prefill on 5090); PRO 495 (192GB): AMD Day-0 reports 62.6 @16K (HIP EP INT4). Data through 2026-12-14.</text>
+<text x="24" y="1133" font-size="10.5" fill="#656d76">For long prefill / RAG, llama.cpp is faster (1.8× Strata prefill on 5090); PRO 495 (192GB): AMD Day-0 reports 62.6 @16K (HIP EP INT4). Data through 2026-12-16.</text>
 <text x="1176" y="1134" font-size="10.5" fill="#656d76" text-anchor="end">https://github.com/lifeidle/qwen4-35b-a3b-benchmarks</text>
 </svg>
