@@ -2,7 +2,7 @@
  "meta": {
   "title": "Qwen4-35B-A3B 三层分类实测矩阵",
   "repo": "https://github.com/lifeidle/qwen4-35b-a3b-benchmarks",
-  "updated": "2026-12-16",
+  "updated": "2026-12-17",
   "layers": {
    "L1": {
     "name": "硬件 / 显存层",
@@ -49,7 +49,11 @@
    "FP8",
    "BF16",
    "INT4",
-   "其他"
+   "其他",
+   "MXFP8",
+   "Q6_K",
+   "Q8_K",
+   "混合"
   ],
   "bitWidths": [
    "1-bit",
@@ -2656,6 +2660,58 @@
    "sourceUrl": "https://llamaperf.com/report/2aa35fc2-20ab-40d0-b985-a03483faaaf7",
    "sourceKind": "community",
    "derivative": false,
+   "lang": "zh"
+  },
+  {
+   "id": "96",
+   "hardware": "RTX 3060 12GB + 32GB DDR4",
+   "hwTier": "12GB",
+   "platform": "NVIDIA",
+   "quantText": "UD-Q4_K_XL（⚠ abliterated 无审查微调权重）",
+   "quantFamily": "UD-Q",
+   "bits": "4-bit",
+   "engines": [
+    "Basalt"
+   ],
+   "engineText": "Basalt（MTP 投机，4 draft tokens）",
+   "techniques": [
+    "MTP"
+   ],
+   "context": "512000",
+   "decode": "75.0 tok/s gen；prefill 2000 tok/s",
+   "prefill": "2,000",
+   "quality": "⚠ 衍生权重（abliterated 微调）；单一用户报告推荐配置，无详细方法/质量评测；llamaPerf 聚合口径",
+   "memory": "12GB VRAM + 32GB RAM",
+   "source": "llamaperf 用户报告（Reddit 一手，2026-12-16）",
+   "sourceUrl": "https://llamaperf.com/report/4b1396af-d58c-4f9c-a5d4-561527b44e1a",
+   "sourceKind": "community",
+   "derivative": true,
+   "lang": "zh"
+  },
+  {
+   "id": "97",
+   "hardware": "RTX 5090 32GB（28.3 GiB VRAM 权重 + 5.5 GiB RAM）",
+   "hwTier": "32GB",
+   "platform": "NVIDIA",
+   "quantText": "MXFP8（⚠ Apex-Qwen4-35B-A3B：BF16 MoE post-training 微调衍生模型）",
+   "quantFamily": "MXFP8",
+   "bits": "FP",
+   "engines": [
+    "Basalt"
+   ],
+   "engineText": "basalt（custom DFlash2 drafter）",
+   "techniques": [
+    "DFlash2"
+   ],
+   "context": "262144 max",
+   "decode": "峰值 776.9；coding 650；@2 slots 730",
+   "prefill": "—",
+   "quality": "⚠ 衍生微调模型（非官方原版权重）；质量对比 vs stock：GPQA-D +5.56 / ScreenSpot +18.75 / AIME25 +6.67 / MBPP+ +1.85 / MATH-500 +1.60 / MMLU-Pro +0.68；回退 IFEval -0.80 / HumanEval+ -1.22",
+   "memory": "28.3 GiB VRAM + 5.5 GiB RAM",
+   "source": "llamaperf 用户报告（Reddit 一手，模型发布贴，2026-12-16）",
+   "sourceUrl": "https://llamaperf.com/report/a1c753c3-ccfb-4a45-b3ad-201f0144b644",
+   "sourceKind": "community",
+   "derivative": true,
    "lang": "zh"
   }
  ]
