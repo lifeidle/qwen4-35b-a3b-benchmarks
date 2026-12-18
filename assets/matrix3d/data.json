@@ -2,7 +2,7 @@
  "meta": {
   "title": "Qwen4-35B-A3B 三层分类实测矩阵",
   "repo": "https://github.com/lifeidle/qwen4-35b-a3b-benchmarks",
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "layers": {
    "L1": {
     "name": "硬件 / 显存层",
@@ -99,7 +99,8 @@
    "NInfer-all",
    "qwengine",
    "tqLLM",
-   "invram-run"
+   "invram-run",
+   "LiteRT-LM"
   ],
   "techniques": [
    "MTP",
@@ -2712,6 +2713,140 @@
    "sourceUrl": "https://llamaperf.com/report/a1c753c3-ccfb-4a45-b3ad-201f0144b644",
    "sourceKind": "community",
    "derivative": true,
+   "lang": "zh"
+  },
+  {
+   "id": "98",
+   "hardware": "AMD RX 9070 XT 16GB（RDNA4，ROCm 7.2，Ryzen 7 7800X3D + 96GB DDR5）",
+   "hwTier": "16GB",
+   "platform": "AMD",
+   "quantText": "ISTA-DASLab GSQ-RCO IQ3_XXS（3-bit，15.5GB）",
+   "quantFamily": "其他",
+   "bits": "3-bit",
+   "engines": [
+    "Strata"
+   ],
+   "engineText": "Strata v0.2.33（amd-one route）",
+   "techniques": [
+    "基线"
+   ],
+   "context": "4K / 16K prefill；HumanEval+ 生成",
+   "decode": "171.3 tok/s（HumanEval+ avg；295.5 med / 325.0 peak）",
+   "prefill": "3,603.2 @4K / 3,945.8 @16K",
+   "quality": "HumanEval+ 94.51% Base / 90.85% Plus（149/164，自称 16GB 本地纪录）；AIME 2025 26/30=86.67%（+13.34pp vs 前代 3-bit）",
+   "memory": "16GB VRAM + 96GB 系统内存",
+   "source": "llamaperf 用户报告（2026-12-17）",
+   "sourceUrl": "https://llamaperf.com/report/77a01365-7fc2-41e4-b0ba-55fcc650c79c",
+   "sourceKind": "community",
+   "derivative": false,
+   "lang": "zh"
+  },
+  {
+   "id": "99",
+   "hardware": "RTX 4070 SUPER 12GB（Windows 11）",
+   "hwTier": "12GB",
+   "platform": "NVIDIA",
+   "quantText": "Unsloth UD-Q3_K_XL（18.6GB，67 个 build 测试中选出；SSD 流式 10.7GiB embedding 表）",
+   "quantFamily": "UD-Q",
+   "bits": "3-bit",
+   "engines": [
+    "Strata"
+   ],
+   "engineText": "JetBrains Strata fork（自适应专家缓存 + 1GiB 后台备份缓冲）",
+   "techniques": [
+    "专家卸载",
+    "SSD流式"
+   ],
+   "context": "500K 上下文；450K 时 2,726/162",
+   "decode": "167 tok/s 峰值（长思考代码 162）；450K 时 162；vs upstream Strata 0.1.79 快 1.7×",
+   "prefill": "4,410 tok/s 冷预填充；450K 时 2,726",
+   "quality": "57/100 JetBrains 私有编码基准（持平 full server FP8）；500K 上下文 12GB 仅 10.3GiB VRAM；⚠ early preview",
+   "memory": "10.3 GiB VRAM @500K；比 llama.cpp 少 42-53% RAM",
+   "source": "JetBrains 官方博客 Junie Local（2026-12-17）",
+   "sourceUrl": "https://blog.jetbrains.com/junie/2026/12/qwen4-35b-junie-local",
+   "sourceKind": "official",
+   "derivative": false,
+   "lang": "zh"
+  },
+  {
+   "id": "100",
+   "hardware": "RTX 5070 Ti 16GB / RTX 3090 24GB / RTX 4090（500K 验证）",
+   "hwTier": "多卡",
+   "platform": "NVIDIA",
+   "quantText": "Unsloth UD-Q3_K_XL（12/16GB）/ UD-Q4_K_M（24-32GB+ 推荐）",
+   "quantFamily": "UD-Q",
+   "bits": "3-bit",
+   "engines": [
+    "Strata"
+   ],
+   "engineText": "JetBrains Strata fork（自适应专家缓存 + 后台备份缓冲）",
+   "techniques": [
+    "专家卸载",
+    "SSD流式"
+   ],
+   "context": "450K / 500K 上下文",
+   "decode": "5070 Ti 16GB 324（450K 134）；3090 24GB 321（vs upstream 1.8×）；4090 500K：12GB 档 114 / 16GB 档 155",
+   "prefill": "5070 Ti 6,869（450K 3,410）；4090 500K：12GB 档 5,210 / 16GB 档 5,751",
+   "quality": "Terminal-Bench 2.1 66/88（75.0%，vs full server FP8 55/88）；450K 时 16GB 297 / 12GB 201 sustained；比 llama.cpp 快 7.3-8.2×",
+   "memory": "14.4 GiB VRAM @4090 16GB 档 500K",
+   "source": "JetBrains 官方博客 Junie Local（2026-12-17）",
+   "sourceUrl": "https://blog.jetbrains.com/junie/2026/12/qwen4-35b-junie-local",
+   "sourceKind": "official",
+   "derivative": false,
+   "lang": "zh"
+  },
+  {
+   "id": "101",
+   "hardware": "RTX 5080 Laptop 16GB / RTX 4090 24GB（TensorRT-RTX）",
+   "hwTier": "16GB",
+   "platform": "NVIDIA",
+   "quantText": "LiteRT-LM 单文件 .litertlm：Q3（3.4bit，24.9GiB 磁盘/14.1GiB GPU）/ Q2（2.4bit，20.5GiB/10.0GiB）；敏感层 8bit + MoE 2-4bit + Engram SSD 分页",
+   "quantFamily": "其他",
+   "bits": "3-bit",
+   "engines": [
+    "LiteRT-LM"
+   ],
+   "engineText": "Google LiteRT-LM（TensorRT-RTX 加速，单文件打包）",
+   "techniques": [
+    "PLE卸载",
+    "SSD流式"
+   ],
+   "context": "256K（Mac mini 16GB 128K）",
+   "decode": "5080 Laptop Q2 125 tok/s（256K 零 OOM）；4090 Q4 198 tok/s",
+   "prefill": "5080 Laptop Q2 4,379；4090 Q4 10,092；Q3/Q2 9,300+",
+   "quality": "官方称单 token 常规解码、未启用 MTP；Q3 HumanEval 92.1%（vs Q4 88.4%），显存省 16%；Q2 省 41%，16GB Mac mini 跑满 128K；三档支持 1M 上下文，过百万文档密码检索",
+   "memory": "Q2 仅 10.0 GiB GPU 权重",
+   "source": "快科技转述 Google LiteRT-LM 官方（2026-12-17）",
+   "sourceUrl": "https://www.163.com/dy/article/LEC4GP6G0511CPVM.html",
+   "sourceKind": "community",
+   "derivative": false,
+   "lang": "zh"
+  },
+  {
+   "id": "102",
+   "hardware": "AMD Radeon PRO W7900D 48GB（Radeon Cloud，500GB RAM）",
+   "hwTier": "48GB+",
+   "platform": "AMD",
+   "quantText": "Unsloth UD-IQ4_XS / UD-Q4_K_XL / UD-Q6_K_XL（KV q8_0，PLE 表卸载 CPU）",
+   "quantFamily": "UD-Q",
+   "bits": "4-bit",
+   "engines": [
+    "llama.cpp"
+   ],
+   "engineText": "llama.cpp rdna-boosts 版（HIP 后端，--spec-type draft-mtp --spec-draft-n-max 2）",
+   "techniques": [
+    "MTP",
+    "PLE卸载"
+   ],
+   "context": "262144（实测 2K/10K/50K 提示）",
+   "decode": "UD-Q4_K_XL 无MTP 101/100/90 → MTP2 137/135/119；IQ4_XS 80/78/72 → 124/127/105；Q6_K_XL 101/98/89 → 119/138/120（2K/10K/50K）",
+   "prefill": "1,509–2,437 tok/s（MTP2，2K/10K/50K）；Q4 无MTP 2K 档 1,693",
+   "quality": "MTP n-max 2 最佳（decode +~30%）；n-max 1 提升小一截（50K 接受率 ~72%）；Q4_K_XL 是甜点（~36GB），Q6_K_XL 体积大 44% 速度打平不值",
+   "memory": "48GB 显存装下 256K + q8_0 KV",
+   "source": "魔搭社区 bbsdybbsdy 一手实测（2026-12-18）",
+   "sourceUrl": "https://www.modelscope.cn/posts/440155",
+   "sourceKind": "community",
+   "derivative": false,
    "lang": "zh"
   }
  ]
