@@ -1,6 +1,6 @@
 # Qwen4-35B-A3B 实测矩阵：量化 × 硬件 × 引擎
 
-![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue?style=flat-square) ![Stars](https://img.shields.io/github/stars/lifeidle/qwen4-35b-a3b-benchmarks?style=flat-square) ![Last commit](https://img.shields.io/github/last-commit/lifeidle/qwen4-35b-a3b-benchmarks?style=flat-square) ![97 data rows](https://img.shields.io/badge/97-data%20rows-blue?style=flat-square) ![27 engines](https://img.shields.io/badge/27-engines-purple?style=flat-square) ![9 charts](https://img.shields.io/badge/9-charts-orange?style=flat-square) ![11 quant families](https://img.shields.io/badge/11-quant%20families-green?style=flat-square)
+![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue?style=flat-square) ![Stars](https://img.shields.io/github/stars/lifeidle/qwen4-35b-a3b-benchmarks?style=flat-square) ![Last commit](https://img.shields.io/github/last-commit/lifeidle/qwen4-35b-a3b-benchmarks?style=flat-square) ![102 data rows](https://img.shields.io/badge/102-data%20rows-blue?style=flat-square) ![27 engines](https://img.shields.io/badge/27-engines-purple?style=flat-square) ![9 charts](https://img.shields.io/badge/9-charts-orange?style=flat-square) ![11 quant families](https://img.shields.io/badge/11-quant%20families-green?style=flat-square)
 
 [English](README.en.md) · 简体中文
 
@@ -26,7 +26,7 @@
 
 ### 三层分类：看懂每条实测
 
-> 每条实测同时打三个标签：**L1 硬件/显存**（装得下什么、带宽多少）、**L2 量化版本**（质量损失与体积）、**L3 引擎驱动**（llama.cpp / Strata / vLLM + MTP / DFlash2 / MoE 缓存等技术）。共 97 条、社区/作者一手 71 条、官方/机构 21 条；衍生权重（无审查 / 混合精度定制）标 ⚠️ 并单列，不与官方原版权重混排。按任意维度组合筛选 → [离线交互矩阵](assets/matrix3d.html)（无需联网）；静态分类总览图、逐条配置与来源 → [BENCHMARKS](assets/BENCHMARKS.md)。
+> 每条实测同时打三个标签：**L1 硬件/显存**（装得下什么、带宽多少）、**L2 量化版本**（质量损失与体积）、**L3 引擎驱动**（llama.cpp / Strata / vLLM + MTP / DFlash2 / MoE 缓存等技术）。共 102 条、社区/作者一手 76 条、官方/机构 21 条；衍生权重（无审查 / 混合精度定制）标 ⚠️ 并单列，不与官方原版权重混排。按任意维度组合筛选 → [离线交互矩阵](assets/matrix3d.html)（无需联网）；静态分类总览图、逐条配置与来源 → [BENCHMARKS](assets/BENCHMARKS.md)。
 
 ### 硬件速度速查
 
@@ -36,7 +36,7 @@
   <img src="assets/decision/hardware-map.png" alt="硬件速查地图：显存档位 × 引擎族 × 速度区间">
 </picture>
 
-> 上图把全部 **97 条实测**按 **6 个显存档位 × 6 个引擎族**铺开：每格是条数与代表速度区间，颜色是引擎族，⚠ 特殊口径不进区间。下方表格改用同一套档位重排；要看全部 97 条可按档位 / 引擎 / 量化筛选 → [交互式硬件速查](assets/hardware-guide.html)。
+> 上图把全部 **102 条实测**按 **6 个显存档位 × 6 个引擎族**铺开：每格是条数与代表速度区间，颜色是引擎族，⚠ 特殊口径不进区间。下方表格改用同一套档位重排；要看全部 102 条可按档位 / 引擎 / 量化筛选 → [交互式硬件速查](assets/hardware-guide.html)。
 
 **先看这张：按档位选路线**
 
@@ -369,6 +369,7 @@ A：上游官方仍不能（仅 Blackwell sm_120，PR #1263 未合并）。社�
 - 2026-12-14：矩阵 88→**92 条**（89–92）：12-13 Reddit 一手补入——Gauss8D 3060 12GB invram-run 2.13-bit（86.5，⚠ 极限量化）、Strix Halo 128GB Q8_0 llama.cpp Vulkan（42.0，同机对照 Flash-Next/27B）、Heretic v3 3080 10GB Strata（134.4，⚠ 衍生量化）、M5 Max 128GB oMLX+Splash UD-Q8_K_XL（~150）。新 runtime invram-run 入「其他引擎 / MLX」族。图表与交互页重生成 92 条。
 - 2026-12-16：矩阵 92→**95 条**：PR #5 合并（93，Apple M1 Pro 16GB 衍生 2-bit Unbound + 自训 EnCode DFlash2，28.23→35.10 tok/s +24.3%，⚠ 衍生）+ 12-15 两条 llamaperf 一手（94 2× 5060 Ti Basalt NVFP4 TP2 315.5 tok/s，⚠ 单次 smoke；95 AMD MI50 32GB Strata Q6_K_XL 89.96，5 次中位数）。图表与交互页重生成 95 条。
 - 2026-12-17：矩阵 95→**97 条**：12-16 两条 llamaperf 一手补入，均为 ⚠ 衍生权重——96 RTX 3060 12GB Basalt abliterated UD-Q4_K_XL（75.0，512K）；97 RTX 5090 Basalt Apex MXFP8（峰值 **776.9**，本仓 5090 单流最高，但为 BF16 MoE post-training 微调衍生模型，非官方原版权重；vs stock 多项基准提升但 IFEval/HumanEval+ 回退）。图表与交互页重生成 97 条。
+- 2026-12-18：矩阵 97→**102 条**：12-17/18 五条一手入速查——9070 XT GSQ-RCO IQ3_XXS（171.3，自称 16GB 纪录，HumanEval+ 94.51%）；JetBrains 官方 Junie Local Strata fork（4070 SUPER 12GB **167** / 5070 Ti 16GB 324 / 3090 321，500K 上下文，质量 57/100 持平 FP8，⚠ early preview）；Google **LiteRT-LM** 新引擎单文件版（5080 Laptop Q2 125 / 4090 Q4 198，未启用 MTP）；W7900D 48GB MTP 对照（Q4_K_XL 101→137）。引擎 33→34（LiteRT-LM）。图表与交互页重生成 102 条。
 
 ## 10. 数据来源
 
