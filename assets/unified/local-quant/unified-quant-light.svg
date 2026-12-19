@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 660" width="100%" role="img" aria-label="Unsloth quant fidelity vs size">
+<rect width="1140" height="660" fill="#ffffff"/>
+<text x="78" y="34" font-size="21" font-weight="700" fill="#1f2328">本地量化选型：体积 × 质量保真度（Unsloth 同源逐档实测）</text>
+<text x="78" y="60" font-size="12.5" fill="#656d76">X=GGUF 权重体积（对数轴） · Y=Top-1 保真度（vs 各自 BF16/lossless 参考） · 同一发布方、同一方法，可看曲线形状与拐点</text>
+<line x1="78" y1="542.8" x2="1100" y2="542.8" stroke="#d8dee4" stroke-width="1"/>
+<text x="68" y="546.8" font-size="12" fill="#656d76" text-anchor="end">75</text>
+<line x1="78" y1="456.9" x2="1100" y2="456.9" stroke="#d8dee4" stroke-width="1"/>
+<text x="68" y="460.9" font-size="12" fill="#656d76" text-anchor="end">80</text>
+<line x1="78" y1="371.0" x2="1100" y2="371.0" stroke="#d8dee4" stroke-width="1"/>
+<text x="68" y="375.0" font-size="12" fill="#656d76" text-anchor="end">85</text>
+<line x1="78" y1="285.0" x2="1100" y2="285.0" stroke="#d8dee4" stroke-width="1"/>
+<text x="68" y="289.0" font-size="12" fill="#656d76" text-anchor="end">90</text>
+<line x1="78" y1="199.1" x2="1100" y2="199.1" stroke="#d8dee4" stroke-width="1"/>
+<text x="68" y="203.1" font-size="12" fill="#656d76" text-anchor="end">95</text>
+<line x1="78" y1="113.2" x2="1100" y2="113.2" stroke="#d8dee4" stroke-width="1"/>
+<text x="68" y="117.2" font-size="12" fill="#656d76" text-anchor="end">100</text>
+<line x1="78.0" y1="560" x2="78.0" y2="566" stroke="#656d76"/>
+<text x="78.0" y="582" font-size="11.5" fill="#656d76" text-anchor="middle">5</text>
+<line x1="179.8" y1="560" x2="179.8" y2="566" stroke="#656d76"/>
+<text x="179.8" y="582" font-size="11.5" fill="#656d76" text-anchor="middle">8</text>
+<line x1="267.6" y1="560" x2="267.6" y2="566" stroke="#656d76"/>
+<text x="267.6" y="582" font-size="11.5" fill="#656d76" text-anchor="middle">12</text>
+<line x1="329.9" y1="560" x2="329.9" y2="566" stroke="#656d76"/>
+<text x="329.9" y="582" font-size="11.5" fill="#656d76" text-anchor="middle">16</text>
+<line x1="417.8" y1="560" x2="417.8" y2="566" stroke="#656d76"/>
+<text x="417.8" y="582" font-size="11.5" fill="#656d76" text-anchor="middle">24</text>
+<line x1="480.1" y1="560" x2="480.1" y2="566" stroke="#656d76"/>
+<text x="480.1" y="582" font-size="11.5" fill="#656d76" text-anchor="middle">32</text>
+<line x1="567.9" y1="560" x2="567.9" y2="566" stroke="#656d76"/>
+<text x="567.9" y="582" font-size="11.5" fill="#656d76" text-anchor="middle">48</text>
+<line x1="630.2" y1="560" x2="630.2" y2="566" stroke="#656d76"/>
+<text x="630.2" y="582" font-size="11.5" fill="#656d76" text-anchor="middle">64</text>
+<line x1="718.0" y1="560" x2="718.0" y2="566" stroke="#656d76"/>
+<text x="718.0" y="582" font-size="11.5" fill="#656d76" text-anchor="middle">96</text>
+<line x1="828.7" y1="560" x2="828.7" y2="566" stroke="#656d76"/>
+<text x="828.7" y="582" font-size="11.5" fill="#656d76" text-anchor="middle">160</text>
+<line x1="964.8" y1="560" x2="964.8" y2="566" stroke="#656d76"/>
+<text x="964.8" y="582" font-size="11.5" fill="#656d76" text-anchor="middle">300</text>
+<line x1="1100.0" y1="560" x2="1100.0" y2="566" stroke="#656d76"/>
+<text x="1100.0" y="582" font-size="11.5" fill="#656d76" text-anchor="middle">560</text>
+<text x="589" y="604" font-size="13" fill="#656d76" text-anchor="middle">GGUF 权重体积 GB（对数轴）</text>
+<text x="20" y="328" transform="rotate(-90 20 328)" font-size="13" fill="#656d76" text-anchor="middle">Top-1 保真度 %</text>
+<line x1="417.8" y1="96" x2="417.8" y2="560" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="423.8" y="110" font-size="12" fill="#2563eb" font-weight="700">24GB</text>
+<polyline points="243.6,304.5 258.6,278.0 272.1,267.3 275.4,262.7 286.9,244.7 290.7,241.7 302.9,227.5 325.6,201.5 369.3,165.4 375.8,162.3 396.7,156.3 437.2,141.9 463.3,137.2" fill="none" stroke="#0ca678" stroke-width="2.4" stroke-linejoin="round" stroke-opacity="0.85"/>
+<circle cx="243.6" cy="304.5" r="4" fill="#0ca678" fill-opacity="0.92" stroke="#ffffff" stroke-width="1"/>
+<circle cx="258.6" cy="278.0" r="4" fill="#0ca678" fill-opacity="0.92" stroke="#ffffff" stroke-width="1"/>
+<circle cx="272.1" cy="267.3" r="4" fill="#0ca678" fill-opacity="0.92" stroke="#ffffff" stroke-width="1"/>
+<circle cx="275.4" cy="262.7" r="4" fill="#0ca678" fill-opacity="0.92" stroke="#ffffff" stroke-width="1"/>
+<circle cx="286.9" cy="244.7" r="4" fill="#0ca678" fill-opacity="0.92" stroke="#ffffff" stroke-width="1"/>
+<circle cx="290.7" cy="241.7" r="4" fill="#0ca678" fill-opacity="0.92" stroke="#ffffff" stroke-width="1"/>
+<circle cx="302.9" cy="227.5" r="4" fill="#0ca678" fill-opacity="0.92" stroke="#ffffff" stroke-width="1"/>
+<circle cx="325.6" cy="201.5" r="4" fill="#0ca678" fill-opacity="0.92" stroke="#ffffff" stroke-width="1"/>
+<circle cx="369.3" cy="165.4" r="4" fill="#0ca678" fill-opacity="0.92" stroke="#ffffff" stroke-width="1"/>
+<circle cx="375.8" cy="162.3" r="4" fill="#0ca678" fill-opacity="0.92" stroke="#ffffff" stroke-width="1"/>
+<circle cx="396.7" cy="156.3" r="4" fill="#0ca678" fill-opacity="0.92" stroke="#ffffff" stroke-width="1"/>
+<circle cx="437.2" cy="141.9" r="4" fill="#0ca678" fill-opacity="0.92" stroke="#ffffff" stroke-width="1"/>
+<circle cx="463.3" cy="137.2" r="4" fill="#0ca678" fill-opacity="0.92" stroke="#ffffff" stroke-width="1"/>
+<polyline points="223.8,455.2 244.8,422.7 265.8,388.1 285.0,363.7 301.0,340.0 317.4,319.4 332.6,302.6 345.6,285.7 359.0,273.7 371.7,261.1 383.6,253.6 394.9,244.8 405.7,238.3 415.0,230.0 424.0,230.0 434.3,220.1 443.3,216.3 449.6,212.9 460.2,210.3 469.7,207.4 531.1,190.7" fill="none" stroke="#e8590c" stroke-width="2.4" stroke-linejoin="round" stroke-opacity="0.85"/>
+<circle cx="223.8" cy="455.2" r="4" fill="#e8590c" fill-opacity="0.92" stroke="#ffffff" stroke-width="1"/>
+<circle cx="244.8" cy="422.7" r="4" fill="#e8590c" fill-opacity="0.92" stroke="#ffffff" stroke-width="1"/>
+<circle cx="265.8" cy="388.1" r="4" fill="#e8590c" fill-opacity="0.92" stroke="#ffffff" stroke-width="1"/>
+<circle cx="285.0" cy="363.7" r="4" fill="#e8590c" fill-opacity="0.92" stroke="#ffffff" stroke-width="1"/>
+<circle cx="301.0" cy="340.0" r="4" fill="#e8590c" fill-opacity="0.92" stroke="#ffffff" stroke-width="1"/>
+<circle cx="317.4" cy="319.4" r="4" fill="#e8590c" fill-opacity="0.92" stroke="#ffffff" stroke-width="1"/>
+<circle cx="332.6" cy="302.6" r="4" fill="#e8590c" fill-opacity="0.92" stroke="#ffffff" stroke-width="1"/>
+<circle cx="345.6" cy="285.7" r="4" fill="#e8590c" fill-opacity="0.92" stroke="#ffffff" stroke-width="1"/>
+<circle cx="359.0" cy="273.7" r="4" fill="#e8590c" fill-opacity="0.92" stroke="#ffffff" stroke-width="1"/>
+<circle cx="371.7" cy="261.1" r="4" fill="#e8590c" fill-opacity="0.92" stroke="#ffffff" stroke-width="1"/>
+<circle cx="383.6" cy="253.6" r="4" fill="#e8590c" fill-opacity="0.92" stroke="#ffffff" stroke-width="1"/>
+<circle cx="394.9" cy="244.8" r="4" fill="#e8590c" fill-opacity="0.92" stroke="#ffffff" stroke-width="1"/>
+<circle cx="405.7" cy="238.3" r="4" fill="#e8590c" fill-opacity="0.92" stroke="#ffffff" stroke-width="1"/>
+<circle cx="415.0" cy="230.0" r="4" fill="#e8590c" fill-opacity="0.92" stroke="#ffffff" stroke-width="1"/>
+<circle cx="424.0" cy="230.0" r="4" fill="#e8590c" fill-opacity="0.92" stroke="#ffffff" stroke-width="1"/>
+<circle cx="434.3" cy="220.1" r="4" fill="#e8590c" fill-opacity="0.92" stroke="#ffffff" stroke-width="1"/>
+<circle cx="443.3" cy="216.3" r="4" fill="#e8590c" fill-opacity="0.92" stroke="#ffffff" stroke-width="1"/>
+<circle cx="449.6" cy="212.9" r="4" fill="#e8590c" fill-opacity="0.92" stroke="#ffffff" stroke-width="1"/>
+<circle cx="460.2" cy="210.3" r="4" fill="#e8590c" fill-opacity="0.92" stroke="#ffffff" stroke-width="1"/>
+<circle cx="469.7" cy="207.4" r="4" fill="#e8590c" fill-opacity="0.92" stroke="#ffffff" stroke-width="1"/>
+<circle cx="531.1" cy="190.7" r="4" fill="#e8590c" fill-opacity="0.92" stroke="#ffffff" stroke-width="1"/>
+<polyline points="657.2,502.9 663.1,462.2 675.5,410.2 683.9,363.8 704.0,314.0 712.8,292.7 750.0,246.3 826.3,221.8 840.8,214.8 863.8,214.2" fill="none" stroke="#7048e8" stroke-width="2.4" stroke-linejoin="round" stroke-opacity="0.85"/>
+<circle cx="657.2" cy="502.9" r="4" fill="#7048e8" fill-opacity="0.92" stroke="#ffffff" stroke-width="1"/>
+<circle cx="663.1" cy="462.2" r="4" fill="#7048e8" fill-opacity="0.92" stroke="#ffffff" stroke-width="1"/>
+<circle cx="675.5" cy="410.2" r="4" fill="#7048e8" fill-opacity="0.92" stroke="#ffffff" stroke-width="1"/>
+<circle cx="683.9" cy="363.8" r="4" fill="#7048e8" fill-opacity="0.92" stroke="#ffffff" stroke-width="1"/>
+<circle cx="704.0" cy="314.0" r="4" fill="#7048e8" fill-opacity="0.92" stroke="#ffffff" stroke-width="1"/>
+<circle cx="712.8" cy="292.7" r="4" fill="#7048e8" fill-opacity="0.92" stroke="#ffffff" stroke-width="1"/>
+<circle cx="750.0" cy="246.3" r="4" fill="#7048e8" fill-opacity="0.92" stroke="#ffffff" stroke-width="1"/>
+<circle cx="826.3" cy="221.8" r="4" fill="#7048e8" fill-opacity="0.92" stroke="#ffffff" stroke-width="1"/>
+<circle cx="840.8" cy="214.8" r="4" fill="#7048e8" fill-opacity="0.92" stroke="#ffffff" stroke-width="1"/>
+<circle cx="863.8" cy="214.2" r="4" fill="#7048e8" fill-opacity="0.92" stroke="#ffffff" stroke-width="1"/>
+<polyline points="441.3,425.3 519.2,263.2 535.8,247.4 576.3,177.1 590.9,142.7 608.9,113.2" fill="none" stroke="#e03131" stroke-width="2.4" stroke-linejoin="round" stroke-opacity="0.85"/>
+<circle cx="441.3" cy="425.3" r="4" fill="#e03131" fill-opacity="0.92" stroke="#ffffff" stroke-width="1"/>
+<circle cx="519.2" cy="263.2" r="4" fill="#e03131" fill-opacity="0.92" stroke="#ffffff" stroke-width="1"/>
+<circle cx="535.8" cy="247.4" r="4" fill="#e03131" fill-opacity="0.92" stroke="#ffffff" stroke-width="1"/>
+<circle cx="576.3" cy="177.1" r="4" fill="#e03131" fill-opacity="0.92" stroke="#ffffff" stroke-width="1"/>
+<circle cx="590.9" cy="142.7" r="4" fill="#e03131" fill-opacity="0.92" stroke="#ffffff" stroke-width="1"/>
+<circle cx="608.9" cy="113.2" r="4" fill="#e03131" fill-opacity="0.92" stroke="#ffffff" stroke-width="1"/>
+<polyline points="910.1,310.6 925.7,267.3 965.2,234.7 988.6,207.4 1024.2,182.3 1039.5,164.4 1071.6,154.4 1078.4,144.1 1079.1,139.0" fill="none" stroke="#1c7ed6" stroke-width="2.4" stroke-linejoin="round" stroke-opacity="0.85"/>
+<circle cx="910.1" cy="310.6" r="4" fill="#1c7ed6" fill-opacity="0.92" stroke="#ffffff" stroke-width="1"/>
+<circle cx="925.7" cy="267.3" r="4" fill="#1c7ed6" fill-opacity="0.92" stroke="#ffffff" stroke-width="1"/>
+<circle cx="965.2" cy="234.7" r="4" fill="#1c7ed6" fill-opacity="0.92" stroke="#ffffff" stroke-width="1"/>
+<circle cx="988.6" cy="207.4" r="4" fill="#1c7ed6" fill-opacity="0.92" stroke="#ffffff" stroke-width="1"/>
+<circle cx="1024.2" cy="182.3" r="4" fill="#1c7ed6" fill-opacity="0.92" stroke="#ffffff" stroke-width="1"/>
+<circle cx="1039.5" cy="164.4" r="4" fill="#1c7ed6" fill-opacity="0.92" stroke="#ffffff" stroke-width="1"/>
+<circle cx="1071.6" cy="154.4" r="4" fill="#1c7ed6" fill-opacity="0.92" stroke="#ffffff" stroke-width="1"/>
+<circle cx="1078.4" cy="144.1" r="4" fill="#1c7ed6" fill-opacity="0.92" stroke="#ffffff" stroke-width="1"/>
+<circle cx="1079.1" cy="139.0" r="4" fill="#1c7ed6" fill-opacity="0.92" stroke="#ffffff" stroke-width="1"/>
+<rect x="788" y="400" width="270" height="190" rx="8" fill="#ffffff" fill-opacity="0.95" stroke="#d8dee4" stroke-width="1"/>
+<text x="800" y="430" font-size="13" font-weight="700" fill="#1f2328">六模型 · Unsloth 官方逐档</text>
+<line x1="800" y1="452.0" x2="826" y2="452.0" stroke="#0ca678" stroke-width="2.6"/>
+<circle cx="813" cy="452.0" r="3.6" fill="#0ca678"/>
+<text x="834" y="456.0" font-size="12" fill="#1f2328">Muse Glimmer 1.5-30B · 13档</text>
+<line x1="800" y1="482.0" x2="826" y2="482.0" stroke="#e8590c" stroke-width="2.6"/>
+<circle cx="813" cy="482.0" r="3.6" fill="#e8590c"/>
+<text x="834" y="486.0" font-size="12" fill="#1f2328">Qwen4-35B-A3B · 21档</text>
+<line x1="800" y1="512.0" x2="826" y2="512.0" stroke="#7048e8" stroke-width="2.6"/>
+<circle cx="813" cy="512.0" r="3.6" fill="#7048e8"/>
+<text x="834" y="516.0" font-size="12" fill="#1f2328">Qwen3.8-Flash-Next · 10档</text>
+<line x1="800" y1="542.0" x2="826" y2="542.0" stroke="#e03131" stroke-width="2.6"/>
+<circle cx="813" cy="542.0" r="3.6" fill="#e03131"/>
+<text x="834" y="546.0" font-size="12" fill="#1f2328">Mistral 5 Nano 95B · 6档</text>
+<line x1="800" y1="572.0" x2="826" y2="572.0" stroke="#1c7ed6" stroke-width="2.6"/>
+<circle cx="813" cy="572.0" r="3.6" fill="#1c7ed6"/>
+<text x="834" y="576.0" font-size="12" fill="#1f2328">DeepSeek-V4.1-Flash · 9档</text>
+<text x="78" y="618" font-size="11" fill="#656d76">同源口径：Unsloth Dynamic v3.1，Top-1 一致率 vs 各自 BF16/lossless 参考。Nano 参考是 UD-Q8_K_XL lossless、Muse 参考 BF16 GGUF，拐点可比、绝对值不横比。</text>
+<text x="78" y="636" font-size="11" fill="#656d76">Qwen3.8-27B 官方模型卡未发布逐档 Top-1/KLD 表，故无曲线；其量化体积见交互矩阵。数据 2026-12-19 · 来源见下。</text>
+<text x="1120" y="652" font-size="10.5" fill="#656d76" text-anchor="end">github.com/lifeidle/*-benchmarks</text>
+</svg>
