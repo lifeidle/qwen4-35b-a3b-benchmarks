@@ -6,15 +6,15 @@
 
 ### 本地量化选型统一基线（三仓共用）
 
-> 所有 Benchmark 仓的首张图统一为这张：X=GGUF 体积（对数轴）、Y=Top-1 保真度，六款模型的 Unsloth 官方逐档实测同源可比。看曲线的拐点就知道每款模型在哪个体积档最划算；24GB 竖线是消费级单卡的常见上限。各仓后面的硬件地图 / 引擎矩阵 / 质量台账是在这张基线之上按本仓侧重点展开。
+> 所有 Benchmark 仓的首张图统一为这张：X=GGUF 体积（对数轴）、Y=**量化后推测跑分**（满血跑分 × 该档保真度）。这才回答"量化后大概能跑到原来多少分"，能直接看出各模型量化后的性能差异；实心圆是量化档、空心圈是满血基准，24GB 竖线是消费级单卡上限。各仓后面的硬件地图 / 引擎矩阵 / 质量台账是在这张基线之上按本仓侧重点展开。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/unified/local-quant/unified-quant-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="assets/unified/local-quant/unified-quant-light.png">
-  <img src="assets/unified/local-quant/unified-quant-light.png" alt="本地量化选型：体积 × 质量保真度（Unsloth 同源逐档实测）">
+  <img src="assets/unified/local-quant/unified-quant-light.png" alt="量化后推测跑分：体积 × 官方跑分 × 保真度">
 </picture>
 
-> 口径：Unsloth Dynamic v3.1，Top-1 一致率对各自 BF16/lossless 参考；Nano 参考是 UD-Q8_K_XL lossless、Muse 是 BF16 GGUF，拐点可比、绝对值不横比。Qwen3.8-27B 官方模型卡无逐档 Top-1/KLD 表，故不出曲线；六款模型的完整体积与来源见 [data.json](assets/unified/local-quant/data.json)。
+> 算法：满血跑分取 AA Intelligence Index v5.0.2 综合分（最强=100），逐档保真度取 Unsloth 官方 GGUF 实测 Top-1（vs 各自 lossless/BF16），推测分=前者×后者/100。AA 综合分来源：DeepSeek 为 AA 官方 12-15 重测(max)，其余为厂商模型卡 v5.0.2 表(xhigh/max)，跨表有系统误差、只作方向参考。Nano 保真度参考是 UD-Q8_K_XL lossless、Muse 是 BF16 GGUF。Qwen3.8-27B 官方无逐档表，仅示满血基准点（AA 20）。六款模型体积与来源见 [data.json](assets/unified/local-quant/data.json)。
 
 
 
