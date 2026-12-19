@@ -19,18 +19,12 @@
 
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.png">
-  <img src="assets/hero-light.png" alt="Qwen4-35B-A3B benchmark matrix overview">
-</picture>
-
-<picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/decision/panorama-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="assets/decision/panorama.png">
   <img src="assets/decision/panorama.png" alt="选型全景：体积 × 估算质量">
 </picture>
 
-> **为什么选 Qwen4-35B-A3B？** 上图把四款模型放在同一把尺子上比较：橙线（Qwen4）又靠上又靠左——Q4 档约 20.5GB 拿到 93.2 分，而 Flash-Next 要 66GB+ 才够到 90 分，**同质量下体积小三倍、得分还更高**；千问3.8-27B / Inkling2 Mini 底子低约 22 分，换什么量化都追不上。这是跨评测集的方向性估算，不是精确实测分。**完整数据、任意两档对决、双口径切换 → [decision.html](assets/decision.html)**。
+> **为什么选 Qwen4-35B-A3B？** 首图把六款模型放在同一把尺子上（6 项 AA 分项几何平均 × 逐档保真度）：橙线（Qwen4）在 24GB 内拿到约 40 分，是所有模型里体积最小的一档高位；Muse / Nano 满血更高但最低档也在 10GB 以上。Qwen4 的优势是**小体积档位最密集、24GB 内可选档最多**。下面的本仓专属全景图和硬件地图展开 Qwen4 自身的多机构实测。估算分是方向性参考，不是实测绝对分。**完整数据、任意两档对决 → [decision.html](assets/decision.html)**。
 
 **🔗 在线四维选型（可直接用）→ [量化选型矩阵 4D](https://models.specul.com/benchmark/matrix4d.html)**：点选基准任务，再按模型 / 显存档位 / 量化族 / 位宽 / 发布方口径逐层收窄，54 档「官方分 × 保真度」估算分与点阵图即时联动。跨口径拼接只判方向，不当实测分引用。仓库内的离线对应物是 [decision.html](assets/decision.html)（跨模型质量对决）与 [matrix3d.html](assets/matrix3d.html)（设备实测三维筛选）。
 
