@@ -4,9 +4,9 @@
     "collected": "2026-12-19",
     "x": "GGUF 权重体积 GB（对数轴）",
     "y": "估算可比分 = AA v5.0.2 同侪位置 × 逐档保真度 / 100",
-    "formula": "index = AA综合分/41×100（最强=100）；est = index × fidelity/100",
-    "base_score": 40.6,
-    "note": "统一用 AA Intelligence Index v5.0.2 综合分作为同侪位置（最强 DeepSeek 40.6≈41 记为 100）。逐档保真度来自 Unsloth 官方 GGUF 实测（Top-1 vs 各自 lossless/BF16）。est 是两层拼接的方向性估算，不是实测跑分；推理档位与来源表不同已在各模型标注，绝对值谨慎。",
+    "formula": "index = 6项AA分项逐项归一化(最强=100)后几何平均；est = index × fidelity/100",
+    "base_score": 100.0,
+    "note": "统一用 6 项 AA v5.0.2 共同分项（auto/gdp/fc/tb/tbs/hle）逐项以全体最强=100 归一化后几何平均作同侪位置。逐档保真度来自 Unsloth 官方 GGUF 实测（Top-1 vs 各自 lossless/BF16）。est 是两层拼接的方向性估算，不是实测跑分；推理档位与来源表不同已在各模型标注，绝对值谨慎。",
     "caveats": [
       "AA 综合分来源不一：DeepSeek 40.6 来自 AA 官方 9 项重测(max)，其余来自厂商模型卡 AA v5.0.2 表(xhigh/max/high)；跨表可能有 ~1 分系统误差。",
       "各模型保真度参考不同：Nano 是 UD-Q8_K_XL lossless、Muse 是 BF16 GGUF、其余多为 BF16；est 只作方向性对比。",
@@ -18,11 +18,11 @@
       "id": "muse",
       "name": "Muse Glimmer 1.5-30B",
       "color": "#0ca678",
-      "aa_score": 34.0,
-      "aa_effort": "xhigh",
-      "aa_note": "Meta/Unsloth 模型卡表 xhigh",
+      "aa_score": 78.77442812742319,
+      "aa_effort": "6项几何平均",
+      "aa_note": "6 项 AA v5.0.2 共同分项归一化几何平均",
       "aa_source": "https://unsloth.ai/docs/models/muse-glimmer",
-      "index": 83.7,
+      "index": 78.8,
       "ref": "BF16 GGUF（695K tokens/10 域）",
       "source": "https://unsloth.ai/docs/models/muse-glimmer",
       "points": [
@@ -30,79 +30,79 @@
           "q": "UD-IQ2_XXS",
           "gb": 10.74,
           "top1": 88.87,
-          "est": 74.4
+          "est": 70.0
         },
         {
           "q": "UD-IQ2_XS",
           "gb": 11.51,
           "top1": 90.41,
-          "est": 75.7
+          "est": 71.2
         },
         {
           "q": "UD-IQ2_M",
           "gb": 12.25,
           "top1": 91.03,
-          "est": 76.2
+          "est": 71.7
         },
         {
           "q": "UD-Q2_K_XL",
           "gb": 12.44,
           "top1": 91.3,
-          "est": 76.4
+          "est": 71.9
         },
         {
           "q": "UD-IQ3_XXS",
           "gb": 13.12,
           "top1": 92.35,
-          "est": 77.3
+          "est": 72.8
         },
         {
           "q": "UD-IQ3_M",
           "gb": 13.35,
           "top1": 92.52,
-          "est": 77.4
+          "est": 72.9
         },
         {
           "q": "UD-Q3_K_XL",
           "gb": 14.12,
           "top1": 93.35,
-          "est": 78.1
+          "est": 73.6
         },
         {
           "q": "UD-IQ4_XS",
           "gb": 15.68,
           "top1": 94.86,
-          "est": 79.4
+          "est": 74.7
         },
         {
           "q": "UD-Q5_K_M",
           "gb": 19.19,
           "top1": 96.96,
-          "est": 81.2
+          "est": 76.4
         },
         {
           "q": "UD-Q5_K_L",
           "gb": 19.77,
           "top1": 97.14,
-          "est": 81.3
+          "est": 76.5
         },
         {
           "q": "UD-Q5_K_XL",
           "gb": 21.78,
           "top1": 97.49,
-          "est": 81.6
+          "est": 76.8
         },
         {
           "q": "UD-Q6_K_XL",
           "gb": 26.25,
           "top1": 98.33,
-          "est": 82.3
+          "est": 77.5
         },
         {
           "q": "Q8_0",
           "gb": 29.61,
           "top1": 98.6,
-          "est": 82.5
+          "est": 77.7
         }
       ]
     },
@@ -110,11 +110,11 @@
       "id": "qwen4",
       "name": "Qwen4-35B-A3B",
       "color": "#e8590c",
-      "aa_score": 24.7,
-      "aa_effort": "xhigh",
-      "aa_note": "Mistral 官方模型卡 AA v5.0.2 表 xhigh",
-      "aa_source": "https://unsloth.ai/docs/models/qwen4",
-      "index": 60.8,
+      "aa_score": 42.59337590087714,
+      "aa_effort": "6项几何平均",
+      "aa_note": "6 项 AA v5.0.2 共同分项归一化几何平均",
+      "aa_source": "https://unsloth.ai/docs/models/muse-glimmer",
+      "index": 42.6,
       "ref": "BF16（11 评测集）",
       "source": "https://unsloth.ai/docs/models/qwen4",
       "points": [
@@ -122,127 +122,127 @@
           "q": "IQ1_S",
           "gb": 9.8,
           "top1": 80.1,
-          "est": 48.7
+          "est": 34.1
         },
         {
           "q": "IQ1_M",
           "gb": 10.8,
           "top1": 81.99,
-          "est": 49.8
+          "est": 34.9
         },
         {
           "q": "IQ2_XXS",
           "gb": 11.9,
           "top1": 84.0,
-          "est": 51.1
+          "est": 35.8
         },
         {
           "q": "IQ2_XS",
           "gb": 13.0,
           "top1": 85.42,
-          "est": 51.9
+          "est": 36.4
         },
         {
           "q": "IQ2_S",
           "gb": 14.0,
           "top1": 86.8,
-          "est": 52.8
+          "est": 37.0
         },
         {
           "q": "IQ2_M",
           "gb": 15.1,
           "top1": 88.0,
-          "est": 53.5
+          "est": 37.5
         },
         {
           "q": "Q2_K_XL",
           "gb": 16.2,
           "top1": 88.98,
-          "est": 54.1
+          "est": 37.9
         },
         {
           "q": "IQ3_XXS",
           "gb": 17.2,
           "top1": 89.96,
-          "est": 54.7
+          "est": 38.3
         },
         {
           "q": "IQ3_S",
           "gb": 18.3,
           "top1": 90.66,
-          "est": 55.1
+          "est": 38.6
         },
         {
           "q": "Q3_K_XL",
           "gb": 19.4,
           "top1": 91.39,
-          "est": 55.6
+          "est": 38.9
         },
         {
           "q": "IQ4_XS",
           "gb": 20.5,
           "top1": 91.83,
-          "est": 55.8
+          "est": 39.1
         },
         {
           "q": "IQ4_NL",
           "gb": 21.6,
           "top1": 92.34,
-          "est": 56.1
+          "est": 39.3
         },
         {
           "q": "Q4_K_S",
           "gb": 22.7,
           "top1": 92.72,
-          "est": 56.4
+          "est": 39.5
         },
         {
           "q": "Q4_K_M",
           "gb": 23.7,
           "top1": 93.2,
-          "est": 56.7
+          "est": 39.7
         },
         {
           "q": "Q4_K_XL",
           "gb": 24.7,
           "top1": 93.2,
-          "est": 56.7
+          "est": 39.7
         },
         {
           "q": "Q5_K_S",
           "gb": 25.9,
           "top1": 93.78,
-          "est": 57.0
+          "est": 40.0
         },
         {
           "q": "Q5_K_M",
           "gb": 27.0,
           "top1": 94.0,
-          "est": 57.2
+          "est": 40.0
         },
         {
           "q": "Q5_K_XL",
           "gb": 27.8,
           "top1": 94.2,
-          "est": 57.3
+          "est": 40.1
         },
         {
           "q": "Q6_K",
           "gb": 29.2,
           "top1": 94.35,
-          "est": 57.4
+          "est": 40.2
         },
         {
           "q": "Q6_K_XL",
           "gb": 30.5,
           "top1": 94.52,
-          "est": 57.5
+          "est": 40.3
         },
         {
           "q": "Q8_K_XL",
           "gb": 40.5,
           "top1": 95.49,
-          "est": 58.1
+          "est": 40.7
         }
       ]
     },
@@ -250,11 +250,11 @@
       "id": "flash",
       "name": "Qwen3.8-Flash-Next",
       "color": "#7048e8",
-      "aa_score": 28.2,
-      "aa_effort": "high",
-      "aa_note": "Mistral 官方模型卡 AA v5.0.2 表",
-      "aa_source": "https://www.unsloth.ai/docs/zh/mo-xing/qwen3.8-next",
-      "index": 69.5,
+      "aa_score": 53.01775846032816,
+      "aa_effort": "6项几何平均",
+      "aa_note": "6 项 AA v5.0.2 共同分项归一化几何平均",
+      "aa_source": "https://unsloth.ai/docs/models/muse-glimmer",
+      "index": 53.0,
       "ref": "BF16 full（10 档）",
       "source": "https://www.unsloth.ai/docs/zh/mo-xing/qwen3.8-next",
       "points": [
@@ -262,61 +262,61 @@
           "q": "IQ1_S",
           "gb": 72.5,
           "top1": 77.325,
-          "est": 53.7
+          "est": 41.0
         },
         {
           "q": "IQ1_M",
           "gb": 74.5,
           "top1": 79.691,
-          "est": 55.4
+          "est": 42.2
         },
         {
           "q": "Q2_K_XL",
           "gb": 78.9,
           "top1": 82.715,
-          "est": 57.5
+          "est": 43.8
         },
         {
           "q": "IQ3_XXS",
           "gb": 82.0,
           "top1": 85.414,
-          "est": 59.4
+          "est": 45.3
         },
         {
           "q": "Q3_K_XL",
           "gb": 90.0,
           "top1": 88.315,
-          "est": 61.4
+          "est": 46.8
         },
         {
           "q": "IQ4_XS",
           "gb": 93.7,
           "top1": 89.554,
-          "est": 62.2
+          "est": 47.5
         },
         {
           "q": "Q4_K_XL",
           "gb": 111.3,
           "top1": 92.255,
-          "est": 64.1
+          "est": 48.9
         },
         {
           "q": "Q5_K_XL",
           "gb": 158.3,
           "top1": 93.68,
-          "est": 65.1
+          "est": 49.7
         },
         {
           "q": "Q6_K_XL",
           "gb": 169.2,
           "top1": 94.089,
-          "est": 65.4
+          "est": 49.9
         },
         {
           "q": "Q8_0",
           "gb": 188.2,
           "top1": 94.122,
-          "est": 65.4
+          "est": 49.9
         }
       ]
     },
@@ -324,11 +324,11 @@
       "id": "nano",
       "name": "Mistral 5 Nano 95B",
       "color": "#e03131",
-      "aa_score": 35.7,
-      "aa_effort": "max",
-      "aa_note": "Mistral 官方模型卡 AA v5.0.2 表 Max",
-      "aa_source": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview",
-      "index": 87.9,
+      "aa_score": 78.2151983602354,
+      "aa_effort": "6项几何平均",
+      "aa_note": "6 项 AA v5.0.2 共同分项归一化几何平均",
+      "aa_source": "https://unsloth.ai/docs/models/muse-glimmer",
+      "index": 78.2,
       "ref": "UD-Q8_K_XL lossless",
       "source": "https://unsloth.ai/docs/models/mistral-5-nemochonk",
       "points": [
@@ -336,37 +336,37 @@
           "q": "UD-IQ2_XXS",
           "gb": 26.76,
           "top1": 81.84,
-          "est": 71.9
+          "est": 64.0
         },
         {
           "q": "UD-Q2_K_XL",
           "gb": 38.33,
           "top1": 91.27,
-          "est": 80.2
+          "est": 71.4
         },
         {
           "q": "UD-IQ3_XXS",
           "gb": 41.4,
           "top1": 92.19,
-          "est": 81.0
+          "est": 72.1
         },
         {
           "q": "UD-Q3_K_XL",
           "gb": 49.91,
           "top1": 96.28,
-          "est": 84.6
+          "est": 75.3
         },
         {
           "q": "UD-Q4_K_XL",
           "gb": 53.38,
           "top1": 98.28,
-          "est": 86.4
+          "est": 76.9
         },
         {
           "q": "UD-Q8_K_XL",
           "gb": 58.02,
           "top1": 100.0,
-          "est": 87.9
+          "est": 78.2
         }
       ]
     },
@@ -374,11 +374,11 @@
       "id": "ds",
       "name": "DeepSeek-V4.1-Flash",
       "color": "#1c7ed6",
-      "aa_score": 40.6,
-      "aa_effort": "max",
-      "aa_note": "AA 官方 9 项重测 max（12-15），41 分含舍入",
-      "aa_source": "https://artificialanalysis.ai",
-      "index": 100.0,
+      "aa_score": 97.48373797149179,
+      "aa_effort": "6项几何平均",
+      "aa_note": "6 项 AA v5.0.2 共同分项归一化几何平均",
+      "aa_source": "https://unsloth.ai/docs/models/muse-glimmer",
+      "index": 97.5,
       "ref": "BF16 lossless（418K tokens/12 域）",
       "source": "https://unsloth.ai/docs/models/deepseek-v4.1-flash",
       "points": [
@@ -386,55 +386,55 @@
           "q": "IQ1_S",
           "gb": 233.0,
           "top1": 88.51,
-          "est": 88.5
+          "est": 86.3
         },
         {
           "q": "IQ1_M",
           "gb": 250.4,
           "top1": 91.03,
-          "est": 91.0
+          "est": 88.8
         },
         {
           "q": "IQ2_XXS",
           "gb": 300.5,
           "top1": 92.93,
-          "est": 92.9
+          "est": 90.6
         },
         {
           "q": "Q2_K_XL",
           "gb": 334.8,
           "top1": 94.52,
-          "est": 94.5
+          "est": 92.2
         },
         {
           "q": "IQ3_XXS",
           "gb": 394.7,
           "top1": 95.98,
-          "est": 96.0
+          "est": 93.6
         },
         {
           "q": "IQ3_S",
           "gb": 423.6,
           "top1": 97.02,
-          "est": 97.0
+          "est": 94.6
         },
         {
           "q": "Q3_K_XL",
           "gb": 491.2,
           "top1": 97.6,
-          "est": 97.6
+          "est": 95.2
         },
         {
           "q": "Q4_K_XL",
           "gb": 506.9,
           "top1": 98.2,
-          "est": 98.2
+          "est": 95.7
         },
         {
           "q": "Q8_K_XL",
           "gb": 508.4,
           "top1": 98.5,
-          "est": 98.5
+          "est": 96.0
         }
       ]
     },
@@ -442,11 +442,11 @@
       "id": "q27",
       "name": "Qwen3.8-27B",
       "color": "#2f9e44",
-      "aa_score": 20.0,
-      "aa_effort": "xhigh",
-      "aa_note": "Meta/Unsloth 模型卡表 xhigh；无逐档保真度曲线",
-      "aa_source": "https://unsloth.ai/docs/models/qwen3.8",
-      "index": 49.3,
+      "aa_score": 23.520576502756082,
+      "aa_effort": "6项几何平均",
+      "aa_note": "6 项 AA v5.0.2 共同分项归一化几何平均",
+      "aa_source": "https://unsloth.ai/docs/models/muse-glimmer",
+      "index": 23.5,
       "ref": "（无逐档保真度表）",
       "source": "https://unsloth.ai/docs/models/qwen3.8",
       "points": []
