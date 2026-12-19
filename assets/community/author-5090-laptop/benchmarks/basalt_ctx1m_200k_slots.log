@@ -1,0 +1,30 @@
+START c=3 2026-12-11T00:46:07.424210+00:00
+  round 1: wall=46.8s ok=3/3 ttft=15159ms e2e_pp=13129 agg_tg=129.7
+  round 2: wall=49.8s ok=3/3 ttft=16455ms e2e_pp=12341 agg_tg=97.7
+  round 3: wall=50.2s ok=3/3 ttft=16465ms e2e_pp=12244 agg_tg=82.8
+DONE c=3 ok=True
+START c=4 2026-12-11T00:49:35.297670+00:00
+  round 1: wall=63.3s ok=4/4 ttft=15604ms e2e_pp=12951 agg_tg=118.8
+  round 2: wall=66.9s ok=4/4 ttft=16323ms e2e_pp=12256 agg_tg=116.2
+  round 3: wall=66.8s ok=4/4 ttft=16390ms e2e_pp=12262 agg_tg=61.6
+DONE c=4 ok=True
+START c=5 2026-12-11T00:53:45.352040+00:00
+  round 1: wall=80.2s ok=5/5 ttft=15017ms e2e_pp=12780 agg_tg=96.7
+  round 2: wall=83.1s ok=5/5 ttft=16570ms e2e_pp=12332 agg_tg=71.5
+  round 3: wall=82.7s ok=5/5 ttft=16137ms e2e_pp=12394 agg_tg=92.2
+DONE c=5 ok=True
+START c=6 2026-12-11T00:58:35.904442+00:00
+  round 1: wall=97.1s ok=6/6 ttft=16046ms e2e_pp=12660 agg_tg=127.3
+  round 2: wall=98.8s ok=6/6 ttft=16103ms e2e_pp=12439 agg_tg=92.1
+  round 3: wall=100.6s ok=6/6 ttft=16625ms e2e_pp=12219 agg_tg=97.9
+DONE c=6 ok=True
+START c=7 2026-12-11T01:04:18.972569+00:00
+  round 1: wall=113.5s ok=7/7 ttft=16086ms e2e_pp=12641 agg_tg=131.3
+  round 2: wall=115.9s ok=7/7 ttft=16140ms e2e_pp=12373 agg_tg=170.6
+  round 3: wall=116.5s ok=7/7 ttft=16206ms e2e_pp=12308 agg_tg=200.5
+DONE c=7 ok=True
+START c=8 2026-12-11T01:10:51.459819+00:00
+  round 1: wall=129.9s ok=8/8 ttft=16426ms e2e_pp=12623 agg_tg=174.1
+  round 2: wall=131.2s ok=8/8 ttft=16093ms e2e_pp=12498 agg_tg=121.1
+  round 3: wall=132.7s ok=8/8 ttft=16546ms e2e_pp=12352 agg_tg=135.2
+DONE c=8 ok=True
