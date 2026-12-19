@@ -14,7 +14,7 @@
   <img src="assets/unified/local-quant/unified-quant-light.png" alt="量化后推测跑分：体积 × 官方跑分 × 保真度">
 </picture>
 
-> 算法：满血跑分取 AA Intelligence Index v5.0.2 综合分（最强=100），逐档保真度取 Unsloth 官方 GGUF 实测 Top-1（vs 各自 lossless/BF16），推测分=前者×后者/100。AA 综合分来源：DeepSeek 为 AA 官方 12-15 重测(max)，其余为厂商模型卡 v5.0.2 表(xhigh/max)，跨表有系统误差、只作方向参考。Nano 保真度参考是 UD-Q8_K_XL lossless、Muse 是 BF16 GGUF。Qwen3.8-27B 官方无逐档表，仅示满血基准点（AA 20）。六款模型体积与来源见 [data.json](assets/unified/local-quant/data.json)。
+> 算法（三仓统一、也是各仓全景图口径）：满血跑分取 AA v5.0.2 六项共同分项（AutomationBench / GDP.pdf / FrontierCode / Terminal-Bench 4.1 / TB-Science / HLE-Diamond），逐项以全体最强=100 归一化后几何平均——几何平均惩罚短板，比单一综合分更全面；逐档保真度取 Unsloth 官方 GGUF 实测 Top-1（vs 各自 lossless/BF16）；推测分=前者×后者/100。Qwen3.8-27B 因 TB-Science=0.5 被拉低（index 23.4）、且无逐档表，仅示满血基准点。数据每项有出处、可复算；est 是方向性估算非实测。六款模型体积与来源见 [data.json](assets/unified/local-quant/data.json)。
 
 
 
