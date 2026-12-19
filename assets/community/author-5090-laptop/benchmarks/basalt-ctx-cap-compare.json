@@ -1,0 +1,211 @@
+{
+  "meta": {
+    "created_at": "2026-12-11T00:26:00.401167+00:00",
+    "model": "D:\\models\\Qwen4-35B-A3B\\basalt\\Qwen4-35B-A3B-NVFP4.basalt",
+    "concurrency": 3,
+    "target_tokens_per_request": 327680,
+    "drafter": "dflash2",
+    "spec": 6,
+    "kv": "int8",
+    "rounds": 2,
+    "max_tokens": 256,
+    "cases": {
+      "ctx512k": 524288,
+      "ctx1m": 1048576
+    }
+  },
+  "results": [
+    {
+      "name": "ctx512k",
+      "max_context": 524288,
+      "ok": true,
+      "rounds": [
+        {
+          "round": 1,
+          "wall_s": 80.607,
+          "ok": 3,
+          "errors": [],
+          "prompt_tokens": [
+            327759,
+            327749,
+            327753
+          ],
+          "ttft_ms": [
+            25182.3,
+            27088.1,
+            26906.7
+          ],
+          "prompt_tps": [
+            13015.5,
+            12099.4,
+            12181.1
+          ],
+          "decode_tps": [
+            30.1,
+            42.9,
+            97.1
+          ],
+          "draft_accept_rate": 0.7692
+        },
+        {
+          "round": 2,
+          "wall_s": 84.098,
+          "ok": 3,
+          "errors": [],
+          "prompt_tokens": [
+            327757,
+            327752,
+            327752
+          ],
+          "ttft_ms": [
+            27131.5,
+            27806.5,
+            27470.9
+          ],
+          "prompt_tps": [
+            12080.3,
+            11786.9,
+            11930.9
+          ],
+          "decode_tps": [
+            41.8,
+            34.6,
+            94.1
+          ],
+          "draft_accept_rate": 0.7533
+        }
+      ],
+      "started_at": "2026-12-11T00:26:00.403622+00:00",
+      "vram_mib_after": 23304,
+      "wall_s": {
+        "median": 82.352,
+        "mean": 82.352,
+        "min": 80.607,
+        "max": 84.098
+      },
+      "ttft_ms": {
+        "median": 27109.8,
+        "mean": 26931.0,
+        "min": 25182.3,
+        "max": 27806.5
+      },
+      "prompt_tps": {
+        "median": 12089.85,
+        "mean": 12182.35,
+        "min": 11786.9,
+        "max": 13015.5
+      },
+      "decode_tps": {
+        "median": 42.35,
+        "mean": 56.767,
+        "min": 30.1,
+        "max": 97.1
+      },
+      "prompt_tokens": {
+        "median": 327752.5,
+        "mean": 327753.667,
+        "min": 327749.0,
+        "max": 327759.0
+      },
+      "draft_accept_rate": 0.761,
+      "kv_line": "[server] kv       0.1/17.7GiB cuda0 elastic slots=3 ceiling=1572864",
+      "finished_at": "2026-12-11T00:29:52.281962+00:00"
+    },
+    {
+      "name": "ctx1m",
+      "max_context": 1048576,
+      "ok": true,
+      "rounds": [
+        {
+          "round": 1,
+          "wall_s": 82.115,
+          "ok": 3,
+          "errors": [],
+          "prompt_tokens": [
+            327756,
+            327757,
+            327756
+          ],
+          "ttft_ms": [
+            25398.8,
+            27483.2,
+            27853.3
+          ],
+          "prompt_tps": [
+            12904.4,
+            11925.7,
+            11767.2
+          ],
+          "decode_tps": [
+            49.5,
+            42.4,
+            93.1
+          ],
+          "draft_accept_rate": 0.7556
+        },
+        {
+          "round": 2,
+          "wall_s": 84.788,
+          "ok": 3,
+          "errors": [],
+          "prompt_tokens": [
+            327756,
+            327755,
+            327757
+          ],
+          "ttft_ms": [
+            27399.0,
+            28081.8,
+            27260.4
+          ],
+          "prompt_tps": [
+            11962.3,
+            11671.4,
+            12023.2
+          ],
+          "decode_tps": [
+            20.5,
+            35.0,
+            96.1
+          ],
+          "draft_accept_rate": 0.7167
+        }
+      ],
+      "started_at": "2026-12-11T00:29:52.297810+00:00",
+      "vram_mib_after": 23312,
+      "wall_s": {
+        "median": 83.451,
+        "mean": 83.451,
+        "min": 82.115,
+        "max": 84.788
+      },
+      "ttft_ms": {
+        "median": 27441.1,
+        "mean": 27246.083,
+        "min": 25398.8,
+        "max": 28081.8
+      },
+      "prompt_tps": {
+        "median": 11944.0,
+        "mean": 12042.367,
+        "min": 11671.4,
+        "max": 12904.4
+      },
+      "decode_tps": {
+        "median": 45.95,
+        "mean": 56.1,
+        "min": 20.5,
+        "max": 96.1
+      },
+      "prompt_tokens": {
+        "median": 327756.0,
+        "mean": 327756.167,
+        "min": 327755.0,
+        "max": 327757.0
+      },
+      "draft_accept_rate": 0.736,
+      "kv_line": "[server] kv       0.1/18.4GiB cuda0 elastic slots=3 ceiling=1634560",
+      "finished_at": "2026-12-11T00:33:34.846742+00:00"
+    }
+  ]
+}
