@@ -1,0 +1,11 @@
+START official 2026-12-14T02:13:26.201613+00:00
+  round 1: wall=127.5s ok=4/4 out=1178tok ttft=30143ms decode=61.1 finish={'stop'}
+  round 2: wall=131.0s ok=4/4 out=1324tok ttft=30273ms decode=60.5 finish={'stop'}
+  round 3: wall=140.2s ok=4/4 out=1324tok ttft=31940ms decode=57.5 finish={'stop'}
+DONE official ok=True
+START swift 2026-12-14T02:21:13.062503+00:00
+  round 1: wall=114.8s ok=4/4 out=614tok ttft=27516ms decode=62.1 finish={'stop'}
+  round 2: wall=115.4s ok=4/4 out=543tok ttft=27226ms decode=61.6 finish={'stop'}
+  round 3: wall=121.0s ok=4/4 out=844tok ttft=28666ms decode=60.6 finish={'stop'}
+DONE swift ok=True
+ALL DONE
