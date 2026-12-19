@@ -1,0 +1,20 @@
+START target=327680 2026-12-10T03:10:53.730276+00:00
+  round 1: wall=218.4s ok=8/8 ttft_med=27208ms e2e_prompt=12003 decode=48.3
+  round 2: wall=224.3s ok=8/8 ttft_med=27798ms e2e_prompt=11687 decode=42.5
+  round 3: wall=222.7s ok=8/8 ttft_med=27582ms e2e_prompt=11774 decode=37.6
+DONE target=327680 ok=True 2026-12-10T03:22:49.567707+00:00
+START target=393216 2026-12-10T03:22:49.572080+00:00
+  round 1: wall=273.8s ok=8/8 ttft_med=34280ms e2e_prompt=11491 decode=41.5
+  round 2: wall=276.9s ok=8/8 ttft_med=34228ms e2e_prompt=11365 decode=42.2
+  round 3: wall=278.5s ok=8/8 ttft_med=34445ms e2e_prompt=11297 decode=41.4
+DONE target=393216 ok=True 2026-12-10T03:37:28.040713+00:00
+START target=458752 2026-12-10T03:37:28.043260+00:00
+  round 1: wall=328.5s ok=8/8 ttft_med=41043ms e2e_prompt=11174 decode=38.0
+  round 2: wall=332.9s ok=8/8 ttft_med=41218ms e2e_prompt=11025 decode=37.5
+  round 3: wall=332.5s ok=8/8 ttft_med=41153ms e2e_prompt=11039 decode=34.9
+DONE target=458752 ok=True 2026-12-10T03:56:40.122261+00:00
+START target=524288 2026-12-10T03:56:40.135024+00:00
+  round 1: wall=393.6s ok=8/8 ttft_med=49143ms e2e_prompt=10657 decode=36.6
+  round 2: wall=396.4s ok=8/8 ttft_med=48999ms e2e_prompt=10583 decode=37.5
+  round 3: wall=398.6s ok=8/8 ttft_med=49311ms e2e_prompt=10526 decode=37.5
+DONE target=524288 ok=True 2026-12-10T04:17:18.714930+00:00
