@@ -2,7 +2,7 @@
  "meta": {
   "title": "Qwen4-35B-A3B 三层分类实测矩阵",
   "repo": "https://github.com/lifeidle/qwen4-35b-a3b-benchmarks",
-  "updated": "2026-12-18",
+  "updated": "2026-12-19",
   "layers": {
    "L1": {
     "name": "硬件 / 显存层",
@@ -2847,6 +2847,60 @@
    "sourceUrl": "https://www.modelscope.cn/posts/440155",
    "sourceKind": "community",
    "derivative": false,
+   "lang": "zh"
+  },
+  {
+   "id": "103",
+   "hardware": "AMD RX 9070 XT 16GB（RDNA4，ROCm 7.2.4，7800X3D + 96GB DDR5）",
+   "hwTier": "16GB",
+   "platform": "AMD",
+   "quantText": "GSQ-RCO IQ3_XXS + DFlash2（3-bit，PLE 表 ulimit 锁内存）",
+   "quantFamily": "其他",
+   "bits": "3-bit",
+   "engines": [
+    "Strata"
+   ],
+   "engineText": "Strata v0.2.34（eb6613f，amd-one route，DFlash2 + MTP on）",
+   "techniques": [
+    "DFlash2",
+    "MTP"
+   ],
+   "context": "131072；standard-v1 4K/16K；8 并发",
+   "decode": "174.4 avg（HE+ 测试，295.5 med / 326.0 peak，Strata 峰值纪录）；standard-v1 171.8@4K / 173.2@16K（PLE 锁定 +18.3%）；8 并发 168.0（21.0/u，199.9W，0.840 t/s/W）",
+   "prefill": "3,516 @4K / 3,880 @16K",
+   "quality": "HumanEval+ 92.68% Base / 89.63% Plus（0 错误）；LiveCodeBench v6 76.67%（46/60，+10pp vs H100 FP8）；AIME25 86.67%；99.1% 专家驻留 11.18 GiB",
+   "memory": "11.18 GiB VRAM（10,152/10,240 专家驻留）",
+   "source": "llamaperf 用户报告（2026-12-18）",
+   "sourceUrl": "https://llamaperf.com/report/af21f228-8672-4d2c-89ba-9020b9766ec1",
+   "sourceKind": "community",
+   "derivative": false,
+   "lang": "zh"
+  },
+  {
+   "id": "104",
+   "hardware": "AMD Radeon AI PRO R9700 32GB（64GB RAM，210W 功耗墙）",
+   "hwTier": "32GB",
+   "platform": "AMD",
+   "quantText": "⚠ Heretic v3 IQ5R-V4（Radiance 容器）；19GiB n-gram 表从磁盘读",
+   "quantFamily": "其他",
+   "bits": "5-bit",
+   "engines": [
+    "Radiance"
+   ],
+   "engineText": "Radiance 2.9.0（ROCm，DFlash2 自适应草稿窗口）",
+   "techniques": [
+    "DFlash2",
+    "SSD流式"
+   ],
+   "context": "524288，单请求，default low reasoning",
+   "decode": "180.2 中位（167.6–187.1，5 次）；同卡原版 165.0",
+   "prefill": "6,839.3 tok/s",
+   "quality": "⚠ 衍生权重（Heretic v3 无审查微调）；投机解码开、自适应草稿窗口；256 输出多数为 thinking",
+   "memory": "32GB VRAM + 64GB RAM",
+   "source": "llamaperf 用户报告（2026-12-18）",
+   "sourceUrl": "https://llamaperf.com/report/e9d92228-02e4-4709-b913-b9b5aa4dbd79",
+   "sourceKind": "community",
+   "derivative": true,
    "lang": "zh"
   }
  ]
