@@ -1,0 +1,8 @@
+START ctx512k max_context=524288 2026-12-11T00:26:00.403520+00:00
+  round 1: wall=80.6s ok=3/3 ttft=26907ms pp=12181 tg=42.9
+  round 2: wall=84.1s ok=3/3 ttft=27471ms pp=11931 tg=41.8
+DONE ctx512k ok=True
+START ctx1m max_context=1048576 2026-12-11T00:29:52.297763+00:00
+  round 1: wall=82.1s ok=3/3 ttft=27483ms pp=11926 tg=49.5
+  round 2: wall=84.8s ok=3/3 ttft=27399ms pp=11962 tg=35.0
+DONE ctx1m ok=True
