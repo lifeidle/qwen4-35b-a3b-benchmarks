@@ -6,15 +6,15 @@ English · [简体中文](README.md)
 
 ### Unified local-quant baseline (shared across repos)
 
-> Every Benchmark repo leads with the same chart: X = GGUF size (log scale), Y = Top-1 fidelity, six models measured first-hand by Unsloth with the same protocol. The curve knees show the best size/quality trade-off per model; the 24GB line marks a common single-consumer-GPU ceiling. Each repo's hardware map / engine matrix / quality ledger builds on this baseline with its own focus.
+> Every Benchmark repo leads with the same chart: X = GGUF size (log scale), Y = **estimated score after quantization** (full model score x tier fidelity). This answers "how much of the original score survives quantization" and shows the performance gap between models after quantizing; filled dots are quant tiers, hollow rings are the full-precision baseline, and the 24GB line marks a common single-GPU ceiling. Each repo's hardware map / engine matrix / quality ledger builds on this baseline with its own focus.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/unified/local-quant/unified-quant-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="assets/unified/local-quant/unified-quant-light.png">
-  <img src="assets/unified/local-quant/unified-quant-light.png" alt="Local quant selection: size vs fidelity (Unsloth same-protocol tiers)">
+  <img src="assets/unified/local-quant/unified-quant-light.png" alt="Estimated score after quantization: size x official score x fidelity">
 </picture>
 
-> Protocol: Unsloth Dynamic v3.1, Top-1 agreement vs each model's own BF16/lossless reference; Nano uses UD-Q8_K_XL lossless and Muse uses BF16 GGUF, so compare curve shape rather than absolute values. Qwen3.8-27B's official model card publishes no per-tier Top-1/KLD table, so it has no curve; all six models' sizes and sources are in [data.json](assets/unified/local-quant/data.json).
+> Method: full score = AA Intelligence Index v5.0.2 (best=100); tier fidelity = Unsloth official GGUF Top-1 (vs each model's lossless/BF16); estimate = former x latter / 100. AA sources: DeepSeek from AA official 12-15 re-test (max), others from vendor model cards v5.0.2 (xhigh/max) - cross-table system error, direction only. Nano fidelity refs UD-Q8_K_XL lossless, Muse refs BF16 GGUF. Qwen3.8-27B has no official per-tier table, shown as full baseline only (AA 20). All six models' sizes and sources in [data.json](assets/unified/local-quant/data.json).
 
 
 
