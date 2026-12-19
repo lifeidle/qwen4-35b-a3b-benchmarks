@@ -1,0 +1,534 @@
+{
+  "meta": {
+    "created_at": "2026-12-11T01:36:34.745069+00:00",
+    "model": "D:\\models\\Qwen4-35B-A3B\\basalt\\Qwen4-35B-A3B-NVFP4.basalt",
+    "max_context": 1048576,
+    "concurrency": 4,
+    "target_tokens_per_request": 204800,
+    "kv": "int8",
+    "vision": "dynamic",
+    "drafter": "dflash2",
+    "specs": [
+      6,
+      7,
+      8
+    ],
+    "rounds": 3,
+    "max_tokens": 256
+  },
+  "results": [
+    {
+      "spec": 6,
+      "ok": true,
+      "rounds": [
+        {
+          "round": 1,
+          "wall_s": 63.377,
+          "requests_ok": 4,
+          "requests_error": 0,
+          "errors": [],
+          "prompt_tokens_total": 819603,
+          "completion_tokens_total": 245,
+          "end_to_end_prompt_tps": 12932.182,
+          "end_to_end_output_tps": 3.866,
+          "aggregate_decode_after_prefill": 136.925,
+          "per_request_actual_prompt_tokens": [
+            204901,
+            204902,
+            204899,
+            204901
+          ],
+          "per_request_ttft_ms": [
+            14656.3,
+            15326.0,
+            16961.6,
+            15430.6
+          ],
+          "per_request_prompt_tps": [
+            13980.4,
+            13369.6,
+            12080.2,
+            13278.9
+          ],
+          "per_request_decode_tps": [
+            59.8,
+            32.2,
+            43.5,
+            240.9
+          ],
+          "draft_accept_rate": 0.7512
+        },
+        {
+          "round": 2,
+          "wall_s": 66.853,
+          "requests_ok": 4,
+          "requests_error": 0,
+          "errors": [],
+          "prompt_tokens_total": 819603,
+          "completion_tokens_total": 429,
+          "end_to_end_prompt_tps": 12259.783,
+          "end_to_end_output_tps": 6.417,
+          "aggregate_decode_after_prefill": 202.319,
+          "per_request_actual_prompt_tokens": [
+            204902,
+            204901,
+            204901,
+            204899
+          ],
+          "per_request_ttft_ms": [
+            16570.0,
+            15279.2,
+            17259.9,
+            15416.4
+          ],
+          "per_request_prompt_tps": [
+            12365.8,
+            13410.5,
+            11871.5,
+            13291.0
+          ],
+          "per_request_decode_tps": [
+            38.2,
+            43.2,
+            61.1,
+            228.9
+          ],
+          "draft_accept_rate": 0.637
+        },
+        {
+          "round": 3,
+          "wall_s": 68.551,
+          "requests_ok": 4,
+          "requests_error": 0,
+          "errors": [],
+          "prompt_tokens_total": 819599,
+          "completion_tokens_total": 136,
+          "end_to_end_prompt_tps": 11956.082,
+          "end_to_end_output_tps": 1.984,
+          "aggregate_decode_after_prefill": 38.606,
+          "per_request_actual_prompt_tokens": [
+            204898,
+            204901,
+            204901,
+            204899
+          ],
+          "per_request_ttft_ms": [
+            16167.4,
+            14989.3,
+            17167.0,
+            17272.0
+          ],
+          "per_request_prompt_tps": [
+            12673.5,
+            13669.8,
+            11935.7,
+            11863.1
+          ],
+          "per_request_decode_tps": [
+            33.1,
+            8.8,
+            37.0,
+            43.8
+          ],
+          "draft_accept_rate": 0.8425
+        }
+      ],
+      "started_at": "2026-12-11T01:36:34.745083+00:00",
+      "vram_mib_after": 23304,
+      "wall_s": {
+        "median": 66.853,
+        "mean": 66.26,
+        "min": 63.377,
+        "max": 68.551
+      },
+      "ttft_ms": {
+        "median": 15799.0,
+        "mean": 16041.308,
+        "min": 14656.3,
+        "max": 17272.0
+      },
+      "prompt_tps": {
+        "median": 12976.2,
+        "mean": 12815.833,
+        "min": 11863.1,
+        "max": 13980.4
+      },
+      "decode_tps": {
+        "median": 43.35,
+        "mean": 72.542,
+        "min": 8.8,
+        "max": 240.9
+      },
+      "actual_prompt_tokens": {
+        "median": 204901.0,
+        "mean": 204900.417,
+        "min": 204898.0,
+        "max": 204902.0
+      },
+      "end_to_end_prompt_tps": {
+        "median": 12259.783,
+        "mean": 12382.682,
+        "min": 11956.082,
+        "max": 12932.182
+      },
+      "end_to_end_output_tps": {
+        "median": 3.866,
+        "mean": 4.089,
+        "min": 1.984,
+        "max": 6.417
+      },
+      "aggregate_decode_after_prefill": {
+        "median": 136.925,
+        "mean": 125.95,
+        "min": 38.606,
+        "max": 202.319
+      },
+      "draft_accept_rate": 0.751,
+      "kv_line": "[server] kv       0.1/18.1GiB cuda0 elastic slots=4 ceiling=1609472",
+      "config_line": "[server] Qwen4-35B-A3B  kv=int8 ctx=1048576 ple-io=ram drafter=dflash2 max-running=4 spec=6 temp=1.0 top_p=0.95 top_k=20 vision=gpu0",
+      "finished_at": "2026-12-11T01:40:54.234387+00:00"
+    },
+    {
+      "spec": 7,
+      "ok": true,
+      "rounds": [
+        {
+          "round": 1,
+          "wall_s": 64.398,
+          "requests_ok": 4,
+          "requests_error": 0,
+          "errors": [],
+          "prompt_tokens_total": 819587,
+          "completion_tokens_total": 426,
+          "end_to_end_prompt_tps": 12726.841,
+          "end_to_end_output_tps": 6.615,
+          "aggregate_decode_after_prefill": 121.489,
+          "per_request_actual_prompt_tokens": [
+            204898,
+            204898,
+            204896,
+            204895
+          ],
+          "per_request_ttft_ms": [
+            14778.7,
+            16157.9,
+            16218.4,
+            16348.3
+          ],
+          "per_request_prompt_tps": [
+            13864.4,
+            12681.0,
+            12633.6,
+            12533.1
+          ],
+          "per_request_decode_tps": [
+            61.6,
+            61.2,
+            25.6,
+            246.1
+          ],
+          "draft_accept_rate": 0.7224
+        },
+        {
+          "round": 2,
+          "wall_s": 65.218,
+          "requests_ok": 4,
+          "requests_error": 0,
+          "errors": [],
+          "prompt_tokens_total": 819600,
+          "completion_tokens_total": 256,
+          "end_to_end_prompt_tps": 12567.123,
+          "end_to_end_output_tps": 3.925,
+          "aggregate_decode_after_prefill": 137.638,
+          "per_request_actual_prompt_tokens": [
+            204899,
+            204901,
+            204898,
+            204902
+          ],
+          "per_request_ttft_ms": [
+            16203.4,
+            15710.6,
+            16958.9,
+            15410.7
+          ],
+          "per_request_prompt_tps": [
+            12645.4,
+            13042.2,
+            12082.0,
+            13296.1
+          ],
+          "per_request_decode_tps": [
+            45.7,
+            63.7,
+            54.2,
+            249.2
+          ],
+          "draft_accept_rate": 0.7061
+        },
+        {
+          "round": 3,
+          "wall_s": 67.647,
+          "requests_ok": 4,
+          "requests_error": 0,
+          "errors": [],
+          "prompt_tokens_total": 819597,
+          "completion_tokens_total": 406,
+          "end_to_end_prompt_tps": 12115.841,
+          "end_to_end_output_tps": 6.002,
+          "aggregate_decode_after_prefill": 114.729,
+          "per_request_actual_prompt_tokens": [
+            204900,
+            204900,
+            204898,
+            204899
+          ],
+          "per_request_ttft_ms": [
+            16688.0,
+            15846.0,
+            17253.4,
+            16323.7
+          ],
+          "per_request_prompt_tps": [
+            12278.3,
+            12930.7,
+            11875.8,
+            12552.2
+          ],
+          "per_request_decode_tps": [
+            51.9,
+            32.7,
+            50.3,
+            405.4
+          ],
+          "draft_accept_rate": 0.6347
+        }
+      ],
+      "started_at": "2026-12-11T01:40:54.249641+00:00",
+      "vram_mib_after": 23324,
+      "wall_s": {
+        "median": 65.218,
+        "mean": 65.754,
+        "min": 64.398,
+        "max": 67.647
+      },
+      "ttft_ms": {
+        "median": 16210.9,
+        "mean": 16158.167,
+        "min": 14778.7,
+        "max": 17253.4
+      },
+      "prompt_tps": {
+        "median": 12639.5,
+        "mean": 12701.233,
+        "min": 11875.8,
+        "max": 13864.4
+      },
+      "decode_tps": {
+        "median": 57.7,
+        "mean": 112.3,
+        "min": 25.6,
+        "max": 405.4
+      },
+      "actual_prompt_tokens": {
+        "median": 204898.5,
+        "mean": 204898.667,
+        "min": 204895.0,
+        "max": 204902.0
+      },
+      "end_to_end_prompt_tps": {
+        "median": 12567.123,
+        "mean": 12469.935,
+        "min": 12115.841,
+        "max": 12726.841
+      },
+      "end_to_end_output_tps": {
+        "median": 6.002,
+        "mean": 5.514,
+        "min": 3.925,
+        "max": 6.615
+      },
+      "aggregate_decode_after_prefill": {
+        "median": 121.489,
+        "mean": 124.619,
+        "min": 114.729,
+        "max": 137.638
+      },
+      "draft_accept_rate": 0.706,
+      "kv_line": "[server] kv       0.1/18.1GiB cuda0 elastic slots=4 ceiling=1609472",
+      "config_line": "[server] Qwen4-35B-A3B  kv=int8 ctx=1048576 ple-io=ram drafter=dflash2 max-running=4 spec=7 temp=1.0 top_p=0.95 top_k=20 vision=gpu0",
+      "finished_at": "2026-12-11T01:45:01.420077+00:00"
+    },
+    {
+      "spec": 8,
+      "ok": true,
+      "rounds": [
+        {
+          "round": 1,
+          "wall_s": 64.737,
+          "requests_ok": 4,
+          "requests_error": 0,
+          "errors": [],
+          "prompt_tokens_total": 819602,
+          "completion_tokens_total": 358,
+          "end_to_end_prompt_tps": 12660.498,
+          "end_to_end_output_tps": 5.53,
+          "aggregate_decode_after_prefill": 105.058,
+          "per_request_actual_prompt_tokens": [
+            204900,
+            204901,
+            204900,
+            204901
+          ],
+          "per_request_ttft_ms": [
+            14891.7,
+            15022.1,
+            16586.9,
+            16718.9
+          ],
+          "per_request_prompt_tps": [
+            13759.3,
+            13640.0,
+            12353.1,
+            12255.7
+          ],
+          "per_request_decode_tps": [
+            38.8,
+            31.4,
+            52.7,
+            131.1
+          ],
+          "draft_accept_rate": 0.7086
+        },
+        {
+          "round": 2,
+          "wall_s": 66.749,
+          "requests_ok": 4,
+          "requests_error": 0,
+          "errors": [],
+          "prompt_tokens_total": 819593,
+          "completion_tokens_total": 273,
+          "end_to_end_prompt_tps": 12278.659,
+          "end_to_end_output_tps": 4.09,
+          "aggregate_decode_after_prefill": 85.602,
+          "per_request_actual_prompt_tokens": [
+            204899,
+            204898,
+            204899,
+            204897
+          ],
+          "per_request_ttft_ms": [
+            16022.5,
+            15035.3,
+            16892.4,
+            16553.4
+          ],
+          "per_request_prompt_tps": [
+            12788.2,
+            13627.8,
+            12129.7,
+            12377.9
+          ],
+          "per_request_decode_tps": [
+            28.3,
+            18.5,
+            53.2,
+            99.6
+          ],
+          "draft_accept_rate": 0.6111
+        },
+        {
+          "round": 3,
+          "wall_s": 68.067,
+          "requests_ok": 4,
+          "requests_error": 0,
+          "errors": [],
+          "prompt_tokens_total": 819602,
+          "completion_tokens_total": 359,
+          "end_to_end_prompt_tps": 12041.156,
+          "end_to_end_output_tps": 5.274,
+          "aggregate_decode_after_prefill": 103.558,
+          "per_request_actual_prompt_tokens": [
+            204900,
+            204902,
+            204897,
+            204903
+          ],
+          "per_request_ttft_ms": [
+            16916.8,
+            15276.8,
+            17060.8,
+            17330.8
+          ],
+          "per_request_prompt_tps": [
+            12112.2,
+            13412.6,
+            12009.8,
+            11823.1
+          ],
+          "per_request_decode_tps": [
+            31.6,
+            21.1,
+            52.5,
+            126.5
+          ],
+          "draft_accept_rate": 0.7066
+        }
+      ],
+      "started_at": "2026-12-11T01:45:01.422876+00:00",
+      "vram_mib_after": 23310,
+      "wall_s": {
+        "median": 66.749,
+        "mean": 66.518,
+        "min": 64.737,
+        "max": 68.067
+      },
+      "ttft_ms": {
+        "median": 16570.15,
+        "mean": 16192.367,
+        "min": 14891.7,
+        "max": 17330.8
+      },
+      "prompt_tps": {
+        "median": 12365.5,
+        "mean": 12690.783,
+        "min": 11823.1,
+        "max": 13759.3
+      },
+      "decode_tps": {
+        "median": 45.65,
+        "mean": 57.108,
+        "min": 18.5,
+        "max": 131.1
+      },
+      "actual_prompt_tokens": {
+        "median": 204900.0,
+        "mean": 204899.75,
+        "min": 204897.0,
+        "max": 204903.0
+      },
+      "end_to_end_prompt_tps": {
+        "median": 12278.659,
+        "mean": 12326.771,
+        "min": 12041.156,
+        "max": 12660.498
+      },
+      "end_to_end_output_tps": {
+        "median": 5.274,
+        "mean": 4.965,
+        "min": 4.09,
+        "max": 5.53
+      },
+      "aggregate_decode_after_prefill": {
+        "median": 103.558,
+        "mean": 98.073,
+        "min": 85.602,
+        "max": 105.058
+      },
+      "draft_accept_rate": 0.707,
+      "kv_line": "[server] kv       0.1/18.1GiB cuda0 elastic slots=4 ceiling=1609472",
+      "config_line": "[server] Qwen4-35B-A3B  kv=int8 ctx=1048576 ple-io=ram drafter=dflash2 max-running=4 spec=8 temp=1.0 top_p=0.95 top_k=20 vision=gpu0",
+      "finished_at": "2026-12-11T01:49:12.610536+00:00"
+    }
+  ]
+}
