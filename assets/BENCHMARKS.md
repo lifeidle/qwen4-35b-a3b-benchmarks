@@ -4,7 +4,7 @@
 
 > 口径：所有数字均来自公开的 GitHub / Hugging Face 仓库、官方模型卡或社区实测，按来源原样记录，**不跨来源混算**。tok/s 越大越好；质量列保留原报告的准确率 / KLD / Top-1 / 一致性口径。
 > 不同来源的提示词长度、KV 精度、思考档位、批处理大小都可能不同，比较时请看「条件」列。
-> 想按硬件档位 / 引擎 / 量化筛选并点图看全部 102 条 → [交互式硬件速查](hardware-guide.html)；首页静态图见 [硬件速查地图](decision/hardware-map.png)。
+> 想按硬件档位 / 引擎 / 量化筛选并点图看全部 104 条 → [交互式硬件速查](hardware-guide.html)；首页静态图见 [硬件速查地图](decision/hardware-map.png)。
 
 > 每条实测同时打三个标签：**L1 硬件/显存 × L2 量化版本 × L3 引擎驱动技术**。静态总览（各标签覆盖条数）如下；按任意维度组合筛选请用 [离线交互矩阵](matrix3d.html)。
 
@@ -132,6 +132,7 @@
 > **2026-12-16 新增 3 行**（93–95）：PR #5 Apple M1 Pro 16GB 衍生 2-bit（93，⚠ 衍生）；2× 5060 Ti Basalt NVFP4 TP2（94，⚠ 单次 smoke）；AMD MI50 32GB Strata（95）。
 > **2026-12-17 新增 2 行**（96–97）：12-16 llamaperf 一手——3060 abliterated（96，⚠ 衍生）、5090 Apex MXFP8（97，⚠ 衍生微调模型，峰值 776.9）。
 > **2026-12-18 新增 5 行**（98–102）：9070 XT GSQ-RCO（98）、JetBrains Junie Local Strata fork（99-100）、Google LiteRT-LM 新引擎（101）、W7900D MTP 对照（102）。
+> **2026-12-19 新增 2 行**（103–104）：9070 XT + DFlash2 Strata 峰值纪录（103）、R9700 Heretic v3（104，⚠ 衍生）。
 
 | # | 硬件 | 引擎 | 量化 / 精度 | 上下文 | 解码 tok/s | 预填充 tok/s | 质量指标 | 显存 / 内存 | 三层标签 | 来源 |
 | ---: | --- | --- | --- | ---: | --- | ---: | --- | --- | --- | --- |
@@ -237,6 +238,8 @@
 | 100 | RTX 5070 Ti 16GB / 3090 24GB / 4090（500K） | JetBrains Strata fork | UD-Q3_K_XL（12/16GB）/ UD-Q4_K_M（24GB+） | 450K / 500K | 5070Ti 324（450K 134）；3090 321（1.8× vs upstream）；4090 500K 12GB档 114 / 16GB档 155 | 5070Ti 6,869（450K 3,410）；4090 500K 5,210/5,751 | Terminal-Bench 2.1 66/88（75.0%，vs FP8 55/88）；sustained 16GB 297 / 12GB 201；比 llama.cpp 快 7.3-8.2× | 14.4 GiB VRAM @4090 500K | L1:多卡·NVIDIA / L2:UD-Q·3-bit / L3:Strata·专家卸载·SSD流式 | [JetBrains 官方博客（2026-12-17）](https://blog.jetbrains.com/junie/2026/12/qwen4-35b-junie-local) |
 | 101 | RTX 5080 Laptop 16GB / RTX 4090 24GB（TensorRT-RTX） | Google LiteRT-LM（单文件 .litertlm） | Q3（3.4bit，14.1GB GPU）/ Q2（2.4bit，10.0GB GPU）；敏感层8bit+MoE2-4bit+Engram SSD分页 | 256K（Mac mini 128K） | 5080 Laptop Q2 125（256K 零OOM）；4090 Q4 198 | 5080 Q2 4,379；4090 Q4 10,092 / Q3·Q2 9,300+ | 官方称单 token 常规解码未启用 MTP；Q3 HumanEval 92.1%（vs Q4 88.4%）省显存16%，Q2 省41%；1M 上下文通过密码检索 | Q2 仅 10.0 GiB GPU 权重 | L1:16GB·NVIDIA / L2:其他·3-bit / L3:LiteRT-LM·PLE卸载·SSD流式 | [快科技转述 Google 官方（2026-12-17）](https://www.163.com/dy/article/LEC4GP6G0511CPVM.html) |
 | 102 | AMD Radeon PRO W7900D 48GB（500GB RAM） | llama.cpp rdna-boosts（HIP，MTP n-max 2） | UD-IQ4_XS / UD-Q4_K_XL / UD-Q6_K_XL（q8_0 KV，PLE 卸载 CPU） | 262144（2K/10K/50K 提示） | Q4_K_XL 无MTP 101/100/90 → MTP2 137/135/119；IQ4_XS 80/78/72 → 124/127/105；Q6_K_XL 101/98/89 → 119/138/120 | 1,509–2,437（MTP2） | MTP n-max 2 最佳（+~30%）；Q4_K_XL 甜点（~36GB），Q6_K_XL 大44%速度打平不值 | 48GB 装下 256K + q8_0 KV | L1:48GB+·AMD / L2:UD-Q·4-bit / L3:llama.cpp·MTP·PLE卸载 | [魔搭 bbsdybbsdy 一手（2026-12-18）](https://www.modelscope.cn/posts/440155) |
+| 103 | AMD RX 9070 XT 16GB（ROCm 7.2.4，7800X3D + 96GB） | Strata v0.2.34（DFlash2+MTP，PLE 锁内存） | GSQ-RCO IQ3_XXS + DFlash2（3-bit） | 131072；4K/16K；8 并发 | 174.4 avg（HE+，295.5 med/326 pk，Strata 峰值纪录）；standard-v1 171.8@4K/173.2@16K；8 并发 168.0（0.840 t/s/W） | 3,516 @4K / 3,880 @16K | HE+ 92.68%/89.63%（0 err）；LCB v6 76.67%（+10pp vs H100 FP8）；AIME25 86.67%；99.1% 专家驻留 | 11.18 GiB VRAM（10,152/10,240 专家） | L1:16GB·AMD / L2:其他·3-bit / L3:Strata·DFlash2·MTP | [llamaperf 用户报告（2026-12-18）](https://llamaperf.com/report/af21f228-8672-4d2c-89ba-9020b9766ec1) |
+| 104 | AMD Radeon AI PRO R9700 32GB（64GB RAM，210W） | Radiance 2.9.0（DFlash2 自适应窗口） | Heretic v3 IQ5R-V4（⚠ 衍生无审查；19GiB n-gram 磁盘读） | 524288，单请求，low thinking | 180.2 中位（167.6–187.1，5 次）；同卡原版 165.0 | 6,839.3 tok/s | ⚠ 衍生权重；投机解码开；256 输出多数为 thinking | 32GB VRAM + 64GB RAM | ⚠衍生 · L1:32GB·AMD / L2:其他·5-bit / L3:Radiance·DFlash2·SSD流式 | [llamaperf 用户报告（2026-12-18）](https://llamaperf.com/report/e9d92228-02e4-4709-b913-b9b5aa4dbd79) |
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="dark/qwen4-rtx3090-freetoken.png">
