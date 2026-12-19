@@ -1,0 +1,15 @@
+START c=1 target=1047552 ceiling=1048576
+  round 1: wall=119.3s ok=1/1 ttft=117036ms e2e_pp=8778
+  round 2: wall=122.9s ok=1/1 ttft=122527ms e2e_pp=8523
+  ERROR 'float' object is not iterable
+DONE c=1 ok=True
+START c=2 target=817408 ceiling=1636864
+  round 1: wall=737.8s ok=2/2 ttft=366896ms e2e_pp=2216
+  round 2: wall=229.3s ok=2/2 ttft=108211ms e2e_pp=7130
+  ERROR 'float' object is not iterable
+DONE c=2 ok=True
+START c=3 target=541952 ceiling=1628928
+  round 1: wall=151.7s ok=3/3 ttft=50591ms e2e_pp=10716
+  round 2: wall=155.8s ok=3/3 ttft=50896ms e2e_pp=10440
+  ERROR 'float' object is not iterable
+DONE c=3 ok=True
