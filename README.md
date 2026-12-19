@@ -4,6 +4,20 @@
 
 [English](README.en.md) · 简体中文
 
+### 本地量化选型统一基线（三仓共用）
+
+> 所有 Benchmark 仓的首张图统一为这张：X=GGUF 体积（对数轴）、Y=Top-1 保真度，六款模型的 Unsloth 官方逐档实测同源可比。看曲线的拐点就知道每款模型在哪个体积档最划算；24GB 竖线是消费级单卡的常见上限。各仓后面的硬件地图 / 引擎矩阵 / 质量台账是在这张基线之上按本仓侧重点展开。
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/unified/local-quant/unified-quant-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="assets/unified/local-quant/unified-quant-light.png">
+  <img src="assets/unified/local-quant/unified-quant-light.png" alt="本地量化选型：体积 × 质量保真度（Unsloth 同源逐档实测）">
+</picture>
+
+> 口径：Unsloth Dynamic v3.1，Top-1 一致率对各自 BF16/lossless 参考；Nano 参考是 UD-Q8_K_XL lossless、Muse 是 BF16 GGUF，拐点可比、绝对值不横比。Qwen3.8-27B 官方模型卡无逐档 Top-1/KLD 表，故不出曲线；六款模型的完整体积与来源见 [data.json](assets/unified/local-quant/data.json)。
+
+
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.png">
