@@ -1,6 +1,6 @@
 # Qwen4-35B-A3B Benchmark Matrix: Quantization × Hardware × Engine
 
-![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue?style=flat-square) ![Stars](https://img.shields.io/github/stars/lifeidle/qwen4-35b-a3b-benchmarks?style=flat-square) ![Last commit](https://img.shields.io/github/last-commit/lifeidle/qwen4-35b-a3b-benchmarks?style=flat-square) ![102 data rows](https://img.shields.io/badge/102-data%20rows-blue?style=flat-square) ![27 engines](https://img.shields.io/badge/27-engines-purple?style=flat-square) ![9 charts](https://img.shields.io/badge/9-charts-orange?style=flat-square) ![11 quant families](https://img.shields.io/badge/11-quant%20families-green?style=flat-square)
+![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue?style=flat-square) ![Stars](https://img.shields.io/github/stars/lifeidle/qwen4-35b-a3b-benchmarks?style=flat-square) ![Last commit](https://img.shields.io/github/last-commit/lifeidle/qwen4-35b-a3b-benchmarks?style=flat-square) ![104 data rows](https://img.shields.io/badge/104-data%20rows-blue?style=flat-square) ![27 engines](https://img.shields.io/badge/27-engines-purple?style=flat-square) ![9 charts](https://img.shields.io/badge/9-charts-orange?style=flat-square) ![11 quant families](https://img.shields.io/badge/11-quant%20families-green?style=flat-square)
 
 English · [简体中文](README.md)
 
@@ -26,7 +26,7 @@ English · [简体中文](README.md)
 
 ### Three-layer view: reading every run
 
-> Every run carries three tags: **L1 hardware/VRAM** (what fits, memory bandwidth), **L2 quantization** (quality loss and size), **L3 engine/driver** (llama.cpp / Strata / vLLM plus MTP / DFlash2 / MoE-cache techniques). 102 runs, 76 first-hand from community/author, 21 official/institutional; derivative weights (uncensored / custom mixed-precision) are marked ⚠️ and kept separate from official original weights. Filter by any combination in the [offline interactive matrix](assets/matrix3d.html) (no network needed); the static overview chart, per-run configs and sources are in [BENCHMARKS](assets/BENCHMARKS.md).
+> Every run carries three tags: **L1 hardware/VRAM** (what fits, memory bandwidth), **L2 quantization** (quality loss and size), **L3 engine/driver** (llama.cpp / Strata / vLLM plus MTP / DFlash2 / MoE-cache techniques). 104 runs, 78 first-hand from community/author, 21 official/institutional; derivative weights (uncensored / custom mixed-precision) are marked ⚠️ and kept separate from official original weights. Filter by any combination in the [offline interactive matrix](assets/matrix3d.html) (no network needed); the static overview chart, per-run configs and sources are in [BENCHMARKS](assets/BENCHMARKS.md).
 
 ### Hardware quick reference
 
@@ -36,7 +36,7 @@ English · [简体中文](README.md)
   <img src="assets/decision/hardware-map-en.png" alt="Hardware quick reference map: VRAM tier × engine × speed">
 </picture>
 
-> This map lays all **102 measured runs** out as **6 VRAM tiers × 6 engine families**: each cell shows the record count and a representative decode range, colour = engine family, ⚠ = special methodology (excluded from the range). Below, the same tiers organise the full lookup table. Use the [interactive hardware guide](assets/hardware-guide.html) to filter all 102 runs by tier / engine / quant / caveat.
+> This map lays all **104 measured runs** out as **6 VRAM tiers × 6 engine families**: each cell shows the record count and a representative decode range, colour = engine family, ⚠ = special methodology (excluded from the range). Below, the same tiers organise the full lookup table. Use the [interactive hardware guide](assets/hardware-guide.html) to filter all 104 runs by tier / engine / quant / caveat.
 
 **Start here: pick a tier**
 
@@ -388,3 +388,4 @@ A: Upstream still cannot (Blackwell sm_120 only, PR #1263 unmerged). A community
 - 2026-12-16: Matrix 92→**95 runs**: PR #5 merged (93, Apple M1 Pro 16GB derivative 2-bit Unbound + self-trained EnCode DFlash2, 28.23→35.10 tok/s +24.3%, ⚠ derivative) plus two 12-15 first-hand llamaperf runs (94 2× RTX 5060 Ti Basalt NVFP4 TP2 315.5 tok/s, ⚠ single smoke pass; 95 AMD MI50 32GB Strata Q6_K_XL 89.96, median of 5). Charts and interactive guide regenerated with 95 runs.
 - 2026-12-17: Matrix 95→**97 runs**: two 12-16 first-hand llamaperf additions, both ⚠ derivative weights — 96 RTX 3060 12GB Basalt abliterated UD-Q4_K_XL (75.0, 512K); 97 RTX 5090 Basalt Apex MXFP8 (peak **776.9**, highest 5090 single-stream in this repo, but a BF16 MoE post-training fine-tuned derivative, not official stock weights; several benchmarks improved vs stock but IFEval/HumanEval+ regressed). Charts and interactive guide regenerated with 97 runs.
 - 2026-12-18: Matrix 97→**102 runs**: five first-hand 12-17/18 additions — RX 9070 XT GSQ-RCO IQ3_XXS (171.3, self-claimed 16GB record, HumanEval+ 94.51%); JetBrains official Junie Local Strata fork (RTX 4070 SUPER 12GB **167** / 5070 Ti 16GB 324 / RTX 3090 321, 500K ctx, 57/100 quality ties FP8, ⚠ early preview); Google **LiteRT-LM** new engine single-file build (5080 Laptop Q2 125 / 4090 Q4 198, MTP off); W7900D 48GB MTP comparison (Q4_K_XL 101→137). Engines 33→34 (LiteRT-LM). Charts and interactive guide regenerated with 102 runs.
+- 2026-12-19: Matrix 102→**104 runs**: two 12-18 first-hand llamaperf runs — 103 RX 9070 XT 16GB Strata v0.2.34 + DFlash2 (**174.4** avg / 326 peak, Strata peak record; HE+ 92.68%, LCB v6 76.67%); 104 R9700 32GB Radiance Heretic v3 (180.2, ⚠ derivative uncensored). Charts and interactive guide regenerated with 104 runs.
