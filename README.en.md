@@ -4,6 +4,20 @@
 
 English · [简体中文](README.md)
 
+### Unified local-quant baseline (shared across repos)
+
+> Every Benchmark repo leads with the same chart: X = GGUF size (log scale), Y = Top-1 fidelity, six models measured first-hand by Unsloth with the same protocol. The curve knees show the best size/quality trade-off per model; the 24GB line marks a common single-consumer-GPU ceiling. Each repo's hardware map / engine matrix / quality ledger builds on this baseline with its own focus.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/unified/local-quant/unified-quant-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="assets/unified/local-quant/unified-quant-light.png">
+  <img src="assets/unified/local-quant/unified-quant-light.png" alt="Local quant selection: size vs fidelity (Unsloth same-protocol tiers)">
+</picture>
+
+> Protocol: Unsloth Dynamic v3.1, Top-1 agreement vs each model's own BF16/lossless reference; Nano uses UD-Q8_K_XL lossless and Muse uses BF16 GGUF, so compare curve shape rather than absolute values. Qwen3.8-27B's official model card publishes no per-tier Top-1/KLD table, so it has no curve; all six models' sizes and sources are in [data.json](assets/unified/local-quant/data.json).
+
+
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.png">
