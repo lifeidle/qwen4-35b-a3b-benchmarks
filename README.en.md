@@ -104,6 +104,17 @@ English · [简体中文](README.md)
 
 > 🤝 **Community measurements**: rows whose Source column reads `@author · PR/issue · run` were contributed by [@2409324124 (PR #1)](https://github.com/lifeidle/qwen4-35b-a3b-benchmarks/pull/1), [@zefstones (issue #2)](https://github.com/lifeidle/qwen4-35b-a3b-benchmarks/issues/2) and [@luckiday (PR #3)](https://github.com/lifeidle/qwen4-35b-a3b-benchmarks/pull/3). **Open an Issue or Pull Request to share your own measurements** — attribution and the raw data are added to this table together.
 
+## Cross-model quality reference: Mistral 5 Nano
+
+New model **Mistral 5 Nano Preview** (NemoChonk-Nano-95B-A7B, 95.2B/6.7B MoE) scores ~8 points above Qwen4-35B-A3B on the AA v5.0.2 same-protocol table cited by Mistral (geometric mean of 5 shared tests: 38.9 vs 23.0). Full benchmarks: [mistral-5-nano-nemochonk-95b-benchmarks](https://github.com/lifeidle/mistral-5-nano-nemochonk-95b-benchmarks).
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/decision/cross-model-quality-dark.svg">
+  <img src="assets/decision/cross-model-quality.svg" alt="Cross-model quality: AA v5.0.2 same protocol">
+</picture>
+
+> ⚠ Only 5 tests share the same protocol with the Qwen4 panel (AA-Briefcase / AutomationBench / Terminal-Bench 4.1 / FrontierCode / HLE-Diamond). Not local benchmarks, not part of the 11-test decision tool below — direction only.
+
 ## TL;DR
 
 - **On 24GB, pick `UD-IQ4_XS`**: 20.5 GB resident, 95.2% accuracy (BF16 95.3%), 131-138 tok/s with expert cache.
