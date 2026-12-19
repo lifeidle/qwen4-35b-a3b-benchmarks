@@ -14,7 +14,7 @@ English · [简体中文](README.md)
   <img src="assets/unified/local-quant/unified-quant-light.png" alt="Estimated score after quantization: size x official score x fidelity">
 </picture>
 
-> Method: full score = AA Intelligence Index v5.0.2 (best=100); tier fidelity = Unsloth official GGUF Top-1 (vs each model's lossless/BF16); estimate = former x latter / 100. AA sources: DeepSeek from AA official 12-15 re-test (max), others from vendor model cards v5.0.2 (xhigh/max) - cross-table system error, direction only. Nano fidelity refs UD-Q8_K_XL lossless, Muse refs BF16 GGUF. Qwen3.8-27B has no official per-tier table, shown as full baseline only (AA 20). All six models' sizes and sources in [data.json](assets/unified/local-quant/data.json).
+> Method (shared by all three repos and their panorama charts): full score = geometric mean of 6 common AA v5.0.2 subtests (AutomationBench / GDP.pdf / FrontierCode / Terminal-Bench 4.1 / TB-Science / HLE-Diamond), each normalized to best=100 - geometric mean penalizes weak spots, more comprehensive than a single composite; tier fidelity = Unsloth official GGUF Top-1 (vs each model's lossless/BF16); estimate = former x latter / 100. Qwen3.8-27B is dragged down by TB-Science=0.5 (index 23.4) and has no per-tier table, shown as full baseline only. Every input has a citable source; est is directional, not measured. All six models' sizes and sources in [data.json](assets/unified/local-quant/data.json).
 
 
 
