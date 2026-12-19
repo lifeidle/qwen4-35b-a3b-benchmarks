@@ -130,27 +130,27 @@
 <circle cx="1079.1" cy="128.7" r="4" fill="#1c7ed6" fill-opacity="0.92" stroke="#0d1117" stroke-width="1"/>
 <circle cx="1079.1" cy="118.9" r="5" fill="#1c7ed6" fill-opacity="0.25" stroke="#1c7ed6" stroke-width="2"/>
 <circle cx="466.1" cy="602.5" r="5" fill="#2f9e44" fill-opacity="0.25" stroke="#2f9e44" stroke-width="2"/>
-<rect x="783" y="400" width="300" height="204" rx="8" fill="#0d1117" fill-opacity="0.95" stroke="#30363d" stroke-width="1"/>
-<text x="795" y="430" font-size="12.5" font-weight="700" fill="#e6edf3">六模型 · AA 同侪位置 → 推测跑分</text>
-<line x1="795" y1="450.0" x2="821" y2="450.0" stroke="#0ca678" stroke-width="2.6"/>
-<circle cx="808" cy="450.0" r="3.6" fill="#0ca678"/>
-<text x="829" y="454.0" font-size="11.5" fill="#e6edf3">Muse 1.5 · 78.8</text>
-<line x1="795" y1="477.0" x2="821" y2="477.0" stroke="#e8590c" stroke-width="2.6"/>
-<circle cx="808" cy="477.0" r="3.6" fill="#e8590c"/>
-<text x="829" y="481.0" font-size="11.5" fill="#e6edf3">Qwen4-35B-A3B · 42.6</text>
-<line x1="795" y1="504.0" x2="821" y2="504.0" stroke="#7048e8" stroke-width="2.6"/>
-<circle cx="808" cy="504.0" r="3.6" fill="#7048e8"/>
-<text x="829" y="508.0" font-size="11.5" fill="#e6edf3">Flash-Next · 53.0</text>
-<line x1="795" y1="531.0" x2="821" y2="531.0" stroke="#e03131" stroke-width="2.6"/>
-<circle cx="808" cy="531.0" r="3.6" fill="#e03131"/>
-<text x="829" y="535.0" font-size="11.5" fill="#e6edf3">Mistral Nano · 78.2</text>
-<line x1="795" y1="558.0" x2="821" y2="558.0" stroke="#1c7ed6" stroke-width="2.6"/>
-<circle cx="808" cy="558.0" r="3.6" fill="#1c7ed6"/>
-<text x="829" y="562.0" font-size="11.5" fill="#e6edf3">DeepSeek V4.1 · 97.5</text>
-<line x1="795" y1="585.0" x2="821" y2="585.0" stroke="#2f9e44" stroke-width="2.6"/>
-<circle cx="808" cy="585.0" r="3.6" fill="#2f9e44"/>
-<text x="829" y="589.0" font-size="11.5" fill="#e6edf3">Qwen3.8-27B · 23.5</text>
+<rect x="783" y="370" width="300" height="186" rx="8" fill="#0d1117" fill-opacity="0.95" stroke="#30363d" stroke-width="1"/>
+<text x="795" y="400" font-size="12.5" font-weight="700" fill="#e6edf3">六模型 · AA 同侪位置 → 推测跑分</text>
+<line x1="795" y1="420.0" x2="821" y2="420.0" stroke="#0ca678" stroke-width="2.6"/>
+<circle cx="808" cy="420.0" r="3.6" fill="#0ca678"/>
+<text x="829" y="424.0" font-size="11.5" fill="#e6edf3">Muse 1.5 · 78.8</text>
+<line x1="795" y1="444.0" x2="821" y2="444.0" stroke="#e8590c" stroke-width="2.6"/>
+<circle cx="808" cy="444.0" r="3.6" fill="#e8590c"/>
+<text x="829" y="448.0" font-size="11.5" fill="#e6edf3">Qwen4-35B-A3B · 42.6</text>
+<line x1="795" y1="468.0" x2="821" y2="468.0" stroke="#7048e8" stroke-width="2.6"/>
+<circle cx="808" cy="468.0" r="3.6" fill="#7048e8"/>
+<text x="829" y="472.0" font-size="11.5" fill="#e6edf3">Flash-Next · 53.0</text>
+<line x1="795" y1="492.0" x2="821" y2="492.0" stroke="#e03131" stroke-width="2.6"/>
+<circle cx="808" cy="492.0" r="3.6" fill="#e03131"/>
+<text x="829" y="496.0" font-size="11.5" fill="#e6edf3">Mistral Nano · 78.2</text>
+<line x1="795" y1="516.0" x2="821" y2="516.0" stroke="#1c7ed6" stroke-width="2.6"/>
+<circle cx="808" cy="516.0" r="3.6" fill="#1c7ed6"/>
+<text x="829" y="520.0" font-size="11.5" fill="#e6edf3">DeepSeek V4.1 · 97.5</text>
+<line x1="795" y1="540.0" x2="821" y2="540.0" stroke="#2f9e44" stroke-width="2.6"/>
+<circle cx="808" cy="540.0" r="3.6" fill="#2f9e44"/>
+<text x="829" y="544.0" font-size="11.5" fill="#e6edf3">Qwen3.8-27B · 23.5</text>
 <text x="78" y="618" font-size="10.5" fill="#8b949e">公式：6 项 AA v5.0.2 共同分项(auto/gdp/fc/tb/tbs/hle)逐项归一化后几何平均 × 档位保真度。几何平均惩罚短板。</text>
 <text x="78" y="636" font-size="10.5" fill="#8b949e">Qwen3.8-27B 无逐档保真度表，仅示满血基准点（index 23.4，TB-Science=0.5 拉低）。est 是方向性估算，非实测；口径见 data.json。</text>
-<text x="1120" y="652" font-size="10.5" fill="#8b949e" text-anchor="end">github.com/lifeidle/*-benchmarks</text>
+<text x="1120" y="652" font-size="10.5" fill="#8b949e" text-anchor="end">github.com/lifeidle/qwen4-35b-a3b-benchmarks</text>
 </svg>
