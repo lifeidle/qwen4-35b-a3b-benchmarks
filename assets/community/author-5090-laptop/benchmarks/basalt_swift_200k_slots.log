@@ -1,0 +1,22 @@
+START c=4 2026-12-14T01:45:50.295378+00:00
+  round 1: wall=65.2s ok=4/4 ttft=15983ms e2e_pp=12576 agg_tg=82.7 accept=0.7443
+  round 2: wall=67.2s ok=4/4 ttft=16532ms e2e_pp=12196 agg_tg=40.9 accept=0.7972
+  round 3: wall=67.6s ok=4/4 ttft=16447ms e2e_pp=12126 agg_tg=67.2 accept=0.7333
+  ERROR 'per_request_actual_prompt_tokens'
+DONE c=4 ok=True
+START c=5 2026-12-14T01:50:05.018260+00:00
+  ERROR server exited early rc=2; see C:\Users\chenhua\Desktop\qwen4-35b-a3b-5090\repo\docs\benchmarks\matrix-logs\swift-200k-c5.log
+DONE c=5 ok=False
+START c=6 2026-12-14T01:50:07.477473+00:00
+  round 1: wall=98.6s ok=6/6 ttft=16376ms e2e_pp=12462 agg_tg=75.6 accept=0.6824
+  round 2: wall=101.7s ok=6/6 ttft=16598ms e2e_pp=12094 agg_tg=82.3 accept=0.7028
+  round 3: wall=102.4s ok=6/6 ttft=16602ms e2e_pp=12008 agg_tg=96.4 accept=0.6717
+  ERROR 'per_request_actual_prompt_tokens'
+DONE c=6 ok=True
+ALL DONE
+START c=5 2026-12-14T01:56:33.926909+00:00
+  round 1: wall=83.9s ok=5/5 ttft=15980ms e2e_pp=12205 agg_tg=108.2 accept=0.6217
+  round 2: wall=85.7s ok=5/5 ttft=17010ms e2e_pp=11955 agg_tg=100.6 accept=0.6578
+  round 3: wall=84.3s ok=5/5 ttft=16465ms e2e_pp=12158 agg_tg=102.1 accept=0.658
+DONE c=5 ok=True
+ALL DONE
