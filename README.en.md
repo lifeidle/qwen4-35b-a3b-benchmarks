@@ -19,18 +19,12 @@ English · [简体中文](README.md)
 
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.png">
-  <img src="assets/hero-light.png" alt="Qwen4-35B-A3B benchmark matrix overview">
-</picture>
-
-<picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/decision/panorama-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="assets/decision/panorama.png">
   <img src="assets/decision/panorama.png" alt="Model selection panorama: size × estimated quality">
 </picture>
 
-> **Why Qwen4-35B-A3B?** The chart above puts all four models on one ruler: the orange Qwen4 line sits high and far left — its Q4 tier scores ~93.2 at only ~20.5GB, while Flash-Next needs 66GB+ to reach ~90, **one-third the size at equal or better quality**. Qwen3.8-27B / Inkling2 Mini start ~22 points lower, so no quant tier closes the gap. This is a directional cross-evaluation-set estimate, not a precise measurement. **Full data, two-tier duel and dual lens → [decision.html](assets/decision.html)**.
+> **Why Qwen4-35B-A3B?** The first chart puts six models on one ruler (6-subtest geometric mean × tier fidelity): the orange Qwen4 line scores ~40 in its 24GB tier, with the densest set of quant tiers under 24GB of any model. Muse / Nano score higher at full precision but start above 10GB. Qwen4's edge is the **widest choice of tiers inside 24GB**. The repo-specific panorama and hardware map below expand Qwen4's own multi-publisher measurements. Estimates are directional, not measured. **Full data and two-tier duel → [decision.html](assets/decision.html)**.
 
 **🔗 Online 4D selector (ready to use) → [Quantization Selection Matrix 4D](https://models.specul.com/benchmark/matrix4d.html)**: pick a benchmark task, then narrow by model / VRAM tier / quant family / bit width / publisher protocol; a scatter plot and table of 54 "official score × fidelity" estimates update instantly. Cross-protocol estimates are directional only, not citable measurements. Offline counterparts in this repo: [decision.html](assets/decision.html) (cross-model quality duel) and [matrix3d.html](assets/matrix3d.html) (three-layer device measurements).
 
