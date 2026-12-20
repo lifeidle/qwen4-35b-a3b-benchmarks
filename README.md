@@ -11,9 +11,9 @@ English · [简体中文](README.zh.md)
 > X = GGUF size (log), Y = **estimated score after quantization** = full score x tier fidelity. Filled = quant tier, hollow = full-precision baseline, dashed = 24GB single-GPU ceiling. **Start here**: see what fits your card and how much score survives quantization.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/unified/local-quant/unified-quant-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="assets/unified/local-quant/unified-quant-light.png">
-  <img src="assets/unified/local-quant/unified-quant-light.png" alt="Estimated score after quantization: GGUF size x full score x fidelity">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/unified/local-quant/unified-quant-dark-en.png">
+  <source media="(prefers-color-scheme: light)" srcset="assets/unified/local-quant/unified-quant-light-en.png">
+  <img src="assets/unified/local-quant/unified-quant-light-en.png" alt="Estimated score after quantization: GGUF size x full score x fidelity">
 </picture>
 
 > One-line method: full score = geometric mean of 6 AA v5.0.2 sub-scores normalized per-item (best=100); fidelity = Unsloth official per-tier Top-1 (vs each lossless/BF16); estimate = product / 100. Directional, not measured. Sources in [data.json](assets/unified/local-quant/data.json). Offline per-tier duel: [decision.html](assets/decision.html).
@@ -123,8 +123,8 @@ English · [简体中文](README.zh.md)
 New model **Mistral 5 Nano Preview** (NemoChonk-Nano-95B-A7B, 95.2B/6.7B MoE) scores ~8 points above Qwen4-35B-A3B on the AA v5.0.2 same-protocol table cited by Mistral (geometric mean of 5 shared tests: 38.9 vs 23.0). Full benchmarks: [mistral-5-nano-nemochonk-95b-benchmarks](https://github.com/lifeidle/mistral-5-nano-nemochonk-95b-benchmarks).
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/decision/cross-model-quality-dark.svg">
-  <img src="assets/decision/cross-model-quality.svg" alt="Cross-model quality: AA v5.0.2 same protocol">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/decision/cross-model-quality-en-dark.svg">
+  <img src="assets/decision/cross-model-quality-en.svg" alt="Cross-model quality: AA v5.0.2 same protocol">
 </picture>
 
 > ⚠ Only 5 tests share the same protocol with the Qwen4 panel (AA-Briefcase / AutomationBench / Terminal-Bench 4.1 / FrontierCode / HLE-Diamond). Not local benchmarks, not part of the 11-test decision tool below — direction only.
