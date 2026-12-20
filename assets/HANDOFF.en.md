@@ -18,7 +18,7 @@ For the next AI taking over: goals, current state, file responsibilities, workfl
 - Name: `lifeidle/qwen4-35b-a3b-benchmarks` (**lowercase**; do not rename again); default branch `main`; public.
 - Rename history: `qwen4-35b-a3b-5090-24gb` → `Qwen4-35B-A3B-5090-Laptop-24GB` → current name.
 - ⚠️ The old name `Qwen4-35B-A3B-5090-Laptop-24GB` is **now a different repo** (the author's original measurements). Do not confuse the two.
-- **Minimal root: only `README.md` and `README.en.md`**; everything else under a single `assets/` (72 files on the remote, 70 under assets; including 9 new files from the hardware-guide rework, already pushed). `.workbuddy/` is local-only and **not uploaded**.
+- **Minimal root: only `README.md` and `README.md`**; everything else under a single `assets/` (72 files on the remote, 70 under assets; including 9 new files from the hardware-guide rework, already pushed). `.workbuddy/` is local-only and **not uploaded**.
 - Local workspace: `C:\Users\chenhua\Desktop\qwen4-35b-a3b`.
 - Contributors: lifeidle, @2409324124 (PR #1), @zefstones (issue #2) and @luckiday (PR #3) are registered in the API and detail page.
 
@@ -26,7 +26,7 @@ For the next AI taking over: goals, current state, file responsibilities, workfl
 
 | Path | Responsibility |
 | --- | --- |
-| `README.md` / `README.en.md` | Homepage. Hero / panorama / hardware map (three-layer overview moved to BENCHMARKS); lookup = 6-tier route table + 38 tier-grouped detail rows (⚠ special methodologies; community rows attribute `@author · PR/issue · run`, with a submit-an-Issue/PR note below), TL;DR, 24GB tier choice, "find a recipe for your hardware", FAQ, launch examples, changelog, sources |
+| `README.md` / `README.md` | Homepage. Hero / panorama / hardware map (three-layer overview moved to BENCHMARKS); lookup = 6-tier route table + 38 tier-grouped detail rows (⚠ special methodologies; community rows attribute `@author · PR/issue · run`, with a submit-an-Issue/PR note below), TL;DR, 24GB tier choice, "find a recipe for your hardware", FAQ, launch examples, changelog, sources |
 | `assets/BENCHMARKS.md` / `.en.md` | Main data. Top links the three-layer overview; §0 author's run (★), §1 56-row matrix (last column "3-layer tags"), §2 quantization quality baseline, §3 by-engine detail, §4 contribution template, §5 sources |
 | `assets/matrix3d.html` | Three-layer filter page (offline). Six tag groups with linked filtering, sortable headers, author/derivative views; data embedded from `matrix3d/data.json` |
 | `assets/matrix3d/data.json` | Three-layer matrix **single data source**: 106 runs x L1 (hwTier/platform) / L2 (quantFamily/bits) / L3 (engines/techniques); `derivative=true` marks non-original weights |
