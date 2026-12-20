@@ -2,7 +2,7 @@
 <rect width="1200" height="1150" fill="#ffffff"/>
 <text x="24" y="36" font-size="21" font-weight="700" fill="#1f2328">硬件速查地图：显存档位 × 引擎 × 实测速度（Qwen4-35B-A3B）</text>
 <text x="24" y="60" font-size="11.5" fill="#656d76">每格 = 该档位 × 引擎族的实测条数 / 代表解码速度区间（tok/s）；颜色按引擎族，⚠ 为特殊口径，跨格不可直接相减</text>
-<text x="24" y="82" font-size="11" fill="#656d76">106 条实测 / 6 档位 / 6 引擎族 · 数据源 matrix3d/data.json（2026-12-19）</text>
+<text x="24" y="82" font-size="11" fill="#656d76">110 条实测 / 6 档位 / 6 引擎族 · 数据源 matrix3d/data.json（2026-12-20）</text>
 <rect x="24" y="99" width="12" height="10" rx="2" fill="#0969da"/>
 <text x="42" y="108" font-size="10.5" fill="#1f2328">llama.cpp / GGUF 系</text>
 <rect x="196.8" y="99" width="12" height="10" rx="2" fill="#1a7f37"/>
@@ -67,7 +67,7 @@
 <text x="897" y="233" font-size="10.5" fill="#1f2328">Magnitude SSD 流式 77（特殊口径）。</text>
 <rect x="24" y="254" width="144" height="69" rx="6" fill="#f0f3f6"/>
 <text x="34" y="280" font-size="12.5" font-weight="700" fill="#1f2328">16GB</text>
-<text x="34" y="297" font-size="10" fill="#656d76">n = 17</text>
+<text x="34" y="297" font-size="10" fill="#656d76">n = 20</text>
 <rect x="179" y="254" width="112" height="69" rx="6" fill="#0969da" fill-opacity="0.11" stroke="#0969da" stroke-opacity="0.5" stroke-dasharray="4 3"/>
 <text x="235.0" y="280" font-size="14" font-weight="700" fill="#0969da" text-anchor="middle">43–120</text>
 <text x="235.0" y="297" font-size="9.5" fill="#656d76" text-anchor="middle">n=5</text>
@@ -75,9 +75,9 @@
 <rect x="187" y="316" width="16.5" height="3" rx="1.5" fill="#0969da" fill-opacity="0.8"/>
 <text x="283" y="268" font-size="10" fill="#bf3989" text-anchor="end">⚠</text>
 <rect x="297" y="254" width="112" height="69" rx="6" fill="#1a7f37" fill-opacity="0.11" stroke="#1a7f37" stroke-opacity="0.5"/>
-<text x="353.0" y="280" font-size="14" font-weight="700" fill="#1a7f37" text-anchor="middle">77.8–174</text>
-<text x="353.0" y="297" font-size="9.5" fill="#656d76" text-anchor="middle">n=3</text>
-<text x="353.0" y="310" font-size="9" fill="#656d76" text-anchor="middle">UD-Q 4b / 其他 3b</text>
+<text x="353.0" y="280" font-size="14" font-weight="700" fill="#1a7f37" text-anchor="middle">1.4–174</text>
+<text x="353.0" y="297" font-size="9.5" fill="#656d76" text-anchor="middle">n=5</text>
+<text x="353.0" y="310" font-size="9" fill="#656d76" text-anchor="middle">UD-Q 4b / 其他 3b…</text>
 <rect x="305" y="316" width="23.9" height="3" rx="1.5" fill="#1a7f37" fill-opacity="0.8"/>
 <rect x="415" y="254" width="112" height="69" rx="6" fill="#9a6700" fill-opacity="0.11" stroke="#9a6700" stroke-opacity="0.5" stroke-dasharray="4 3"/>
 <text x="471.0" y="280" font-size="14" font-weight="700" fill="#9a6700" text-anchor="middle">65.7–104</text>
@@ -89,7 +89,7 @@
 <text x="589.0" y="286" font-size="13" fill="#656d76" text-anchor="middle">—</text>
 <rect x="651" y="254" width="112" height="69" rx="6" fill="#8250df" fill-opacity="0.11" stroke="#8250df" stroke-opacity="0.5" stroke-dasharray="4 3"/>
 <text x="707.0" y="280" font-size="14" font-weight="700" fill="#8250df" text-anchor="middle">79.7–5080</text>
-<text x="707.0" y="297" font-size="9.5" fill="#656d76" text-anchor="middle">n=5</text>
+<text x="707.0" y="297" font-size="9.5" fill="#656d76" text-anchor="middle">n=6</text>
 <text x="707.0" y="310" font-size="9" fill="#656d76" text-anchor="middle">其他 5b / 其他 4b…</text>
 <rect x="659" y="316" width="96.0" height="3" rx="1.5" fill="#8250df" fill-opacity="0.8"/>
 <text x="755" y="268" font-size="10" fill="#bf3989" text-anchor="end">⚠</text>
@@ -139,7 +139,7 @@
 <text x="897" y="385" font-size="10.5" fill="#1f2328">FreeToken 198；Magnitude 277（特殊）。</text>
 <rect x="24" y="406" width="144" height="69" rx="6" fill="#f0f3f6"/>
 <text x="34" y="432" font-size="12.5" font-weight="700" fill="#1f2328">32GB / 多卡</text>
-<text x="34" y="449" font-size="10" fill="#656d76">n = 27</text>
+<text x="34" y="449" font-size="10" fill="#656d76">n = 28</text>
 <rect x="179" y="406" width="112" height="69" rx="6" fill="#0969da" fill-opacity="0.11" stroke="#0969da" stroke-opacity="0.5"/>
 <text x="235.0" y="432" font-size="14" font-weight="700" fill="#0969da" text-anchor="middle">34–1008</text>
 <text x="235.0" y="449" font-size="9.5" fill="#656d76" text-anchor="middle">n=7</text>
@@ -163,8 +163,8 @@
 <text x="589.0" y="462" font-size="9" fill="#656d76" text-anchor="middle">FP8 FP / W4A16 FP</text>
 <rect x="541" y="468" width="45.2" height="3" rx="1.5" fill="#cf222e" fill-opacity="0.8"/>
 <rect x="651" y="406" width="112" height="69" rx="6" fill="#8250df" fill-opacity="0.11" stroke="#8250df" stroke-opacity="0.5" stroke-dasharray="4 3"/>
-<text x="707.0" y="432" font-size="14" font-weight="700" fill="#8250df" text-anchor="middle">98.6–1449</text>
-<text x="707.0" y="449" font-size="9.5" fill="#656d76" text-anchor="middle">n=6</text>
+<text x="707.0" y="432" font-size="14" font-weight="700" fill="#8250df" text-anchor="middle">48.8–1449</text>
+<text x="707.0" y="449" font-size="9.5" fill="#656d76" text-anchor="middle">n=7</text>
 <text x="707.0" y="462" font-size="9" fill="#656d76" text-anchor="middle">EXL3 FP / 其他 8b…</text>
 <rect x="659" y="468" width="96.0" height="3" rx="1.5" fill="#8250df" fill-opacity="0.8"/>
 <text x="755" y="420" font-size="10" fill="#bf3989" text-anchor="end">⚠</text>
@@ -292,6 +292,6 @@
 <text x="432.9" y="1067" font-size="11" font-weight="700" fill="#0969da">71</text>
 <text x="1176" y="1056" font-size="11" font-weight="700" fill="#0969da" text-anchor="end">+92% · MoE缓存+KV+MTP</text>
 <text x="24" y="1099" font-size="10.5" fill="#656d76">注：格子区间只统计常规口径；seppia 854/598 为 HumanEval 短提示峰值、Magnitude 为开发者自测 SSD 流式 + 64K 投机解码，均标 ⚠、不计入区间也不参与横比。</text>
-<text x="24" y="1118" font-size="10.5" fill="#656d76">长 prefill / RAG 场景 llama.cpp 反而更快（5090 上 prefill 1.8× 于 Strata）；PRO 495（192GB）AMD Day-0 实测 62.6 @16K（HIP EP INT4）。数据截至 2026-12-19。</text>
+<text x="24" y="1118" font-size="10.5" fill="#656d76">长 prefill / RAG 场景 llama.cpp 反而更快（5090 上 prefill 1.8× 于 Strata）；PRO 495（192GB）AMD Day-0 实测 62.6 @16K（HIP EP INT4）。数据截至 2026-12-20。</text>
 <text x="1176" y="1134" font-size="10.5" fill="#656d76" text-anchor="end">https://github.com/lifeidle/qwen4-35b-a3b-benchmarks</text>
 </svg>
