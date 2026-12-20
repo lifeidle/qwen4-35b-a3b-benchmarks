@@ -6,7 +6,9 @@ English · [简体中文](README.md)
 
 ### Unified local-quant baseline (shared across repos)
 
-> X = GGUF size (log scale), Y = **estimated score after quantization** = full score x tier fidelity. Filled dots = quant tiers, hollow rings = full-precision baseline, vertical line = 24GB single-GPU ceiling. **Start here to pick a model** - what fits your card and how much score survives quantization, at a glance.
+> X = GGUF size, Y = estimated score after quantization (full score x tier fidelity). Filled = quant tier, hollow = full-precision baseline, dashed = 24GB single-GPU line.
+
+**[▶ Interactive selector](assets/unified/local-quant/interactive.html)**: six-model comparison -> click through to this model's per-tier, per-provider fidelity; filter by provider / bit width / size / fidelity. Static image below is the offline fallback:
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/unified/local-quant/unified-quant-dark.png">
@@ -14,9 +16,9 @@ English · [简体中文](README.md)
   <img src="assets/unified/local-quant/unified-quant-light.png" alt="Estimated score after quantization: size x official score x fidelity">
 </picture>
 
-> Method in one line: full score = geometric mean of 6 AA v5.0.2 common sub-scores normalized per item (best=100); fidelity = Unsloth official per-tier Top-1 (vs each model's lossless/BF16); estimate = product / 100. est is directional, not measured; sources in [data.json](assets/unified/local-quant/data.json).
+> Estimate = full score x tier fidelity; est is directional, not measured. Method in [data.json](assets/unified/local-quant/data.json).
 
-> **Why Qwen4-35B-A3B?** The densest set of quant tiers under 24GB of any model (orange line ~40); Muse / Nano score higher at full precision but start above 10GB. Per-tier curves and a two-tier duel -> [decision.html](assets/decision.html).
+> **Why Qwen4-35B-A3B?** Densest quant tiers under 24GB; Muse / Nano score higher at full precision but start above 10GB. Per-tier curves and two-tier duel -> [decision.html](assets/decision.html).
 
 **🔗 Online 4D selector (ready to use) → [Quantization Selection Matrix 4D](https://models.specul.com/benchmark/matrix4d.html)**: pick a benchmark task, then narrow by model / VRAM tier / quant family / bit width / publisher protocol; a scatter plot and table of 54 "official score × fidelity" estimates update instantly. Cross-protocol estimates are directional only, not citable measurements. Offline counterparts in this repo: [decision.html](assets/decision.html) (cross-model quality duel) and [matrix3d.html](assets/matrix3d.html) (three-layer device measurements).
 
@@ -403,3 +405,4 @@ A: Upstream still cannot (Blackwell sm_120 only, PR #1263 unmerged). A community
 - 2026-12-19: Matrix 104→**106 runs**: merged author self-test repo `qwen4-35b-a3b-5090-laptop-24gb` (full raw archive at `assets/community/author-5090-laptop/`) — 105 Swift NVFP4 production stack (xhigh output tokens −41%, wall clock −12%, ⚠ derivative base); 106 Basalt 72-config matrix + full 1M (8u aggregate 829.5, 1M TTFT 117.6s). ★/47/48/49 source links now point to the in-repo archive. Original repo renamed to `mistral-5-nano-nemochonk-95b-benchmarks` and rebuilt as a Mistral 5 Nano benchmark repo.
 - 2026-12-20: Streamlined homepage - removed the selection panorama image (`assets/decision/panorama.png`, file kept) that overlapped with the unified first chart; the "estimated score after quantization" chart is now the sole cross-model comparison. The "Why Qwen4" rationale moved under the first chart, with `decision.html` kept as a text link. Aligns with the muse-glimmer repo's 12-19 simplification.
 - 2026-12-20: Streamlined first-chart prose - compressed the generic template blurb, long method paragraph, and verbose "why pick" into a read-guide + one-line method + one-line rationale; rationale and decision.html entry kept, aligned with the muse repo.
+- 2026-12-20: Added interactive first chart `assets/unified/local-quant/interactive.html` (one shared engine, per-repo embedded data) - view 1 six-model comparison, click this repo's model to reach view 2 per-tier per-provider fidelity with provider/bit/size/fidelity filters and a sortable pick table; cross-provider compares relative-to-full retention only. Homepage first-chart prose trimmed again; static image kept as offline fallback.
