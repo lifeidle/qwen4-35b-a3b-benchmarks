@@ -257,7 +257,7 @@ Steady at **20,960 MiB / 24,463 MiB (85.7%)** across all scenarios, leaving ~3.4
 ```text
 README.md                    bilingual landing page (key facts + charts)
 README.zh-CN.md              full Chinese README
-README.en.md                 this file
+README.md                 this file
 docs/quantization.md         why this quant
 docs/engine-selection.md     engine trials and exact errors
 docs/benchmarks.md           llama.cpp methodology and raw data
