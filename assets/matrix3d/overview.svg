@@ -11,42 +11,48 @@
 <text x="54" y="180" font-size="11" fill="#1f2328">8GB</text>
 <text x="186" y="180" font-size="10" fill="#0969da" text-anchor="end">3</text>
 <rect x="200" y="166" width="144" height="20" rx="5" fill="#ffffff" stroke="#d0d7de"/>
-<text x="206" y="180" font-size="11" fill="#1f2328">12GB</text>
-<text x="338" y="180" font-size="10" fill="#0969da" text-anchor="end">7</text>
+<text x="206" y="180" font-size="11" fill="#1f2328">10GB</text>
+<text x="338" y="180" font-size="10" fill="#0969da" text-anchor="end">1</text>
 <rect x="48" y="190" width="144" height="20" rx="5" fill="#ffffff" stroke="#d0d7de"/>
-<text x="54" y="204" font-size="11" fill="#1f2328">16GB</text>
-<text x="186" y="204" font-size="10" fill="#0969da" text-anchor="end">17</text>
+<text x="54" y="204" font-size="11" fill="#1f2328">12GB</text>
+<text x="186" y="204" font-size="10" fill="#0969da" text-anchor="end">7</text>
 <rect x="200" y="190" width="144" height="20" rx="5" fill="#ffffff" stroke="#d0d7de"/>
-<text x="206" y="204" font-size="11" fill="#1f2328">24GB</text>
-<text x="338" y="204" font-size="10" fill="#0969da" text-anchor="end">25</text>
+<text x="206" y="204" font-size="11" fill="#1f2328">16GB</text>
+<text x="338" y="204" font-size="10" fill="#0969da" text-anchor="end">17</text>
 <rect x="48" y="214" width="144" height="20" rx="5" fill="#ffffff" stroke="#d0d7de"/>
-<text x="54" y="228" font-size="11" fill="#1f2328">32GB</text>
-<text x="186" y="228" font-size="10" fill="#0969da" text-anchor="end">19</text>
+<text x="54" y="228" font-size="11" fill="#1f2328">24GB</text>
+<text x="186" y="228" font-size="10" fill="#0969da" text-anchor="end">25</text>
 <rect x="200" y="214" width="144" height="20" rx="5" fill="#ffffff" stroke="#d0d7de"/>
-<text x="206" y="228" font-size="11" fill="#1f2328">48GB+</text>
-<text x="338" y="228" font-size="10" fill="#0969da" text-anchor="end">7</text>
+<text x="206" y="228" font-size="11" fill="#1f2328">32GB</text>
+<text x="338" y="228" font-size="10" fill="#0969da" text-anchor="end">19</text>
 <rect x="48" y="238" width="144" height="20" rx="5" fill="#ffffff" stroke="#d0d7de"/>
-<text x="54" y="252" font-size="11" fill="#1f2328">统一内存</text>
-<text x="186" y="252" font-size="10" fill="#0969da" text-anchor="end">21</text>
+<text x="54" y="252" font-size="11" fill="#1f2328">48GB+</text>
+<text x="186" y="252" font-size="10" fill="#0969da" text-anchor="end">7</text>
 <rect x="200" y="238" width="144" height="20" rx="5" fill="#ffffff" stroke="#d0d7de"/>
-<text x="206" y="252" font-size="11" fill="#1f2328">服务器</text>
-<text x="338" y="252" font-size="10" fill="#0969da" text-anchor="end">5</text>
-<text x="48" y="286" font-size="11" font-weight="700" fill="#0969da">平台</text>
-<rect x="48" y="296" width="144" height="20" rx="5" fill="#ffffff" stroke="#d0d7de"/>
-<text x="54" y="310" font-size="11" fill="#1f2328">NVIDIA</text>
-<text x="186" y="310" font-size="10" fill="#0969da" text-anchor="end">66</text>
-<rect x="200" y="296" width="144" height="20" rx="5" fill="#ffffff" stroke="#d0d7de"/>
-<text x="206" y="310" font-size="11" fill="#1f2328">AMD</text>
-<text x="338" y="310" font-size="10" fill="#0969da" text-anchor="end">18</text>
+<text x="206" y="252" font-size="11" fill="#1f2328">统一内存</text>
+<text x="338" y="252" font-size="10" fill="#0969da" text-anchor="end">21</text>
+<rect x="48" y="262" width="144" height="20" rx="5" fill="#ffffff" stroke="#d0d7de"/>
+<text x="54" y="276" font-size="11" fill="#1f2328">服务器</text>
+<text x="186" y="276" font-size="10" fill="#0969da" text-anchor="end">5</text>
+<rect x="200" y="262" width="144" height="20" rx="5" fill="#ffffff" stroke="#d0d7de"/>
+<text x="206" y="276" font-size="11" fill="#1f2328">多卡</text>
+<text x="338" y="276" font-size="10" fill="#0969da" text-anchor="end">1</text>
+<text x="48" y="310" font-size="11" font-weight="700" fill="#0969da">平台</text>
 <rect x="48" y="320" width="144" height="20" rx="5" fill="#ffffff" stroke="#d0d7de"/>
-<text x="54" y="334" font-size="11" fill="#1f2328">Apple</text>
-<text x="186" y="334" font-size="10" fill="#0969da" text-anchor="end">13</text>
+<text x="54" y="334" font-size="11" fill="#1f2328">NVIDIA</text>
+<text x="186" y="334" font-size="10" fill="#0969da" text-anchor="end">66</text>
 <rect x="200" y="320" width="144" height="20" rx="5" fill="#ffffff" stroke="#d0d7de"/>
-<text x="206" y="334" font-size="11" fill="#1f2328">服务器卡</text>
-<text x="338" y="334" font-size="10" fill="#0969da" text-anchor="end">3</text>
+<text x="206" y="334" font-size="11" fill="#1f2328">AMD</text>
+<text x="338" y="334" font-size="10" fill="#0969da" text-anchor="end">18</text>
 <rect x="48" y="344" width="144" height="20" rx="5" fill="#ffffff" stroke="#d0d7de"/>
-<text x="54" y="358" font-size="11" fill="#1f2328">多卡</text>
-<text x="186" y="358" font-size="10" fill="#0969da" text-anchor="end">6</text>
+<text x="54" y="358" font-size="11" fill="#1f2328">Apple</text>
+<text x="186" y="358" font-size="10" fill="#0969da" text-anchor="end">13</text>
+<rect x="200" y="344" width="144" height="20" rx="5" fill="#ffffff" stroke="#d0d7de"/>
+<text x="206" y="358" font-size="11" fill="#1f2328">服务器卡</text>
+<text x="338" y="358" font-size="10" fill="#0969da" text-anchor="end">3</text>
+<rect x="48" y="368" width="144" height="20" rx="5" fill="#ffffff" stroke="#d0d7de"/>
+<text x="54" y="382" font-size="11" fill="#1f2328">多卡</text>
+<text x="186" y="382" font-size="10" fill="#0969da" text-anchor="end">6</text>
 <rect x="392" y="86" width="336" height="460" rx="10" fill="#f6f8fa" stroke="#d0d7de"/>
 <rect x="392" y="86" width="4" height="460" rx="2" fill="#2f9e44"/>
 <text x="408" y="114" font-size="15" font-weight="700" fill="#1f2328">L2 · 模型量化层</text>
@@ -233,6 +239,12 @@
 <rect x="768" y="608" width="144" height="20" rx="5" fill="#ffffff" stroke="#d0d7de"/>
 <text x="774" y="622" font-size="11" fill="#1f2328">SSD流式</text>
 <text x="906" y="622" font-size="10" fill="#7048e8" text-anchor="end">13</text>
+<rect x="920" y="608" width="144" height="20" rx="5" fill="#ffffff" stroke="#d0d7de"/>
+<text x="926" y="622" font-size="11" fill="#1f2328">基线</text>
+<text x="1058" y="622" font-size="10" fill="#7048e8" text-anchor="end">23</text>
+<rect x="768" y="632" width="144" height="20" rx="5" fill="#ffffff" stroke="#d0d7de"/>
+<text x="774" y="646" font-size="11" fill="#1f2328">2-bit screened verify</text>
+<text x="906" y="646" font-size="10" fill="#7048e8" text-anchor="end">1</text>
 <rect x="32" y="556" width="1056" height="72" rx="8" fill="#f6f8fa" stroke="#d0d7de"/>
 <text x="48" y="580" font-size="12" font-weight="700" fill="#1f2328">怎么读</text>
 <text x="48" y="600" font-size="11" fill="#57606a">同层内可横比（如 24GB 档各引擎、4-bit 各量化）；跨层看组合：换量化是质量/体积权衡，换引擎是速度权衡，换技术是同配置内榨取。</text>
