@@ -6,7 +6,7 @@
 
 ### 本地量化选型统一基线（三仓共用）
 
-> 所有 Benchmark 仓的首张图统一为这张：X=GGUF 体积（对数轴）、Y=**量化后推测跑分**（满血跑分 × 该档保真度）。这才回答"量化后大概能跑到原来多少分"，能直接看出各模型量化后的性能差异；实心圆是量化档、空心圈是满血基准，24GB 竖线是消费级单卡上限。各仓后面的硬件地图 / 引擎矩阵 / 质量台账是在这张基线之上按本仓侧重点展开。
+> 横轴 GGUF 体积（对数），纵轴**量化后推测跑分**＝满血分 × 逐档保真度；实心圆是量化档、空心圈是满血基准，竖线=24GB 单卡上限。**先看这张定模型**：谁能装进卡、量化后还剩多少分，一眼看清。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/unified/local-quant/unified-quant-dark.png">
@@ -14,9 +14,9 @@
   <img src="assets/unified/local-quant/unified-quant-light.png" alt="量化后推测跑分：体积 × 官方跑分 × 保真度">
 </picture>
 
-> 算法（三仓统一）：满血跑分取 AA v5.0.2 六项共同分项（AutomationBench / GDP.pdf / FrontierCode / Terminal-Bench 4.1 / TB-Science / HLE-Diamond），逐项以全体最强=100 归一化后几何平均——几何平均惩罚短板，比单一综合分更全面；逐档保真度取 Unsloth 官方 GGUF 实测 Top-1（vs 各自 lossless/BF16）；推测分=前者×后者/100。Qwen3.8-27B 因 TB-Science=0.5 被拉低（index 23.4）、且无逐档表，仅示满血基准点。数据每项有出处、可复算；est 是方向性估算非实测。六款模型体积与来源见 [data.json](assets/unified/local-quant/data.json)。
+> 算法一句话：满血分取 AA v5.0.2 六项共同分项归一化几何平均（最强=100），保真度取 Unsloth 官方逐档 Top-1（vs 各自 lossless/BF16），推测分＝两者相乘÷100。est 是方向性估算、非实测；口径与来源见 [data.json](assets/unified/local-quant/data.json)。
 
-> **为什么选 Qwen4-35B-A3B？** 首图把六款模型放在同一把尺子上（6 项 AA 分项几何平均 × 逐档保真度）：橙线（Qwen4）在 24GB 内拿到约 40 分，是所有模型里体积最小的一档高位；Muse / Nano 满血更高但最低档也在 10GB 以上。Qwen4 的优势是**小体积档位最密集、24GB 内可选档最多**。下面的硬件地图与引擎矩阵展开 Qwen4 自身的多机构实测。估算分是方向性参考，不是实测绝对分。想看同一模型按量化机构细分的逐档曲线与任意两档对决 → [decision.html](assets/decision.html)。
+> **为什么选 Qwen4-35B-A3B？** 24GB 内量化档位最密集、可选档最多（橙线约 40 分），Muse / Nano 满血更高但起步都在 10GB 以上。逐档曲线与两档对决 → [decision.html](assets/decision.html)。
 
 **🔗 在线四维选型（可直接用）→ [量化选型矩阵 4D](https://models.specul.com/benchmark/matrix4d.html)**：点选基准任务，再按模型 / 显存档位 / 量化族 / 位宽 / 发布方口径逐层收窄，54 档「官方分 × 保真度」估算分与点阵图即时联动。跨口径拼接只判方向，不当实测分引用。仓库内的离线对应物是 [decision.html](assets/decision.html)（跨模型质量对决）与 [matrix3d.html](assets/matrix3d.html)（设备实测三维筛选）。
 
@@ -373,6 +373,7 @@ A：上游官方仍不能（仅 Blackwell sm_120，PR #1263 未合并）。社�
 - 2026-12-19：矩阵 102→**104 条**：12-18 两条 llamaperf 一手——103 9070 XT 16GB Strata v0.2.34 + DFlash2（**174.4** avg / 326 peak，Strata 峰值纪录；HE+ 92.68%，LCB v6 76.67%）；104 R9700 32GB Radiance Heretic v3（180.2，⚠ 衍生无审查）。图表与交互页重生成 104 条。
 - 2026-12-19：矩阵 104→**106 条**：并入作者自测仓 `qwen4-35b-a3b-5090-laptop-24gb` 内容（全量原始档案存 `assets/community/author-5090-laptop/`）——105 Swift NVFP4 生产栈（xhigh 输出 token −41%、墙钟 −12%，⚠ 衍生底座）；106 Basalt 72 组矩阵 + 1M 满长（8 并发聚合 829.5、1M TTFT 117.6s）。★/47/48/49 源链接改指仓内档案。原仓已改名 `mistral-5-nano-nemochonk-95b-benchmarks` 并重建为 Mistral 5 Nano 基准仓。
 - 2026-12-20：首页精简——撤下与首图口径重叠的「选型全景」静态图（`assets/decision/panorama.png`，图像文件保留），首图「量化后能跑多少分」成为唯一跨模型对比图；原图旁的「为什么选 Qwen4」论证并入首图下方，`decision.html` 改为文字入口。与 muse-glimmer 仓 12-19 的三步式精简对齐。
+- 2026-12-20：首页首图说明精简——通用模板说明/超长算法段/冗长「为什么选」三段压为「读图指南 + 算法一句话 + 一句为什么选」，保留结论与 decision.html 入口，风格对齐 muse 仓。
 
 ## 10. 数据来源
 
