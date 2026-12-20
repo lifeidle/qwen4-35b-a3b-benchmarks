@@ -25,7 +25,7 @@ This repo only **organizes, indexes, and builds selection tools**. It does not b
 | Decision explorer | `assets/decision.html`: 58 tiers / 9 publisher panels, two lenses (A task-score retention for verdicts, B Unsloth same-source Top-1 for reference), 24GB line, any-two-tier duel, raw tables |
 | Online 4D selector | [Model site Quantization Selection Matrix 4D](https://models.specul.com/benchmark/matrix4d.html): filter 54 tiers by task x model x VRAM tier x quant family/bit width x publisher protocol; cross-protocol results are directional. Linked from README top and GitHub About |
 | Top charts | Hero, panorama (size × estimated quality), hardware quick-reference map (6 VRAM tiers × 6 engine families + same-card engine gains); 2x PNG + SVG, zh/en × light/dark (12 PNGs), repo URL and color legend bottom-right. The old `speed-by-hardware*` ranking is kept as an archive and no longer referenced on the homepage |
-| Docs | Root has only `README.md` / `README.en.md`; everything else under `assets/`: bilingual BENCHMARKS, project summary, AI handoff, launch scripts, measurement template |
+| Docs | Root has only `README.md` / `README.md`; everything else under `assets/`: bilingual BENCHMARKS, project summary, AI handoff, launch scripts, measurement template |
 
 ## Key conclusions
 
@@ -42,7 +42,7 @@ This repo only **organizes, indexes, and builds selection tools**. It does not b
 
 ## File map
 
-- `README.md` / `README.en.md`: homepage. Hero + panorama + hardware map on top; the lookup section starts with a 6-tier route table, then 38 tier-grouped detail rows (⚠ marks special methodologies; the three community rows attribute `@author · PR/issue · run` in the source column so credit is visible at a glance, with a "submit an Issue/PR" note below the table), followed by TL;DR, 24GB tier choice, "find a recipe for your hardware", FAQ, launch examples, changelog.
+- `README.md` / `README.md`: homepage. Hero + panorama + hardware map on top; the lookup section starts with a 6-tier route table, then 38 tier-grouped detail rows (⚠ marks special methodologies; the three community rows attribute `@author · PR/issue · run` in the source column so credit is visible at a glance, with a "submit an Issue/PR" note below the table), followed by TL;DR, 24GB tier choice, "find a recipe for your hardware", FAQ, launch examples, changelog.
 - `assets/BENCHMARKS.md` / `.en.md`: full data. Top links the three-layer overview; section 0 author's run, section 1 the 56-row matrix (with a "3-layer tags" column), section 2 quantization quality baseline, section 3 by-engine breakdown, section 4 contribution template, section 5 sources.
 - `assets/matrix3d.html` + `assets/matrix3d/data.json`: three-layer filter page and its single data source (106 runs x L1/L2/L3 tags); static overview `assets/matrix3d/overview{,-dark}.{svg,png}`.
 - `assets/hardware-guide.html`: offline interactive hardware guide with the same 106 runs embedded; filters by tier / engine family / quant family / normal-vs-special / author / derivative, clicking a map cell links to the matching detail rows; same-card engine gains shown separately.
