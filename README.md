@@ -1,6 +1,6 @@
 # Qwen4-35B-A3B Benchmark Matrix: Quantization × Hardware × Engine
 
-![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue?style=flat-square) ![Stars](https://img.shields.io/github/stars/lifeidle/qwen4-35b-a3b-benchmarks?style=flat-square) ![Last commit](https://img.shields.io/github/last-commit/lifeidle/qwen4-35b-a3b-benchmarks?style=flat-square) ![106 data rows](https://img.shields.io/badge/110-data%20rows-blue?style=flat-square) ![27 engines](https://img.shields.io/badge/28-engines-purple?style=flat-square) ![9 charts](https://img.shields.io/badge/9-charts-orange?style=flat-square) ![11 quant families](https://img.shields.io/badge/11-quant%20families-green?style=flat-square)
+![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue?style=flat-square) ![Stars](https://img.shields.io/github/stars/lifeidle/qwen4-35b-a3b-benchmarks?style=flat-square) ![Last commit](https://img.shields.io/github/last-commit/lifeidle/qwen4-35b-a3b-benchmarks?style=flat-square) ![106 data rows](https://img.shields.io/badge/114-data%20rows-blue?style=flat-square) ![27 engines](https://img.shields.io/badge/29-engines-purple?style=flat-square) ![9 charts](https://img.shields.io/badge/9-charts-orange?style=flat-square) ![11 quant families](https://img.shields.io/badge/11-quant%20families-green?style=flat-square)
 
 English · [简体中文](README.zh.md)
 
@@ -20,7 +20,7 @@ English · [简体中文](README.zh.md)
 
 ### 2. Choose the engine & quant tier: match your VRAM
 
-> All **110 runs** laid out by **VRAM tier x engine family**: each cell = record count + representative decode range, colour = engine family, ⚠ special methodology excluded from ranges. **This image picks the engine and quant tier**; filter by tier / engine / quant -> [interactive hardware guide](assets/hardware-guide.html).
+> All **114 runs** laid out by **VRAM tier x engine family**: each cell = record count + representative decode range, colour = engine family, ⚠ special methodology excluded from ranges. **This image picks the engine and quant tier**; filter by tier / engine / quant -> [interactive hardware guide](assets/hardware-guide.html).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/decision/hardware-map-en-dark.png">
@@ -40,7 +40,7 @@ English · [简体中文](README.zh.md)
 
 ### Three-layer view: reading every run
 
-> Every run carries three tags: **L1 hardware/VRAM** (what fits, memory bandwidth), **L2 quantization** (quality loss and size), **L3 engine/driver** (llama.cpp / Strata / vLLM plus MTP / DFlash2 / MoE-cache techniques). 110 runs: 80 first-hand (74 community + 6 author), 30 official/institutional; derivative weights (uncensored / custom mixed-precision) are marked ⚠️ and kept separate from official original weights. Filter by any combination in the [offline interactive matrix](assets/matrix3d.html) (no network needed); the static overview chart, per-run configs and sources are in [BENCHMARKS](assets/BENCHMARKS.md).
+> Every run carries three tags: **L1 hardware/VRAM** (what fits, memory bandwidth), **L2 quantization** (quality loss and size), **L3 engine/driver** (llama.cpp / Strata / vLLM plus MTP / DFlash2 / MoE-cache techniques). 114 runs: 84 first-hand (78 community + 6 author), 30 official/institutional; derivative weights (uncensored / custom mixed-precision) are marked ⚠️ and kept separate from official original weights. Filter by any combination in the [offline interactive matrix](assets/matrix3d.html) (no network needed); the static overview chart, per-run configs and sources are in [BENCHMARKS](assets/BENCHMARKS.md).
 
 ### Hardware quick reference
 
@@ -50,7 +50,7 @@ English · [简体中文](README.zh.md)
   <img src="assets/decision/hardware-map-en.png" alt="Hardware quick reference map: VRAM tier × engine × speed">
 </picture>
 
-> This map lays all **110 measured runs** out as **6 VRAM tiers × 6 engine families**: each cell shows the record count and a representative decode range, colour = engine family, ⚠ = special methodology (excluded from the range). Below, the same tiers organise the full lookup table. Use the [interactive hardware guide](assets/hardware-guide.html) to filter all 106 runs by tier / engine / quant / caveat.
+> This map lays all **114 measured runs** out as **6 VRAM tiers × 6 engine families**: each cell shows the record count and a representative decode range, colour = engine family, ⚠ = special methodology (excluded from the range). Below, the same tiers organise the full lookup table. Use the [interactive hardware guide](assets/hardware-guide.html) to filter all 106 runs by tier / engine / quant / caveat.
 
 **Start here: pick a tier**
 
@@ -117,6 +117,10 @@ English · [简体中文](README.zh.md)
 | Server / multi-GPU | 2× RTX 3090 48GB | vLLM FP8 TP2 | FP8 + FP8 KV + MTP3 | **202.8** | prefill 6,903 @262K; DFlash2 code 329.4 | [llamaperf](https://llamaperf.com/report/ff85ada4-b70f-41a4-8570-09ee351b8923) |
 | Server / multi-GPU | B200 | llama.cpp | UD-IQ4_XS | 172.3 | 95.2% accuracy | [Unsloth](https://unsloth.ai/docs/models/qwen4) |
 | Server / multi-GPU | 3× V100 16GB | Strata | UD-Q4_K_M | 104.3 | q4_lite, 1M context | [PR #7774](https://github.com/Niko1221/Strata/pull/7774) |
+| 8GB ⚠ | 8GB 显存游戏本（Windows 便携包） | Qwen4-8G-Turbo 自研引擎 | 无审查混合精度（⚠ 衍生）+ 多模态 | 峰值 186.67 tok/s；99.80% Agent 前缀缓存 | 1M 上下文；峰值口径、无第三方复现 | [test](https://github.com/appergb/Qwen4-8G-Turbo) |
+| 16GB ⚠ | RX 9070 XT 16GB（gfx1201，Windows 11） | Strata 0.1.84（HIP） | UD-IQ4_XS abliterated + MTP（--spec 4） | 151.0（波动 68–263） | 4,381 @14.7K prefill；262K、视觉开启 | [test](https://github.com/kaze985/qwen4-35b-strata-tuning) |
+| 24GB | RTX 4090 24GB（i9-13900K） | Strata 0.1.83 + DFlash2 / Basalt-RTX40 | GSQ-RCO Q4_K_S / UD-IQ4_XS | 263.0 @128K（+20.3% vs MTP）；242.7 @120K | T1–T6 三引擎审计；Basalt +14.4–19.9% | [test](https://github.com/adeism/qwen4-35b-a3b-rtx4090-audit) |
+| 32GB+ | 2× Tesla P100 16GB（2016） | q4e（自研，4 并发逐位一致） | UD-Q4_K_XL | 156.3 单流；4 并发聚合 220 | 代码编辑 300 / 312；36K 预填 2,239 | [test](https://github.com/Megla123/Scream-P100) |
 
 > Cells in the map are representative ranges, not one shared benchmark. seppia peaks and Magnitude SSD-streaming runs are flagged ⚠ and excluded from the ranges; PRO 495 (192GB): AMD Day-0 reports 62.6 @16K (HIP EP INT4). Per-run prompts, KV precision, concurrency and context differ — see [BENCHMARKS](assets/BENCHMARKS.md) for strict comparison.
 
@@ -398,7 +402,9 @@ A: Upstream still cannot (Blackwell sm_120 only, PR #1263 unmerged). A community
 - 2026-12-14: Matrix 88→**92 runs** (89–92): four 12-13 first-hand Reddit additions — Gauss8D RTX 3060 12GB invram-run 2.13-bit (86.5, ⚠ extreme quant), Strix Halo 128GB Q8_0 llama.cpp Vulkan (42.0, same-box Flash-Next/27B refs), Heretic v3 RTX 3080 10GB Strata (134.4, ⚠ derivative quant), M5 Max 128GB oMLX+Splash UD-Q8_K_XL (~150). New runtime invram-run joins the "Other / MLX" family. Charts and interactive guide regenerated with 92 runs.
 
 
-- 2026-12-20: Matrix 106→**110 runs** — added four first-hand community runs: RTX 5060 Ti 16GB Strata Ultra vs Hybrid NVFP4-expert A/B (76.5→126.1 prose, 268.2 code edit; rows 107–108), RTX 4060 Ti 16GB PolyStrata Q4_K_M 512K steady (129.2 thinking, 488K 15/15; row 109, ⚠ derivative uncensored), Raspberry Pi 5 + MI50 32GB RustingStrata (48.8 MTP @0; row 110). Engines 27→28; new engine RustingStrata. Community archive: `assets/community/github-2026-12-20/`.
+- 2026-12-20: Matrix 106→**110 runs** — added four first-hand community runs: RTX 5060 Ti 16GB Strata Ultra vs Hybrid NVFP4-expert A/B (76.5→126.1 prose, 268.2 code edit; rows 107–108), RTX 4060 Ti 16GB PolyStrata Q4_K_M 512K steady (129.2 thinking, 488K 15/15; row 109, ⚠ derivative uncensored), Raspberry Pi 5 + MI50 32GB RustingStrata (48.8 MTP @0; row 110). Engines 27→28; new engine RustingStrata. Community archive: `assets/community/github-2026-12-20/` · `assets/community/github-2026-12-20b/`.
+
+- 2026-12-20 (wave 5): Matrix 110→**114 runs** — four community first-hand runs: 8GB laptop Qwen4-8G-Turbo peak 186.67 (114, ⚠ uncensored derivative), RX 9070 XT Strata HIP 151.0 / prefill 4,381 (112, ⚠ abliterated), RTX 4090 audit 263.0 @128K / 242.7 @120K (113), 2× Tesla P100 q4e 156.3 / 4-way aggregate 220 (111). Engines 28→29 (q4e / Qwen4-8G-Turbo).
 
 ## 10. Sources
 
