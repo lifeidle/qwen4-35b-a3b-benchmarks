@@ -1,6 +1,6 @@
 # Qwen4-35B-A3B 实测矩阵：量化 × 硬件 × 引擎
 
-![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue?style=flat-square) ![Stars](https://img.shields.io/github/stars/lifeidle/qwen4-35b-a3b-benchmarks?style=flat-square) ![Last commit](https://img.shields.io/github/last-commit/lifeidle/qwen4-35b-a3b-benchmarks?style=flat-square) ![106 data rows](https://img.shields.io/badge/110-data%20rows-blue?style=flat-square) ![27 engines](https://img.shields.io/badge/28-engines-purple?style=flat-square) ![9 charts](https://img.shields.io/badge/9-charts-orange?style=flat-square) ![11 quant families](https://img.shields.io/badge/11-quant%20families-green?style=flat-square)
+![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue?style=flat-square) ![Stars](https://img.shields.io/github/stars/lifeidle/qwen4-35b-a3b-benchmarks?style=flat-square) ![Last commit](https://img.shields.io/github/last-commit/lifeidle/qwen4-35b-a3b-benchmarks?style=flat-square) ![106 data rows](https://img.shields.io/badge/114-data%20rows-blue?style=flat-square) ![27 engines](https://img.shields.io/badge/29-engines-purple?style=flat-square) ![9 charts](https://img.shields.io/badge/9-charts-orange?style=flat-square) ![11 quant families](https://img.shields.io/badge/11-quant%20families-green?style=flat-square)
 
 [English](README.md) · 简体中文
 
@@ -20,7 +20,7 @@
 
 ### ② 定引擎和量化档：按你的显存对号入座
 
-> 全部 **110 条实测**按**显存档位 × 引擎族**铺开，每格是条数与代表速度区间，颜色是引擎族，⚠ 特殊口径不进区间。**这张定引擎和量化档**；按档位 / 引擎 / 量化筛选 → [交互式硬件速查](assets/hardware-guide.html)。
+> 全部 **114 条实测**按**显存档位 × 引擎族**铺开，每格是条数与代表速度区间，颜色是引擎族，⚠ 特殊口径不进区间。**这张定引擎和量化档**；按档位 / 引擎 / 量化筛选 → [交互式硬件速查](assets/hardware-guide.html)。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/decision/hardware-map-dark.png">
@@ -40,7 +40,7 @@
 
 ### 三层分类：看懂每条实测
 
-> 每条实测同时打三个标签：**L1 硬件/显存**（装得下什么、带宽多少）、**L2 量化版本**（质量损失与体积）、**L3 引擎驱动**（llama.cpp / Strata / vLLM + MTP / DFlash2 / MoE 缓存等技术）。共 110 条、社区/作者一手 80 条（社区 74 + 作者自测 6）、官方/机构 30 条；衍生权重（无审查 / 混合精度定制）标 ⚠️ 并单列，不与官方原版权重混排。按任意维度组合筛选 → [离线交互矩阵](assets/matrix3d.html)（无需联网）；静态分类总览图、逐条配置与来源 → [BENCHMARKS](assets/BENCHMARKS.md)。
+> 每条实测同时打三个标签：**L1 硬件/显存**（装得下什么、带宽多少）、**L2 量化版本**（质量损失与体积）、**L3 引擎驱动**（llama.cpp / Strata / vLLM + MTP / DFlash2 / MoE 缓存等技术）。共 114 条、社区/作者一手 84 条（社区 78 + 作者自测 6）、官方/机构 30 条；衍生权重（无审查 / 混合精度定制）标 ⚠️ 并单列，不与官方原版权重混排。按任意维度组合筛选 → [离线交互矩阵](assets/matrix3d.html)（无需联网）；静态分类总览图、逐条配置与来源 → [BENCHMARKS](assets/BENCHMARKS.md)。
 
 ### 硬件速度速查
 
@@ -50,7 +50,7 @@
   <img src="assets/decision/hardware-map.png" alt="硬件速查地图：显存档位 × 引擎族 × 速度区间">
 </picture>
 
-> 上图把全部 **110 条实测**按 **6 个显存档位 × 6 个引擎族**铺开：每格是条数与代表速度区间，颜色是引擎族，⚠ 特殊口径不进区间。下方表格改用同一套档位重排；要看全部 110 条可按档位 / 引擎 / 量化筛选 → [交互式硬件速查](assets/hardware-guide.html)。
+> 上图把全部 **114 条实测**按 **6 个显存档位 × 6 个引擎族**铺开：每格是条数与代表速度区间，颜色是引擎族，⚠ 特殊口径不进区间。下方表格改用同一套档位重排；要看全部 114 条可按档位 / 引擎 / 量化筛选 → [交互式硬件速查](assets/hardware-guide.html)。
 
 **先看这张：按档位选路线**
 
@@ -117,6 +117,10 @@
 | 服务器 / 多卡 | 2× RTX 3090 48GB | vLLM FP8 TP2 | FP8 + FP8 KV + MTP3 | **202.8** | prefill 6,903 @262K；DFlash2 代码 329.4 | [llamaperf](https://llamaperf.com/report/ff85ada4-b70f-41a4-8570-09ee351b8923) |
 | 服务器 / 多卡 | B200 | llama.cpp | UD-IQ4_XS | 172.3 | 准确率 95.2% | [Unsloth](https://unsloth.ai/docs/models/qwen4) |
 | 服务器 / 多卡 | 3× V100 16GB | Strata | UD-Q4_K_M | 104.3 | q4_lite，1M 上下文 | [PR #7774](https://github.com/Niko1221/Strata/pull/7774) |
+| 8GB ⚠ | 8GB 显存游戏本（Windows 便携包） | Qwen4-8G-Turbo 自研引擎 | 无审查混合精度（⚠ 衍生）+ 多模态 | 峰值 186.67 tok/s；99.80% Agent 前缀缓存 | 1M 上下文；峰值口径、无第三方复现 | [实测](https://github.com/appergb/Qwen4-8G-Turbo) |
+| 16GB ⚠ | RX 9070 XT 16GB（gfx1201，Windows 11） | Strata 0.1.84（HIP） | UD-IQ4_XS abliterated + MTP（--spec 4） | 151.0（随机器状态 68–263） | 14.7K 预填 4,381；262K、视觉开启 | [实测](https://github.com/kaze985/qwen4-35b-strata-tuning) |
+| 24GB | RTX 4090 24GB（i9-13900K） | Strata 0.1.83 + DFlash2 / Basalt-RTX40 | GSQ-RCO Q4_K_S / UD-IQ4_XS | 263.0 @128K（vs MTP +20.3%）；242.7 @120K | T1–T6 三引擎审计；Basalt +14.4–19.9% | [实测](https://github.com/adeism/qwen4-35b-a3b-rtx4090-audit) |
+| 32GB+ | 2× Tesla P100 16GB（2016） | q4e（自研，4 并发逐位一致） | UD-Q4_K_XL | 156.3 单流；4 并发聚合 220 | 代码编辑 300 / 312；36K 预填 2,239 | [实测](https://github.com/Megla123/Scream-P100) |
 
 > 地图里的区间是代表值，不是同一基准；seppia 短提示峰值与 Magnitude SSD 流式自测均标 ⚠ 且不进区间。PRO 495（192GB）已有 AMD Day-0 实测 62.6 @16K（HIP EP INT4）。各来源提示词 / KV 精度 / 并发 / 上下文不同，严格对比见 [BENCHMARKS](assets/BENCHMARKS.md)。
 
@@ -407,6 +411,8 @@ A：上游官方仍不能（仅 Blackwell sm_120，PR #1263 未合并）。社�
 
 
 - 2026-12-20：矩阵 106→**110 条**——新增四条社区一手实测：RTX 5060 Ti 16GB Strata Ultra vs Hybrid NVFP4 专家 A/B（prose 76.5→126.1、代码编辑 268.2；107–108）、RTX 4060 Ti 16GB PolyStrata Q4_K_M 512K 稳速（思考 129.2，488K 15/15 满分；109，⚠ 去审查衍生）、树莓派 5 + MI50 32GB RustingStrata（MTP 48.8 @0；110）。引擎 27→28（新增 RustingStrata）；社区档案 `assets/community/github-2026-12-20/`。
+
+- 2026-12-20（五轮）：矩阵 110→**114 条**——新增 4 条社区一手：8GB 游戏本 Qwen4-8G-Turbo 峰值 186.67（114，⚠ 无审查衍生）、RX 9070 XT Strata HIP 151.0 / 预填 4,381（112，⚠ abliterated）、RTX 4090 审计 263.0 @128K / 242.7 @120K（113）、2×Tesla P100 q4e 156.3 / 4 并发 220（111）。引擎 28→29（q4e / Qwen4-8G-Turbo）。
 
 ## 10. 数据来源
 
