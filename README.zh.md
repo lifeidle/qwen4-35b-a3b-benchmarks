@@ -40,7 +40,7 @@
 
 ### 三层分类：看懂每条实测
 
-> 每条实测同时打三个标签：**L1 硬件/显存**（装得下什么、带宽多少）、**L2 量化版本**（质量损失与体积）、**L3 引擎驱动**（llama.cpp / Strata / vLLM + MTP / DFlash2 / MoE 缓存等技术）。共 106 条、社区/作者一手 80 条、官方/机构 21 条；衍生权重（无审查 / 混合精度定制）标 ⚠️ 并单列，不与官方原版权重混排。按任意维度组合筛选 → [离线交互矩阵](assets/matrix3d.html)（无需联网）；静态分类总览图、逐条配置与来源 → [BENCHMARKS](assets/BENCHMARKS.md)。
+> 每条实测同时打三个标签：**L1 硬件/显存**（装得下什么、带宽多少）、**L2 量化版本**（质量损失与体积）、**L3 引擎驱动**（llama.cpp / Strata / vLLM + MTP / DFlash2 / MoE 缓存等技术）。共 106 条、社区/作者一手 76 条（社区 70 + 作者自测 6）、官方/机构 30 条；衍生权重（无审查 / 混合精度定制）标 ⚠️ 并单列，不与官方原版权重混排。按任意维度组合筛选 → [离线交互矩阵](assets/matrix3d.html)（无需联网）；静态分类总览图、逐条配置与来源 → [BENCHMARKS](assets/BENCHMARKS.md)。
 
 ### 硬件速度速查
 
@@ -117,6 +117,17 @@
 > 地图里的区间是代表值，不是同一基准；seppia 短提示峰值与 Magnitude SSD 流式自测均标 ⚠ 且不进区间。PRO 495（192GB）已有 AMD Day-0 实测 62.6 @16K（HIP EP INT4）。各来源提示词 / KV 精度 / 并发 / 上下文不同，严格对比见 [BENCHMARKS](assets/BENCHMARKS.md)。
 
 > 🤝 **社区实测**：来源列带 `@作者 · PR/issue · 实测` 的行由社区贡献——[@2409324124（PR #1）](https://github.com/lifeidle/qwen4-35b-a3b-benchmarks/pull/1)、[@zefstones（issue #2）](https://github.com/lifeidle/qwen4-35b-a3b-benchmarks/issues/2)、[@luckiday（PR #3）](https://github.com/lifeidle/qwen4-35b-a3b-benchmarks/pull/3)。**欢迎提 Issue / Pull 分享你的实测**，署名与原始数据会一起收录进这张表。
+
+## 跨模型质量参考：Mistral 5 Nano
+
+新模型 **Mistral 5 Nano Preview**（NemoChonk-Nano-95B-A7B，95.2B/6.7B MoE）在 Mistral 引用的 AA v5.0.2 同协议表中比 Qwen4-35B-A3B 高约 8 分（5 项共同测试的几何平均：38.9 vs 23.0）。完整基准见 [mistral-5-nano-nemochonk-95b-benchmarks](https://github.com/lifeidle/mistral-5-nano-nemochonk-95b-benchmarks)。
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/decision/cross-model-quality-dark.svg">
+  <img src="assets/decision/cross-model-quality.svg" alt="跨模型质量对比：AA v5.0.2 同协议">
+</picture>
+
+> ⚠ 仅 5 项测试与 Qwen4 面板同协议（AA-Briefcase / AutomationBench / Terminal-Bench 4.1 / FrontierCode / HLE-Diamond）。不是本地实测，也不进下方 11 项选型对决器 —— 仅判方向。
 
 ## TL;DR
 
