@@ -1,6 +1,6 @@
 # Qwen4-35B-A3B 实测矩阵：量化 × 硬件 × 引擎
 
-![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue?style=flat-square) ![Stars](https://img.shields.io/github/stars/lifeidle/qwen4-35b-a3b-benchmarks?style=flat-square) ![Last commit](https://img.shields.io/github/last-commit/lifeidle/qwen4-35b-a3b-benchmarks?style=flat-square) ![106 data rows](https://img.shields.io/badge/106-data%20rows-blue?style=flat-square) ![27 engines](https://img.shields.io/badge/27-engines-purple?style=flat-square) ![9 charts](https://img.shields.io/badge/9-charts-orange?style=flat-square) ![11 quant families](https://img.shields.io/badge/11-quant%20families-green?style=flat-square)
+![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue?style=flat-square) ![Stars](https://img.shields.io/github/stars/lifeidle/qwen4-35b-a3b-benchmarks?style=flat-square) ![Last commit](https://img.shields.io/github/last-commit/lifeidle/qwen4-35b-a3b-benchmarks?style=flat-square) ![106 data rows](https://img.shields.io/badge/110-data%20rows-blue?style=flat-square) ![27 engines](https://img.shields.io/badge/28-engines-purple?style=flat-square) ![9 charts](https://img.shields.io/badge/9-charts-orange?style=flat-square) ![11 quant families](https://img.shields.io/badge/11-quant%20families-green?style=flat-square)
 
 [English](README.md) · 简体中文
 
@@ -20,7 +20,7 @@
 
 ### ② 定引擎和量化档：按你的显存对号入座
 
-> 全部 **106 条实测**按**显存档位 × 引擎族**铺开，每格是条数与代表速度区间，颜色是引擎族，⚠ 特殊口径不进区间。**这张定引擎和量化档**；按档位 / 引擎 / 量化筛选 → [交互式硬件速查](assets/hardware-guide.html)。
+> 全部 **110 条实测**按**显存档位 × 引擎族**铺开，每格是条数与代表速度区间，颜色是引擎族，⚠ 特殊口径不进区间。**这张定引擎和量化档**；按档位 / 引擎 / 量化筛选 → [交互式硬件速查](assets/hardware-guide.html)。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/decision/hardware-map-dark.png">
@@ -40,7 +40,7 @@
 
 ### 三层分类：看懂每条实测
 
-> 每条实测同时打三个标签：**L1 硬件/显存**（装得下什么、带宽多少）、**L2 量化版本**（质量损失与体积）、**L3 引擎驱动**（llama.cpp / Strata / vLLM + MTP / DFlash2 / MoE 缓存等技术）。共 106 条、社区/作者一手 76 条（社区 70 + 作者自测 6）、官方/机构 30 条；衍生权重（无审查 / 混合精度定制）标 ⚠️ 并单列，不与官方原版权重混排。按任意维度组合筛选 → [离线交互矩阵](assets/matrix3d.html)（无需联网）；静态分类总览图、逐条配置与来源 → [BENCHMARKS](assets/BENCHMARKS.md)。
+> 每条实测同时打三个标签：**L1 硬件/显存**（装得下什么、带宽多少）、**L2 量化版本**（质量损失与体积）、**L3 引擎驱动**（llama.cpp / Strata / vLLM + MTP / DFlash2 / MoE 缓存等技术）。共 110 条、社区/作者一手 80 条（社区 74 + 作者自测 6）、官方/机构 30 条；衍生权重（无审查 / 混合精度定制）标 ⚠️ 并单列，不与官方原版权重混排。按任意维度组合筛选 → [离线交互矩阵](assets/matrix3d.html)（无需联网）；静态分类总览图、逐条配置与来源 → [BENCHMARKS](assets/BENCHMARKS.md)。
 
 ### 硬件速度速查
 
@@ -50,7 +50,7 @@
   <img src="assets/decision/hardware-map.png" alt="硬件速查地图：显存档位 × 引擎族 × 速度区间">
 </picture>
 
-> 上图把全部 **106 条实测**按 **6 个显存档位 × 6 个引擎族**铺开：每格是条数与代表速度区间，颜色是引擎族，⚠ 特殊口径不进区间。下方表格改用同一套档位重排；要看全部 106 条可按档位 / 引擎 / 量化筛选 → [交互式硬件速查](assets/hardware-guide.html)。
+> 上图把全部 **110 条实测**按 **6 个显存档位 × 6 个引擎族**铺开：每格是条数与代表速度区间，颜色是引擎族，⚠ 特殊口径不进区间。下方表格改用同一套档位重排；要看全部 110 条可按档位 / 引擎 / 量化筛选 → [交互式硬件速查](assets/hardware-guide.html)。
 
 **先看这张：按档位选路线**
 
@@ -76,6 +76,9 @@
 | 16GB | RTX 5060 Ti 16GB | Basalt | NVFP4 + MTP | 104 对话 | 专家命中 99.5% | [PR #1263](https://github.com/jesdga95/basalt/pull/1263) |
 | 16GB ⚠ | RTX 4080 SUPER 16GB | seppia v0.6.3（Windows） | UD-IQ4_XS + Seal2 + DFlash2 | 100.03 端到端 / 127.5 decode | 三轮中位；短提示 32–736 token，需释放主机内存 | [@luckiday](https://github.com/luckiday) · [PR #3](https://github.com/lifeidle/qwen4-35b-a3b-benchmarks/pull/3) · [实测](assets/community/rtx4080super-seppia/README.md) · [768-token 流式补测](assets/community/rtx4080super-seppia/streaming/README.md) |
 | 16GB | RTX 4060 Ti 16GB（Ada） | Basalt 0.5.7 社区 Ada 构建 | UD-Q4_K_XL v3 | 65.7 @8K；42.9 @512K | 512K SSD 会话恢复 233.89→17.54 s（单次）；峰值 13.9GB + 32GB RAM | [@zefstones](https://github.com/zefstones) · [issue #2](https://github.com/lifeidle/qwen4-35b-a3b-benchmarks/issues/2) · [实测](assets/community/rtx4060ti-16gb-basalt/README.md) |
+| 16GB | RTX 5060 Ti 16GB（i7-14700KF，64GB DDR5） | Strata 0.2.33（engine 0.1.83） | Strata Ultra 专家包（基线） | prose 76.5 / 代码编辑 153.8 / 思考 140.1 | 预填 2,232–2,431；Hybrid 解码为 1.42–1.74× | [实测](https://github.com/CheneyX2000/qwen4-strata-16gb) |
+| 16GB | RTX 5060 Ti 16GB（i7-14700KF，64GB DDR5） | Strata 0.2.33 + RadixArk NVFP4 专家 | Hybrid：NVFP4 专家 + Unsloth Q8 主干 | prose 126.1 / 代码编辑 268.2 / JSON 209.1 | 预填 3,591–3,837（1.58–1.61× Ultra） | [实测](https://github.com/CheneyX2000/qwen4-strata-16gb) |
+| 16GB ⚠ | RTX 4060 Ti 16GB + Ryzen 7 9700X + 32GB DDR5 | PolyStrata v0.2.20-poly.16（STRATA_QSA_V3） | dealignai Q4_K_M（去审查）+ Q4 MTP + Q8 engram | 短中代码 99.4–118.8 / 思考 129.2；488K 76.5–97.6 | 512K 15/15 满分；15.45 GiB 峰值；0 内存压力 · ⚠ 衍生 | [实测](https://github.com/Drwho9726/qwen4-16gb-512k-steady) |
 | 24GB ⚠ | RTX 4090 24GiB | seppia | UD-IQ4_XS + seal2 + DFlash2 | 峰值 **854.3** | 1M 上下文 23.0 GiB；HumanEval 短提示峰值 | [repo](https://github.com/sfumato-ai/seppia) |
 | 24GB ⚠ | RTX 3090 24GiB | seppia | UD-IQ4_XS + seal2 + DFlash2 | 峰值 598.3 | 1M 上下文 22.4 GiB，needle 2/2 | [repo](https://github.com/sfumato-ai/seppia) |
 | 24GB ⚠ | RTX 4090 24GB | Strata（qwen4-opt 分支） | ⚠ Kvark-Sparkle-2.0 衍生微调 + IQ4_XS graft | 380.0 单流（thinking off，512 输出） | 衍生微调：median thinking token -47%、AIME 精度略降；int8 KV 128K | [llamaperf](https://llamaperf.com/report/b89df61f-6e41-46b0-98f7-262d41b67132) |
@@ -96,6 +99,7 @@
 | 32GB+ | Radeon AI PRO R9700 32GB | hrx-loom 0.3.0 | quantized | 191 | AMD 早期测试，Windows / Linux | [AMD](https://www.amd.com/en/blogs/2026/run-qwen4-35b-a3b-on-amd-ryzen-ai-max-agentic-and-pcs-radeon-gpus.html) |
 | 32GB+ | RTX 5090 32GB | Strata 0.2.26 Ultra | `.strata` Ultra | 157/133 @44K/176K | 比调优 llama.cpp 快 2.3–2.5×；prefill 反过来慢 1.8× | [实测](https://www.mykolaaleksandrov.dev/posts/2026/12/strata-vs-llamacpp-qwen4) |
 | 32GB+ / 多卡 | 2× RTX 5060 Ti 16GB（32GB 总显存） | Strata / vLLM / llama.cpp | llama.cpp 张量切分 + MTP1；对照 NVFP4 | Strata **153** JSON / 107 散文；vLLM 147/103；llama.cpp 135/123 | 233K prompt：Strata 38s；524K 窗口 421K prompt 78s；vLLM day-0 recipe 放不下 | [gshell.dev](https://gshell.dev/blog/qwen4-35b-rtx-5060-ti/) |
+| 32GB+ | 树莓派 5 8GB + Radeon Instinct MI50 32GB（gfx906） | RustingStrata（Vulkan） | UD-Q4_K_S + Q8 engram | 48.8 @0 / 43.9 @128K（MTP；无 MTP 32.0） | 524K 上下文；MTP 接受率 71.6%；3 次均值 | [实测](https://github.com/kotowski-app/rpi5-mi50) |
 | 统一内存 | Mac M5 Ultra 96GB | Strata Metal | UD-IQ4_XS | ~150，MTP 后 147–230 | 200K 召回正确 | [PR 评论](https://github.com/Niko1221/Strata/pull/7774#issuecomment-7400735313) |
 | 统一内存 | RTX Spark N1X 64GB（Windows on Arm） | Emerald v0.4.0 | Emerald 专用构建（CUDA 13 / sm_121） | solo 代码 **208–213** / 散文 98–109；4 并发代码聚合 369–386 | 47–50W / 0.13 J/tok；262K 上下文；多 agent 201 tok/s 零专家驱逐 | [NVIDIA 论坛](https://forums.developer.nvidia.com/t/391223) |
 | 统一内存 | ASUS Ascent GX10 · GB10 128GB | Infernix | NVFP4 FastQ-RHT16 + MTP1 | **112.03** | 250K 召回通过；Qwen3.6 基线 106.39 | [HF 讨论](https://huggingface.co/Qwen/Qwen4-35B-A3B/discussions/70) |
@@ -401,7 +405,13 @@ A：上游官方仍不能（仅 Blackwell sm_120，PR #1263 未合并）。社�
 - 2026-12-20：首页首图说明精简——通用模板说明/超长算法段/冗长「为什么选」三段压为「读图指南 + 算法一句话 + 一句为什么选」，保留结论与 decision.html 入口，风格对齐 muse 仓。
 - 2026-12-20：新增交互式首图 `assets/unified/local-quant/interactive.html`（三仓共用一套、各自内嵌本仓数据）——视图①六模型量化对比，点本仓主模型圆点进视图②逐档逐机构保真度选档，可按机构/位宽/体积/保真度筛选、选档表可排序；不同机构只比相对满血保持率。首页首图区文字再精简，静态图降为离线兜底。
 
+
+- 2026-12-20：矩阵 106→**110 条**——新增四条社区一手实测：RTX 5060 Ti 16GB Strata Ultra vs Hybrid NVFP4 专家 A/B（prose 76.5→126.1、代码编辑 268.2；107–108）、RTX 4060 Ti 16GB PolyStrata Q4_K_M 512K 稳速（思考 129.2，488K 15/15 满分；109，⚠ 去审查衍生）、树莓派 5 + MI50 32GB RustingStrata（MTP 48.8 @0；110）。引擎 27→28（新增 RustingStrata）；社区档案 `assets/community/github-2026-12-20/`。
+
 ## 10. 数据来源
+
+- 2026-12-20 社区档案（107–110 原始记录与 caveat）：[assets/community/github-2026-12-20/README.md](assets/community/github-2026-12-20/README.md)
+- 姊妹基准仓：[mistral-5-nano-nemochonk-95b-benchmarks](https://github.com/lifeidle/mistral-5-nano-nemochonk-95b-benchmarks) · [muse-glimmer-1.5-30b-benchmarks](https://github.com/lifeidle/muse-glimmer-1.5-30b-benchmarks) · [llm-quant-benchmarks](https://github.com/lifeidle/llm-quant-benchmarks) · [qwen4-27b-flash-air-forecast](https://github.com/lifeidle/qwen4-27b-flash-air-forecast)
 
 - 项目文档：[项目总结](assets/PROJECT_SUMMARY.md) · [AI 交接文档](assets/HANDOFF.md)
 - [Unsloth: Qwen4-35B-A3B 运行指南](https://unsloth.ai/docs/models/qwen4)（量化表、速度、MTP、Engram 换档、24GB 建议）
