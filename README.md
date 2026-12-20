@@ -6,7 +6,9 @@
 
 ### 本地量化选型统一基线（三仓共用）
 
-> 横轴 GGUF 体积（对数），纵轴**量化后推测跑分**＝满血分 × 逐档保真度；实心圆是量化档、空心圈是满血基准，竖线=24GB 单卡上限。**先看这张定模型**：谁能装进卡、量化后还剩多少分，一眼看清。
+> 横轴 GGUF 体积、纵轴量化后推测跑分（满血分 × 逐档保真度）；实心圆=量化档、空心圈=满血基准、竖线=24GB 单卡线。
+
+**[▶ 交互选型](assets/unified/local-quant/interactive.html)**：六模型对比 → 点开本模型逐档逐机构保真度，按机构 / 位宽 / 体积 / 保真度筛选选档。下方静态图作离线兜底：
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/unified/local-quant/unified-quant-dark.png">
@@ -14,9 +16,9 @@
   <img src="assets/unified/local-quant/unified-quant-light.png" alt="量化后推测跑分：体积 × 官方跑分 × 保真度">
 </picture>
 
-> 算法一句话：满血分取 AA v5.0.2 六项共同分项归一化几何平均（最强=100），保真度取 Unsloth 官方逐档 Top-1（vs 各自 lossless/BF16），推测分＝两者相乘÷100。est 是方向性估算、非实测；口径与来源见 [data.json](assets/unified/local-quant/data.json)。
+> 推测分＝满血分 × 逐档保真度，est 为方向性估算非实测；口径见 [data.json](assets/unified/local-quant/data.json)。
 
-> **为什么选 Qwen4-35B-A3B？** 24GB 内量化档位最密集、可选档最多（橙线约 40 分），Muse / Nano 满血更高但起步都在 10GB 以上。逐档曲线与两档对决 → [decision.html](assets/decision.html)。
+> **为什么选 Qwen4-35B-A3B？** 24GB 内量化档位最密集、可选档最多；Muse / Nano 满血更高但起步均 >10GB。逐档曲线与两档对决 → [decision.html](assets/decision.html)。
 
 **🔗 在线四维选型（可直接用）→ [量化选型矩阵 4D](https://models.specul.com/benchmark/matrix4d.html)**：点选基准任务，再按模型 / 显存档位 / 量化族 / 位宽 / 发布方口径逐层收窄，54 档「官方分 × 保真度」估算分与点阵图即时联动。跨口径拼接只判方向，不当实测分引用。仓库内的离线对应物是 [decision.html](assets/decision.html)（跨模型质量对决）与 [matrix3d.html](assets/matrix3d.html)（设备实测三维筛选）。
 
@@ -374,6 +376,7 @@ A：上游官方仍不能（仅 Blackwell sm_120，PR #1263 未合并）。社�
 - 2026-12-19：矩阵 104→**106 条**：并入作者自测仓 `qwen4-35b-a3b-5090-laptop-24gb` 内容（全量原始档案存 `assets/community/author-5090-laptop/`）——105 Swift NVFP4 生产栈（xhigh 输出 token −41%、墙钟 −12%，⚠ 衍生底座）；106 Basalt 72 组矩阵 + 1M 满长（8 并发聚合 829.5、1M TTFT 117.6s）。★/47/48/49 源链接改指仓内档案。原仓已改名 `mistral-5-nano-nemochonk-95b-benchmarks` 并重建为 Mistral 5 Nano 基准仓。
 - 2026-12-20：首页精简——撤下与首图口径重叠的「选型全景」静态图（`assets/decision/panorama.png`，图像文件保留），首图「量化后能跑多少分」成为唯一跨模型对比图；原图旁的「为什么选 Qwen4」论证并入首图下方，`decision.html` 改为文字入口。与 muse-glimmer 仓 12-19 的三步式精简对齐。
 - 2026-12-20：首页首图说明精简——通用模板说明/超长算法段/冗长「为什么选」三段压为「读图指南 + 算法一句话 + 一句为什么选」，保留结论与 decision.html 入口，风格对齐 muse 仓。
+- 2026-12-20：新增交互式首图 `assets/unified/local-quant/interactive.html`（三仓共用一套、各自内嵌本仓数据）——视图①六模型量化对比，点本仓主模型圆点进视图②逐档逐机构保真度选档，可按机构/位宽/体积/保真度筛选、选档表可排序；不同机构只比相对满血保持率。首页首图区文字再精简，静态图降为离线兜底。
 
 ## 10. 数据来源
 
