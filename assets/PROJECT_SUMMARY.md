@@ -25,7 +25,7 @@ Qwen4-35B-A3B 于 2026-12-03 开源：35B 总参 / 3B 激活 MoE，带 20B n-gra
 | 选型对决器 | `assets/decision.html`：58 档 / 9 个机构面板、双口径（A 任务分保持率拍板、B Unsloth 同源 Top-1 参考）、24GB 竖线、任意两档对决、原始数据表 |
 | 在线 4D 选型 | [模型站量化选型矩阵 4D](https://models.specul.com/benchmark/matrix4d.html)：按任务 × 模型 × 显存档位 × 量化族/位宽 × 发布方口径筛选 54 档估算分；跨口径只判方向。README 顶部与 GitHub About 均有入口 |
 | 顶部静态图 | hero、全景图（体积 × 估算质量）、硬件速查地图（6 档位 × 6 引擎族 + 同卡换引擎增益）；均为 2 倍 PNG + SVG，中英 × 明暗共 12 张 PNG，右下角带仓库地址与彩色图例。旧速度排行榜 `speed-by-hardware*` 保留归档、首页不再引用 |
-| 文档 | 根目录只有 `README.md` / `README.en.md`；其余全部在 `assets/`：双语 BENCHMARKS、项目总结、AI 交接文档、启动脚本、实测模板 |
+| 文档 | 根目录只有 `README.md` / `README.md`；其余全部在 `assets/`：双语 BENCHMARKS、项目总结、AI 交接文档、启动脚本、实测模板 |
 
 ## 关键结论
 
@@ -42,7 +42,7 @@ Qwen4-35B-A3B 于 2026-12-03 开源：35B 总参 / 3B 激活 MoE，带 20B n-gra
 
 ## 文件地图
 
-- `README.md` / `README.en.md`：首页入口。顶部 hero + 全景 + 硬件速查地图；「硬件速度速查」先给 6 档位路线速查，再给按档位分组、档位内按代表速度降序的 38 行明细（⚠ 标特殊口径；三笔社区贡献的来源列直接署 `@作者 · PR/issue · 实测` 三段式，作者、链接、内容一眼可见，表下附「欢迎提 Issue/PR」引导），TL;DR、24GB 选档、按硬件找方案、FAQ、启动示例、更新记录。
+- `README.md` / `README.md`：首页入口。顶部 hero + 全景 + 硬件速查地图；「硬件速度速查」先给 6 档位路线速查，再给按档位分组、档位内按代表速度降序的 38 行明细（⚠ 标特殊口径；三笔社区贡献的来源列直接署 `@作者 · PR/issue · 实测` 三段式，作者、链接、内容一眼可见，表下附「欢迎提 Issue/PR」引导），TL;DR、24GB 选档、按硬件找方案、FAQ、启动示例、更新记录。
 - `assets/BENCHMARKS.md` / `.en.md`：完整数据。第 0 节作者自测，第 1 节 56 行矩阵（含「三层标签」列），第 2 节量化质量基线，第 3 节按引擎细分，第 4 节贡献模板，第 5 节来源清单。
 - `assets/matrix3d.html` + `assets/matrix3d/data.json`：三层分类交互筛选页及其唯一数据源（106 条 × L1/L2/L3 标签）；静态总览 `assets/matrix3d/overview{,-dark}.{svg,png}`。
 - `assets/hardware-guide.html`：离线交互式硬件速查页，内嵌同一份 106 条数据；按档位 / 引擎族 / 量化族 / 常规-特殊口径 / 作者自测 / 衍生权重筛选，点地图格子联动明细表；同卡换引擎增益面板独立展示。
