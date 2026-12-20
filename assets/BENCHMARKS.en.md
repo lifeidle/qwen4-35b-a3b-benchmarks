@@ -1,6 +1,6 @@
 # Qwen4-35B-A3B benchmark matrix: quantization × hardware × engine
 
-简体中文 · [English](BENCHMARKS.en.md) · Back to [README](../README.en.md)
+简体中文 · [English](BENCHMARKS.en.md) · Back to [README](../README.md)
 
 > Method: every number is taken from a public GitHub / Hugging Face repo, official model card or community report and kept as reported - **no cross-source recalculation**. Higher tok/s is better. Quality columns keep each source's own metric (accuracy / KLD / Top-1 / agreement).
 > Prompt length, KV precision, reasoning effort and batch size differ between sources; check the "Context / conditions" column before comparing.
@@ -241,8 +241,8 @@ Full matrix, stability metrics and charts: [source repo basalt-matrix.md](https:
 | 102 | AMD Radeon PRO W7900D 48GB (500GB RAM) | llama.cpp rdna-boosts (HIP, MTP n-max 2) | UD-IQ4_XS / UD-Q4_K_XL / UD-Q6_K_XL (q8_0 KV, PLE offload CPU) | 262144 (2K/10K/50K prompts) | Q4_K_XL no-MTP 101/100/90 → MTP2 137/135/119; IQ4_XS 80/78/72 → 124/127/105; Q6_K_XL 101/98/89 → 119/138/120 | 1,509–2,437 (MTP2) | MTP n-max 2 best (+~30%); Q4_K_XL sweet spot (~36GB), Q6_K_XL 44% bigger but same speed | 48GB holds 256K + q8_0 KV | L1:48GB+·AMD / L2:UD-Q·4-bit / L3:llama.cpp·MTP·PLE卸载 | [ModelScope bbsdybbsdy first-hand (2026-12-18)](https://www.modelscope.cn/posts/440155) |
 | 103 | AMD RX 9070 XT 16GB (ROCm 7.2.4, 7800X3D + 96GB) | Strata v0.2.34 (DFlash2+MTP, PLE locked) | GSQ-RCO IQ3_XXS + DFlash2 (3-bit) | 131072; 4K/16K; 8 concurrent | 174.4 avg (HE+, 295.5 med/326 pk, Strata peak record); standard-v1 171.8@4K/173.2@16K; 8u 168.0 (0.840 t/s/W) | 3,516 @4K / 3,880 @16K | HE+ 92.68%/89.63% (0 err); LCB v6 76.67% (+10pp vs H100 FP8); AIME25 86.67%; 99.1% experts resident | 11.18 GiB VRAM (10,152/10,240 experts) | L1:16GB·AMD / L2:其他·3-bit / L3:Strata·DFlash2·MTP | [llamaperf user report (2026-12-18)](https://llamaperf.com/report/af21f228-8672-4d2c-89ba-9020b9766ec1) |
 | 104 | AMD Radeon AI PRO R9700 32GB (64GB RAM, 210W) | Radiance 2.9.0 (DFlash2 adaptive window) | Heretic v3 IQ5R-V4 (⚠ derivative uncensored; 19GiB n-gram from disk) | 524288, single request, low thinking | 180.2 median (167.6–187.1, 5 runs); stock 165.0 same card | 6,839.3 tok/s | ⚠ derivative weights; spec decoding on; most of 256 output tokens are thinking | 32GB VRAM + 64GB RAM | ⚠衍生 · L1:32GB·AMD / L2:其他·5-bit / L3:Radiance·DFlash2·SSD流式 | [llamaperf user report (2026-12-18)](https://llamaperf.com/report/e9d92228-02e4-4709-b913-b9b5aa4dbd79) |
-| 105 | RTX 5090 Laptop 24GB (63GB RAM, dual-node gateway) | Basalt 0.7.3 (spec6/DFlash2/xhigh) | ⚠ Swift-Qwen4-35B-A3B-NVFP4.basalt (34.4GB, Swift post-trained derivative base) | 300K, 4 concurrent, xhigh | output tokens 1295→763 (−41%), wall clock 131.0→115.4s (−12%); decode 60.2→61.3 flat | 200K thinking-off 12.1–12.2K (1–3% within noise) | ⚠ derivative base; KLD 0.06564 vs own Swift BF16 (NOT comparable to stock 0.0711); Top-1 93.71% | 23,260 MiB | ⚠衍生 · L1:24GB·NVIDIA / L2:NVFP4·FP / L3:Basalt·DFlash2 | [Author test · production stack](assets/community/author-5090-laptop/production-stack-2026-12-14.md) |
-| 106 | RTX 5090 Laptop 24GB (single) | Basalt 0.7.2 (72-config matrix, 5 runs each) | Official NVFP4 + DFlash2 spec6 (UD-IQ4_XS Strata ref) | 1M full / concurrency 1–8 × spec 0–8 | 8u spec6 aggregate 829.5 (719.3–844.3); 1-request 374.4 (spec8) / 440.9 (spec7); 1M ctx 113.9 | 1M TTFT 117.6s | 72-config raw matrix; steadiest 6u spec7 733.5 (CV 1.37%); MTP trails DFlash2 | 22,332 MiB peak | L1:24GB·NVIDIA / L2:NVFP4·FP / L3:Basalt·DFlash2 | [Author test · Basalt matrix](assets/community/author-5090-laptop/basalt-matrix.md) |
+| 105 | RTX 5090 Laptop 24GB (63GB RAM, dual-node gateway) | Basalt 0.7.3 (spec6/DFlash2/xhigh) | ⚠ Swift-Qwen4-35B-A3B-NVFP4.basalt (34.4GB, Swift post-trained derivative base) | 300K, 4 concurrent, xhigh | output tokens 1295→763 (−41%), wall clock 131.0→115.4s (−12%); decode 60.2→61.3 flat | 200K thinking-off 12.1–12.2K (1–3% within noise) | ⚠ derivative base; KLD 0.06564 vs own Swift BF16 (NOT comparable to stock 0.0711); Top-1 93.71% | 23,260 MiB | ⚠衍生 · L1:24GB·NVIDIA / L2:NVFP4·FP / L3:Basalt·DFlash2 | [Author test · production stack](community/author-5090-laptop/production-stack-2026-12-14.md) |
+| 106 | RTX 5090 Laptop 24GB (single) | Basalt 0.7.2 (72-config matrix, 5 runs each) | Official NVFP4 + DFlash2 spec6 (UD-IQ4_XS Strata ref) | 1M full / concurrency 1–8 × spec 0–8 | 8u spec6 aggregate 829.5 (719.3–844.3); 1-request 374.4 (spec8) / 440.9 (spec7); 1M ctx 113.9 | 1M TTFT 117.6s | 72-config raw matrix; steadiest 6u spec7 733.5 (CV 1.37%); MTP trails DFlash2 | 22,332 MiB peak | L1:24GB·NVIDIA / L2:NVFP4·FP / L3:Basalt·DFlash2 | [Author test · Basalt matrix](community/author-5090-laptop/basalt-matrix.md) |
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="dark/qwen4-rtx3090-freetoken.png">
@@ -253,7 +253,7 @@ Full matrix, stability metrics and charts: [source repo basalt-matrix.md](https:
 
 ## 2. Quantization quality baseline (Unsloth, all 21 tiers)
 
-Same llama-bench setup on a B200; full table in [README section 2](../README.en.md#2-all-unsloth-dynamic-v31-ggufs). Key inflection points:
+Same llama-bench setup on a B200; full table in [README section 2](../README.md#2-all-unsloth-dynamic-v31-ggufs). Key inflection points:
 
 | Quant | Accuracy | KLD | Top-1 | pp4096 | tg128 | Resident weights |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
