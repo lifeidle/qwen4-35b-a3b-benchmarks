@@ -1,6 +1,6 @@
 # Qwen4-35B-A3B Benchmark Matrix: Quantization × Hardware × Engine
 
-![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue?style=flat-square) ![Stars](https://img.shields.io/github/stars/lifeidle/qwen4-35b-a3b-benchmarks?style=flat-square) ![Last commit](https://img.shields.io/github/last-commit/lifeidle/qwen4-35b-a3b-benchmarks?style=flat-square) ![106 data rows](https://img.shields.io/badge/106-data%20rows-blue?style=flat-square) ![27 engines](https://img.shields.io/badge/27-engines-purple?style=flat-square) ![9 charts](https://img.shields.io/badge/9-charts-orange?style=flat-square) ![11 quant families](https://img.shields.io/badge/11-quant%20families-green?style=flat-square)
+![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue?style=flat-square) ![Stars](https://img.shields.io/github/stars/lifeidle/qwen4-35b-a3b-benchmarks?style=flat-square) ![Last commit](https://img.shields.io/github/last-commit/lifeidle/qwen4-35b-a3b-benchmarks?style=flat-square) ![106 data rows](https://img.shields.io/badge/110-data%20rows-blue?style=flat-square) ![27 engines](https://img.shields.io/badge/28-engines-purple?style=flat-square) ![9 charts](https://img.shields.io/badge/9-charts-orange?style=flat-square) ![11 quant families](https://img.shields.io/badge/11-quant%20families-green?style=flat-square)
 
 English · [简体中文](README.zh.md)
 
@@ -20,7 +20,7 @@ English · [简体中文](README.zh.md)
 
 ### 2. Choose the engine & quant tier: match your VRAM
 
-> All **106 runs** laid out by **VRAM tier x engine family**: each cell = record count + representative decode range, colour = engine family, ⚠ special methodology excluded from ranges. **This image picks the engine and quant tier**; filter by tier / engine / quant -> [interactive hardware guide](assets/hardware-guide.html).
+> All **110 runs** laid out by **VRAM tier x engine family**: each cell = record count + representative decode range, colour = engine family, ⚠ special methodology excluded from ranges. **This image picks the engine and quant tier**; filter by tier / engine / quant -> [interactive hardware guide](assets/hardware-guide.html).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/decision/hardware-map-en-dark.png">
@@ -40,7 +40,7 @@ English · [简体中文](README.zh.md)
 
 ### Three-layer view: reading every run
 
-> Every run carries three tags: **L1 hardware/VRAM** (what fits, memory bandwidth), **L2 quantization** (quality loss and size), **L3 engine/driver** (llama.cpp / Strata / vLLM plus MTP / DFlash2 / MoE-cache techniques). 106 runs: 76 first-hand (70 community + 6 author), 30 official/institutional; derivative weights (uncensored / custom mixed-precision) are marked ⚠️ and kept separate from official original weights. Filter by any combination in the [offline interactive matrix](assets/matrix3d.html) (no network needed); the static overview chart, per-run configs and sources are in [BENCHMARKS](assets/BENCHMARKS.md).
+> Every run carries three tags: **L1 hardware/VRAM** (what fits, memory bandwidth), **L2 quantization** (quality loss and size), **L3 engine/driver** (llama.cpp / Strata / vLLM plus MTP / DFlash2 / MoE-cache techniques). 110 runs: 80 first-hand (74 community + 6 author), 30 official/institutional; derivative weights (uncensored / custom mixed-precision) are marked ⚠️ and kept separate from official original weights. Filter by any combination in the [offline interactive matrix](assets/matrix3d.html) (no network needed); the static overview chart, per-run configs and sources are in [BENCHMARKS](assets/BENCHMARKS.md).
 
 ### Hardware quick reference
 
@@ -50,7 +50,7 @@ English · [简体中文](README.zh.md)
   <img src="assets/decision/hardware-map-en.png" alt="Hardware quick reference map: VRAM tier × engine × speed">
 </picture>
 
-> This map lays all **106 measured runs** out as **6 VRAM tiers × 6 engine families**: each cell shows the record count and a representative decode range, colour = engine family, ⚠ = special methodology (excluded from the range). Below, the same tiers organise the full lookup table. Use the [interactive hardware guide](assets/hardware-guide.html) to filter all 106 runs by tier / engine / quant / caveat.
+> This map lays all **110 measured runs** out as **6 VRAM tiers × 6 engine families**: each cell shows the record count and a representative decode range, colour = engine family, ⚠ = special methodology (excluded from the range). Below, the same tiers organise the full lookup table. Use the [interactive hardware guide](assets/hardware-guide.html) to filter all 106 runs by tier / engine / quant / caveat.
 
 **Start here: pick a tier**
 
@@ -76,6 +76,9 @@ English · [简体中文](README.zh.md)
 | 16GB | RTX 5060 Ti 16GB | Basalt | NVFP4 + MTP | 104 chat | 99.5% expert hit rate | [PR #1263](https://github.com/jesdga95/basalt/pull/1263) |
 | 16GB ⚠ | RTX 4080 SUPER 16GB | seppia v0.6.3 (Windows) | UD-IQ4_XS + Seal2 + DFlash2 | 100.03 e2e / 127.5 decode | three-run median; short prompts 32–736 tokens, host memory freed | [@luckiday](https://github.com/luckiday) · [PR #3](https://github.com/lifeidle/qwen4-35b-a3b-benchmarks/pull/3) · [test](assets/community/rtx4080super-seppia/README.md) · [768-token follow-up](assets/community/rtx4080super-seppia/streaming/README.md) |
 | 16GB | RTX 4060 Ti 16GB (Ada) | Basalt 0.5.7 community Ada build | UD-Q4_K_XL v3 | 65.7 @8K; 42.9 @512K | 512K SSD session restore 233.89->17.54 s (one run); peak 13.9GB + 32GB RAM | [@zefstones](https://github.com/zefstones) · [issue #2](https://github.com/lifeidle/qwen4-35b-a3b-benchmarks/issues/2) · [run](assets/community/rtx4060ti-16gb-basalt/README.md) |
+| 16GB | RTX 5060 Ti 16GB (i7-14700KF, 64GB DDR5) | Strata 0.2.33 (engine 0.1.83) | Strata Ultra experts (baseline) | 76.5 prose / 153.8 code edit / 140.1 thinking | 2,232–2,431 prefill; Hybrid is 1.42–1.74× decode | [test](https://github.com/CheneyX2000/qwen4-strata-16gb) |
+| 16GB | RTX 5060 Ti 16GB (i7-14700KF, 64GB DDR5) | Strata 0.2.33 + RadixArk NVFP4 experts | Hybrid: NVFP4 experts + Unsloth Q8 trunk | 126.1 prose / 268.2 code edit / 209.1 JSON | prefill 3,591–3,837 (1.58–1.61× Ultra) | [test](https://github.com/CheneyX2000/qwen4-strata-16gb) |
+| 16GB ⚠ | RTX 4060 Ti 16GB + Ryzen 7 9700X + 32GB DDR5 | PolyStrata v0.2.20-poly.16 (STRATA_QSA_V3) | dealignai Q4_K_M (uncensored) + Q4 MTP + Q8 engram | 99.4–118.8 code / 129.2 thinking; 488K 76.5–97.6 | 512K 15/15; 15.45 GiB peak; 0 memory pressure | [test](https://github.com/Drwho9726/qwen4-16gb-512k-steady) |
 | 24GB ⚠ | RTX 4090 24GiB | seppia | UD-IQ4_XS + seal2 + DFlash2 | peak **854.3** | 1M ctx in 23.0 GiB; HumanEval short-prompt peak | [repo](https://github.com/sfumato-ai/seppia) |
 | 24GB ⚠ | RTX 3090 24GiB | seppia | UD-IQ4_XS + seal2 + DFlash2 | peak 598.3 | 1M ctx in 22.4 GiB, needle 2/2 | [repo](https://github.com/sfumato-ai/seppia) |
 | 24GB ⚠ | RTX 4090 24GB | Strata (qwen4-opt branch) | ⚠ Kvark-Sparkle-2.0 derivative finetune + IQ4_XS graft | 380.0 single stream (thinking off, 512 out) | derivative finetune: median thinking tokens -47%, AIME slightly lower; int8 KV 128K | [llamaperf](https://llamaperf.com/report/b89df61f-6e41-46b0-98f7-262d41b67132) |
@@ -96,6 +99,7 @@ English · [简体中文](README.zh.md)
 | 32GB+ | Radeon AI PRO R9700 32GB | hrx-loom 0.3.0 | quantized | 191 | AMD early testing, Windows / Linux | [AMD](https://www.amd.com/en/blogs/2026/run-qwen4-35b-a3b-on-amd-ryzen-ai-max-agentic-and-pcs-radeon-gpus.html) |
 | 32GB+ | RTX 5090 32GB | Strata 0.2.26 Ultra | `.strata` Ultra | 157/133 @44K/176K | 2.3-2.5× tuned llama.cpp; prefill 1.8× slower | [test](https://www.mykolaaleksandrov.dev/posts/2026/12/strata-vs-llamacpp-qwen4) |
 | 32GB+ / multi-GPU | 2× RTX 5060 Ti 16GB (32GB total VRAM) | Strata / vLLM / llama.cpp | llama.cpp tensor split + MTP1; NVFP4 comparison | Strata **153** JSON / 107 prose; vLLM 147/103; llama.cpp 135/123 | 233K prompt: Strata 38s; 524K window, 421K prompt 78s; vLLM day-0 recipe does not fit | [gshell.dev](https://gshell.dev/blog/qwen4-35b-rtx-5060-ti/) |
+| 32GB+ | Raspberry Pi 5 8GB + Radeon Instinct MI50 32GB (gfx906) | RustingStrata (Vulkan) | UD-Q4_K_S + Q8 engram | 48.8 @0 / 43.9 @128K (MTP; 32.0 without MTP) | 524K ctx; MTP acceptance 71.6%; 3-run mean | [test](https://github.com/kotowski-app/rpi5-mi50) |
 | Unified RAM | Mac M5 Ultra 96GB | Strata Metal | UD-IQ4_XS | ~150, 147-230 with MTP | 200K passphrase found | [PR comment](https://github.com/Niko1221/Strata/pull/7774#issuecomment-7400735313) |
 | Unified RAM | RTX Spark N1X 64GB (Windows on Arm) | Emerald v0.4.0 | Emerald dedicated build (CUDA 13 / sm_121) | solo code **208–213** / prose 98–109; 4-stream code aggregate 369–386 | 47–50W / 0.13 J/tok; 262K ctx; multi-agent 201 tok/s, zero expert eviction | [NVIDIA forum](https://forums.developer.nvidia.com/t/391223) |
 | Unified RAM | ASUS Ascent GX10 · GB10 128GB | Infernix | NVFP4 FastQ-RHT16 + MTP1 | **112.03** | 250K recall passed; Qwen3.6 baseline 106.39 | [HF discussion](https://huggingface.co/Qwen/Qwen4-35B-A3B/discussions/70) |
@@ -393,7 +397,13 @@ A: Upstream still cannot (Blackwell sm_120 only, PR #1263 unmerged). A community
 - 2026-12-13: Matrix 80→**88 runs** (81–88): five more genuinely independent new engines entered the lookup — **qwengine** (satellitedown C++20/CUDA, 5090 DFlash2 **1,144.6** @coding-turn1, pp32768 peak 1,448.7 ⚠ code-peak methodology), **NInfer-all** (iamwavecut, 4090 UD-IQ4_XS+DFlash2 **378.3**, 35-min sustained load zero crash), **tqLLM** (YTan2000, 3090 peak 514.1 / V100 2.97× / 5060 Ti 1.40×, 100% --exact parity), **DankAttn** (Dankpaws from-scratch Metal 4 engine, M5 Ultra Burst edit peak **914.1**, ⚠ only speeds up editing existing text). Engines 28→32, all join the "Other / MLX" family. Charts and interactive guide regenerated with 88 runs.
 - 2026-12-14: Matrix 88→**92 runs** (89–92): four 12-13 first-hand Reddit additions — Gauss8D RTX 3060 12GB invram-run 2.13-bit (86.5, ⚠ extreme quant), Strix Halo 128GB Q8_0 llama.cpp Vulkan (42.0, same-box Flash-Next/27B refs), Heretic v3 RTX 3080 10GB Strata (134.4, ⚠ derivative quant), M5 Max 128GB oMLX+Splash UD-Q8_K_XL (~150). New runtime invram-run joins the "Other / MLX" family. Charts and interactive guide regenerated with 92 runs.
 
+
+- 2026-12-20: Matrix 106→**110 runs** — added four first-hand community runs: RTX 5060 Ti 16GB Strata Ultra vs Hybrid NVFP4-expert A/B (76.5→126.1 prose, 268.2 code edit; rows 107–108), RTX 4060 Ti 16GB PolyStrata Q4_K_M 512K steady (129.2 thinking, 488K 15/15; row 109, ⚠ derivative uncensored), Raspberry Pi 5 + MI50 32GB RustingStrata (48.8 MTP @0; row 110). Engines 27→28; new engine RustingStrata. Community archive: `assets/community/github-2026-12-20/`.
+
 ## 10. Sources
+
+- Community archive (2026-12-20, rows 107–110): [assets/community/github-2026-12-20/README.md](assets/community/github-2026-12-20/README.md)
+- Sister benchmark repos: [mistral-5-nano-nemochonk-95b-benchmarks](https://github.com/lifeidle/mistral-5-nano-nemochonk-95b-benchmarks) · [muse-glimmer-1.5-30b-benchmarks](https://github.com/lifeidle/muse-glimmer-1.5-30b-benchmarks) · [llm-quant-benchmarks](https://github.com/lifeidle/llm-quant-benchmarks) · [qwen4-27b-flash-air-forecast](https://github.com/lifeidle/qwen4-27b-flash-air-forecast)
 
 - Project docs: [Project summary](assets/PROJECT_SUMMARY.en.md) · [AI handoff](assets/HANDOFF.en.md)
 - [Unsloth: Qwen4-35B-A3B run guide](https://unsloth.ai/docs/models/qwen4) (quant table, speeds, MTP, Engram swapping, 24GB advice)
