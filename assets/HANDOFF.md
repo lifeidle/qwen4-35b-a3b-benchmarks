@@ -18,7 +18,7 @@
 - 名称：`lifeidle/qwen4-35b-a3b-benchmarks`（**全小写**，不要再改名）；默认分支 `main`；公开仓库。
 - 改名历史：`qwen4-35b-a3b-5090-24gb` → `Qwen4-35B-A3B-5090-Laptop-24GB` → 现名。
 - ⚠️ 旧名 `Qwen4-35B-A3B-5090-Laptop-24GB` **现在是另一个仓库**（作者原始实测），不要和主库混淆。
-- **根目录极简：只有 `README.md` 和 `README.en.md`**，其余全部在单一 `assets/` 下（远端共 72 个文件，其中 assets 70 个；含硬件速查重做新增的 9 个文件，已推送）。`.workbuddy/` 是本地目录，**不上传**。
+- **根目录极简：只有 `README.md` 和 `README.md`**，其余全部在单一 `assets/` 下（远端共 72 个文件，其中 assets 70 个；含硬件速查重做新增的 9 个文件，已推送）。`.workbuddy/` 是本地目录，**不上传**。
 - 本地工作区：`C:\Users\chenhua\Desktop\qwen4-35b-a3b`。
 - Contributors：lifeidle、@2409324124（PR #1）、@zefstones（issue #2）、@luckiday（PR #3）四人均在 API 与详情页在册。
 
@@ -26,7 +26,7 @@
 
 | 路径 | 职责 |
 | --- | --- |
-| `README.md` / `README.en.md` | 首页。hero / 全景 / 硬件速查地图（三层总览图已撤到 BENCHMARKS）；速查区 = 6 档位路线速查 + 38 行按档位分组明细（⚠ 特殊口径；社区贡献来源列署 `@作者 · PR/issue · 实测`，表下有提 Issue/PR 引导），TL;DR、24GB 选档、按硬件找方案、FAQ、启动示例、changelog、来源 |
+| `README.md` / `README.md` | 首页。hero / 全景 / 硬件速查地图（三层总览图已撤到 BENCHMARKS）；速查区 = 6 档位路线速查 + 38 行按档位分组明细（⚠ 特殊口径；社区贡献来源列署 `@作者 · PR/issue · 实测`，表下有提 Issue/PR 引导），TL;DR、24GB 选档、按硬件找方案、FAQ、启动示例、changelog、来源 |
 | `assets/BENCHMARKS.md` / `.en.md` | 主数据。顶部引用三层总览图；§0 作者自测（★）、§1 矩阵 56 行（末列「三层标签」）、§2 量化质量基线、§3 按引擎细分、§4 贡献模板、§5 来源 |
 | `assets/matrix3d.html` | 三层分类交互筛选页（离线）。六组标签勾选联动、表头排序、只看作者/衍生；数据内嵌自 `matrix3d/data.json` |
 | `assets/matrix3d/data.json` | 三层矩阵**唯一数据源**：106 条 × L1（hwTier/platform）/ L2（quantFamily/bits）/ L3（engines/techniques）；`derivative=true` 标衍生权重 |
