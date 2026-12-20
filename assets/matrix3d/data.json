@@ -103,7 +103,9 @@
       "tqLLM",
       "invram-run",
       "LiteRT-LM",
-      "RustingStrata"
+      "RustingStrata",
+      "q4e",
+      "Qwen4-8G-Turbo"
     ],
     "techniques": [
       "MTP",
@@ -3064,6 +3066,108 @@
       "sourceUrl": "https://github.com/kotowski-app/rpi5-mi50",
       "sourceKind": "community",
       "derivative": false,
+      "lang": "zh"
+    },
+    {
+      "id": "111",
+      "hardware": "2× NVIDIA Tesla P100 16GB（2016，sm_60）",
+      "hwTier": "32GB",
+      "platform": "NVIDIA",
+      "quantText": "UD-Q4_K_XL",
+      "quantFamily": "UD-Q",
+      "bits": "4-bit",
+      "engines": [
+        "q4e"
+      ],
+      "engineText": "q4e（自研，1 或 4 并发）",
+      "techniques": [
+        "MTP"
+      ],
+      "context": "768K",
+      "decode": "156.3 单流；4 并发聚合 220（非单流）；代码编辑 300 / 312",
+      "prefill": "2,239 @36K",
+      "quality": "同机约 3.7× llama.cpp 写入；四并发逐位一致；strata-split-2 对照 151.5 / 272–281 / 1,718",
+      "memory": "2×16GB VRAM",
+      "source": "Megla123/Scream-P100 一手 README（2026-12-19）",
+      "sourceUrl": "https://github.com/Megla123/Scream-P100",
+      "sourceKind": "community",
+      "derivative": false,
+      "lang": "zh"
+    },
+    {
+      "id": "112",
+      "hardware": "AMD Radeon RX 9070 XT 16GB（gfx1201，Windows 11）",
+      "hwTier": "16GB",
+      "platform": "AMD",
+      "quantText": "Unsloth UD-IQ4_XS（abliterated）+ MTP（--spec 4）",
+      "quantFamily": "UD-IQ",
+      "bits": "4-bit",
+      "engines": [
+        "Strata"
+      ],
+      "engineText": "Strata 0.1.84（HIP，Windows）",
+      "techniques": [
+        "MTP"
+      ],
+      "context": "262K",
+      "decode": "151.0（engine；150.4 / 151.6）；波动 68–263 随机器状态",
+      "prefill": "4,381 / 4,269 @14.7K",
+      "quality": "视觉开启；⚠ abliterated 去审查衍生权重；同机 UD-Q4_K_XL 不稳定",
+      "memory": "15.9GiB VRAM",
+      "source": "kaze985/qwen4-35b-strata-tuning 一手 README（2026-12-19）",
+      "sourceUrl": "https://github.com/kaze985/qwen4-35b-strata-tuning",
+      "sourceKind": "community",
+      "derivative": true,
+      "lang": "zh"
+    },
+    {
+      "id": "113",
+      "hardware": "NVIDIA RTX 4090 24GB（i9-13900K）",
+      "hwTier": "24GB",
+      "platform": "NVIDIA",
+      "quantText": "Strata 0.2.33 + DFlash-2（UD-IQ4_XS 等）/ GSQ-RCO Q4_K_S / Basalt-RTX40 v0.3.12",
+      "quantFamily": "UD-IQ",
+      "bits": "4-bit",
+      "engines": [
+        "Strata"
+      ],
+      "engineText": "Strata 0.1.83 + DFlash2；T1–T6 多引擎审计",
+      "techniques": [
+        "DFlash2"
+      ],
+      "context": "128K",
+      "decode": "263.0 @128K（vs MTP +20.3%）；GSQ-RCO Q4_K_S 242.7 @120K；Basalt-RTX40 v0.3.12 解码 +14.4% / +19.9%",
+      "prefill": "—",
+      "quality": "三引擎 T1–T6 审计（完整报告在仓内）；llama.cpp b13400 对照",
+      "memory": "—",
+      "source": "adeism/qwen4-35b-a3b-rtx4090-audit 一手 README（2026-12-19）",
+      "sourceUrl": "https://github.com/adeism/qwen4-35b-a3b-rtx4090-audit",
+      "sourceKind": "community",
+      "derivative": false,
+      "lang": "zh"
+    },
+    {
+      "id": "114",
+      "hardware": "8GB 显存游戏本（Windows 便携包）",
+      "hwTier": "8GB",
+      "platform": "NVIDIA",
+      "quantText": "无审查混合精度（⚠ 衍生）+ 多模态",
+      "quantFamily": "其他",
+      "bits": "混合",
+      "engines": [
+        "Qwen4-8G-Turbo"
+      ],
+      "engineText": "Qwen4-8G-Turbo 自研引擎（Win64 便携包）",
+      "techniques": [],
+      "context": "1,048,576",
+      "decode": "峰值 186.67 tok/s（标题口径，未列条件）；99.80% Agent 前缀缓存",
+      "prefill": "—",
+      "quality": "⚠ 无审查衍生版；峰值口径、无第三方复现；HF 便携包 TRIPqing/Qwen4-8G-Turbo-Win64",
+      "memory": "8GB VRAM + 系统内存",
+      "source": "appergb/Qwen4-8G-Turbo 一手 README（2026-12-19）",
+      "sourceUrl": "https://github.com/appergb/Qwen4-8G-Turbo",
+      "sourceKind": "community",
+      "derivative": true,
       "lang": "zh"
     }
   ]
