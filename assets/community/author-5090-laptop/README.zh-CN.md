@@ -5,7 +5,7 @@
 
 # Qwen4-35B-A3B 在 RTX 5090 Laptop 24GB 上的本地部署与实测
 
-[自动语言版 / Auto language](https://lifeidle.github.io/qwen4-35b-a3b-5090-laptop-24gb/) · [English version](README.en.md) · [仓库根首页 / Repository home](https://github.com/lifeidle/qwen4-35b-a3b-5090-laptop-24gb)
+[自动语言版 / Auto language](https://lifeidle.github.io/qwen4-35b-a3b-5090-laptop-24gb/) · [English version](README.md) · [仓库根首页 / Repository home](https://github.com/lifeidle/qwen4-35b-a3b-5090-laptop-24gb)
 
 > **2026-12-14 生产栈更新**：当前生产已切换到 **Swift-Qwen4-35B-A3B-NVFP4 + Basalt 0.7.3 双机网关**，默认思考档 `xhigh`。理由与实测：xhigh 下输出 token −41%、墙钟 −12%，解码速度持平；思考关闭的 200K 场景与原版持平（慢 1–3%）。决策链、口径修正、网关调度优化与全部实测见 [docs/production-stack-2026-12-14.md](production-stack-2026-12-14.md)。
 >
@@ -259,7 +259,7 @@ llama-server.exe ^
 ```text
 README.md                    双语首页（关键数据 + 图表）
 README.zh-CN.md              本文件
-README.en.md                 英文完整版
+README.md                 英文完整版
 docs/quantization.md         量化选型细节
 docs/engine-selection.md     引擎选型与失败日志
 docs/benchmarks.md           llama.cpp 测试方法与原始数据
