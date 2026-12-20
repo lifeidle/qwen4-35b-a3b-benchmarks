@@ -2,7 +2,7 @@
 
 [English](HANDOFF.en.md) · 简体中文 · [项目总结](PROJECT_SUMMARY.md)
 
-这份文档给下一个接手的 AI：目标、现状、文件职责、操作方式、已知坑。读完不应该再问「这仓库是干嘛的」或「东西放哪」。最后更新：2026-12-09。
+这份文档给下一个接手的 AI：目标、现状、文件职责、操作方式、已知坑。读完不应该再问「这仓库是干嘛的」或「东西放哪」。最后更新：2026-12-20。
 
 ## 1. 目标与边界
 
@@ -18,7 +18,8 @@
 - 名称：`lifeidle/qwen4-35b-a3b-benchmarks`（**全小写**，不要再改名）；默认分支 `main`；公开仓库。
 - 改名历史：`qwen4-35b-a3b-5090-24gb` → `Qwen4-35B-A3B-5090-Laptop-24GB` → 现名。
 - ⚠️ 旧名 `Qwen4-35B-A3B-5090-Laptop-24GB` **现在是另一个仓库**（作者原始实测），不要和主库混淆。
-- **根目录极简：只有 `README.md` 和 `README.md`**，其余全部在单一 `assets/` 下（远端共 72 个文件，其中 assets 70 个；含硬件速查重做新增的 9 个文件，已推送）。`.workbuddy/` 是本地目录，**不上传**。
+- **根目录极简：只有 `README.md` 和 `README.zh.md`**，其余全部在单一 `assets/` 下（远端 207 个文件）。`.workbuddy/` 是本地目录，**不上传**。
+- 首页结构（2026-12-20 起）：顶部「三图速览」（统一首图 / 硬件地图 / 全量速度图，图前不放解释）→ 档位路线表 → 114 条合并小字明细表（单表、档位列归类、无横向滚动）→ 跨模型质量参考 → TL;DR 与正文。
 - 本地工作区：`C:\Users\chenhua\Desktop\qwen4-35b-a3b`。
 - Contributors：lifeidle、@2409324124（PR #1）、@zefstones（issue #2）、@luckiday（PR #3）四人均在 API 与详情页在册。
 
@@ -26,17 +27,17 @@
 
 | 路径 | 职责 |
 | --- | --- |
-| `README.md` / `README.md` | 首页。hero / 全景 / 硬件速查地图（三层总览图已撤到 BENCHMARKS）；速查区 = 6 档位路线速查 + 38 行按档位分组明细（⚠ 特殊口径；社区贡献来源列署 `@作者 · PR/issue · 实测`，表下有提 Issue/PR 引导），TL;DR、24GB 选档、按硬件找方案、FAQ、启动示例、changelog、来源 |
-| `assets/BENCHMARKS.md` / `.en.md` | 主数据。顶部引用三层总览图；§0 作者自测（★）、§1 矩阵 56 行（末列「三层标签」）、§2 量化质量基线、§3 按引擎细分、§4 贡献模板、§5 来源 |
+| `README.md` / `README.zh.md` | 首页：三图速览（统一首图 / 硬件地图 / 全量速度图）、档位路线表、114 条单表明细（`<sub>` 小字 + 零宽断点）、跨模型质量参考、TL;DR、24GB 选档、按硬件找方案、FAQ、启动示例、changelog、来源 |
+| `assets/BENCHMARKS.md` / `.en.md` | 主数据。顶部引用三层总览图；§0 作者自测（★）、§1 矩阵 114 行（末列「三层标签」）、§2 量化质量基线、§3 按引擎细分、§4 贡献模板、§5 来源 |
 | `assets/matrix3d.html` | 三层分类交互筛选页（离线）。六组标签勾选联动、表头排序、只看作者/衍生；数据内嵌自 `matrix3d/data.json` |
-| `assets/matrix3d/data.json` | 三层矩阵**唯一数据源**：106 条 × L1（hwTier/platform）/ L2（quantFamily/bits）/ L3（engines/techniques）；`derivative=true` 标衍生权重 |
+| `assets/matrix3d/data.json` | 三层矩阵**唯一数据源**：114 条 × L1（hwTier/platform）/ L2（quantFamily/bits）/ L3（engines/techniques）；`derivative=true` 标衍生权重 |
 | `assets/matrix3d/overview*.{svg,png}` | 静态三层总览图（明暗），README 顶部已撤图改文字入口，静态图移到 BENCHMARKS 双语顶部引用 |
 | `assets/decision.html` | 选型对决器（交互页）。结论卡、双口径散点图、24GB 竖线、任意两档对决、原始数据表 |
 | 外部入口 | 在线 [量化选型矩阵 4D](https://models.specul.com/benchmark/matrix4d.html)（模型站，54 档估算分）由 README 顶部与 GitHub About 指向；它是外部站点，本仓不托管其数据/代码，不要误当离线文件改动 |
 | `assets/decision/data.json` | 决策器**唯一数据源**：58 档 / 9 面板；`meta.providerColors` 是机构配色唯一映射 |
 | `assets/decision/panorama*.{svg,png}` | 顶部静态全景图（明 / 暗）；右下角彩色图例 + 仓库地址 |
-| `assets/decision/hardware-map*.{svg,png}` | **首页现行硬件速查图**（中英 × 明暗，共 8 文件）：6 档位 × 6 引擎族覆盖矩阵 + 6 组同卡换引擎增益；⚠ 特殊口径不进区间。生成器 `gen_hardware_map.py`，数据源 `matrix3d/data.json` |
-| `assets/decision/speed-by-hardware*.{svg,png}` | 旧速度排行榜（中英 × 明暗，共 8 文件），已被 hardware-map 取代、保留归档；**首页不再引用** |
+| `assets/decision/hardware-map*.{svg,png}` | **首页第 2 张图**：6 列 × 6 行网格放大版（1240×1084/1100，无右侧路线栏、无底部同卡对决条；中英 × 明暗共 8 文件）；⚠ 特殊口径不进区间。生成器 `gen_hardware_map.py`，数据源 `matrix3d/data.json` |
+| `assets/decision/speed-by-hardware*.{svg,png}` | **首页第 3 张图**：全量 109 条单流「设备 × 量化 × 引擎」按档位分组条形图（1220×2898，按量化族着色、标场景与 ⚠；中英 × 明暗共 8 文件）；生成器 `gen_speed_chart.py`，读 `matrix3d/data.json` |
 | `assets/hardware-guide.html` | 离线交互硬件速查页：内嵌 106 条数据，档位 / 引擎族 / 量化族 / 特殊口径 / 作者 / 衍生筛选，点地图格子联动明细表；生成器 `gen_hardware_guide_html.py` |
 | `assets/author/` | 作者自测图表（明暗 SVG）；`assets/dark/` 只放 qwen4-rtx3090-freetoken 暗版 |
 | `assets/hero-*.{svg,png}` | 首页横幅 |
@@ -47,13 +48,13 @@
 | `assets/run-24gb.sh` / `.ps1` | 默认 UD-IQ4_XS 的 llama.cpp 启动脚本 |
 | `assets/benchmarks-README.md` | 实测记录模板 |
 | `assets/PROJECT_SUMMARY*.md` / `HANDOFF*.md` | 项目总结与本文档 |
-| `.workbuddy/tools/*.py`（11 个） | 本地生成器，**不上传 GitHub**：`gen_decision_html.py`、`gen_panorama_svg.py`、`gen_speed_chart.py`、`gen_hardware_map.py`、`gen_hardware_guide_html.py`、`rework_readme_quickref.py`、`svg_to_png.py`、`gen_matrix3d.py`、`gen_matrix3d_html.py`、`gen_matrix3d_overview.py`、`patch_benchmarks_3d.py`。早期质量对比 / 探索器时代的脚本已在其数据源删除后一并清理 |
+| `.workbuddy/tools/*.py`（12 个） | 本地生成器，**不上传 GitHub**：`gen_decision_html.py`、`gen_panorama_svg.py`、`gen_speed_chart.py`、`gen_hardware_map.py`、`gen_speed_chart.py`、`gen_readme_detail.py`、`gen_hardware_guide_html.py`、`rework_readme_quickref.py`、`svg_to_png.py`、`gen_matrix3d.py`、`gen_matrix3d_html.py`、`gen_matrix3d_overview.py`、`patch_benchmarks_3d.py`。早期质量对比 / 探索器时代的脚本已在其数据源删除后一并清理 |
 
 ## 4. 加一条数据的流程
 
 1. 确认来源链接可访问，提取**原始数值 + 条件**（硬件、显存、内存、驱动、引擎版本、量化、上下文、KV 精度、MTP 深度、批处理、采样）。
 2. 在 `assets/BENCHMARKS.md` / `.en.md` §1 矩阵追加一行；作者自测放 §0 并标 ★；社区贡献同时在 `assets/community/<名字>/` 建目录存原始表格、限制和署名。
-3. 数据进 `matrix3d/data.json` 后，重跑 `gen_hardware_map.py` + `gen_hardware_guide_html.py` + `svg_to_png.py`；首页地图与交互页会自动带上新行。README 速查表用 `rework_readme_quickref.py` 按档位重排（已做成幂等，连跑两次 diff 为空；仍建议先备份两个 README）。特殊口径只在 ⚠ 与 caveat 中出现，不进地图区间。
+3. 数据进 `matrix3d/data.json` 后，重跑 `gen_hardware_map.py` + `gen_speed_chart.py` + `gen_readme_detail.py` + `gen_hardware_guide_html.py` + `svg_to_png.py`；首页三图、单表明细与交互页会自动带上新行（速度图需在 `gen_speed_chart.py` 的 `ROWS` 里补一行人工精简标签，脚本会校验速度值出现在 decode 文本里）。特殊口径只在 ⚠ 与 caveat 中出现，不进地图区间。
 4. 中英两版同步改，数字必须一致。
 5. 按 API 流程推送（§7），最后回读校验字节。
 
