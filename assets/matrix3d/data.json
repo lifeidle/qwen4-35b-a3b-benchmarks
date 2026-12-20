@@ -2,7 +2,7 @@
   "meta": {
     "title": "Qwen4-35B-A3B 三层分类实测矩阵",
     "repo": "https://github.com/lifeidle/qwen4-35b-a3b-benchmarks",
-    "updated": "2026-12-19",
+    "updated": "2026-12-20",
     "layers": {
       "L1": {
         "name": "硬件 / 显存层",
@@ -102,7 +102,8 @@
       "qwengine",
       "tqLLM",
       "invram-run",
-      "LiteRT-LM"
+      "LiteRT-LM",
+      "RustingStrata"
     ],
     "techniques": [
       "MTP",
@@ -2957,6 +2958,111 @@
       "source": "作者自测·Basalt 矩阵 + 1M 长测",
       "sourceUrl": "https://github.com/lifeidle/qwen4-35b-a3b-benchmarks/blob/main/assets/community/author-5090-laptop/basalt-matrix.md",
       "sourceKind": "author",
+      "derivative": false,
+      "lang": "zh"
+    },
+    {
+      "id": "107",
+      "hardware": "NVIDIA RTX 5060 Ti 16GB + 64GB DDR5-5200（i7-14700KF）",
+      "hwTier": "16GB",
+      "platform": "NVIDIA",
+      "quantText": "Strata Ultra 专家包（基线）",
+      "quantFamily": "其他",
+      "bits": "4-bit",
+      "engines": [
+        "Strata"
+      ],
+      "engineText": "Strata 0.2.33（engine 0.1.83，CUDA 13）",
+      "techniques": [
+        "基线"
+      ],
+      "context": "10K / 41K / 121K",
+      "decode": "prose 76.5 / new code 109.8 / code edit 153.8 / JSON 125.6 / thinking 140.1（6-run median）",
+      "prefill": "2,232 @10K / 2,431 @41K / 2,294 @121K",
+      "quality": "同机对照 Hybrid 的基线（Hybrid 解码 1.42–1.74×）；专家槽 2,483",
+      "memory": "16GB VRAM + 64GB RAM 卸载",
+      "source": "CheneyX2000/qwen4-strata-16gb 一手 README（2026-12-20）",
+      "sourceUrl": "https://github.com/CheneyX2000/qwen4-strata-16gb",
+      "sourceKind": "community",
+      "derivative": false,
+      "lang": "zh"
+    },
+    {
+      "id": "108",
+      "hardware": "NVIDIA RTX 5060 Ti 16GB + 64GB DDR5-5200（i7-14700KF）",
+      "hwTier": "16GB",
+      "platform": "NVIDIA",
+      "quantText": "Hybrid：RadixArk NVFP4 路由专家 + Unsloth Q8 dense 主干",
+      "quantFamily": "NVFP4",
+      "bits": "混合",
+      "engines": [
+        "Strata"
+      ],
+      "engineText": "Strata 0.2.33（engine 0.1.83，CUDA 13，专属 NVFP4 专家替换）",
+      "techniques": [
+        "专家卸载"
+      ],
+      "context": "10K / 41K / 121K",
+      "decode": "prose 126.1 / new code 174.2 / code edit 268.2 / JSON 209.1 / thinking 199.5；vs Ultra 1.42–1.74×",
+      "prefill": "3,591 @10K / 3,837 @41K / 3,630 @121K（1.58–1.61×）",
+      "quality": "同一台 5060 Ti 16GB 的专家 A/B；agents 1/2/4/6 = 24/26/43/66 s；专家槽 4,306",
+      "memory": "16GB VRAM + 64GB RAM（专家槽 4,306）",
+      "source": "CheneyX2000/qwen4-strata-16gb 一手 README（2026-12-20）",
+      "sourceUrl": "https://github.com/CheneyX2000/qwen4-strata-16gb",
+      "sourceKind": "community",
+      "derivative": false,
+      "lang": "zh"
+    },
+    {
+      "id": "109",
+      "hardware": "NVIDIA RTX 4060 Ti 16GB + Ryzen 7 9700X + 32GB DDR5 + NVMe（Windows 11）",
+      "hwTier": "16GB",
+      "platform": "NVIDIA",
+      "quantText": "dealignai Q4_K_M（去审查）+ Q4 MTP + Q8 engram",
+      "quantFamily": "Q4_K",
+      "bits": "4-bit",
+      "engines": [
+        "Polystrata"
+      ],
+      "engineText": "PolyStrata v0.2.20-poly.16-rc.3（STRATA_QSA_V3，--kv nvfp4）",
+      "techniques": [
+        "MTP",
+        "NVFP4 KV"
+      ],
+      "context": "512K（524,288）",
+      "decode": "短中代码 99.4–118.8（峰值 120.3）；中文深度思考 129.2；488K 满载首答 97.6 / 追问 85.5",
+      "prefill": "2,017 @128K / 1,994 @256K / 1,759 @488K",
+      "quality": "488K 15/15 满分；全程 0 内存压力；⚠ 去审查 Q4_K_M + 定制引擎分支",
+      "memory": "峰值 15.45 GiB（488K）",
+      "source": "Drwho9726/qwen4-16gb-512k-steady 一手 README（2026-12-20）",
+      "sourceUrl": "https://github.com/Drwho9726/qwen4-16gb-512k-steady",
+      "sourceKind": "community",
+      "derivative": true,
+      "lang": "zh"
+    },
+    {
+      "id": "110",
+      "hardware": "Raspberry Pi 5 8GB + AMD Radeon Instinct MI50 32GB（gfx906，PCIe eGPU）",
+      "hwTier": "32GB",
+      "platform": "AMD",
+      "quantText": "UD-Q4_K_S + Q8 engram（ctx 524288，kv q8）",
+      "quantFamily": "UD-Q",
+      "bits": "4-bit",
+      "engines": [
+        "RustingStrata"
+      ],
+      "engineText": "RustingStrata（RPi5 定制，Vulkan）",
+      "techniques": [
+        "MTP"
+      ],
+      "context": "524,288",
+      "decode": "MTP 48.8 @0 / 48.0 @32K / 46.8 @64K / 43.9 @128K；无 MTP 32.0→31.3",
+      "prefill": "346 @0 / 354 @32K / 277 @64K / 150 @128K（MTP；无 MTP 同量级）",
+      "quality": "MTP 接受率 71.6%；3-run 均值；树莓派 5 + MI50 新平台",
+      "memory": "32GB VRAM（MI50）+ 8GB Pi RAM",
+      "source": "kotowski-app/rpi5-mi50 一手 README（2026-12-20）",
+      "sourceUrl": "https://github.com/kotowski-app/rpi5-mi50",
+      "sourceKind": "community",
       "derivative": false,
       "lang": "zh"
     }
