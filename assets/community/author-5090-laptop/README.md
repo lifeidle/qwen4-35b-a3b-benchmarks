@@ -15,7 +15,7 @@
 
 ## 目录
 
-- [完整中文首页](README.zh-CN.md) · [Full English home](README.en.md)
+- [完整中文首页](README.zh-CN.md) · [Full English home](README.md)
 - [四引擎横评](engine-benchmarks.md) · [Basalt 72 组矩阵 + 1M](basalt-matrix.md)
 - [生产栈选型 2026-12-14（Swift NVFP4 + Basalt 0.7.3）](production-stack-2026-12-14.md)
 - [基准方法](benchmarks.md) · [量化选型](quantization.md) · [引擎历史](engine-selection.md) · [FAQ](faq.md)
