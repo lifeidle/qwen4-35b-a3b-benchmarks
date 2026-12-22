@@ -2,7 +2,7 @@
 <rect width="1240" height="1100" fill="#0d1117"/>
 <text x="24" y="38" font-size="25" font-weight="700" fill="#e6edf3">Hardware map: VRAM tier × engine × measured speed (Qwen4-35B-A3B)</text>
 <text x="24" y="67" font-size="12.8" fill="#8b949e">Each cell = run count / representative single-stream decode range (tok/s) for tier × engine family · colour = engine family · ⚠ = special methodology, excluded from ranges</text>
-<text x="24" y="90" font-size="12" fill="#8b949e">123 runs / 6 tiers / 6 engine families · source matrix3d/data.json (2026-12-20)</text>
+<text x="24" y="90" font-size="12" fill="#8b949e">130 runs / 6 tiers / 6 engine families · source matrix3d/data.json (2026-12-20)</text>
 <rect x="24" y="110" width="15" height="12" rx="3" fill="#58a6ff"/>
 <text x="45" y="121" font-size="12.3" fill="#e6edf3">llama.cpp / GGUF</text>
 <rect x="175.24" y="110" width="15" height="12" rx="3" fill="#3fb950"/>
@@ -63,10 +63,10 @@
 <text x="1200" y="224" font-size="14" fill="#f778ba" text-anchor="end">⚠</text>
 <rect x="24" y="333" width="112" height="125" rx="8" fill="#21262d"/>
 <text x="38" y="385" font-size="17" font-weight="700" fill="#e6edf3">16GB</text>
-<text x="38" y="412" font-size="13" fill="#8b949e">n = 21</text>
+<text x="38" y="412" font-size="13" fill="#8b949e">n = 23</text>
 <rect x="150" y="333" width="170" height="125" rx="8" fill="#58a6ff" fill-opacity="0.11" stroke="#58a6ff" stroke-opacity="0.55" stroke-dasharray="5 4"/>
 <text x="235.0" y="388" font-size="22" font-weight="700" fill="#58a6ff" text-anchor="middle">43–120</text>
-<text x="235.0" y="413" font-size="12.5" fill="#8b949e" text-anchor="middle">n=5</text>
+<text x="235.0" y="413" font-size="12.5" fill="#8b949e" text-anchor="middle">n=6</text>
 <text x="235.0" y="434" font-size="11.2" fill="#8b949e" text-anchor="middle">UD-IQ 2b / UD-IQ 1b / U…</text>
 <rect x="161" y="444" width="25.4" height="5" rx="2.5" fill="#58a6ff" fill-opacity="0.85"/>
 <text x="310" y="358" font-size="14" fill="#f778ba" text-anchor="end">⚠</text>
@@ -86,7 +86,7 @@
 <text x="769.0" y="398" font-size="22" fill="#8b949e" text-anchor="middle">—</text>
 <rect x="862" y="333" width="170" height="125" rx="8" fill="#bc8cff" fill-opacity="0.11" stroke="#bc8cff" stroke-opacity="0.55" stroke-dasharray="5 4"/>
 <text x="947.0" y="388" font-size="22" font-weight="700" fill="#bc8cff" text-anchor="middle">79.7–374</text>
-<text x="947.0" y="413" font-size="12.5" fill="#8b949e" text-anchor="middle">n=6</text>
+<text x="947.0" y="413" font-size="12.5" fill="#8b949e" text-anchor="middle">n=7</text>
 <text x="947.0" y="434" font-size="11.2" fill="#8b949e" text-anchor="middle">其他 5b / 其他 4b / 其他…</text>
 <rect x="873" y="444" width="79.0" height="5" rx="2.5" fill="#bc8cff" fill-opacity="0.85"/>
 <text x="1022" y="358" font-size="14" fill="#f778ba" text-anchor="end">⚠</text>
@@ -94,7 +94,7 @@
 <text x="1125.0" y="398" font-size="22" fill="#8b949e" text-anchor="middle">—</text>
 <rect x="24" y="467" width="112" height="125" rx="8" fill="#21262d"/>
 <text x="38" y="519" font-size="17" font-weight="700" fill="#e6edf3">24GB</text>
-<text x="38" y="546" font-size="13" fill="#8b949e">n = 29</text>
+<text x="38" y="546" font-size="13" fill="#8b949e">n = 31</text>
 <rect x="150" y="467" width="170" height="125" rx="8" fill="#58a6ff" fill-opacity="0.11" stroke="#58a6ff" stroke-opacity="0.55" stroke-dasharray="5 4"/>
 <text x="235.0" y="522" font-size="22" font-weight="700" fill="#58a6ff" text-anchor="middle">43.6–157</text>
 <text x="235.0" y="547" font-size="12.5" fill="#8b949e" text-anchor="middle">n=10</text>
@@ -117,7 +117,7 @@
 <text x="769.0" y="532" font-size="22" fill="#8b949e" text-anchor="middle">—</text>
 <rect x="862" y="467" width="170" height="125" rx="8" fill="#bc8cff" fill-opacity="0.11" stroke="#bc8cff" stroke-opacity="0.55" stroke-dasharray="5 4"/>
 <text x="947.0" y="522" font-size="22" font-weight="700" fill="#bc8cff" text-anchor="middle">141–691</text>
-<text x="947.0" y="547" font-size="12.5" fill="#8b949e" text-anchor="middle">n=9</text>
+<text x="947.0" y="547" font-size="12.5" fill="#8b949e" text-anchor="middle">n=11</text>
 <text x="947.0" y="568" font-size="11.2" fill="#8b949e" text-anchor="middle">UD-IQ 4b / 其他 2b / UD…</text>
 <rect x="873" y="578" width="146.1" height="5" rx="2.5" fill="#bc8cff" fill-opacity="0.85"/>
 <text x="1022" y="492" font-size="14" fill="#f778ba" text-anchor="end">⚠</text>
@@ -129,12 +129,12 @@
 <text x="1200" y="492" font-size="14" fill="#f778ba" text-anchor="end">⚠</text>
 <rect x="24" y="601" width="112" height="125" rx="8" fill="#21262d"/>
 <text x="38" y="653" font-size="17" font-weight="700" fill="#e6edf3">32GB / multi</text>
-<text x="38" y="680" font-size="13" fill="#8b949e">n = 32</text>
+<text x="38" y="680" font-size="13" fill="#8b949e">n = 34</text>
 <rect x="150" y="601" width="170" height="125" rx="8" fill="#58a6ff" fill-opacity="0.11" stroke="#58a6ff" stroke-opacity="0.55" stroke-dasharray="5 4"/>
-<text x="235.0" y="656" font-size="22" font-weight="700" fill="#58a6ff" text-anchor="middle">34–224</text>
-<text x="235.0" y="681" font-size="12.5" fill="#8b949e" text-anchor="middle">n=8</text>
-<text x="235.0" y="702" font-size="11.2" fill="#8b949e" text-anchor="middle">UD-Q 4b / UD-IQ 4b</text>
-<rect x="161" y="712" width="47.4" height="5" rx="2.5" fill="#58a6ff" fill-opacity="0.85"/>
+<text x="235.0" y="656" font-size="22" font-weight="700" fill="#58a6ff" text-anchor="middle">34–632</text>
+<text x="235.0" y="681" font-size="12.5" fill="#8b949e" text-anchor="middle">n=9</text>
+<text x="235.0" y="702" font-size="11.2" fill="#8b949e" text-anchor="middle">UD-Q 4b / UD-IQ 4b / NV…</text>
+<rect x="161" y="712" width="133.7" height="5" rx="2.5" fill="#58a6ff" fill-opacity="0.85"/>
 <text x="310" y="626" font-size="14" fill="#f778ba" text-anchor="end">⚠</text>
 <rect x="328" y="601" width="170" height="125" rx="8" fill="#3fb950" fill-opacity="0.11" stroke="#3fb950" stroke-opacity="0.55" stroke-dasharray="5 4"/>
 <text x="413.0" y="656" font-size="22" font-weight="700" fill="#3fb950" text-anchor="middle">90–157</text>
@@ -155,7 +155,7 @@
 <rect x="695" y="712" width="69.6" height="5" rx="2.5" fill="#f85149" fill-opacity="0.85"/>
 <rect x="862" y="601" width="170" height="125" rx="8" fill="#bc8cff" fill-opacity="0.11" stroke="#bc8cff" stroke-opacity="0.55" stroke-dasharray="5 4"/>
 <text x="947.0" y="656" font-size="22" font-weight="700" fill="#bc8cff" text-anchor="middle">32.6–664</text>
-<text x="947.0" y="681" font-size="12.5" fill="#8b949e" text-anchor="middle">n=10</text>
+<text x="947.0" y="681" font-size="12.5" fill="#8b949e" text-anchor="middle">n=11</text>
 <text x="947.0" y="702" font-size="11.2" fill="#8b949e" text-anchor="middle">EXL3 FP / 其他 8b / 其…</text>
 <rect x="873" y="712" width="140.4" height="5" rx="2.5" fill="#bc8cff" fill-opacity="0.85"/>
 <text x="1022" y="626" font-size="14" fill="#f778ba" text-anchor="end">⚠</text>
@@ -167,7 +167,7 @@
 <text x="1200" y="626" font-size="14" fill="#f778ba" text-anchor="end">⚠</text>
 <rect x="24" y="735" width="112" height="125" rx="8" fill="#21262d"/>
 <text x="38" y="787" font-size="17" font-weight="700" fill="#e6edf3">Unified RAM</text>
-<text x="38" y="814" font-size="13" fill="#8b949e">n = 23</text>
+<text x="38" y="814" font-size="13" fill="#8b949e">n = 24</text>
 <rect x="150" y="735" width="170" height="125" rx="8" fill="#58a6ff" fill-opacity="0.11" stroke="#58a6ff" stroke-opacity="0.55"/>
 <text x="235.0" y="790" font-size="22" font-weight="700" fill="#58a6ff" text-anchor="middle">29–64.4</text>
 <text x="235.0" y="815" font-size="12.5" fill="#8b949e" text-anchor="middle">n=5</text>
@@ -186,8 +186,8 @@
 <text x="769.0" y="836" font-size="11.2" fill="#8b949e" text-anchor="middle">FP8 FP</text>
 <rect x="695" y="846" width="8.1" height="5" rx="2.5" fill="#f85149" fill-opacity="0.85"/>
 <rect x="862" y="735" width="170" height="125" rx="8" fill="#bc8cff" fill-opacity="0.11" stroke="#bc8cff" stroke-opacity="0.55" stroke-dasharray="5 4"/>
-<text x="947.0" y="790" font-size="22" font-weight="700" fill="#bc8cff" text-anchor="middle">42.7–224</text>
-<text x="947.0" y="815" font-size="12.5" fill="#8b949e" text-anchor="middle">n=12</text>
+<text x="947.0" y="790" font-size="22" font-weight="700" fill="#bc8cff" text-anchor="middle">13.3–224</text>
+<text x="947.0" y="815" font-size="12.5" fill="#8b949e" text-anchor="middle">n=13</text>
 <text x="947.0" y="836" font-size="11.2" fill="#8b949e" text-anchor="middle">其他 4b / INT4 4b / 其…</text>
 <rect x="873" y="846" width="47.5" height="5" rx="2.5" fill="#bc8cff" fill-opacity="0.85"/>
 <text x="1022" y="760" font-size="14" fill="#f778ba" text-anchor="end">⚠</text>
