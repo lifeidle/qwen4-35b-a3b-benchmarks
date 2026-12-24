@@ -1,0 +1,17 @@
+# 社区一手档案 · 2026-12-24（第九轮，记录 138–150）
+
+| 记录 | 来源 | 硬件 / 引擎 / 量化 | 关键数据 | 备注 |
+|---|---|---|---|---|
+| 138 | [sunjeewa/Qwen4-35B-NVFP4-CMP-170HX-amperegen](https://github.com/sunjeewa/Qwen4-35B-NVFP4-CMP-170HX-amperegen) | NVIDIA CMP 170HX / A100 80GB · amperegen v0.4.1 · RadixArk NVFP4 + DFlash2 | 349 tok/s 均值解码（519 峰值） | 64–80 GB HBM2e；内置 /dashboard；64GB 卡需 --ple-offload cpu |
+| 139 | [sunjeewa/Qwen4-35B-NVFP4-RTX-4090-amperegen](https://github.com/sunjeewa/Qwen4-35B-NVFP4-RTX-4090-amperegen) | NVIDIA RTX 4090 / RTX 3090 24GB · amperegen v0.4.1 · RadixArk NVFP4 + DFlash2 | 470 tok/s 均值解码（757 峰值） | 24 GB 单卡全量装入；内置 /dashboard |
+| 140 | [sunjeewa/Qwen4-35B-NVFP4-RTX-5090-amperegen](https://github.com/sunjeewa/Qwen4-35B-NVFP4-RTX-5090-amperegen) | NVIDIA RTX 5090 32GB · amperegen v0.4.1 · RadixArk NVFP4 + DFlash2 | 577 tok/s 均值解码（910 峰值） | 内置 /dashboard；262K 上下文 + vision |
+| 141 | [jraw95/r9700-fitq2](https://github.com/jraw95/r9700-fitq2) | AMD Radeon AI PRO R9700 32GB · ExLlamaV3 fork · FitQ 2.0 4bpw | copy_edit 396.4 / code_nothink 261.7 / code_think 211.6 / reasoning 162.2；ECC-on 353.2 | 19.48 GiB VRAM；0 A16 fallback（10,326,200 次 dispatch）；bsz=16 1,104.2 聚合 |
+| 142 | [noguerol/shifter-gfx11](https://github.com/noguerol/shifter-gfx11) | AMD Ryzen AI 9 HX 370 / Radeon 890M 32GB · shifter-gfx11 · 校准 EXL3 hybrid | 单槽解码 63.8（多槽聚合 88.7 不入单流图） | 35W 功耗；MMLU 78.0% / GSM8K 96.0%；稀疏分页 Q4 KV |
+| 143 | [Vop3p/dual-6900xt-flash-next-tuning](https://github.com/Vop3p/dual-6900xt-flash-next-tuning) | 2× AMD Radeon RX 6900 XT 16GB · Strata prod/v0238-tp · Q4_K_S / UD-Q4_K_XL GGUF + Strata TP2 | 135–164 解码（双卡 TP2 单请求） | Ryzen 5 5600X + 128 GB RAM；PCIe 4.0 x8 双卡；12 轮工具循环 |
+| 144 | [sjjeong94/qwen4-cutile](https://github.com/sjjeong94/qwen4-cutile) | NVIDIA RTX 5060 Ti 16GB · qwen4-cutile · 稠密 int8 + 专家 int4 | 单流 ~115（开 MTP）/ ~73（无 MTP） | 仅 16GB 单卡；其余专家驻主机内存 |
+| 145 | [wcAmon/qwen4-engine](https://github.com/wcAmon/qwen4-engine) | NVIDIA DGX Spark GB10 · qwen4-engine · NVFP4 | greedy 114（约 95–135 随内容变动；vLLM 对照 43.5，2.6×） | 约 23 GiB 内存占用；启动约 9 s；无 Python/PyTorch/cuBLAS 依赖 |
+| 146 | [bertholomus/qwen4-35b-exlr8-tessera](https://github.com/bertholomus/qwen4-35b-exlr8-tessera) | NVIDIA RTX PRO 6000 Blackwell 96GB · Tessera / tesserax 0.8.20+ · Tessera k6 + FP8 KV | 单会话编码 430.9（BF16/MXFP8 426.3）；8 会话 955.0 聚合不入图 | 权重与 KV 规格按卡固定可复现；同仓 1×DGX Spark 120.6、2×Spark 226.4、Mac Studio 265.5 |
+| 147 | [jrush-vj/ada-rust-8g](https://github.com/jrush-vj/ada-rust-8g) | NVIDIA RTX 4060 Laptop 8GB · Ada · Unsloth UD-IQ4_XS GGUF | 长编码 53.5 中位（64K，5 次） | Lenovo LOQ 15IRX9 + i7-13650HX + 24 GB RAM + NVMe；41.239 s |
+| 148 | [Rccrd12/mantissa](https://github.com/Rccrd12/mantissa) | NVIDIA RTX 5070 Laptop 8GB · Mantissa 2.1.0 · GSQ-RCO IQ3_XXS | code 113（256 greedy token 中位） | +32 GB RAM；Thinking Off；同文件实测 4× llama.cpp |
+| 149 | [rohit01021998/qwen4-30B-A3B-jetson](https://github.com/rohit01021998/qwen4-30B-A3B-jetson) | NVIDIA Jetson Orin Nano Super 8GB · qwen4-jetson · ⚠ 2-bit 专家 + F256 / C128c 剪枝 + NVMe 流式 | Deployed F256 chat 13–22 / Pruned C128c ~21–30 / 流式 3–4；MTP 3 草稿 26.1（T=0.7） | ⚠ 衍生权重；7.4 GiB 可用统一内存；NVMe swapfile（禁用 zram 与 prompt cache）；30B 级剪枝部署 |
+| 150 | [Abdelhayali/strata-v100](https://github.com/Abdelhayali/strata-v100) | NVIDIA Tesla V100-SXM2 16GB · Strata · 3-bit GGUF + DFlash-2 | 295 tok/s（153 无草稿） | Xeon E5-2660 v4 + 64 GB RAM + CUDA 12.9；同仓 Glimmer 88 |
