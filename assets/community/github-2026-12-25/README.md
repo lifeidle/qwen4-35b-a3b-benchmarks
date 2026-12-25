@@ -1,0 +1,18 @@
+# 社区一手档案 · 2026-12-25（第十轮，记录 151–164）
+
+| 记录 | 来源 | 硬件 / 引擎 / 量化 | 关键数据 | 备注 |
+|---|---|---|---|---|
+| 151 | [L4TN/qwen4-35b-a3b-5060ti](https://github.com/L4TN/qwen4-35b-a3b-5060ti) | NVIDIA RTX 5060 Ti 16GB · Basalt 0.11.0 · STQ 3.0 bpw pack | code 207 / reasoning 268 / prose 143；218K 深度 code 162 / prose 110 | 16 GB RAM；3-bit Top-1 92.0%（前版 93.9%）；Betelgeuse 对照 34/43/31 |
+| 152 | [suzuenhasa/qwen4-5090](https://github.com/suzuenhasa/qwen4-5090) | NVIDIA RTX 5090 32GB · qwen4-5090 · Unsloth UD-IQ4_XS + DFlash2 | UD-IQ4_XS DFlash2 847.17（M=1 327.96）；--super 1,038.17；UD-IQ2_XS 915.51 | 30.71 GiB 权重；936/936 greedy 精确匹配；纯 VRAM 单流 B=1 |
+| 153 | [suzuenhasa/qwen4-cuda](https://github.com/suzuenhasa/qwen4-cuda) | NVIDIA RTX 2070 8GB · qwen4-cuda · UD-IQ2_XS + DFlash2 | 115.49（M=1 无投机 64.98）；UD-IQ4_XS 66.94 | 96/96 greedy 精确；WSL2 同卡 81.83；RTX 4070 12GB 251.99 / RTX 5070 12GB 323.92 |
+| 154 | [sudoingX/qwen4-35b-mtp](https://github.com/sudoingX/qwen4-35b-mtp) | NVIDIA RTX 5090 Laptop 24GB · llama.cpp master de96f03 · UD-IQ4_XS + 内置 MTP 头 | 241.4（无 MTP 146.8，+64%）；同表 RTX 3090 177.7 / Strix Halo 77.6 | prose 176.8→194.2；Qwen 采样 172.9→189.3；acceptance 0.81 |
+| 155 | [pescheckit/mi50-engine](https://github.com/pescheckit/mi50-engine) | AMD Instinct MI50 32GB · Ruby 2.2.2 · UD-Q4_K_XL GGUF | chat 192 / code 258 / file edit 342 / programming 274 | 同卡 llama.cpp 94 code / vLLM 97 code；190W 功耗上限 |
+| 156 | [freriadoc/Avalon](https://github.com/freriadoc/Avalon) | AMD Radeon RX 7900 XT 20GB · Avalon · hybrid 5-bit 量化 | 最高 151（同仓 RX 7900 XTX 116.5 中位 / RTX 4070 120） | PCIe 3.0 + Ryzen 7 3800XT + 64 GB DDR4；同机 Qwen3.8-Flash-Next 98 |
+| 157 | [jeffdoubleyou/strata-b70](https://github.com/jeffdoubleyou/strata-b70) | Intel Arc Pro B70 32GB · Strata 0.2.28-sycl · Unsloth UD-Q4_K_XL + mmproj-BF16 + MTP | 短答 115.6 / 300-token prose 123.9–124.6 / 4K 提示 101（0.2.37 32K TG 峰值 324.3） | 30.3 GiB 可用；MTP 开 112–129，关 44.5；12896 token 前缀复用 0.83 s |
+| 158 | [DocPang/k100ai-sglang-qwen4-35b](https://github.com/DocPang/k100ai-sglang-qwen4-35b) | Hygon 海光 K100AI 64GB · SGLang 0.5.22 R41 · EXPERTS-INT8 + 在线 W8A16 MMAC + DFlash2 | 标准 C=1 84.7 / 90.2；MATH 冷推 116.2 / 热 139.2 | DTK 26.10；TTFT 184 ms；spec_accept_length 3.217；C=8 屏蔽 287.8 活跃解码 |
+| 159 | [CJYLZS/vllm-ascend-qwen4-a2](https://github.com/CJYLZS/vllm-ascend-qwen4-a2) | Ascend 910B3 A2 64GB · vLLM-Ascend 单卡混跑调优 · Eco-Tech w4a8 | 8K/256K 单流 ITL 18.26 / 18.98 ms（约 54.8 / 52.7 tok/s） | 精度 137/145 无损；c=32 聚合 1,351；5P3D 冷预填峰值 55.1K |
+| 160 | [SrijanSachan/Tachyon-Qwen4](https://github.com/SrijanSachan/Tachyon-Qwen4) | NVIDIA RTX 4050 Laptop 6GB · Tachyon · UD-Q3_K_XL | chat 48.25–55.07 / C++ 编码 41.36–43.15（llama.cpp 13 / 18） | Windows 11；Ryzen 7 7435HS + 24 GB DDR5；Q8_0 SoA __dp4p 203–219 GB/s |
+| 161 | [MarcelGFranca/qwen4-1660-super](https://github.com/MarcelGFranca/qwen4-1660-super) | NVIDIA GTX 1660 6GB · llama.cpp · UD-IQ2_XXS | decode 20.4 | PCIe 3.0 x16，130W；31 GB 系统 RAM 承载其余权重 |
+| 162 | [SeldomSolemn/SolemnLlama](https://github.com/SeldomSolemn/SolemnLlama) | AMD Radeon RX 9070 XT 16GB · SolemnLlama · TQ2_0 重打包 + 嫁接 MTP 头 + q2/q3/q4 KV | chat 76–78 / coding 87–97（旧 39）；103K 提示预填 866–1,835 | Ryzen 7 5800X；PPL 1.5523→1.5542（±0.0146） |
+| 163 | [timbiliker/amd-yes-with-strata](https://github.com/timbiliker/amd-yes-with-strata) | AMD RX 7600 XT 8GB + Ryzen 7 7840H Radeon 780M 核显 · Strata 0.2.41 · GSQ-RCO IQ3_XXS + Strata q4-lite | 64.1 @7.4K / 55.8 @24.6K | RX 7600 XT OCuLink 外接；780M 做图片识别器 0 占独显；全网首试组合 |
+| 164 | [saddestmartian/phylotic](https://github.com/saddestmartian/phylotic) | NVIDIA RTX 5090 32GB · phylotic · Qwen4-35B-A3B-MDD | 643.0（K8V8 无损 T=1.0）；843.8 / 850.8（K4V4 + Rolling FP16 Tail） | ⚠ 衍生权重；154 题 131/154（85.1%）；66/66 CTest、0 spill、0 SASS trap；EF 0.0370 |
