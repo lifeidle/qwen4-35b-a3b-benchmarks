@@ -1,0 +1,211 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 1263" width="100%" role="img" aria-label="Quantization quality comparison">
+<rect width="1220" height="1263" fill="#0d1117"/>
+<text x="24" y="35" font-size="21" font-weight="700" fill="#e6edf3">Quantization quality at comparable size: which pack preserves the model better</text>
+<text x="24" y="59" font-size="12.3" fill="#8b949e">🟢 Same-protocol runs are directly comparable · ⚠ cross-protocol = directional only · KLD ↓ lower is better, Top-1 ↑ higher is better</text>
+<text x="24" y="84" font-size="11.8" font-weight="700" fill="#82aaff" text-anchor="start">Quant · size</text>
+<text x="396" y="84" font-size="11.8" font-weight="700" fill="#82aaff" text-anchor="start">Mean KLD ↓ (shorter = better)</text>
+<text x="640" y="84" font-size="11.8" font-weight="700" fill="#82aaff" text-anchor="start">Top-1 agreement ↑ (78-100%)</text>
+<text x="892" y="84" font-size="11.8" font-weight="700" fill="#82aaff" text-anchor="start">PPL drift / downstream</text>
+<text x="1196" y="84" font-size="11.8" font-weight="700" fill="#82aaff" text-anchor="end">Source</text>
+<line x1="24" y1="92" x2="1196" y2="92" stroke="#30363d"/>
+<rect x="16" y="112" width="1188" height="30" rx="5" fill="#161b22"/>
+<rect x="16" y="112" width="3.5" height="30" rx="1.7" fill="#82aaff"/>
+<text x="28" y="133" font-size="12.5" font-weight="700" fill="#82aaff">🟢 Same-protocol A · Harmony v1/v2/v3 (4,096-token real BF16 eval, BF16 PPL 7.9848)</text>
+<rect x="20" y="154" width="1180" height="36" rx="3" fill="#3fb950" opacity="0.35"/>
+<text x="28" y="172" font-size="12.3" font-weight="700" fill="#e6edf3">V3_max_17g · v3 FNT-i8 (4.066b) ✓</text>
+<text x="28" y="186" font-size="10.3" fill="#8b949e">20.361 GB</text>
+<rect x="396" y="170" width="155" height="10" rx="3" fill="#21262d"/>
+<rect x="396" y="170" width="46.9" height="10" rx="3" fill="#3fb950"/>
+<text x="558" y="178" font-size="11.5" font-weight="700" fill="#e6edf3">0.05445</text>
+<rect x="640" y="170" width="140" height="10" rx="3" fill="#21262d"/>
+<rect x="640" y="170" width="80.1" height="10" rx="3" fill="#3fb950"/>
+<text x="788" y="178" font-size="11.5" font-weight="700" fill="#e6edf3">90.58%</text>
+<text x="892" y="178" font-size="11.2" fill="#e6edf3">PPL 8.1227 · Top5 99.61%</text>
+<text x="1196" y="178" font-size="11" fill="#8b949e" text-anchor="end">Harmony</text>
+<text x="28" y="210" font-size="12.3" font-weight="400" fill="#e6edf3">W4_max_v2 · v2 TILE32 (4.283b)</text>
+<text x="28" y="224" font-size="10.3" fill="#8b949e">21.234 GB</text>
+<rect x="396" y="208" width="155" height="10" rx="3" fill="#21262d"/>
+<rect x="396" y="208" width="55.9" height="10" rx="3" fill="#82aaff"/>
+<text x="558" y="216" font-size="11.5" font-weight="400" fill="#e6edf3">0.06486</text>
+<rect x="640" y="208" width="140" height="10" rx="3" fill="#21262d"/>
+<rect x="640" y="208" width="74.3" height="10" rx="3" fill="#82aaff"/>
+<text x="788" y="216" font-size="11.5" font-weight="400" fill="#e6edf3">89.67%</text>
+<text x="892" y="216" font-size="11.2" fill="#e6edf3">PPL 8.0711 · Top5 99.51%</text>
+<text x="1196" y="216" font-size="11" fill="#8b949e" text-anchor="end">Harmony</text>
+<text x="28" y="248" font-size="12.3" font-weight="400" fill="#e6edf3">W4_max · v1 TILE32 (4.283b)</text>
+<text x="28" y="262" font-size="10.3" fill="#8b949e">21.143 GB</text>
+<rect x="396" y="246" width="155" height="10" rx="3" fill="#21262d"/>
+<rect x="396" y="246" width="58.3" height="10" rx="3" fill="#82aaff"/>
+<text x="558" y="254" font-size="11.5" font-weight="400" fill="#e6edf3">0.06774</text>
+<rect x="640" y="246" width="140" height="10" rx="3" fill="#21262d"/>
+<rect x="640" y="246" width="79.4" height="10" rx="3" fill="#82aaff"/>
+<text x="788" y="254" font-size="11.5" font-weight="400" fill="#e6edf3">90.48%</text>
+<text x="892" y="254" font-size="11.2" fill="#e6edf3">PPL 8.1490 · Top5 99.41%</text>
+<text x="1196" y="254" font-size="11" fill="#8b949e" text-anchor="end">Harmony</text>
+<rect x="20" y="268" width="1180" height="36" rx="3" fill="#3fb950" opacity="0.35"/>
+<text x="28" y="286" font-size="12.3" font-weight="700" fill="#e6edf3">V3_iq_13g · v3 FNT-i8 (3.068b) ✓</text>
+<text x="28" y="300" font-size="10.3" fill="#8b949e">16.339 GB</text>
+<rect x="396" y="284" width="155" height="10" rx="3" fill="#21262d"/>
+<rect x="396" y="284" width="95.6" height="10" rx="3" fill="#3fb950"/>
+<text x="558" y="292" font-size="11.5" font-weight="700" fill="#e6edf3">0.11105</text>
+<rect x="640" y="284" width="140" height="10" rx="3" fill="#21262d"/>
+<rect x="640" y="284" width="55.8" height="10" rx="3" fill="#3fb950"/>
+<text x="788" y="292" font-size="11.5" font-weight="700" fill="#e6edf3">86.77%</text>
+<text x="892" y="292" font-size="11.2" fill="#e6edf3">PPL 8.1640 · Top5 98.83%</text>
+<text x="1196" y="292" font-size="11" fill="#8b949e" text-anchor="end">Harmony</text>
+<text x="28" y="324" font-size="12.3" font-weight="400" fill="#e6edf3">A_iq_v2 · v2 TILE32 (3.268b)</text>
+<text x="28" y="338" font-size="10.3" fill="#8b949e">16.790 GB</text>
+<rect x="396" y="322" width="155" height="10" rx="3" fill="#21262d"/>
+<rect x="396" y="322" width="121.4" height="10" rx="3" fill="#82aaff"/>
+<text x="558" y="330" font-size="11.5" font-weight="400" fill="#e6edf3">0.141</text>
+<rect x="640" y="322" width="140" height="10" rx="3" fill="#21262d"/>
+<rect x="640" y="322" width="48.8" height="10" rx="3" fill="#82aaff"/>
+<text x="788" y="330" font-size="11.5" font-weight="400" fill="#e6edf3">85.67%</text>
+<text x="892" y="330" font-size="11.2" fill="#e6edf3">PPL 8.2760 · FAIL &gt;0.12</text>
+<text x="1196" y="330" font-size="11" fill="#8b949e" text-anchor="end">Harmony</text>
+<text x="28" y="362" font-size="12.3" font-weight="400" fill="#e6edf3">V3_bal_11g · v3 FNT-i8 (2.559b)</text>
+<text x="28" y="376" font-size="10.3" fill="#8b949e">14.290 GB</text>
+<rect x="396" y="360" width="155" height="10" rx="3" fill="#21262d"/>
+<rect x="396" y="360" width="152.6" height="10" rx="3" fill="#82aaff"/>
+<text x="558" y="368" font-size="11.5" font-weight="400" fill="#e6edf3">0.17727</text>
+<rect x="640" y="360" width="140" height="10" rx="3" fill="#21262d"/>
+<rect x="640" y="360" width="38.6" height="10" rx="3" fill="#82aaff"/>
+<text x="788" y="368" font-size="11.5" font-weight="400" fill="#e6edf3">84.06%</text>
+<text x="892" y="368" font-size="11.2" fill="#e6edf3">PPL 8.2822 · Top5 98.24%</text>
+<text x="1196" y="368" font-size="11" fill="#8b949e" text-anchor="end">Harmony</text>
+<rect x="16" y="394" width="1188" height="30" rx="5" fill="#161b22"/>
+<rect x="16" y="394" width="3.5" height="30" rx="1.7" fill="#82aaff"/>
+<text x="28" y="415" font-size="12.5" font-weight="700" fill="#82aaff">🟢 Same-protocol B · Basalt v0.11.0 (same 10 coding/math tasks, locallm)</text>
+<rect x="20" y="436" width="1180" height="36" rx="3" fill="#3fb950" opacity="0.35"/>
+<text x="28" y="454" font-size="12.3" font-weight="700" fill="#e6edf3">NVFP4（Basalt 0.11.0） ✓</text>
+<text x="28" y="468" font-size="10.3" fill="#8b949e">~24.7 GB</text>
+<rect x="396" y="452" width="155" height="10" rx="3" fill="#21262d"/>
+<rect x="396" y="452" width="62.0" height="10" rx="3" fill="#3fb950"/>
+<text x="558" y="460" font-size="11.5" font-weight="700" fill="#e6edf3">0.072</text>
+<text x="640" y="460" font-size="11.5" fill="#8b949e">12/12 程序</text>
+<text x="892" y="460" font-size="11.2" fill="#e6edf3">MATH/HumanEval 更高</text>
+<text x="1196" y="460" font-size="11" fill="#8b949e" text-anchor="end">JacobHaig</text>
+<text x="28" y="492" font-size="12.3" font-weight="400" fill="#e6edf3">STQ 2.5 v3 pack</text>
+<text x="28" y="506" font-size="10.3" fill="#8b949e">26.5 GB</text>
+<rect x="396" y="490" width="155" height="10" rx="3" fill="#21262d"/>
+<rect x="396" y="490" width="142.9" height="10" rx="3" fill="#82aaff"/>
+<text x="558" y="498" font-size="11.5" font-weight="400" fill="#e6edf3">0.166</text>
+<text x="640" y="498" font-size="11.5" fill="#8b949e">12/12 程序</text>
+<text x="892" y="498" font-size="11.2" fill="#e6edf3">关推理约 -2 分</text>
+<text x="1196" y="498" font-size="11" fill="#8b949e" text-anchor="end">JacobHaig</text>
+<rect x="16" y="524" width="1188" height="30" rx="5" fill="#161b22"/>
+<rect x="16" y="524" width="3.5" height="30" rx="1.7" fill="#82aaff"/>
+<text x="28" y="545" font-size="12.5" font-weight="700" fill="#82aaff">🟢 Same-protocol C · 16GB Mac sushi packs (vs exact 4bpw ref)</text>
+<rect x="20" y="566" width="1180" height="36" rx="3" fill="#3fb950" opacity="0.35"/>
+<text x="28" y="584" font-size="12.3" font-weight="700" fill="#e6edf3">STQ 4bpw + expert-cache bias low ✓</text>
+<text x="28" y="598" font-size="10.3" fill="#8b949e">~56 GB SSD</text>
+<rect x="396" y="582" width="155" height="10" rx="3" fill="#21262d"/>
+<rect x="396" y="582" width="42.2" height="10" rx="3" fill="#3fb950"/>
+<text x="558" y="590" font-size="11.5" font-weight="700" fill="#e6edf3">0.049</text>
+<text x="640" y="590" font-size="11.5" fill="#8b949e">—</text>
+<text x="892" y="590" font-size="11.2" fill="#e6edf3">39–47 tok/s @32K</text>
+<text x="1196" y="590" font-size="11" fill="#8b949e" text-anchor="end">jason-huanghao</text>
+<text x="28" y="622" font-size="12.3" font-weight="400" fill="#e6edf3">exact 3bpw pack</text>
+<text x="28" y="636" font-size="10.3" fill="#8b949e">—</text>
+<rect x="396" y="620" width="155" height="10" rx="3" fill="#21262d"/>
+<rect x="396" y="620" width="96.4" height="10" rx="3" fill="#82aaff"/>
+<text x="558" y="628" font-size="11.5" font-weight="400" fill="#e6edf3">0.112</text>
+<text x="640" y="628" font-size="11.5" fill="#8b949e">—</text>
+<text x="892" y="628" font-size="11.2" fill="#e6edf3">更高量化误差</text>
+<text x="1196" y="628" font-size="11" fill="#8b949e" text-anchor="end">jason-huanghao</text>
+<rect x="20" y="642" width="1180" height="36" rx="3" fill="#3fb950" opacity="0.35"/>
+<text x="28" y="660" font-size="12.3" font-weight="700" fill="#e6edf3">sushi MLX 引擎（11 GiB RAM） ✓</text>
+<text x="28" y="674" font-size="10.3" fill="#8b949e">11 GiB RAM</text>
+<rect x="396" y="658" width="155" height="10" rx="3" fill="#21262d"/>
+<rect x="396" y="658" width="37.9" height="10" rx="3" fill="#3fb950"/>
+<text x="558" y="666" font-size="11.5" font-weight="700" fill="#e6edf3">0.044</text>
+<text x="640" y="666" font-size="11.5" fill="#8b949e">—</text>
+<text x="892" y="666" font-size="11.2" fill="#e6edf3">46–54 tok/s</text>
+<text x="1196" y="666" font-size="11" fill="#8b949e" text-anchor="end">jason-huanghao</text>
+<text x="28" y="698" font-size="12.3" font-weight="400" fill="#e6edf3">Sushi Cooler（12 GiB RAM）</text>
+<text x="28" y="712" font-size="10.3" fill="#8b949e">12 GiB RAM</text>
+<rect x="396" y="696" width="155" height="10" rx="3" fill="#21262d"/>
+<rect x="396" y="696" width="47.4" height="10" rx="3" fill="#82aaff"/>
+<text x="558" y="704" font-size="11.5" font-weight="400" fill="#e6edf3">0.055</text>
+<text x="640" y="704" font-size="11.5" fill="#8b949e">—</text>
+<text x="892" y="704" font-size="11.2" fill="#e6edf3">39–47 tok/s</text>
+<text x="1196" y="704" font-size="11" fill="#8b949e" text-anchor="end">jason-huanghao</text>
+<rect x="16" y="730" width="1188" height="30" rx="5" fill="#161b22"/>
+<rect x="16" y="730" width="3.5" height="30" rx="1.7" fill="#d29922"/>
+<text x="28" y="751" font-size="12.5" font-weight="700" fill="#d29922">⚠ Cross-protocol reference · other engines / mobile NPU (different suites)</text>
+<text x="28" y="790" font-size="12.3" font-weight="400" fill="#e6edf3">Nibbler GB10 NVFP4（散文 / 代码）</text>
+<text x="28" y="804" font-size="10.3" fill="#8b949e">~24.7 GB</text>
+<rect x="396" y="788" width="155" height="10" rx="3" fill="#21262d"/>
+<rect x="396" y="788" width="54.9" height="10" rx="3" fill="#82aaff"/>
+<text x="558" y="796" font-size="11.5" font-weight="400" fill="#e6edf3">0.0637</text>
+<text x="640" y="796" font-size="11.5" fill="#8b949e">—</text>
+<text x="892" y="796" font-size="11.2" fill="#e6edf3">代码 KL 0.0275</text>
+<text x="1196" y="796" font-size="11" fill="#8b949e" text-anchor="end">WhiteWh</text>
+<text x="28" y="828" font-size="12.3" font-weight="400" fill="#e6edf3">MLX-ring oQ4e-mtp（4×M1 Air）</text>
+<text x="28" y="842" font-size="10.3" fill="#8b949e">oQ4e 4-bit</text>
+<rect x="396" y="826" width="155" height="10" rx="3" fill="#21262d"/>
+<rect x="396" y="826" width="31.4" height="10" rx="3" fill="#82aaff"/>
+<text x="558" y="834" font-size="11.5" font-weight="400" fill="#e6edf3">0.03648</text>
+<rect x="640" y="826" width="140" height="10" rx="3" fill="#21262d"/>
+<rect x="640" y="826" width="127.6" height="10" rx="3" fill="#82aaff"/>
+<text x="788" y="834" font-size="11.5" font-weight="400" fill="#e6edf3">98.05%</text>
+<text x="892" y="834" font-size="11.2" fill="#e6edf3">PPL +0.0093</text>
+<text x="1196" y="834" font-size="11" fill="#8b949e" text-anchor="end">s-smits</text>
+<text x="28" y="866" font-size="12.3" font-weight="400" fill="#e6edf3">Harmony v81 Track B GSQ-RCO IQ2_S</text>
+<text x="28" y="880" font-size="10.3" fill="#8b949e">8.74 GB</text>
+<rect x="396" y="864" width="155" height="10" rx="3" fill="#21262d"/>
+<rect x="396" y="864" width="94.7" height="10" rx="3" fill="#82aaff"/>
+<text x="558" y="872" font-size="11.5" font-weight="400" fill="#e6edf3">0.11002</text>
+<rect x="640" y="864" width="140" height="10" rx="3" fill="#21262d"/>
+<rect x="640" y="864" width="75.2" height="10" rx="3" fill="#82aaff"/>
+<text x="788" y="872" font-size="11.5" font-weight="400" fill="#e6edf3">89.81%</text>
+<text x="892" y="872" font-size="11.2" fill="#e6edf3">PPL +1.95%</text>
+<text x="1196" y="872" font-size="11" fill="#8b949e" text-anchor="end">midhatn</text>
+<rect x="16" y="898" width="1188" height="30" rx="5" fill="#161b22"/>
+<rect x="16" y="898" width="3.5" height="30" rx="1.7" fill="#82aaff"/>
+<text x="28" y="919" font-size="12.5" font-weight="700" fill="#82aaff">🟢 Unsloth UD GGUF per-tier Top-1 (BF16 ref, 11 suites, excerpt)</text>
+<text x="28" y="958" font-size="12.3" font-weight="400" fill="#e6edf3">IQ2_XXS</text>
+<text x="28" y="972" font-size="10.3" fill="#8b949e">11.9 GB</text>
+<text x="396" y="964" font-size="11.5" fill="#8b949e">—</text>
+<rect x="640" y="956" width="140" height="10" rx="3" fill="#21262d"/>
+<rect x="640" y="956" width="38.2" height="10" rx="3" fill="#82aaff"/>
+<text x="788" y="964" font-size="11.5" font-weight="400" fill="#e6edf3">84.00%</text>
+<text x="892" y="964" font-size="11.2" fill="#e6edf3">est 35.8</text>
+<text x="1196" y="964" font-size="11" fill="#8b949e" text-anchor="end">Unsloth</text>
+<text x="28" y="996" font-size="12.3" font-weight="400" fill="#e6edf3">IQ3_XXS</text>
+<text x="28" y="1010" font-size="10.3" fill="#8b949e">17.2 GB</text>
+<text x="396" y="1002" font-size="11.5" fill="#8b949e">—</text>
+<rect x="640" y="994" width="140" height="10" rx="3" fill="#21262d"/>
+<rect x="640" y="994" width="76.1" height="10" rx="3" fill="#82aaff"/>
+<text x="788" y="1002" font-size="11.5" font-weight="400" fill="#e6edf3">89.96%</text>
+<text x="892" y="1002" font-size="11.2" fill="#e6edf3">est 38.3</text>
+<text x="1196" y="1002" font-size="11" fill="#8b949e" text-anchor="end">Unsloth</text>
+<text x="28" y="1034" font-size="12.3" font-weight="400" fill="#e6edf3">Q4_K_M</text>
+<text x="28" y="1048" font-size="10.3" fill="#8b949e">23.7 GB</text>
+<text x="396" y="1040" font-size="11.5" fill="#8b949e">—</text>
+<rect x="640" y="1032" width="140" height="10" rx="3" fill="#21262d"/>
+<rect x="640" y="1032" width="96.7" height="10" rx="3" fill="#82aaff"/>
+<text x="788" y="1040" font-size="11.5" font-weight="400" fill="#e6edf3">93.20%</text>
+<text x="892" y="1040" font-size="11.2" fill="#e6edf3">est 39.7</text>
+<text x="1196" y="1040" font-size="11" fill="#8b949e" text-anchor="end">Unsloth</text>
+<text x="28" y="1072" font-size="12.3" font-weight="400" fill="#e6edf3">Q5_K_M</text>
+<text x="28" y="1086" font-size="10.3" fill="#8b949e">27.0 GB</text>
+<text x="396" y="1078" font-size="11.5" fill="#8b949e">—</text>
+<rect x="640" y="1070" width="140" height="10" rx="3" fill="#21262d"/>
+<rect x="640" y="1070" width="101.8" height="10" rx="3" fill="#82aaff"/>
+<text x="788" y="1078" font-size="11.5" font-weight="400" fill="#e6edf3">94.00%</text>
+<text x="892" y="1078" font-size="11.2" fill="#e6edf3">est 40.0</text>
+<text x="1196" y="1078" font-size="11" fill="#8b949e" text-anchor="end">Unsloth</text>
+<text x="28" y="1110" font-size="12.3" font-weight="400" fill="#e6edf3">Q8_K_XL</text>
+<text x="28" y="1124" font-size="10.3" fill="#8b949e">40.5 GB</text>
+<text x="396" y="1116" font-size="11.5" fill="#8b949e">—</text>
+<rect x="640" y="1108" width="140" height="10" rx="3" fill="#21262d"/>
+<rect x="640" y="1108" width="111.3" height="10" rx="3" fill="#82aaff"/>
+<text x="788" y="1116" font-size="11.5" font-weight="400" fill="#e6edf3">95.49%</text>
+<text x="892" y="1116" font-size="11.2" fill="#e6edf3">est 40.7</text>
+<text x="1196" y="1116" font-size="11" fill="#8b949e" text-anchor="end">Unsloth</text>
+<text x="24" y="1174" font-size="11.2" fill="#8b949e">Same-size example: Harmony v3 FNT-i8 at 16.34 GB reaches KLD 0.11105 / Top-1 86.77%, beating the larger 16.79 GB v2 TILE32 (0.14100 / 85.67%); 20.36 GB v3 is also smaller than 21.23 GB v2 with 16% lower KLD. Under Basalt same-protocol, NVFP4 (0.07</text>
+<text x="24" y="1191" font-size="11.2" fill="#8b949e">2) clearly beats STQ 2.5 v3 (0.166).</text>
+<text x="24" y="1208" font-size="11.2" fill="#8b949e">All numbers are first-hand GitHub measurements; KLD is relative to each BF16/native reference; ⚠ cross-protocol groups are not directly subtractable.</text>
+<text x="1196" y="1249" font-size="11" fill="#8b949e" text-anchor="end">github.com/lifeidle/qwen4-35b-a3b-benchmarks</text>
+</svg>
