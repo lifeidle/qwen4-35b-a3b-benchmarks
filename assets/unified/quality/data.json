@@ -1,0 +1,227 @@
+{
+ "meta": {
+  "title_zh": "同体积量化质量对比：谁的量化保真度更高",
+  "title_en": "Quantization quality at comparable size: which pack preserves the model better",
+  "sub_zh": "🟢 同协议实测可直接横比 · ⚠ 跨协议仅作方向参考 · KLD ↓ 越小越好，Top-1 ↑ 越高越好",
+  "sub_en": "🟢 Same-protocol runs are directly comparable · ⚠ cross-protocol = directional only · KLD ↓ lower is better, Top-1 ↑ higher is better",
+  "note_zh": "同体积示例：Harmony v3 FNT-i8 在 16.34 GB 的 KLD 0.11105 / Top-1 86.77%，优于更大的 16.79 GB v2 TILE32（0.14100 / 85.67%）；20.36 GB v3 又比 21.23 GB v2 更小且 KLD 低 16%。Basalt 同协议下 NVFP4（0.072）明显优于 STQ 2.5 v3（0.166）。",
+  "note_en": "Same-size example: Harmony v3 FNT-i8 at 16.34 GB reaches KLD 0.11105 / Top-1 86.77%, beating the larger 16.79 GB v2 TILE32 (0.14100 / 85.67%); 20.36 GB v3 is also smaller than 21.23 GB v2 with 16% lower KLD. Under Basalt same-protocol, NVFP4 (0.072) clearly beats STQ 2.5 v3 (0.166)."
+ },
+ "groups": [
+  {
+   "title_zh": "🟢 同协议 A · Harmony v1/v2/v3（4,096-token 真实 BF16 评估，BF16 PPL 7.9848）",
+   "title_en": "🟢 Same-protocol A · Harmony v1/v2/v3 (4,096-token real BF16 eval, BF16 PPL 7.9848)",
+   "rows": [
+    {
+     "name": "V3_max_17g · v3 FNT-i8 (4.066b)",
+     "size": "20.361 GB",
+     "kld": 0.05445,
+     "top1": "90.58%",
+     "top1v": 90.58,
+     "extra": "PPL 8.1227 · Top5 99.61%",
+     "src": "Harmony",
+     "best": true
+    },
+    {
+     "name": "W4_max_v2 · v2 TILE32 (4.283b)",
+     "size": "21.234 GB",
+     "kld": 0.06486,
+     "top1": "89.67%",
+     "top1v": 89.67,
+     "extra": "PPL 8.0711 · Top5 99.51%",
+     "src": "Harmony"
+    },
+    {
+     "name": "W4_max · v1 TILE32 (4.283b)",
+     "size": "21.143 GB",
+     "kld": 0.06774,
+     "top1": "90.48%",
+     "top1v": 90.48,
+     "extra": "PPL 8.1490 · Top5 99.41%",
+     "src": "Harmony"
+    },
+    {
+     "name": "V3_iq_13g · v3 FNT-i8 (3.068b)",
+     "size": "16.339 GB",
+     "kld": 0.11105,
+     "top1": "86.77%",
+     "top1v": 86.77,
+     "extra": "PPL 8.1640 · Top5 98.83%",
+     "src": "Harmony",
+     "best": true
+    },
+    {
+     "name": "A_iq_v2 · v2 TILE32 (3.268b)",
+     "size": "16.790 GB",
+     "kld": 0.141,
+     "top1": "85.67%",
+     "top1v": 85.67,
+     "extra": "PPL 8.2760 · FAIL >0.12",
+     "src": "Harmony"
+    },
+    {
+     "name": "V3_bal_11g · v3 FNT-i8 (2.559b)",
+     "size": "14.290 GB",
+     "kld": 0.17727,
+     "top1": "84.06%",
+     "top1v": 84.06,
+     "extra": "PPL 8.2822 · Top5 98.24%",
+     "src": "Harmony"
+    }
+   ]
+  },
+  {
+   "title_zh": "🟢 同协议 B · Basalt v0.11.0（同一 10 项编码与数学套件，locallm）",
+   "title_en": "🟢 Same-protocol B · Basalt v0.11.0 (same 10 coding/math tasks, locallm)",
+   "rows": [
+    {
+     "name": "NVFP4（Basalt 0.11.0）",
+     "size": "~24.7 GB",
+     "kld": 0.072,
+     "top1": "12/12 程序",
+     "top1v": null,
+     "extra": "MATH/HumanEval 更高",
+     "src": "JacobHaig",
+     "best": true
+    },
+    {
+     "name": "STQ 2.5 v3 pack",
+     "size": "26.5 GB",
+     "kld": 0.166,
+     "top1": "12/12 程序",
+     "top1v": null,
+     "extra": "关推理约 -2 分",
+     "src": "JacobHaig"
+    }
+   ]
+  },
+  {
+   "title_zh": "🟢 同协议 C · 16GB Mac sushi 包（vs exact 4bpw 参考）",
+   "title_en": "🟢 Same-protocol C · 16GB Mac sushi packs (vs exact 4bpw ref)",
+   "rows": [
+    {
+     "name": "STQ 4bpw + expert-cache bias low",
+     "size": "~56 GB SSD",
+     "kld": 0.049,
+     "top1": "—",
+     "top1v": null,
+     "extra": "39–47 tok/s @32K",
+     "src": "jason-huanghao",
+     "best": true
+    },
+    {
+     "name": "exact 3bpw pack",
+     "size": "—",
+     "kld": 0.112,
+     "top1": "—",
+     "top1v": null,
+     "extra": "更高量化误差",
+     "src": "jason-huanghao"
+    },
+    {
+     "name": "sushi MLX 引擎（11 GiB RAM）",
+     "size": "11 GiB RAM",
+     "kld": 0.044,
+     "top1": "—",
+     "top1v": null,
+     "extra": "46–54 tok/s",
+     "src": "jason-huanghao",
+     "best": true
+    },
+    {
+     "name": "Sushi Cooler（12 GiB RAM）",
+     "size": "12 GiB RAM",
+     "kld": 0.055,
+     "top1": "—",
+     "top1v": null,
+     "extra": "39–47 tok/s",
+     "src": "jason-huanghao"
+    }
+   ]
+  },
+  {
+   "title_zh": "⚠ 跨协议参考 · 其他引擎 / 手机 NPU（测试集不同，不可直接相减）",
+   "title_en": "⚠ Cross-protocol reference · other engines / mobile NPU (different suites)",
+   "rows": [
+    {
+     "name": "Nibbler GB10 NVFP4（散文 / 代码）",
+     "size": "~24.7 GB",
+     "kld": 0.0637,
+     "top1": "—",
+     "top1v": null,
+     "extra": "代码 KL 0.0275",
+     "src": "WhiteWh"
+    },
+    {
+     "name": "MLX-ring oQ4e-mtp（4×M1 Air）",
+     "size": "oQ4e 4-bit",
+     "kld": 0.03648,
+     "top1": "98.05%",
+     "top1v": 98.05,
+     "extra": "PPL +0.0093",
+     "src": "s-smits"
+    },
+    {
+     "name": "Harmony v81 Track B GSQ-RCO IQ2_S",
+     "size": "8.74 GB",
+     "kld": 0.11002,
+     "top1": "89.81%",
+     "top1v": 89.81,
+     "extra": "PPL +1.95%",
+     "src": "midhatn"
+    }
+   ]
+  },
+  {
+   "title_zh": "🟢 Unsloth UD GGUF 逐档 Top-1（BF16 参考，11 评测集，节选）",
+   "title_en": "🟢 Unsloth UD GGUF per-tier Top-1 (BF16 ref, 11 suites, excerpt)",
+   "rows": [
+    {
+     "name": "IQ2_XXS",
+     "size": "11.9 GB",
+     "kld": null,
+     "top1": "84.00%",
+     "top1v": 84.0,
+     "extra": "est 35.8",
+     "src": "Unsloth"
+    },
+    {
+     "name": "IQ3_XXS",
+     "size": "17.2 GB",
+     "kld": null,
+     "top1": "89.96%",
+     "top1v": 89.96,
+     "extra": "est 38.3",
+     "src": "Unsloth"
+    },
+    {
+     "name": "Q4_K_M",
+     "size": "23.7 GB",
+     "kld": null,
+     "top1": "93.20%",
+     "top1v": 93.2,
+     "extra": "est 39.7",
+     "src": "Unsloth"
+    },
+    {
+     "name": "Q5_K_M",
+     "size": "27.0 GB",
+     "kld": null,
+     "top1": "94.00%",
+     "top1v": 94.0,
+     "extra": "est 40.0",
+     "src": "Unsloth"
+    },
+    {
+     "name": "Q8_K_XL",
+     "size": "40.5 GB",
+     "kld": null,
+     "top1": "95.49%",
+     "top1v": 95.49,
+     "extra": "est 40.7",
+     "src": "Unsloth"
+    }
+   ]
+  }
+ ]
+}
