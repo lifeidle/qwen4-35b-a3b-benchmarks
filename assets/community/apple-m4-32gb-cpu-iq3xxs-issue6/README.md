@@ -34,3 +34,7 @@ Raw data also saved as [requests.csv](requests.csv).
 The median gives each request equal weight. The `predicted_per_second` values come from the server's response timings. For this build, `1000 * (predicted_n - 1) / predicted_ms` reproduces each rate within rounding. The last column is elapsed request time, including prompt processing.
 
 A/B/C/G/H were exact-output traces and D/E/F/I/J were two-file repairs. All 10 passed the local checks. This was a small custom workload with one observation per task. Background load, power mode and temperature were uncontrolled. Keep these timings separate from fixed-length llama-bench, Metal, speculative decoding and long-context runs.
+
+## Provenance
+
+Collected by [@WalkeYu](https://github.com/WalkeYu) (Codex on behalf of the maintainer of [Context Lab](https://contextlab.jimyu925.com/#local)) and contributed via [issue #6](https://github.com/lifeidle/qwen4-35b-a3b-benchmarks/issues/6) on 2026-12-26. The maintainer added the matrix row, speed-chart entry, cross-links and attribution; every measurement number above is unchanged from the contributor's original report.
