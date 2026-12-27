@@ -1,6 +1,6 @@
 # Qwen4-35B-A3B 实测矩阵：量化 × 硬件 × 引擎
 
-![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue?style=flat-square) ![Stars](https://img.shields.io/github/stars/lifeidle/qwen4-35b-a3b-benchmarks?style=flat-square) ![Last commit](https://img.shields.io/github/last-commit/lifeidle/qwen4-35b-a3b-benchmarks?style=flat-square) ![199 data rows](https://img.shields.io/badge/199-data%20rows-blue?style=flat-square) ![91 engines](https://img.shields.io/badge/91-engines-purple?style=flat-square) ![9 charts](https://img.shields.io/badge/9-charts-orange?style=flat-square) ![15 quant families](https://img.shields.io/badge/15-quant%20families-green?style=flat-square)
+![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue?style=flat-square) ![Stars](https://img.shields.io/github/stars/lifeidle/qwen4-35b-a3b-benchmarks?style=flat-square) ![Last commit](https://img.shields.io/github/last-commit/lifeidle/qwen4-35b-a3b-benchmarks?style=flat-square) ![200 data rows](https://img.shields.io/badge/200-data%20rows-blue?style=flat-square) ![91 engines](https://img.shields.io/badge/91-engines-purple?style=flat-square) ![9 charts](https://img.shields.io/badge/9-charts-orange?style=flat-square) ![15 quant families](https://img.shields.io/badge/15-quant%20families-green?style=flat-square)
 
 [English](README.md) · 简体中文
 
@@ -27,7 +27,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/decision/speed-by-hardware-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="assets/decision/speed-by-hardware.png">
-  <img src="assets/decision/speed-by-hardware.png" alt="全量实测解码速度：设备 × 量化模型 × 引擎（194 条单流）">
+  <img src="assets/decision/speed-by-hardware.png" alt="全量实测解码速度：设备 × 量化模型 × 引擎（195 条单流）">
 </picture>
 ### ④ 同体积量化质量对比：保真度实测（KLD ↓ / Top-1 ↑）
 
@@ -41,7 +41,7 @@
 
 
 
-> 199 条实测（社区/作者一手 169、官方/机构 30），每条带三层标签 L1 硬件/显存 × L2 量化 × L3 引擎；⚠ = 衍生权重 / 短提示峰值 / SSD 流式等特殊口径，聚合吞吐不进单流；图① 为方向性估算，口径见 [data.json](assets/unified/local-quant/data.json)。交互：[量化选型](assets/unified/local-quant/interactive.html) · [硬件速查](assets/hardware-guide.html) · [离线矩阵](assets/matrix3d.html) · [在线 4D 矩阵](https://models.specul.com/benchmark/matrix4d.html) · 逐条数据：[BENCHMARKS](assets/BENCHMARKS.md)
+> 200 条实测（社区/作者一手 170、官方/机构 30），每条带三层标签 L1 硬件/显存 × L2 量化 × L3 引擎；⚠ = 衍生权重 / 短提示峰值 / SSD 流式等特殊口径，聚合吞吐不进单流；图① 为方向性估算，口径见 [data.json](assets/unified/local-quant/data.json)。交互：[量化选型](assets/unified/local-quant/interactive.html) · [硬件速查](assets/hardware-guide.html) · [离线矩阵](assets/matrix3d.html) · [在线 4D 矩阵](https://models.specul.com/benchmark/matrix4d.html) · 逐条数据：[BENCHMARKS](assets/BENCHMARKS.md)
 
 **关键词 / Keywords:** Qwen4-35B-A3B benchmark, quantization matrix, speed and quality comparison, GGUF, Unsloth, llama.cpp, Basalt, Strata, vLLM, SGLang, TokenSpeed, FreeToken, RTX 3090, RTX 5090, RTX 5060 Ti, V100, Mac M5, MI355X, B200, MTP, Engram, HIP EP, Emerald, Strix Halo, 千问4 量化 速度 对比.
 
@@ -58,7 +58,7 @@
 | **统一内存** | Strata Metal / oMLX / Splash / Emerald / HIP EP；Magnitude ⚠ | 36–230 tok/s；Emerald solo 208–213 | SSD 会话与 mmap 依赖主机内存 |
 | **服务器 / 多卡** | TokenSpeed MXFP4、SGLang+EAGLE、vLLM FP8 TP2；2×5060 Ti Strata | 153–673 tok/s | 并发与 ISL/OSL 不同，非单流横比 |
 
-**完整明细（全部 199 条 · 一张表按档位归类 · 档内按代表速度降序）**
+**完整明细（全部 200 条 · 一张表按档位归类 · 档内按代表速度降序）**
 
 > 档位顺序：8GB → 10GB → 12GB → 16GB → 24GB → 32GB → 48GB+ → 统一内存 → 服务器 → 多卡；⚠ = 衍生权重 / 短提示峰值 / SSD 流式等特殊口径，聚合吞吐已注明、不进单流；来源列 #编号 对应 [BENCHMARKS](assets/BENCHMARKS.md) 的完整配置（含上下文 / Prefill / 显存）。
 
@@ -249,6 +249,7 @@
 | <sub>统一内存</sub> | <sub>AMD Strix Halo 128GB（​统一内存）</sub> | <sub>llama.cpp b13084…</sub> | <sub>Q8_​0（​GGUF，​~52GB）​…</sub> | <sub>Q8_​0 42.0；​Q4_​K_​M 46 @8K；​对照 Flash-​Next 25…</sub> | <sub>同机对照：​Flash-​Next TED 0.943 最佳但慢一半且占满整机；​thinking 约翻倍耗时不涨准确率…</sub> | <sub><a href="https://llamaperf.com/report/f49ab031-3b9e-4798-8dc3-8503a82188d4">#90 llamaperf</a></sub> |
 | <sub>统一内存</sub> | <sub>Mac mini M2 Pro 32GB</sub> | <sub>Magnitude v0.3.16（​开发者自测，​旧版）</sub> | <sub>NVFP4（​RadixArk ModelOpt）​44GB…</sub> | <sub>36</sub> | <sub>⚠️唯一 v0.3.16 条目，​不与 v0.3.20 混比；​统一内存 +​ 内置 SSD 流式，​非第三方</sub> | <sub><a href="community/magnitude-v0320-nvfp4/README.md">#46 Magnitude</a></sub> |
 | <sub>统一内存</sub> | <sub>Mac mini M4 16GB 统一内存…</sub> | <sub>llama.cpp v1.1.1…</sub> | <sub>UD-​IQ2_​XXS（​23.4GB…</sub> | <sub>29–​31（​中位 31.0）​；​长上下文 30.5</sub> | <sub>20 次请求 0 错误；​质量 10 项全过；​峰值 swap 6.2GB，​内存可用仅 7%</sub> | <sub><a href="https://www.cnblogs.com/zhaolongisme/p/23881942">#N5 天海沙 /​ 博客园</a></sub> |
+| <sub>统一内存</sub> | <sub>Apple M4 32 GiB（​纯 CPU…</sub> | <sub>llama.cpp b13709…</sub> | <sub>Unsloth UD-​IQ3_​XXS…</sub> | <sub>14.734 tok/​s 中位（​10 条短编码请求，​90–​350 tok prompt）</sub> | <sub>范围 12.821–​15.086 tok/​s；​10/​10 本地检查通过…</sub> | <sub><a href="https://github.com/lifeidle/qwen4-35b-a3b-benchmarks/issues/6">#200 @WalkeYu ·​ issue #6</a></sub> |
 | <sub>服务器</sub> | <sub>MI355X</sub> | <sub>SGLang</sub> | <sub>BF16 +​ EAGLE monokernel</sub> | <sub>c1 494.3（​+​41.6%）​，​c4 1,007.8（​+​11.1%）</sub> | <sub>P90 交互性 +​22–​28%</sub> | <sub><a href="https://github.com/sgl-project/sgl-amd-mono/pull/254">#17 PR #254</a></sub> |
 | <sub>服务器</sub> | <sub>MI355X (gfx950)</sub> | <sub>TokenSpeed</sub> | <sub>AMD Quark MXFP4 +​ monokernel</sub> | <sub>673 /​ user（​c1）​，​TTFT 0.115 s</sub> | <sub>GSM8K 94.5%，​batch16 TPOT 5.0→3.2 ms</sub> | <sub><a href="https://github.com/lightseekorg/tokenspeed/pull/4173">#16 PR #4173</a></sub> |
 | <sub>服务器</sub> | <sub>NVIDIA A100-​SXM4-​80GB（​2020，​2.0 TB/​s）</sub> | <sub>llama.cpp 61 补丁 hyperopt</sub> | <sub>⚠ Qwen4-​35B-​A3B-​Cyber-​Q4_​K_​M…</sub> | <sub>0K 峰值 427.31 /​ 稳态 322.59；​4K 378.29 峰值；​8.36M 唯一代码 283.84 峰值…</sub> | <sub>⚠ 5/​5 needle；​bit-​exact 校验；​同仓 M3 Pro 36GB 峰值 82.59</sub> | <sub><a href="https://github.com/GBMilady/qwen4-hyperopt">#118 qwen4-​hyperopt</a></sub> |
@@ -571,9 +572,11 @@ A：上游官方仍不能（仅 Blackwell sm_120，PR #1263 未合并）。社�
 - 2026-12-26（十一轮）：矩阵 164→**176 条**——新增 12 条社区一手：RTX 3070 Ti 8GB Strata P07（150.38 / 12/12 PASS；165）、RX 9070 XT Strata 512K（112.5；166）、RX 9070 XT Qwen4-HIP EXL3（346.6 @320K；167）、DGX Spark Nibbler（198–228；168）、DGX Spark TinyGrad（187.3 DFlash2 / 52.7 B=1；169）、RTX 5060 Laptop Halcyon（110–130 @72K；170）、16GB Mac sushi 4bpw（39–54 / KLD 0.044；171）、4×M1 Air MLX-ring（66.16；172）、RTX 5080 Basalt（679 write；173）、RX 6800 NoTensorStrata（114.0–122.2；174）、2×Arc B580 xe-serve（153.9–237.9；175）、RX 7800 XT RedStrata（97.3 Python；176）。速度图扩至 171 条单流；新增「同体积量化质量对比」图。
 
 - 2026-12-27（十二轮）：矩阵 176→**199 条**——新增 23 条社区一手：M4 Pro strata-metal（135.34；177）、AMD BC-250 PreonStar（105.3；178）与 q36（61.6；179）、RX 6700 XT DeaSTL 七档扫描（48.3；180）、RTX 3090 thc1006（134.13；181）、RTX 5060 Ti KGuile NVFP4（173；182）、Tesla V100 volta-revival（203.5；183）、RTX 3060 strata-lab（159.91；184）、RTX 5080 Heretic NVFP4（会话 406 / structured 1,622；185，⚠）、M4 Pro synapse hybrid（120.4；186）、M5 Pro gorilla-alloy（256.6；187）、MacBook M5 16GB dotori（53.5；188）、Arc Pro B70 USB4（239.81；189）、4×M1 Air blood-ring（81.2；190）、DRIVE Thor pico-thor NVFP4（417.9；191）、M40+1080 Ti m40forge（63.5；192）、RX 6700 XT ocak（101；193）、5070 Ti Laptop Basalt Unbound（317 @250K；194，⚠）、RTX 3060 strata-relic（160.83；195，⚠）、RTX 2050 polystrata（35.9；196）、RTX 5090 FP8 引擎（91.4；197）、DGX Spark Blood（77.67；198）、2×RTX 2080 Ti LaJiLao（200.68；199）。速度图扩至 194 条单流；质量图新增 BFuzed 分级（BFuzed8.88：KLD 0.0147 / Top-1 97.35%）与 16GB 配方 / V100 组。
+- 2026-12-27（issue #6 · @WalkeYu）：并入 Apple M4 32 GiB 纯 CPU 实测（UD-IQ3_XXS、llama.cpp b13709、8192 上下文、10 条短编码请求 decode 中位 14.734 tok/s，12.821–15.086；⚠ 短提示自定义单观测，与定长 llama-bench / Metal / 投机解码 / 长上下文分开统计）；矩阵 199→**200 条**，速度图 194→195 条单流；原始 CSV 与 Provenance 见 [apple-m4-32gb-cpu-iq3xxs-issue6](assets/community/apple-m4-32gb-cpu-iq3xxs-issue6/README.md)，贡献者 [@WalkeYu](https://github.com/WalkeYu) 已署名。
 ## 10. 数据来源
 
 - 2026-12-20 社区档案（107–110 原始记录与 caveat）：[assets/community/github-2026-12-20/README.md](assets/community/github-2026-12-20/README.md)
+- [@WalkeYu](https://github.com/WalkeYu) / Context Lab：Apple M4 32 GiB 纯 CPU UD-IQ3_XXS（[issue #6](https://github.com/lifeidle/qwen4-35b-a3b-benchmarks/issues/6)，[原始档案](assets/community/apple-m4-32gb-cpu-iq3xxs-issue6/README.md)）
 - 姊妹基准仓：[mistral-5-nano-nemochonk-95b-benchmarks](https://github.com/lifeidle/mistral-5-nano-nemochonk-95b-benchmarks) · [muse-glimmer-1.5-30b-benchmarks](https://github.com/lifeidle/muse-glimmer-1.5-30b-benchmarks) · [llm-quant-benchmarks](https://github.com/lifeidle/llm-quant-benchmarks) · [qwen4-27b-flash-air-forecast](https://github.com/lifeidle/qwen4-27b-flash-air-forecast)
 
 - 项目文档：[项目总结](assets/PROJECT_SUMMARY.md) · [AI 交接文档](assets/HANDOFF.md)
