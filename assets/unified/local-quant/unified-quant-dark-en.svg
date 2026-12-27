@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 660" width="100%" role="img" aria-label="Estimated score after quantization vs size">
-<rect width="1140" height="660" fill="#0d1117"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 790" width="100%" role="img" aria-label="Estimated score after quantization vs size">
+<rect width="1140" height="790" fill="#0d1117"/>
 <text x="78" y="34" font-size="21" font-weight="700" fill="#e6edf3">Score after quantization: size x official score x fidelity</text>
 <text x="78" y="59" font-size="12.5" fill="#8b949e">Y = geometric mean of 6 normalized AA sub-scores (best=100) x per-tier Top-1 / 100 | filled = quant tier, hollow = full baseline | shared method</text>
 <line x1="78" y1="560.0" x2="1100" y2="560.0" stroke="#30363d" stroke-width="1"/>
@@ -130,27 +130,27 @@
 <circle cx="1079.1" cy="128.7" r="4" fill="#1c7ed6" fill-opacity="0.92" stroke="#0d1117" stroke-width="1"/>
 <circle cx="1079.1" cy="118.9" r="5" fill="#1c7ed6" fill-opacity="0.25" stroke="#1c7ed6" stroke-width="2"/>
 <circle cx="466.1" cy="602.5" r="5" fill="#2f9e44" fill-opacity="0.25" stroke="#2f9e44" stroke-width="2"/>
-<rect x="783" y="370" width="300" height="186" rx="8" fill="#0d1117" fill-opacity="0.95" stroke="#30363d" stroke-width="1"/>
-<text x="795" y="400" font-size="12.5" font-weight="700" fill="#e6edf3">6 models | AA peer position -> estimated score</text>
-<line x1="795" y1="420.0" x2="821" y2="420.0" stroke="#0ca678" stroke-width="2.6"/>
-<circle cx="808" cy="420.0" r="3.6" fill="#0ca678"/>
-<text x="829" y="424.0" font-size="11.5" fill="#e6edf3">Muse 1.5 · 78.8</text>
-<line x1="795" y1="444.0" x2="821" y2="444.0" stroke="#e8590c" stroke-width="2.6"/>
-<circle cx="808" cy="444.0" r="3.6" fill="#e8590c"/>
-<text x="829" y="448.0" font-size="11.5" fill="#e6edf3">Qwen4-35B-A3B · 42.6</text>
-<line x1="795" y1="468.0" x2="821" y2="468.0" stroke="#7048e8" stroke-width="2.6"/>
-<circle cx="808" cy="468.0" r="3.6" fill="#7048e8"/>
-<text x="829" y="472.0" font-size="11.5" fill="#e6edf3">Flash-Next · 53.0</text>
-<line x1="795" y1="492.0" x2="821" y2="492.0" stroke="#e03131" stroke-width="2.6"/>
-<circle cx="808" cy="492.0" r="3.6" fill="#e03131"/>
-<text x="829" y="496.0" font-size="11.5" fill="#e6edf3">Mistral Nano · 78.2</text>
-<line x1="795" y1="516.0" x2="821" y2="516.0" stroke="#1c7ed6" stroke-width="2.6"/>
-<circle cx="808" cy="516.0" r="3.6" fill="#1c7ed6"/>
-<text x="829" y="520.0" font-size="11.5" fill="#e6edf3">DeepSeek V4.1 · 97.5</text>
-<line x1="795" y1="540.0" x2="821" y2="540.0" stroke="#2f9e44" stroke-width="2.6"/>
-<circle cx="808" cy="540.0" r="3.6" fill="#2f9e44"/>
-<text x="829" y="544.0" font-size="11.5" fill="#e6edf3">Qwen3.8-27B · 23.5</text>
-<text x="78" y="618" font-size="10.5" fill="#8b949e">Method: geometric mean of 6 AA v5.0.2 common sub-scores (auto/gdp/fc/tb/tbs/hle) normalized per item x tier fidelity. Geometric mean penalizes weak spots.</text>
-<text x="78" y="636" font-size="10.5" fill="#8b949e">Qwen3.8-27B has no per-tier fidelity table; full baseline only (index 23.4, pulled down by TB-Science=0.5). est is directional, not measured; see data.json.</text>
-<text x="1120" y="652" font-size="10.5" fill="#8b949e" text-anchor="end">github.com/lifeidle/qwen4-35b-a3b-benchmarks</text>
+<rect x="66" y="622" width="1046" height="98" rx="8" fill="#0d1117" fill-opacity="0.95" stroke="#30363d" stroke-width="1"/>
+<text x="78" y="646" font-size="12.5" font-weight="700" fill="#e6edf3">6 models | AA peer position -&gt; estimated score</text>
+<line x1="78.0" y1="668.0" x2="104.0" y2="668.0" stroke="#0ca678" stroke-width="2.6"/>
+<circle cx="91.0" cy="668.0" r="3.6" fill="#0ca678"/>
+<text x="112.0" y="672.0" font-size="11.5" fill="#e6edf3">Muse 1.5 · 78.8</text>
+<line x1="418.7" y1="668.0" x2="444.7" y2="668.0" stroke="#e8590c" stroke-width="2.6"/>
+<circle cx="431.7" cy="668.0" r="3.6" fill="#e8590c"/>
+<text x="452.7" y="672.0" font-size="11.5" fill="#e6edf3">Qwen4-35B-A3B · 42.6</text>
+<line x1="759.3" y1="668.0" x2="785.3" y2="668.0" stroke="#7048e8" stroke-width="2.6"/>
+<circle cx="772.3" cy="668.0" r="3.6" fill="#7048e8"/>
+<text x="793.3" y="672.0" font-size="11.5" fill="#e6edf3">Flash-Next · 53.0</text>
+<line x1="78.0" y1="694.0" x2="104.0" y2="694.0" stroke="#e03131" stroke-width="2.6"/>
+<circle cx="91.0" cy="694.0" r="3.6" fill="#e03131"/>
+<text x="112.0" y="698.0" font-size="11.5" fill="#e6edf3">Mistral Nano · 78.2</text>
+<line x1="418.7" y1="694.0" x2="444.7" y2="694.0" stroke="#1c7ed6" stroke-width="2.6"/>
+<circle cx="431.7" cy="694.0" r="3.6" fill="#1c7ed6"/>
+<text x="452.7" y="698.0" font-size="11.5" fill="#e6edf3">DeepSeek V4.1 · 97.5</text>
+<line x1="759.3" y1="694.0" x2="785.3" y2="694.0" stroke="#2f9e44" stroke-width="2.6"/>
+<circle cx="772.3" cy="694.0" r="3.6" fill="#2f9e44"/>
+<text x="793.3" y="698.0" font-size="11.5" fill="#e6edf3">Qwen3.8-27B · 23.5</text>
+<text x="78" y="744" font-size="10.5" fill="#8b949e">Method: geometric mean of 6 normalized AA v5.0.2 sub-scores (auto/gdp/fc/tb/tbs/hle) x tier fidelity; geometric mean penalizes weak buckets.</text>
+<text x="78" y="762" font-size="10.5" fill="#8b949e">Qwen3.8-27B has no per-tier fidelity table (full baseline only, index 23.4, TB-Science=0.5). est is directional, not measured; see data.json.</text>
+<text x="1120" y="782" font-size="10.5" fill="#8b949e" text-anchor="end">github.com/lifeidle/qwen4-35b-a3b-benchmarks</text>
 </svg>
