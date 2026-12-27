@@ -1,6 +1,6 @@
 # Qwen4-35B-A3B Benchmark Matrix: Quantization × Hardware × Engine
 
-![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue?style=flat-square) ![Stars](https://img.shields.io/github/stars/lifeidle/qwen4-35b-a3b-benchmarks?style=flat-square) ![Last commit](https://img.shields.io/github/last-commit/lifeidle/qwen4-35b-a3b-benchmarks?style=flat-square) ![199 data rows](https://img.shields.io/badge/199-data%20rows-blue?style=flat-square) ![91 engines](https://img.shields.io/badge/91-engines-purple?style=flat-square) ![9 charts](https://img.shields.io/badge/9-charts-orange?style=flat-square) ![15 quant families](https://img.shields.io/badge/15-quant%20families-green?style=flat-square)
+![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue?style=flat-square) ![Stars](https://img.shields.io/github/stars/lifeidle/qwen4-35b-a3b-benchmarks?style=flat-square) ![Last commit](https://img.shields.io/github/last-commit/lifeidle/qwen4-35b-a3b-benchmarks?style=flat-square) ![200 data rows](https://img.shields.io/badge/200-data%20rows-blue?style=flat-square) ![91 engines](https://img.shields.io/badge/91-engines-purple?style=flat-square) ![9 charts](https://img.shields.io/badge/9-charts-orange?style=flat-square) ![15 quant families](https://img.shields.io/badge/15-quant%20families-green?style=flat-square)
 
 English · [简体中文](README.zh.md)
 
@@ -27,7 +27,7 @@ English · [简体中文](README.zh.md)
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/decision/speed-by-hardware-en-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="assets/decision/speed-by-hardware-en.png">
-  <img src="assets/decision/speed-by-hardware-en.png" alt="All single-stream decode speed: device x quant model x engine (194 runs)">
+  <img src="assets/decision/speed-by-hardware-en.png" alt="All single-stream decode speed: device x quant model x engine (195 runs)">
 </picture>
 ### 4. Quantization quality at comparable size: measured fidelity (KLD ↓ / Top-1 ↑)
 
@@ -41,7 +41,7 @@ English · [简体中文](README.zh.md)
 
 
 
-> 199 runs (169 community/author first-hand, 30 official/institutional); each carries three tags L1 hardware/VRAM x L2 quantization x L3 engine; ⚠ = derivative weights / short-prompt peaks / SSD streaming etc., aggregate never mixed with single-stream; image 1 is a directional estimate, method in [data.json](assets/unified/local-quant/data.json). Interactive: [quant selector](assets/unified/local-quant/interactive.html) · [hardware guide](assets/hardware-guide.html) · [offline matrix](assets/matrix3d.html) · [online 4D matrix](https://models.specul.com/benchmark/matrix4d.html) · per-run data: [BENCHMARKS](assets/BENCHMARKS.md)
+> 200 runs (170 community/author first-hand, 30 official/institutional); each carries three tags L1 hardware/VRAM x L2 quantization x L3 engine; ⚠ = derivative weights / short-prompt peaks / SSD streaming etc., aggregate never mixed with single-stream; image 1 is a directional estimate, method in [data.json](assets/unified/local-quant/data.json). Interactive: [quant selector](assets/unified/local-quant/interactive.html) · [hardware guide](assets/hardware-guide.html) · [offline matrix](assets/matrix3d.html) · [online 4D matrix](https://models.specul.com/benchmark/matrix4d.html) · per-run data: [BENCHMARKS](assets/BENCHMARKS.md)
 
 **Keywords:** Qwen4-35B-A3B benchmark, quantization matrix, speed and quality comparison, GGUF, Unsloth, llama.cpp, Basalt, Strata, vLLM, SGLang, TokenSpeed, FreeToken, RTX 3090, RTX 5090, RTX 5060 Ti, V100, Mac M5, MI355X, B200, MTP, Engram, HIP EP, Emerald, Strix Halo.
 
@@ -58,7 +58,7 @@ English · [简体中文](README.zh.md)
 | **Unified RAM** | Strata Metal / oMLX / Splash / Emerald / HIP EP; Magnitude ⚠ | 36–230 tok/s; Emerald solo 208–213 | SSD session / mmap depends on host memory |
 | **Server / multi-GPU** | TokenSpeed MXFP4, SGLang+EAGLE, vLLM FP8 TP2; 2×5060 Ti Strata | 153–673 tok/s | Concurrency and ISL/OSL differ; not a single-stream race |
 
-**Full lookup, grouped by tier (all 199 runs · one table · fastest first within each tier)**
+**Full lookup, grouped by tier (all 200 runs · one table · fastest first within each tier)**
 
 > Tier order: 8GB → 10GB → 12GB → 16GB → 24GB → 32GB → 48GB+ → Unified → Server → Multi-GPU; ⚠ = derivative weights / short-prompt peaks / SSD streaming etc.; aggregate noted but never counted as single-stream; the #id in the source column maps to the full config (context / prefill / memory) in [BENCHMARKS](assets/BENCHMARKS.md).
 
@@ -249,6 +249,7 @@ English · [简体中文](README.zh.md)
 | <sub>Unified</sub> | <sub>AMD Strix Halo 128GB（​统一内存）</sub> | <sub>llama.cpp b13084（​Vulkan backend…</sub> | <sub>Q8_​0（​GGUF，​~52GB）​；​对照 Q4_​K_​M ~36GB</sub> | <sub>Q8_​0 42.0；​Q4_​K_​M 46 @8K；​对照 Flash-​Next 25…</sub> | <sub>同机对照：​Flash-​Next TED 0.943 最佳但慢一半且占满整机；​thinking 约翻倍耗时不涨准确率…</sub> | <sub><a href="https://llamaperf.com/report/f49ab031-3b9e-4798-8dc3-8503a82188d4">#90 llamaperf</a></sub> |
 | <sub>Unified</sub> | <sub>Mac mini M2 Pro 32GB</sub> | <sub>Magnitude v0.3.16（​开发者自测，​旧版）</sub> | <sub>NVFP4（​RadixArk ModelOpt）​44GB…</sub> | <sub>36</sub> | <sub>⚠️唯一 v0.3.16 条目，​不与 v0.3.20 混比；​统一内存 +​ 内置 SSD 流式，​非第三方</sub> | <sub><a href="community/magnitude-v0320-nvfp4/README.md">#46 Magnitude</a></sub> |
 | <sub>Unified</sub> | <sub>Mac mini M4 16GB 统一内存（​macOS 27.0.1, Metal 4）</sub> | <sub>llama.cpp v1.1.1（​编译安装，​brew 仅 1.1.0）</sub> | <sub>UD-​IQ2_​XXS（​23.4GB…</sub> | <sub>29–​31（​中位 31.0）​；​长上下文 30.5</sub> | <sub>20 次请求 0 错误；​质量 10 项全过；​峰值 swap 6.2GB，​内存可用仅 7%</sub> | <sub><a href="https://www.cnblogs.com/zhaolongisme/p/23881942">#N5 天海沙 /​ 博客园</a></sub> |
+| <sub>Unified</sub> | <sub>Apple M4 32 GiB (CPU only…</sub> | <sub>llama.cpp b13709 (4d2408eae…</sub> | <sub>Unsloth UD-​IQ3_​XXS (2 shards…</sub> | <sub>14.734 tok/​s median (10 short coding requests…</sub> | <sub>Range 12.821–​15.086 tok/​s; 10/​10 local checks passed…</sub> | <sub><a href="https://github.com/lifeidle/qwen4-35b-a3b-benchmarks/issues/6">#200 @WalkeYu ·​ issue #6</a></sub> |
 | <sub>Server</sub> | <sub>MI355X</sub> | <sub>SGLang</sub> | <sub>BF16 +​ EAGLE monokernel</sub> | <sub>c1 494.3（​+​41.6%）​，​c4 1,007.8（​+​11.1%）</sub> | <sub>P90 交互性 +​22–​28%</sub> | <sub><a href="https://github.com/sgl-project/sgl-amd-mono/pull/254">#17 PR #254</a></sub> |
 | <sub>Server</sub> | <sub>MI355X (gfx950)</sub> | <sub>TokenSpeed</sub> | <sub>AMD Quark MXFP4 +​ monokernel</sub> | <sub>673 /​ user（​c1）​，​TTFT 0.115 s</sub> | <sub>GSM8K 94.5%，​batch16 TPOT 5.0→3.2 ms</sub> | <sub><a href="https://github.com/lightseekorg/tokenspeed/pull/4173">#16 PR #4173</a></sub> |
 | <sub>Server</sub> | <sub>NVIDIA A100-​SXM4-​80GB（​2020，​2.0 TB/​s）</sub> | <sub>llama.cpp 61 补丁 hyperopt</sub> | <sub>⚠ Qwen4-​35B-​A3B-​Cyber-​Q4_​K_​M…</sub> | <sub>0K 峰值 427.31 /​ 稳态 322.59；​4K 378.29 峰值；​8.36M 唯一代码 283.84 峰值…</sub> | <sub>⚠ 5/​5 needle；​bit-​exact 校验；​同仓 M3 Pro 36GB 峰值 82.59</sub> | <sub><a href="https://github.com/GBMilady/qwen4-hyperopt">#118 qwen4-​hyperopt</a></sub> |
@@ -563,9 +564,11 @@ A: Upstream still cannot (Blackwell sm_120 only, PR #1263 unmerged). A community
 - 2026-12-26 (wave 11): Matrix 164->**176 runs** - twelve first-hand community additions: RTX 3070 Ti 8GB Strata P07 (150.38 / 12/12 PASS; 165), RX 9070 XT Strata 512K (112.5; 166), RX 9070 XT Qwen4-HIP EXL3 (346.6 @320K; 167), DGX Spark Nibbler (198-228; 168), DGX Spark TinyGrad (187.3 DFlash2 / 52.7 B=1; 169), RTX 5060 Laptop Halcyon (110-130 @72K; 170), 16GB Mac sushi 4bpw (39-54 / KLD 0.044; 171), 4x M1 Air MLX-ring (66.16; 172), RTX 5080 Basalt (679 write; 173), RX 6800 NoTensorStrata (114.0-122.2; 174), 2x Arc B580 xe-serve (153.9-237.9; 175), RX 7800 XT RedStrata (97.3 Python; 176). Speed chart now 171 single-stream runs; added "quantization quality at comparable size" chart.
 
 - 2026-12-27 (wave 12): Matrix 176->**199 runs** - twenty-three first-hand community additions: M4 Pro strata-metal (135.34; 177), AMD BC-250 PreonStar (105.3; 178) and q36 (61.6; 179), RX 6700 XT DeaSTL 7-tier sweep (48.3; 180), RTX 3090 thc1006 (134.13; 181), RTX 5060 Ti KGuile NVFP4 (173; 182), Tesla V100 volta-revival (203.5; 183), RTX 3060 strata-lab (159.91; 184), RTX 5080 Heretic NVFP4 (406 conv / 1,622 structured; 185, ⚠), M4 Pro synapse hybrid (120.4; 186), M5 Pro gorilla-alloy (256.6; 187), MacBook M5 16GB dotori (53.5; 188), Arc Pro B70 USB4 (239.81; 189), 4x M1 Air blood-ring (81.2; 190), DRIVE Thor pico-thor NVFP4 (417.9; 191), M40+1080Ti m40forge (63.5; 192), RX 6700 XT ocak (101; 193), 5070 Ti Laptop Basalt Unbound (317 @250K; 194, ⚠), RTX 3060 strata-relic (160.83; 195, ⚠), RTX 2050 polystrata (35.9; 196), RTX 5090 FP8 engine (91.4; 197), DGX Spark Blood (77.67; 198), 2x RTX 2080 Ti LaJiLao (200.68; 199). Speed chart now 194 single-stream runs; quality chart adds BFuzed tiers (BFuzed8.88: KLD 0.0147 / Top-1 97.35%) and 16GB-recipe / V100 groups.
+- 2026-12-27 (issue #6 · @WalkeYu): Added Apple M4 32 GiB CPU-only measurement (UD-IQ3_XXS, llama.cpp b13709, 8,192 ctx, median 14.734 tok/s decode across 10 short coding requests, 12.821–15.086; ⚠ custom short-prompt single-observation workload, kept separate from fixed-length llama-bench, Metal, speculative decoding and long-context runs); matrix 199->**200 runs**, speed chart 194->195 single-stream runs; raw CSV and Provenance at [apple-m4-32gb-cpu-iq3xxs-issue6](assets/community/apple-m4-32gb-cpu-iq3xxs-issue6/README.md), contributor [@WalkeYu](https://github.com/WalkeYu) credited.
 ## 10. Sources
 
 - Community archive (2026-12-20, rows 107–110): [assets/community/github-2026-12-20/README.md](assets/community/github-2026-12-20/README.md)
+- [@WalkeYu](https://github.com/WalkeYu) / Context Lab: Apple M4 32 GiB CPU-only UD-IQ3_XXS ([issue #6](https://github.com/lifeidle/qwen4-35b-a3b-benchmarks/issues/6), [raw archive](assets/community/apple-m4-32gb-cpu-iq3xxs-issue6/README.md))
 - Sister benchmark repos: [mistral-5-nano-nemochonk-95b-benchmarks](https://github.com/lifeidle/mistral-5-nano-nemochonk-95b-benchmarks) · [muse-glimmer-1.5-30b-benchmarks](https://github.com/lifeidle/muse-glimmer-1.5-30b-benchmarks) · [llm-quant-benchmarks](https://github.com/lifeidle/llm-quant-benchmarks) · [qwen4-27b-flash-air-forecast](https://github.com/lifeidle/qwen4-27b-flash-air-forecast)
 
 - Project docs: [Project summary](assets/PROJECT_SUMMARY.en.md) · [AI handoff](assets/HANDOFF.en.md)
