@@ -33,6 +33,30 @@
   .hero-top { max-width:1000px; margin:0 auto; padding:16px 20px 0; }
   .hero-top img { width:100%; display:block; }
 </style>
+<style id="responsive-wrap">
+/* small-screen responsive: fit viewport width, wrap instead of horizontal scroll */
+html,body{max-width:100%;overflow-x:hidden}
+*,*::before,*::after{box-sizing:border-box}
+.wrap{max-width:100%;padding-left:12px;padding-right:12px}
+svg{display:block;max-width:100%;height:auto}
+table{width:100%;min-width:0!important;table-layout:fixed;overflow-wrap:anywhere;word-break:break-word}
+th,td{white-space:normal!important;overflow-wrap:anywhere;word-break:break-word;vertical-align:top}
+.scroll,.tablewrap,.card{overflow-x:hidden!important;overflow-y:auto}
+.src{max-width:none!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;display:block}
+.cell .q{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:anywhere}
+.map{min-width:0!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.map .rowlab{grid-column:1/-1}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.tip{max-width:min(300px,calc(100vw - 24px))}
+@media(max-width:680px){
+  .wrap{padding-left:8px;padding-right:8px}
+  .card{padding:10px}
+  .map{grid-template-columns:1fr!important}
+  th,td{padding:4px 3px;font-size:11px}
+  .legend{grid-template-columns:1fr}
+  .bar,.ctrl,.tabs{gap:5px}
+}
+</style>
 </head>
 <body>
 <div class="hero-top">
