@@ -1,4 +1,4 @@
-# 社区一手档案 · 2026-12-27（第十二轮，记录 177–199）
+# 社区一手档案 · 2026-12-27（第十二轮，记录 177–200）
 
 | 记录 | 来源 | 硬件 / 引擎 / 量化 | 关键数据 | 备注 |
 |---|---|---|---|---|
@@ -25,3 +25,4 @@
 | 197 | [kaitzu868/qwen4-single-gpu-engine](https://github.com/kaitzu868/qwen4-single-gpu-engine) | NVIDIA RTX 5090 32GB（Blackwell SM120，PCIe 5.0 x16） · qwen4-single-gpu-engine（82 段分段 CUDA Graph） · Qwen4-35B-A3B-FP8（55.19 GiB 纯文本） | 91.40（10.94 ms/tok，无 MTP；单请求 batch=1） | FP8 MoE 核 19.46 μs（1,293.8 GB/s）；较 V3 Eager 5.33×；6,144 槽跨层动态 LRU 专家池；32 GB VRAM + 主机分级卸载 |
 | 198 | [jayleaton/qwen4-blood-spark](https://github.com/jayleaton/qwen4-blood-spark) | NVIDIA DGX Spark GB10 128GB（Blood v0.0.19 + sm_121a CUDA） · qwen4-blood（Blood + sm_121a CUDA） · EXL3 4.08v2 + DFlash2 | bench-decode 64 warm 77.67（12.88 ms/tok，+8.16%） | 4-bit LM-head 筛选 + 8-bit 精确重算；0.0.19 首次 DGX Spark 单流记录；128 GB 统一内存 |
 | 199 | [HeisenbergUwU/LaJiLao](https://github.com/HeisenbergUwU/LaJiLao) | 2× NVIDIA RTX 2080 Ti 22GB（sm_75，280W，TP2） · LaJiLao（qwen4exp TP，INT8 Tensor Core 稠密/MoE/router） · Unsloth UD-Q4_K_XL shard1 + PLE shard2 | 200.68 ± 1.50（tg512 206.66）；同机 Strata 无 draft 95.01 / MTP 136.63；prefill TTFT pp10000 2,511.67 ms（真实 prefill ≈3.54k；纯 prefill 4,073） | 固定 prompt 前 5 token 与 Strata 一致（11751 13 561 6511 314）；524,288 会 OOM；262K 常驻约 18,596 MiB/卡 |
+| 200 | [@WalkeYu · issue #6](https://github.com/lifeidle/qwen4-35b-a3b-benchmarks/issues/6) | Apple M4 32 GiB（纯 CPU，4+4 线程，macOS 26.5.2） · llama.cpp b13709（--device none --gpu-layers 0 --no-kv-offload） · Unsloth UD-IQ3_XXS（rev 3260a77d） | 14.734 tok/s 中位（10 条短编码 12.821–15.086）；prompt_ms 3,052.9–10,816.7 @90–350 tok | ⚠ 自定义短编码单观测，勿与定长 llama-bench / Metal / 投机解码 / 长上下文混比；10/10 本地检查通过；Context Lab 原始日志 |
