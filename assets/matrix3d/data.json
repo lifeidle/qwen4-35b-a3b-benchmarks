@@ -6128,6 +6128,38 @@
    "prefillEn": "TTFT pp10000 2,511.67 ms（真实 prefill ≈3.54k；纯 prefill 4,073）",
    "qualityEn": "固定 prompt 前 5 token 与 Strata 一致（11751 13 561 6511 314）；524,288 会 OOM",
    "memoryEn": "262K 常驻约 18,596 MiB/卡"
+  },
+  {
+   "hardware": "Apple M4 32 GiB（纯 CPU，4 生成线程 + 4 batch 线程，macOS 26.5.2 arm64）",
+   "hwTier": "统一内存",
+   "platform": "Apple",
+   "quantText": "Unsloth UD-IQ3_XXS（两分片，rev 3260a77d）",
+   "quantFamily": "UD-IQ",
+   "bits": "3-bit",
+   "engines": [
+    "llama.cpp"
+   ],
+   "engineText": "llama.cpp b13709（4d2408eae，--device none --gpu-layers 0 --no-kv-offload）",
+   "techniques": [],
+   "context": "8,192（F16 K/V，单槽，prompt caching off，2,048 输出上限）",
+   "decode": "14.734 tok/s 中位（10 条短编码请求，90–350 tok prompt）",
+   "prefill": "prompt_ms 3,052.9–10,816.7 ms（90–350 tok，无缓存）",
+   "quality": "范围 12.821–15.086 tok/s；10/10 本地检查通过；⚠ 自定义短编码单观测，勿与定长 llama-bench / Metal / 投机解码 / 长上下文混比",
+   "memory": "32 GiB 统一内存（纯 CPU，mmap，无 repack）",
+   "source": "WalkeYu @ Context Lab（issue #6，2026-12-26）",
+   "sourceUrl": "https://github.com/lifeidle/qwen4-35b-a3b-benchmarks/issues/6",
+   "sourceKind": "community",
+   "derivative": false,
+   "lang": "zh",
+   "id": "200",
+   "hardwareEn": "Apple M4 32 GiB (CPU only, 4 generation + 4 batch threads, macOS 26.5.2 arm64)",
+   "engineTextEn": "llama.cpp b13709 (4d2408eae, --device none --gpu-layers 0 --no-kv-offload)",
+   "quantTextEn": "Unsloth UD-IQ3_XXS (2 shards, rev 3260a77d)",
+   "contextEn": "8,192 (F16 K/V, 1 slot, prompt caching off, 2,048-token output cap)",
+   "decodeEn": "14.734 tok/s median (10 short coding requests, 90–350 tok prompts)",
+   "prefillEn": "prompt_ms 3,052.9–10,816.7 ms (90–350 tok, uncached)",
+   "qualityEn": "Range 12.821–15.086 tok/s; 10/10 local checks passed; ⚠ custom short-prompt single-observation workload, keep separate from fixed-length llama-bench, Metal, speculative decoding and long-context runs",
+   "memoryEn": "32 GiB unified memory (CPU only, mmap, no repack)"
   }
  ]
 }
