@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 4768" width="100%" role="img" aria-label="Decode speed by device, quant and engine" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', Arial, sans-serif">
-<rect width="1220" height="4768" fill="#0d1117"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 4790" width="100%" role="img" aria-label="Decode speed by device, quant and engine" font-family="system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', Arial, sans-serif">
+<rect width="1220" height="4790" fill="#0d1117"/>
 <text x="24" y="34" font-size="20" font-weight="700" fill="#e6edf3">全量解码速度：设备 × 量化模型 × 引擎（Qwen4-35B-A3B）</text>
 <text x="24" y="58" font-size="11.5" fill="#8b949e">单流代表值 tok/s（多取各来源自报最高单流场景，非同基准）· 条形颜色=量化族 · 行标签=设备 · 量化 · 引擎 · ⚠=衍生权重 / 峰值 / 特殊口径</text>
 <rect x="24.0" y="76" width="13" height="11" rx="2.5" fill="#f85149"/>
@@ -14,18 +14,18 @@
 <text x="579.0" y="86" font-size="11" fill="#e6edf3">EXL3 / W4A16 / INT4</text>
 <rect x="718.0" y="76" width="13" height="11" rx="2.5" fill="#8b949e"/>
 <text x="736.0" y="86" font-size="11" fill="#e6edf3">其他 / 衍生</text>
-<text x="1196" y="86" font-size="10.5" fill="#8b949e" text-anchor="end">194 条单流实测 · 按显存档位分组，档内速度降序</text>
-<line x1="442.0" y1="116" x2="442.0" y2="4704" stroke="#30363d" stroke-width="1"/>
+<text x="1196" y="86" font-size="10.5" fill="#8b949e" text-anchor="end">195 条单流实测 · 按显存档位分组，档内速度降序</text>
+<line x1="442.0" y1="116" x2="442.0" y2="4726" stroke="#30363d" stroke-width="1"/>
 <text x="442.0" y="110" font-size="10.5" fill="#8b949e" text-anchor="middle">0</text>
-<line x1="551.0" y1="116" x2="551.0" y2="4704" stroke="#30363d" stroke-width="1"/>
+<line x1="551.0" y1="116" x2="551.0" y2="4726" stroke="#30363d" stroke-width="1"/>
 <text x="551.0" y="110" font-size="10.5" fill="#8b949e" text-anchor="middle">200</text>
-<line x1="660.0" y1="116" x2="660.0" y2="4704" stroke="#30363d" stroke-width="1"/>
+<line x1="660.0" y1="116" x2="660.0" y2="4726" stroke="#30363d" stroke-width="1"/>
 <text x="660.0" y="110" font-size="10.5" fill="#8b949e" text-anchor="middle">400</text>
-<line x1="769.0" y1="116" x2="769.0" y2="4704" stroke="#30363d" stroke-width="1"/>
+<line x1="769.0" y1="116" x2="769.0" y2="4726" stroke="#30363d" stroke-width="1"/>
 <text x="769.0" y="110" font-size="10.5" fill="#8b949e" text-anchor="middle">600</text>
-<line x1="878.0" y1="116" x2="878.0" y2="4704" stroke="#30363d" stroke-width="1"/>
+<line x1="878.0" y1="116" x2="878.0" y2="4726" stroke="#30363d" stroke-width="1"/>
 <text x="878.0" y="110" font-size="10.5" fill="#8b949e" text-anchor="middle">800</text>
-<line x1="987.0" y1="116" x2="987.0" y2="4704" stroke="#30363d" stroke-width="1"/>
+<line x1="987.0" y1="116" x2="987.0" y2="4726" stroke="#30363d" stroke-width="1"/>
 <text x="987.0" y="110" font-size="10.5" fill="#8b949e" text-anchor="middle">1000</text>
 <text x="1196" y="110" font-size="10.5" fill="#8b949e" text-anchor="end">tok/s</text>
 <rect x="16" y="128" width="1188" height="21" rx="5" fill="#161b22"/>
@@ -627,7 +627,7 @@
 <text x="512.4" y="3498.8" font-size="9.5" fill="#8b949e">8K ITL 18.26ms</text>
 <rect x="16" y="3506" width="1188" height="21" rx="5" fill="#161b22"/>
 <rect x="16" y="3506" width="3.5" height="21" rx="1.7" fill="#8b949e"/>
-<text x="29" y="3521" font-size="12" font-weight="700" fill="#e6edf3">统一内存（Mac / Strix Halo / DGX Spark）<tspan font-size="10.2" font-weight="400" fill="#8b949e">  · 37 条</tspan></text>
+<text x="29" y="3521" font-size="12" font-weight="700" fill="#e6edf3">统一内存（Mac / Strix Halo / DGX Spark）<tspan font-size="10.2" font-weight="400" fill="#8b949e">  · 38 条</tspan></text>
 <text x="430" y="3550.8" font-size="10.8" fill="#e6edf3" text-anchor="end"><tspan fill="#d29922">⚠ </tspan>M5 Ultra 96GB · 4-bit + Burst<tspan font-size="10" fill="#8b949e"> · DankAttn</tspan></text>
 <rect x="442" y="3540.5" width="498.2" height="13" rx="3.2" fill="#8b949e" fill-opacity="0.88"/>
 <text x="946.2" y="3550.8" font-size="10.8" font-weight="700" fill="#8b949e">914.1</text>
@@ -768,73 +768,77 @@
 <rect x="442" y="4288.5" width="11.6" height="13" rx="3.2" fill="#d29922" fill-opacity="0.88"/>
 <text x="459.6" y="4298.8" font-size="10.8" font-weight="700" fill="#d29922">21.3</text>
 <text x="494.1" y="4298.8" font-size="9.5" fill="#8b949e">text decode</text>
-<text x="430" y="4320.8" font-size="10.8" fill="#e6edf3" text-anchor="end">CIX P1 Zhouyi · Q8_0 + MTP1+NGram<tspan font-size="10" fill="#8b949e"> · Zhouyi</tspan></text>
-<rect x="442" y="4310.5" width="7.6" height="13" rx="3.2" fill="#8b949e" fill-opacity="0.88"/>
-<text x="455.6" y="4320.8" font-size="10.8" font-weight="700" fill="#8b949e">14.03</text>
-<text x="497.3" y="4320.8" font-size="9.5" fill="#8b949e">edit</text>
-<text x="430" y="4342.8" font-size="10.8" fill="#e6edf3" text-anchor="end">Hexagon v79 NPU · GGUF + MTP<tspan font-size="10" fill="#8b949e"> · hexagon-qwen4</tspan></text>
-<rect x="442" y="4332.5" width="6.3" height="13" rx="3.2" fill="#8b949e" fill-opacity="0.88"/>
-<text x="454.3" y="4342.8" font-size="10.8" font-weight="700" fill="#8b949e">11.6</text>
-<text x="488.8" y="4342.8" font-size="9.5" fill="#8b949e">chat cool</text>
-<rect x="16" y="4350" width="1188" height="21" rx="5" fill="#161b22"/>
-<rect x="16" y="4350" width="3.5" height="21" rx="1.7" fill="#8b949e"/>
-<text x="29" y="4365" font-size="12" font-weight="700" fill="#e6edf3">服务器 / 加速卡<tspan font-size="10.2" font-weight="400" fill="#8b949e">  · 5 条</tspan></text>
-<text x="430" y="4394.8" font-size="10.8" fill="#e6edf3" text-anchor="end">MI355X · MXFP4 + monokernel<tspan font-size="10" fill="#8b949e"> · TokenSpeed</tspan></text>
-<rect x="442" y="4384.5" width="366.8" height="13" rx="3.2" fill="#58a6ff" fill-opacity="0.88"/>
-<text x="814.8" y="4394.8" font-size="10.8" font-weight="700" fill="#58a6ff">673</text>
-<text x="842.2" y="4394.8" font-size="9.5" fill="#8b949e">c1</text>
-<text x="430" y="4416.8" font-size="10.8" fill="#e6edf3" text-anchor="end">MI355X · BF16 + EAGLE<tspan font-size="10" fill="#8b949e"> · SGLang</tspan></text>
-<rect x="442" y="4406.5" width="269.4" height="13" rx="3.2" fill="#58a6ff" fill-opacity="0.88"/>
-<text x="717.4" y="4416.8" font-size="10.8" font-weight="700" fill="#58a6ff">494.3</text>
-<text x="759.0" y="4416.8" font-size="9.5" fill="#8b949e">c1</text>
-<text x="430" y="4438.8" font-size="10.8" fill="#e6edf3" text-anchor="end"><tspan fill="#d29922">⚠ </tspan>A100 80GB · ⚠ Cyber Q4_K_M<tspan font-size="10" fill="#8b949e"> · llama.cpp</tspan></text>
-<rect x="442" y="4428.5" width="232.9" height="13" rx="3.2" fill="#3fb950" fill-opacity="0.88"/>
-<text x="680.9" y="4438.8" font-size="10.8" font-weight="700" fill="#3fb950">427.31</text>
-<text x="729.7" y="4438.8" font-size="9.5" fill="#8b949e">0K peak</text>
-<text x="430" y="4460.8" font-size="10.8" fill="#e6edf3" text-anchor="end">B200 · UD-IQ4_XS<tspan font-size="10" fill="#8b949e"> · llama.cpp</tspan></text>
-<rect x="442" y="4450.5" width="93.9" height="13" rx="3.2" fill="#bc8cff" fill-opacity="0.88"/>
-<text x="541.9" y="4460.8" font-size="10.8" font-weight="700" fill="#bc8cff">172.3</text>
-<text x="583.5" y="4460.8" font-size="9.5" fill="#8b949e">tg128</text>
-<text x="430" y="4482.8" font-size="10.8" fill="#e6edf3" text-anchor="end">B200 · UD-Q4_K_XL<tspan font-size="10" fill="#8b949e"> · llama.cpp</tspan></text>
-<rect x="442" y="4472.5" width="91.2" height="13" rx="3.2" fill="#bc8cff" fill-opacity="0.88"/>
-<text x="539.2" y="4482.8" font-size="10.8" font-weight="700" fill="#bc8cff">167.3</text>
-<text x="580.8" y="4482.8" font-size="9.5" fill="#8b949e">single</text>
-<rect x="16" y="4490" width="1188" height="21" rx="5" fill="#161b22"/>
-<rect x="16" y="4490" width="3.5" height="21" rx="1.7" fill="#8b949e"/>
-<text x="29" y="4505" font-size="12" font-weight="700" fill="#e6edf3">多卡（单列）<tspan font-size="10.2" font-weight="400" fill="#8b949e">  · 8 条</tspan></text>
-<text x="430" y="4534.8" font-size="10.8" fill="#e6edf3" text-anchor="end">RTX 5070 Ti 16GB · UD-Q3_K_XL<tspan font-size="10" fill="#8b949e"> · Strata</tspan></text>
-<rect x="442" y="4524.5" width="176.6" height="13" rx="3.2" fill="#bc8cff" fill-opacity="0.88"/>
-<text x="624.6" y="4534.8" font-size="10.8" font-weight="700" fill="#bc8cff">324</text>
-<text x="652.0" y="4534.8" font-size="9.5" fill="#8b949e">5070Ti</text>
-<text x="430" y="4556.8" font-size="10.8" fill="#e6edf3" text-anchor="end">2x RTX 2080 Ti 22GB · UD-Q4_K_XL TP2<tspan font-size="10" fill="#8b949e"> · LaJiLao</tspan></text>
-<rect x="442" y="4546.5" width="109.4" height="13" rx="3.2" fill="#bc8cff" fill-opacity="0.88"/>
-<text x="557.4" y="4556.8" font-size="10.8" font-weight="700" fill="#bc8cff">200.68</text>
-<text x="606.1" y="4556.8" font-size="9.5" fill="#8b949e">tg512 206.66</text>
-<text x="430" y="4578.8" font-size="10.8" fill="#e6edf3" text-anchor="end">2x Arc B580 12GB · XeBit4.3 + DF2<tspan font-size="10" fill="#8b949e"> · xe-serve</tspan></text>
-<rect x="442" y="4568.5" width="83.9" height="13" rx="3.2" fill="#8b949e" fill-opacity="0.88"/>
-<text x="531.9" y="4578.8" font-size="10.8" font-weight="700" fill="#8b949e">153.9</text>
-<text x="573.5" y="4578.8" font-size="9.5" fill="#8b949e">153.9-237.9</text>
-<text x="430" y="4600.8" font-size="10.8" fill="#e6edf3" text-anchor="end">2x RX 6900 XT 16GB · Q4_K / UD-Q4_K_XL<tspan font-size="10" fill="#8b949e"> · Strata TP2</tspan></text>
-<rect x="442" y="4590.5" width="73.6" height="13" rx="3.2" fill="#3fb950" fill-opacity="0.88"/>
-<text x="521.6" y="4600.8" font-size="10.8" font-weight="700" fill="#3fb950">135</text>
-<text x="549.0" y="4600.8" font-size="9.5" fill="#8b949e">135-164</text>
-<text x="430" y="4622.8" font-size="10.8" fill="#e6edf3" text-anchor="end">4x M1 Air · oQ4e + MTP<tspan font-size="10" fill="#8b949e"> · qwen4-blood-ring</tspan></text>
-<rect x="442" y="4612.5" width="44.3" height="13" rx="3.2" fill="#8b949e" fill-opacity="0.88"/>
-<text x="492.3" y="4622.8" font-size="10.8" font-weight="700" fill="#8b949e">81.2</text>
-<text x="526.8" y="4622.8" font-size="9.5" fill="#8b949e">wht644 64-tok</text>
-<text x="430" y="4644.8" font-size="10.8" fill="#e6edf3" text-anchor="end">4x M1 MacBook Air · oQ4e-mtp<tspan font-size="10" fill="#8b949e"> · MLX-ring</tspan></text>
-<rect x="442" y="4634.5" width="36.1" height="13" rx="3.2" fill="#8b949e" fill-opacity="0.88"/>
-<text x="484.1" y="4644.8" font-size="10.8" font-weight="700" fill="#8b949e">66.16</text>
-<text x="525.7" y="4644.8" font-size="9.5" fill="#8b949e">conc=8</text>
-<text x="430" y="4666.8" font-size="10.8" fill="#e6edf3" text-anchor="end">M40 + 1080 Ti · Q4_0<tspan font-size="10" fill="#8b949e"> · m40forge</tspan></text>
-<rect x="442" y="4656.5" width="34.6" height="13" rx="3.2" fill="#8b949e" fill-opacity="0.88"/>
-<text x="482.6" y="4666.8" font-size="10.8" font-weight="700" fill="#8b949e">63.5</text>
-<text x="517.1" y="4666.8" font-size="9.5" fill="#8b949e">greedy prose</text>
-<text x="430" y="4688.8" font-size="10.8" fill="#e6edf3" text-anchor="end">2× Ascend 310P · UD-Q4_K_XL<tspan font-size="10" fill="#8b949e"> · aerinfer</tspan></text>
-<rect x="442" y="4678.5" width="17.8" height="13" rx="3.2" fill="#bc8cff" fill-opacity="0.88"/>
-<text x="465.8" y="4688.8" font-size="10.8" font-weight="700" fill="#bc8cff">32.6</text>
-<text x="500.3" y="4688.8" font-size="9.5" fill="#8b949e">C1 agg</text>
-<text x="24" y="4726" font-size="10.2" fill="#8b949e">注：单流代表值（多取各来源自报最高单流场景，非同基准）；聚合吞吐（C&gt;1 / 多流）不进此图；⚠ = 衍生权重 / 短提示峰值 / SSD 流式自测 / 编辑 Burst 等特殊口径。</text>
-<text x="24" y="4744" font-size="10.2" fill="#8b949e">数据源 matrix3d/data.json（2026-12-27）· 每行对应记录 id，完整配置与来源见 BENCHMARKS.md · 各来源提示词 / KV 精度 / 上下文不同，仅作方向参考</text>
-<text x="1196" y="4760" font-size="11" fill="#8b949e" text-anchor="end">https://github.com/lifeidle/qwen4-35b-a3b-benchmarks</text>
+<text x="430" y="4320.8" font-size="10.8" fill="#e6edf3" text-anchor="end"><tspan fill="#d29922">⚠ </tspan>Apple M4 32GB CPU · UD-IQ3_XXS<tspan font-size="10" fill="#8b949e"> · llama.cpp b13709</tspan></text>
+<rect x="442" y="4310.5" width="8.0" height="13" rx="3.2" fill="#bc8cff" fill-opacity="0.88"/>
+<text x="456.0" y="4320.8" font-size="10.8" font-weight="700" fill="#bc8cff">14.734</text>
+<text x="504.8" y="4320.8" font-size="9.5" fill="#8b949e">10 请求短编码中位</text>
+<text x="430" y="4342.8" font-size="10.8" fill="#e6edf3" text-anchor="end">CIX P1 Zhouyi · Q8_0 + MTP1+NGram<tspan font-size="10" fill="#8b949e"> · Zhouyi</tspan></text>
+<rect x="442" y="4332.5" width="7.6" height="13" rx="3.2" fill="#8b949e" fill-opacity="0.88"/>
+<text x="455.6" y="4342.8" font-size="10.8" font-weight="700" fill="#8b949e">14.03</text>
+<text x="497.3" y="4342.8" font-size="9.5" fill="#8b949e">edit</text>
+<text x="430" y="4364.8" font-size="10.8" fill="#e6edf3" text-anchor="end">Hexagon v79 NPU · GGUF + MTP<tspan font-size="10" fill="#8b949e"> · hexagon-qwen4</tspan></text>
+<rect x="442" y="4354.5" width="6.3" height="13" rx="3.2" fill="#8b949e" fill-opacity="0.88"/>
+<text x="454.3" y="4364.8" font-size="10.8" font-weight="700" fill="#8b949e">11.6</text>
+<text x="488.8" y="4364.8" font-size="9.5" fill="#8b949e">chat cool</text>
+<rect x="16" y="4372" width="1188" height="21" rx="5" fill="#161b22"/>
+<rect x="16" y="4372" width="3.5" height="21" rx="1.7" fill="#8b949e"/>
+<text x="29" y="4387" font-size="12" font-weight="700" fill="#e6edf3">服务器 / 加速卡<tspan font-size="10.2" font-weight="400" fill="#8b949e">  · 5 条</tspan></text>
+<text x="430" y="4416.8" font-size="10.8" fill="#e6edf3" text-anchor="end">MI355X · MXFP4 + monokernel<tspan font-size="10" fill="#8b949e"> · TokenSpeed</tspan></text>
+<rect x="442" y="4406.5" width="366.8" height="13" rx="3.2" fill="#58a6ff" fill-opacity="0.88"/>
+<text x="814.8" y="4416.8" font-size="10.8" font-weight="700" fill="#58a6ff">673</text>
+<text x="842.2" y="4416.8" font-size="9.5" fill="#8b949e">c1</text>
+<text x="430" y="4438.8" font-size="10.8" fill="#e6edf3" text-anchor="end">MI355X · BF16 + EAGLE<tspan font-size="10" fill="#8b949e"> · SGLang</tspan></text>
+<rect x="442" y="4428.5" width="269.4" height="13" rx="3.2" fill="#58a6ff" fill-opacity="0.88"/>
+<text x="717.4" y="4438.8" font-size="10.8" font-weight="700" fill="#58a6ff">494.3</text>
+<text x="759.0" y="4438.8" font-size="9.5" fill="#8b949e">c1</text>
+<text x="430" y="4460.8" font-size="10.8" fill="#e6edf3" text-anchor="end"><tspan fill="#d29922">⚠ </tspan>A100 80GB · ⚠ Cyber Q4_K_M<tspan font-size="10" fill="#8b949e"> · llama.cpp</tspan></text>
+<rect x="442" y="4450.5" width="232.9" height="13" rx="3.2" fill="#3fb950" fill-opacity="0.88"/>
+<text x="680.9" y="4460.8" font-size="10.8" font-weight="700" fill="#3fb950">427.31</text>
+<text x="729.7" y="4460.8" font-size="9.5" fill="#8b949e">0K peak</text>
+<text x="430" y="4482.8" font-size="10.8" fill="#e6edf3" text-anchor="end">B200 · UD-IQ4_XS<tspan font-size="10" fill="#8b949e"> · llama.cpp</tspan></text>
+<rect x="442" y="4472.5" width="93.9" height="13" rx="3.2" fill="#bc8cff" fill-opacity="0.88"/>
+<text x="541.9" y="4482.8" font-size="10.8" font-weight="700" fill="#bc8cff">172.3</text>
+<text x="583.5" y="4482.8" font-size="9.5" fill="#8b949e">tg128</text>
+<text x="430" y="4504.8" font-size="10.8" fill="#e6edf3" text-anchor="end">B200 · UD-Q4_K_XL<tspan font-size="10" fill="#8b949e"> · llama.cpp</tspan></text>
+<rect x="442" y="4494.5" width="91.2" height="13" rx="3.2" fill="#bc8cff" fill-opacity="0.88"/>
+<text x="539.2" y="4504.8" font-size="10.8" font-weight="700" fill="#bc8cff">167.3</text>
+<text x="580.8" y="4504.8" font-size="9.5" fill="#8b949e">single</text>
+<rect x="16" y="4512" width="1188" height="21" rx="5" fill="#161b22"/>
+<rect x="16" y="4512" width="3.5" height="21" rx="1.7" fill="#8b949e"/>
+<text x="29" y="4527" font-size="12" font-weight="700" fill="#e6edf3">多卡（单列）<tspan font-size="10.2" font-weight="400" fill="#8b949e">  · 8 条</tspan></text>
+<text x="430" y="4556.8" font-size="10.8" fill="#e6edf3" text-anchor="end">RTX 5070 Ti 16GB · UD-Q3_K_XL<tspan font-size="10" fill="#8b949e"> · Strata</tspan></text>
+<rect x="442" y="4546.5" width="176.6" height="13" rx="3.2" fill="#bc8cff" fill-opacity="0.88"/>
+<text x="624.6" y="4556.8" font-size="10.8" font-weight="700" fill="#bc8cff">324</text>
+<text x="652.0" y="4556.8" font-size="9.5" fill="#8b949e">5070Ti</text>
+<text x="430" y="4578.8" font-size="10.8" fill="#e6edf3" text-anchor="end">2x RTX 2080 Ti 22GB · UD-Q4_K_XL TP2<tspan font-size="10" fill="#8b949e"> · LaJiLao</tspan></text>
+<rect x="442" y="4568.5" width="109.4" height="13" rx="3.2" fill="#bc8cff" fill-opacity="0.88"/>
+<text x="557.4" y="4578.8" font-size="10.8" font-weight="700" fill="#bc8cff">200.68</text>
+<text x="606.1" y="4578.8" font-size="9.5" fill="#8b949e">tg512 206.66</text>
+<text x="430" y="4600.8" font-size="10.8" fill="#e6edf3" text-anchor="end">2x Arc B580 12GB · XeBit4.3 + DF2<tspan font-size="10" fill="#8b949e"> · xe-serve</tspan></text>
+<rect x="442" y="4590.5" width="83.9" height="13" rx="3.2" fill="#8b949e" fill-opacity="0.88"/>
+<text x="531.9" y="4600.8" font-size="10.8" font-weight="700" fill="#8b949e">153.9</text>
+<text x="573.5" y="4600.8" font-size="9.5" fill="#8b949e">153.9-237.9</text>
+<text x="430" y="4622.8" font-size="10.8" fill="#e6edf3" text-anchor="end">2x RX 6900 XT 16GB · Q4_K / UD-Q4_K_XL<tspan font-size="10" fill="#8b949e"> · Strata TP2</tspan></text>
+<rect x="442" y="4612.5" width="73.6" height="13" rx="3.2" fill="#3fb950" fill-opacity="0.88"/>
+<text x="521.6" y="4622.8" font-size="10.8" font-weight="700" fill="#3fb950">135</text>
+<text x="549.0" y="4622.8" font-size="9.5" fill="#8b949e">135-164</text>
+<text x="430" y="4644.8" font-size="10.8" fill="#e6edf3" text-anchor="end">4x M1 Air · oQ4e + MTP<tspan font-size="10" fill="#8b949e"> · qwen4-blood-ring</tspan></text>
+<rect x="442" y="4634.5" width="44.3" height="13" rx="3.2" fill="#8b949e" fill-opacity="0.88"/>
+<text x="492.3" y="4644.8" font-size="10.8" font-weight="700" fill="#8b949e">81.2</text>
+<text x="526.8" y="4644.8" font-size="9.5" fill="#8b949e">wht644 64-tok</text>
+<text x="430" y="4666.8" font-size="10.8" fill="#e6edf3" text-anchor="end">4x M1 MacBook Air · oQ4e-mtp<tspan font-size="10" fill="#8b949e"> · MLX-ring</tspan></text>
+<rect x="442" y="4656.5" width="36.1" height="13" rx="3.2" fill="#8b949e" fill-opacity="0.88"/>
+<text x="484.1" y="4666.8" font-size="10.8" font-weight="700" fill="#8b949e">66.16</text>
+<text x="525.7" y="4666.8" font-size="9.5" fill="#8b949e">conc=8</text>
+<text x="430" y="4688.8" font-size="10.8" fill="#e6edf3" text-anchor="end">M40 + 1080 Ti · Q4_0<tspan font-size="10" fill="#8b949e"> · m40forge</tspan></text>
+<rect x="442" y="4678.5" width="34.6" height="13" rx="3.2" fill="#8b949e" fill-opacity="0.88"/>
+<text x="482.6" y="4688.8" font-size="10.8" font-weight="700" fill="#8b949e">63.5</text>
+<text x="517.1" y="4688.8" font-size="9.5" fill="#8b949e">greedy prose</text>
+<text x="430" y="4710.8" font-size="10.8" fill="#e6edf3" text-anchor="end">2× Ascend 310P · UD-Q4_K_XL<tspan font-size="10" fill="#8b949e"> · aerinfer</tspan></text>
+<rect x="442" y="4700.5" width="17.8" height="13" rx="3.2" fill="#bc8cff" fill-opacity="0.88"/>
+<text x="465.8" y="4710.8" font-size="10.8" font-weight="700" fill="#bc8cff">32.6</text>
+<text x="500.3" y="4710.8" font-size="9.5" fill="#8b949e">C1 agg</text>
+<text x="24" y="4748" font-size="10.2" fill="#8b949e">注：单流代表值（多取各来源自报最高单流场景，非同基准）；聚合吞吐（C&gt;1 / 多流）不进此图；⚠ = 衍生权重 / 短提示峰值 / SSD 流式自测 / 编辑 Burst 等特殊口径。</text>
+<text x="24" y="4766" font-size="10.2" fill="#8b949e">数据源 matrix3d/data.json（2026-12-27）· 每行对应记录 id，完整配置与来源见 BENCHMARKS.md · 各来源提示词 / KV 精度 / 上下文不同，仅作方向参考</text>
+<text x="1196" y="4782" font-size="11" fill="#8b949e" text-anchor="end">https://github.com/lifeidle/qwen4-35b-a3b-benchmarks</text>
 </svg>
