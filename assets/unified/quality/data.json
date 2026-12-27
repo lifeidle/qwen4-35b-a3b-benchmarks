@@ -4,8 +4,8 @@
   "title_en": "Quantization quality at comparable size: which pack preserves the model better",
   "sub_zh": "🟢 同协议实测可直接横比 · ⚠ 跨协议仅作方向参考 · KLD ↓ 越小越好，Top-1 ↑ 越高越好",
   "sub_en": "🟢 Same-protocol runs are directly comparable · ⚠ cross-protocol = directional only · KLD ↓ lower is better, Top-1 ↑ higher is better",
-  "note_zh": "同体积示例：Harmony v3 FNT-i8 在 16.34 GB 的 KLD 0.11105 / Top-1 86.77%，优于更大的 16.79 GB v2 TILE32（0.14100 / 85.67%）；20.36 GB v3 又比 21.23 GB v2 更小且 KLD 低 16%。Basalt 同协议下 NVFP4（0.072）明显优于 STQ 2.5 v3（0.166）。",
-  "note_en": "Same-size example: Harmony v3 FNT-i8 at 16.34 GB reaches KLD 0.11105 / Top-1 86.77%, beating the larger 16.79 GB v2 TILE32 (0.14100 / 85.67%); 20.36 GB v3 is also smaller than 21.23 GB v2 with 16% lower KLD. Under Basalt same-protocol, NVFP4 (0.072) clearly beats STQ 2.5 v3 (0.166)."
+  "note_zh": "同体积示例：Harmony v3 FNT-i8 在 16.34 GB 的 KLD 0.11105 / Top-1 86.77%，优于更大的 16.79 GB v2 TILE32（0.14100 / 85.67%）。新数据：BFuzed8.88（34.9 GB VRAM）KLD 0.0147 / 97.35% 比 40.5 GB 的 UD-Q8_K_XL（0.0226 / 96.49%）更近；BFuzed6.59（25.3 GB）0.0244 与 30.5 GB 的 UD-Q6_K_XL（0.0251）持平。Synapse hybrid 在 24GB M4 Pro 上以 13.0 GiB 达到 KL 6.45e-4 / Top-1 93.75%。",
+  "note_en": "Same-size: Harmony v3 FNT-i8 at 16.34 GB reaches KLD 0.11105 / Top-1 86.77%, beating the larger 16.79 GB v2 TILE32 (0.14100 / 85.67%). New: BFuzed8.88 (34.9 GB VRAM) hits KLD 0.0147 / 97.35%, closer than 40.5 GB UD-Q8_K_XL (0.0226 / 96.49%); BFuzed6.59 (25.3 GB) reaches 0.0244, level with 30.5 GB UD-Q6_K_XL (0.0251). Synapse hybrid reaches KL 6.45e-4 / Top-1 93.75% at 13.0 GiB on a 24GB M4 Pro."
  },
  "groups": [
   {
@@ -136,6 +136,128 @@
      "top1v": null,
      "extra": "39–47 tok/s",
      "src": "jason-huanghao"
+    }
+   ]
+  },
+  {
+   "title_zh": "🟢 同协议 D · BFuzed 位平面分级（BF16 参考，混合文本；参考自身距 exact 0.0141）",
+   "title_en": "🟢 Same-protocol D · BFuzed bit-plane tiers (BF16 reference, mixed text; reference is 0.0141 from exact)",
+   "rows": [
+    {
+     "name": "BFuzed8.88",
+     "size": "40.3 GB 文件 / 34.9 GB VRAM + PLE",
+     "kld": 0.0147,
+     "top1": "97.35%",
+     "top1v": 97.35,
+     "extra": "比 UD-Q8_K_XL 更近且更小",
+     "src": "BFuzed",
+     "best": true
+    },
+    {
+     "name": "BFuzed7.89",
+     "size": "35.8 GB 文件 / 30.8 GB VRAM + PLE",
+     "kld": 0.0163,
+     "top1": "96.99%",
+     "top1v": 96.99,
+     "extra": "1/5 专家精确",
+     "src": "BFuzed"
+    },
+    {
+     "name": "BFuzed6.59",
+     "size": "29.9 GB 文件 / 25.3 GB VRAM + PLE",
+     "kld": 0.0244,
+     "top1": "96.46%",
+     "top1v": 96.46,
+     "extra": "≈ UD-Q6_K_XL，VRAM 25.3 vs 27.0",
+     "src": "BFuzed"
+    },
+    {
+     "name": "Unsloth UD-Q8_K_XL",
+     "size": "40.5 GB 文件",
+     "kld": 0.0226,
+     "top1": "96.49%",
+     "top1v": 96.49,
+     "extra": "GGUF",
+     "src": "Unsloth"
+    },
+    {
+     "name": "Unsloth UD-Q6_K_XL",
+     "size": "30.5 GB 文件",
+     "kld": 0.0251,
+     "top1": "96.39%",
+     "top1v": 96.39,
+     "extra": "GGUF",
+     "src": "Unsloth"
+    },
+    {
+     "name": "Basalt MXFP8",
+     "size": "40.1 GB 文件",
+     "kld": 0.0264,
+     "top1": "96.12%",
+     "top1v": 96.12,
+     "extra": "Basalt 原生 MXFP8",
+     "src": "Basalt"
+    },
+    {
+     "name": "Unsloth UD-Q5_K_XL",
+     "size": "27.8 GB 文件",
+     "kld": 0.0278,
+     "top1": "96.21%",
+     "top1v": 96.21,
+     "extra": "GGUF",
+     "src": "Unsloth"
+    },
+    {
+     "name": "Unsloth UD-Q4_K_XL",
+     "size": "24.7 GB 文件",
+     "kld": 0.0352,
+     "top1": "95.69%",
+     "top1v": 95.69,
+     "extra": "GGUF",
+     "src": "Unsloth"
+    }
+   ]
+  },
+  {
+   "title_zh": "⚠ 跨协议参考 · 16GB 配方 / Synapse hybrid / V100 重编码（参考与测试集各不相同）",
+   "title_en": "⚠ Cross-protocol · 16GB recipes / Synapse hybrid / V100 re-encode (different references and suites)",
+   "rows": [
+    {
+     "name": "Heretic-Calib NVFP4（RTX 5080）",
+     "size": "34.4 GB",
+     "kld": 0.0467,
+     "top1": "93%",
+     "top1v": 93.0,
+     "extra": "⚠ Heretic · PPL ×0.999",
+     "src": "ouroborosofficial"
+    },
+    {
+     "name": "STQ-3.000bpw-16GB",
+     "size": "11.40 GiB 专家",
+     "kld": 0.1117,
+     "top1": "91.95%",
+     "top1v": 91.95,
+     "extra": "PPL ×1.0928（差 55%）",
+     "src": "ouroborosofficial"
+    },
+    {
+     "name": "Synapse hybrid-iq2-q4early4（M4 Pro）",
+     "size": "13,273 MiB / 24GB",
+     "kld": 0.000645,
+     "top1": "93.75%",
+     "top1v": 93.75,
+     "extra": "vs UD-Q4_K_M；IQ2_M 1.60e-3",
+     "src": "synapse",
+     "best": true
+    },
+    {
+     "name": "V100 UD-Q6_K_XL（重编码）",
+     "size": "32 GB HBM2",
+     "kld": 0.021,
+     "top1": "94.15%",
+     "top1v": 94.15,
+     "extra": "PPL 6.405 · Q8 重编 0.0203",
+     "src": "volta-revival"
     }
    ]
   },
