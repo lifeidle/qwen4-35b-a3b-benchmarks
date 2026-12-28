@@ -4,8 +4,8 @@
   "title_en": "Quantization quality at comparable size: which pack preserves the model better",
   "sub_zh": "🟢 同协议实测可直接横比 · ⚠ 跨协议仅作方向参考 · KLD ↓ 越小越好，Top-1 ↑ 越高越好",
   "sub_en": "🟢 Same-protocol runs are directly comparable · ⚠ cross-protocol = directional only · KLD ↓ lower is better, Top-1 ↑ higher is better",
-  "note_zh": "新结论：Swift-Qwen4 sign-SGD 将采样 KL 0.0369→0.0348（-5.7%）、frozen KL 0.0163/95.3%；g0lden 同引擎同会话 GSQ-RCO IQ3_XXS 比 UD-IQ4_XS 少 2.4 GiB 显存而 PPL 仅 +1.4%；BFuzed8.88 0.0147/97.35% 比 40.5GB UD-Q8_K_XL 更近；Synapse hybrid KL 6.45e-4/93.75%。",
-  "note_en": "New: Swift-Qwen4 sign-SGD lowers sampled KL 0.0369 -> 0.0348 (-5.7%), frozen KL 0.0163/95.3%; g0lden paired GSQ-RCO IQ3_XXS saves 2.4 GiB over UD-IQ4_XS at only +1.4% Wikitext PPL; BFuzed8.88 0.0147/97.35% closer than 40.5GB UD-Q8_K_XL; Synapse hybrid KL 6.45e-4/93.75%."
+  "note_zh": "新结论：Swift-Qwen4 sign-SGD 采样 KL 0.0348（-5.7%）；dgx-spark-inferencetune vs 官方 BF16 KL 0.0247 / Top-5 99.93%；Pumita D275 2.75bpw KL 0.10889 明显优于 H64 0.16817，但仍逊 Caldera STQ 0.07902；Gwenedeg Q4T-v1 PPL 9.187 / KL 0.219。",
+  "note_en": "New: Swift-Qwen4 sign-SGD sampled KL 0.0348 (-5.7%); dgx-spark-inferencetune vs official BF16 KL 0.0247 / Top-5 99.93%; Pumita D275 2.75bpw KL 0.10889 beats H64 0.16817 but trails Caldera STQ 0.07902; Gwenedeg Q4T-v1 PPL 9.187 / KL 0.219."
  },
  "groups": [
   {
@@ -283,6 +283,90 @@
      "extra": "PPL 5.422 / 5.796 / 7.206",
      "src": "facthhor",
      "best": true
+    }
+   ]
+  },
+  {
+   "title_zh": "🟢 同协议 G · dgx-spark-inferencetune（vs 官方 BF16，clean GB10）",
+   "title_en": "🟢 Same-protocol G · dgx-spark-inferencetune (vs official BF16, clean GB10)",
+   "rows": [
+    {
+     "name": "Stock NVFP4 + DFlash2 K=7",
+     "size": "GB10 128 GB",
+     "kld": 0.0247,
+     "top1": "Top-5 99.93%",
+     "top1v": 99.93,
+     "extra": "16/16 NIAH · 100.2 t/s",
+     "src": "Djordje",
+     "best": true
+    }
+   ]
+  },
+  {
+   "title_zh": "🟢 同协议 H · Pumita H64/D275 vs Caldera STQ（8,128 位置，KL from BF16）",
+   "title_en": "🟢 Same-protocol H · Pumita H64/D275 vs Caldera STQ (8,128 positions, KL from BF16)",
+   "rows": [
+    {
+     "name": "H64 uniform 2.25bpw",
+     "size": "25.32 GB",
+     "kld": 0.16817,
+     "top1": "MMLU 369/456",
+     "top1v": null,
+     "extra": "PPL 4.99997",
+     "src": "casanova"
+    },
+    {
+     "name": "D275 mixed 2.75bpw",
+     "size": "27.34 GB",
+     "kld": 0.10889,
+     "top1": "MMLU 372/456",
+     "top1v": null,
+     "extra": "PPL 4.97541",
+     "src": "casanova"
+    },
+    {
+     "name": "Caldera STQ ✓",
+     "size": "PAIR1",
+     "kld": 0.07902,
+     "top1": "MMLU 373/456",
+     "top1v": null,
+     "extra": "PPL 4.94361",
+     "src": "casanova",
+     "best": true
+    }
+   ]
+  },
+  {
+   "title_zh": "🟢 同协议 I · Gwenedeg Q4T / ISTA IQ3_XXS（Beagle Ch.1，vs Q8_0）",
+   "title_en": "🟢 Same-protocol I · Gwenedeg Q4T / ISTA IQ3_XXS (Beagle Ch.1, vs Q8_0)",
+   "rows": [
+    {
+     "name": "Q8_0（参考）",
+     "size": "35.6 GiB",
+     "kld": null,
+     "top1": null,
+     "top1v": null,
+     "extra": "PPL 9.474",
+     "src": "j3k0"
+    },
+    {
+     "name": "Q4T-v1 ✓",
+     "size": "20.2 GiB",
+     "kld": 0.219,
+     "top1": null,
+     "top1v": null,
+     "extra": "PPL 9.187",
+     "src": "j3k0",
+     "best": true
+    },
+    {
+     "name": "ISTA IQ3_XXS",
+     "size": "14.5 GiB",
+     "kld": 0.429,
+     "top1": null,
+     "top1v": null,
+     "extra": "PPL 10.149",
+     "src": "j3k0"
     }
    ]
   },
