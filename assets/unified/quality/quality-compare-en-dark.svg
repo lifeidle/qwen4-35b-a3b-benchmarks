@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 2163" width="100%" role="img" aria-label="Quantization quality comparison">
-<rect width="1220" height="2163" fill="#0d1117"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 2591" width="100%" role="img" aria-label="Quantization quality comparison">
+<rect width="1220" height="2591" fill="#0d1117"/>
 <text x="24" y="35" font-size="21" font-weight="700" fill="#e6edf3">Quantization quality at comparable size: which pack preserves the model better</text>
 <text x="24" y="59" font-size="12.3" fill="#8b949e">🟢 Same-protocol runs are directly comparable · ⚠ cross-protocol = directional only · KLD ↓ lower is better, Top-1 ↑ higher is better</text>
 <text x="24" y="84" font-size="11.8" font-weight="700" fill="#82aaff" text-anchor="start">Quant · size</text>
@@ -275,125 +275,193 @@
 <text x="892" y="1398" font-size="11.2" fill="#e6edf3">PPL 5.422 / 5.796 / 7.206</text>
 <text x="1196" y="1398" font-size="11" fill="#8b949e" text-anchor="end">facthhor</text>
 <rect x="16" y="1424" width="1188" height="30" rx="5" fill="#161b22"/>
-<rect x="16" y="1424" width="3.5" height="30" rx="1.7" fill="#d29922"/>
-<text x="28" y="1445" font-size="12.5" font-weight="700" fill="#d29922">⚠ Cross-protocol · 16GB recipes / Synapse hybrid / V100 re-encode (different references and suites)</text>
-<text x="28" y="1484" font-size="12.3" font-weight="400" fill="#e6edf3">Heretic-Calib NVFP4（RTX 5080）</text>
-<text x="28" y="1498" font-size="10.3" fill="#8b949e">34.4 GB</text>
+<rect x="16" y="1424" width="3.5" height="30" rx="1.7" fill="#82aaff"/>
+<text x="28" y="1445" font-size="12.5" font-weight="700" fill="#82aaff">🟢 Same-protocol G · dgx-spark-inferencetune (vs official BF16, clean GB10)</text>
+<rect x="20" y="1466" width="1180" height="36" rx="3" fill="#3fb950" opacity="0.35"/>
+<text x="28" y="1484" font-size="12.3" font-weight="700" fill="#e6edf3">Stock NVFP4 + DFlash2 K=7 ✓</text>
+<text x="28" y="1498" font-size="10.3" fill="#8b949e">GB10 128 GB</text>
 <rect x="396" y="1482" width="155" height="10" rx="3" fill="#21262d"/>
-<rect x="396" y="1482" width="40.2" height="10" rx="3" fill="#82aaff"/>
-<text x="558" y="1490" font-size="11.5" font-weight="400" fill="#e6edf3">0.0467</text>
+<rect x="396" y="1482" width="21.3" height="10" rx="3" fill="#3fb950"/>
+<text x="558" y="1490" font-size="11.5" font-weight="700" fill="#e6edf3">0.0247</text>
 <rect x="640" y="1482" width="140" height="10" rx="3" fill="#21262d"/>
-<rect x="640" y="1482" width="95.5" height="10" rx="3" fill="#82aaff"/>
-<text x="788" y="1490" font-size="11.5" font-weight="400" fill="#e6edf3">93%</text>
-<text x="892" y="1490" font-size="11.2" fill="#e6edf3">⚠ Heretic · PPL ×0.999</text>
-<text x="1196" y="1490" font-size="11" fill="#8b949e" text-anchor="end">ouroborosofficial</text>
-<text x="28" y="1522" font-size="12.3" font-weight="400" fill="#e6edf3">STQ-3.000bpw-16GB</text>
-<text x="28" y="1536" font-size="10.3" fill="#8b949e">11.40 GiB 专家</text>
-<rect x="396" y="1520" width="155" height="10" rx="3" fill="#21262d"/>
-<rect x="396" y="1520" width="96.2" height="10" rx="3" fill="#82aaff"/>
-<text x="558" y="1528" font-size="11.5" font-weight="400" fill="#e6edf3">0.1117</text>
-<rect x="640" y="1520" width="140" height="10" rx="3" fill="#21262d"/>
-<rect x="640" y="1520" width="88.8" height="10" rx="3" fill="#82aaff"/>
-<text x="788" y="1528" font-size="11.5" font-weight="400" fill="#e6edf3">91.95%</text>
-<text x="892" y="1528" font-size="11.2" fill="#e6edf3">PPL ×1.0928（差 55%）</text>
-<text x="1196" y="1528" font-size="11" fill="#8b949e" text-anchor="end">ouroborosofficial</text>
-<rect x="20" y="1542" width="1180" height="36" rx="3" fill="#3fb950" opacity="0.35"/>
-<text x="28" y="1560" font-size="12.3" font-weight="700" fill="#e6edf3">Synapse hybrid-iq2-q4early4（M4 Pro） ✓</text>
-<text x="28" y="1574" font-size="10.3" fill="#8b949e">13,273 MiB / 24GB</text>
-<rect x="396" y="1558" width="155" height="10" rx="3" fill="#21262d"/>
-<rect x="396" y="1558" width="2.0" height="10" rx="3" fill="#3fb950"/>
-<text x="558" y="1566" font-size="11.5" font-weight="700" fill="#e6edf3">0.000645</text>
-<rect x="640" y="1558" width="140" height="10" rx="3" fill="#21262d"/>
-<rect x="640" y="1558" width="100.2" height="10" rx="3" fill="#3fb950"/>
-<text x="788" y="1566" font-size="11.5" font-weight="700" fill="#e6edf3">93.75%</text>
-<text x="892" y="1566" font-size="11.2" fill="#e6edf3">vs UD-Q4_K_M；IQ2_M 1.60e-3</text>
-<text x="1196" y="1566" font-size="11" fill="#8b949e" text-anchor="end">synapse</text>
-<text x="28" y="1598" font-size="12.3" font-weight="400" fill="#e6edf3">V100 UD-Q6_K_XL（重编码）</text>
-<text x="28" y="1612" font-size="10.3" fill="#8b949e">32 GB HBM2</text>
-<rect x="396" y="1596" width="155" height="10" rx="3" fill="#21262d"/>
-<rect x="396" y="1596" width="18.1" height="10" rx="3" fill="#82aaff"/>
-<text x="558" y="1604" font-size="11.5" font-weight="400" fill="#e6edf3">0.021</text>
-<rect x="640" y="1596" width="140" height="10" rx="3" fill="#21262d"/>
-<rect x="640" y="1596" width="102.8" height="10" rx="3" fill="#82aaff"/>
-<text x="788" y="1604" font-size="11.5" font-weight="400" fill="#e6edf3">94.15%</text>
-<text x="892" y="1604" font-size="11.2" fill="#e6edf3">PPL 6.405 · Q8 重编 0.0203</text>
-<text x="1196" y="1604" font-size="11" fill="#8b949e" text-anchor="end">volta-revival</text>
-<rect x="16" y="1630" width="1188" height="30" rx="5" fill="#161b22"/>
-<rect x="16" y="1630" width="3.5" height="30" rx="1.7" fill="#d29922"/>
-<text x="28" y="1651" font-size="12.5" font-weight="700" fill="#d29922">⚠ Cross-protocol reference · other engines / mobile NPU (different suites)</text>
-<text x="28" y="1690" font-size="12.3" font-weight="400" fill="#e6edf3">Nibbler GB10 NVFP4（散文 / 代码）</text>
-<text x="28" y="1704" font-size="10.3" fill="#8b949e">~24.7 GB</text>
-<rect x="396" y="1688" width="155" height="10" rx="3" fill="#21262d"/>
-<rect x="396" y="1688" width="54.9" height="10" rx="3" fill="#82aaff"/>
-<text x="558" y="1696" font-size="11.5" font-weight="400" fill="#e6edf3">0.0637</text>
-<text x="640" y="1696" font-size="11.5" fill="#8b949e">—</text>
-<text x="892" y="1696" font-size="11.2" fill="#e6edf3">代码 KL 0.0275</text>
-<text x="1196" y="1696" font-size="11" fill="#8b949e" text-anchor="end">WhiteWh</text>
-<text x="28" y="1728" font-size="12.3" font-weight="400" fill="#e6edf3">MLX-ring oQ4e-mtp（4×M1 Air）</text>
-<text x="28" y="1742" font-size="10.3" fill="#8b949e">oQ4e 4-bit</text>
-<rect x="396" y="1726" width="155" height="10" rx="3" fill="#21262d"/>
-<rect x="396" y="1726" width="31.4" height="10" rx="3" fill="#82aaff"/>
-<text x="558" y="1734" font-size="11.5" font-weight="400" fill="#e6edf3">0.03648</text>
-<rect x="640" y="1726" width="140" height="10" rx="3" fill="#21262d"/>
-<rect x="640" y="1726" width="127.6" height="10" rx="3" fill="#82aaff"/>
-<text x="788" y="1734" font-size="11.5" font-weight="400" fill="#e6edf3">98.05%</text>
-<text x="892" y="1734" font-size="11.2" fill="#e6edf3">PPL +0.0093</text>
-<text x="1196" y="1734" font-size="11" fill="#8b949e" text-anchor="end">s-smits</text>
-<text x="28" y="1766" font-size="12.3" font-weight="400" fill="#e6edf3">Harmony v81 Track B GSQ-RCO IQ2_S</text>
-<text x="28" y="1780" font-size="10.3" fill="#8b949e">8.74 GB</text>
-<rect x="396" y="1764" width="155" height="10" rx="3" fill="#21262d"/>
-<rect x="396" y="1764" width="94.7" height="10" rx="3" fill="#82aaff"/>
-<text x="558" y="1772" font-size="11.5" font-weight="400" fill="#e6edf3">0.11002</text>
-<rect x="640" y="1764" width="140" height="10" rx="3" fill="#21262d"/>
-<rect x="640" y="1764" width="75.2" height="10" rx="3" fill="#82aaff"/>
-<text x="788" y="1772" font-size="11.5" font-weight="400" fill="#e6edf3">89.81%</text>
-<text x="892" y="1772" font-size="11.2" fill="#e6edf3">PPL +1.95%</text>
-<text x="1196" y="1772" font-size="11" fill="#8b949e" text-anchor="end">midhatn</text>
-<rect x="16" y="1798" width="1188" height="30" rx="5" fill="#161b22"/>
-<rect x="16" y="1798" width="3.5" height="30" rx="1.7" fill="#82aaff"/>
-<text x="28" y="1819" font-size="12.5" font-weight="700" fill="#82aaff">🟢 Unsloth UD GGUF per-tier Top-1 (BF16 ref, 11 suites, excerpt)</text>
-<text x="28" y="1858" font-size="12.3" font-weight="400" fill="#e6edf3">IQ2_XXS</text>
-<text x="28" y="1872" font-size="10.3" fill="#8b949e">11.9 GB</text>
-<text x="396" y="1864" font-size="11.5" fill="#8b949e">—</text>
-<rect x="640" y="1856" width="140" height="10" rx="3" fill="#21262d"/>
-<rect x="640" y="1856" width="38.2" height="10" rx="3" fill="#82aaff"/>
-<text x="788" y="1864" font-size="11.5" font-weight="400" fill="#e6edf3">84.00%</text>
-<text x="892" y="1864" font-size="11.2" fill="#e6edf3">est 35.8</text>
-<text x="1196" y="1864" font-size="11" fill="#8b949e" text-anchor="end">Unsloth</text>
-<text x="28" y="1896" font-size="12.3" font-weight="400" fill="#e6edf3">IQ3_XXS</text>
-<text x="28" y="1910" font-size="10.3" fill="#8b949e">17.2 GB</text>
-<text x="396" y="1902" font-size="11.5" fill="#8b949e">—</text>
-<rect x="640" y="1894" width="140" height="10" rx="3" fill="#21262d"/>
-<rect x="640" y="1894" width="76.1" height="10" rx="3" fill="#82aaff"/>
-<text x="788" y="1902" font-size="11.5" font-weight="400" fill="#e6edf3">89.96%</text>
-<text x="892" y="1902" font-size="11.2" fill="#e6edf3">est 38.3</text>
-<text x="1196" y="1902" font-size="11" fill="#8b949e" text-anchor="end">Unsloth</text>
-<text x="28" y="1934" font-size="12.3" font-weight="400" fill="#e6edf3">Q4_K_M</text>
-<text x="28" y="1948" font-size="10.3" fill="#8b949e">23.7 GB</text>
-<text x="396" y="1940" font-size="11.5" fill="#8b949e">—</text>
-<rect x="640" y="1932" width="140" height="10" rx="3" fill="#21262d"/>
-<rect x="640" y="1932" width="96.7" height="10" rx="3" fill="#82aaff"/>
-<text x="788" y="1940" font-size="11.5" font-weight="400" fill="#e6edf3">93.20%</text>
-<text x="892" y="1940" font-size="11.2" fill="#e6edf3">est 39.7</text>
-<text x="1196" y="1940" font-size="11" fill="#8b949e" text-anchor="end">Unsloth</text>
-<text x="28" y="1972" font-size="12.3" font-weight="400" fill="#e6edf3">Q5_K_M</text>
-<text x="28" y="1986" font-size="10.3" fill="#8b949e">27.0 GB</text>
-<text x="396" y="1978" font-size="11.5" fill="#8b949e">—</text>
-<rect x="640" y="1970" width="140" height="10" rx="3" fill="#21262d"/>
-<rect x="640" y="1970" width="101.8" height="10" rx="3" fill="#82aaff"/>
-<text x="788" y="1978" font-size="11.5" font-weight="400" fill="#e6edf3">94.00%</text>
-<text x="892" y="1978" font-size="11.2" fill="#e6edf3">est 40.0</text>
-<text x="1196" y="1978" font-size="11" fill="#8b949e" text-anchor="end">Unsloth</text>
-<text x="28" y="2010" font-size="12.3" font-weight="400" fill="#e6edf3">Q8_K_XL</text>
-<text x="28" y="2024" font-size="10.3" fill="#8b949e">40.5 GB</text>
-<text x="396" y="2016" font-size="11.5" fill="#8b949e">—</text>
-<rect x="640" y="2008" width="140" height="10" rx="3" fill="#21262d"/>
-<rect x="640" y="2008" width="111.3" height="10" rx="3" fill="#82aaff"/>
-<text x="788" y="2016" font-size="11.5" font-weight="400" fill="#e6edf3">95.49%</text>
-<text x="892" y="2016" font-size="11.2" fill="#e6edf3">est 40.7</text>
-<text x="1196" y="2016" font-size="11" fill="#8b949e" text-anchor="end">Unsloth</text>
-<text x="24" y="2074" font-size="11.2" fill="#8b949e">New: Swift-Qwen4 sign-SGD lowers sampled KL 0.0369 -&gt; 0.0348 (-5.7%), frozen KL 0.0163/95.3%; g0lden paired GSQ-RCO IQ3_XXS saves 2.4 GiB over UD-IQ4_XS at only +1.4% Wikitext PPL; BFuz</text>
-<text x="24" y="2091" font-size="11.2" fill="#8b949e">ed8.88 0.0147/97.35% closer than 40.5GB UD-Q8_K_XL; Synapse hybrid KL 6.45e-4/93.75%.</text>
-<text x="24" y="2108" font-size="11.2" fill="#8b949e">All numbers are first-hand GitHub measurements; KLD is relative to each BF16/native reference; ⚠ cross-protocol groups are not directly subtractable.</text>
-<text x="1196" y="2149" font-size="11" fill="#8b949e" text-anchor="end">github.com/lifeidle/qwen4-35b-a3b-benchmarks</text>
+<rect x="640" y="1482" width="139.6" height="10" rx="3" fill="#3fb950"/>
+<text x="788" y="1490" font-size="11.5" font-weight="700" fill="#e6edf3">Top-5 99.93%</text>
+<text x="892" y="1490" font-size="11.2" fill="#e6edf3">16/16 NIAH · 100.2 t/s</text>
+<text x="1196" y="1490" font-size="11" fill="#8b949e" text-anchor="end">Djordje</text>
+<rect x="16" y="1516" width="1188" height="30" rx="5" fill="#161b22"/>
+<rect x="16" y="1516" width="3.5" height="30" rx="1.7" fill="#82aaff"/>
+<text x="28" y="1537" font-size="12.5" font-weight="700" fill="#82aaff">🟢 Same-protocol H · Pumita H64/D275 vs Caldera STQ (8,128 positions, KL from BF16)</text>
+<text x="28" y="1576" font-size="12.3" font-weight="400" fill="#e6edf3">H64 uniform 2.25bpw</text>
+<text x="28" y="1590" font-size="10.3" fill="#8b949e">25.32 GB</text>
+<rect x="396" y="1574" width="155" height="10" rx="3" fill="#21262d"/>
+<rect x="396" y="1574" width="144.8" height="10" rx="3" fill="#82aaff"/>
+<text x="558" y="1582" font-size="11.5" font-weight="400" fill="#e6edf3">0.16817</text>
+<text x="640" y="1582" font-size="11.5" fill="#8b949e">MMLU 369/456</text>
+<text x="892" y="1582" font-size="11.2" fill="#e6edf3">PPL 4.99997</text>
+<text x="1196" y="1582" font-size="11" fill="#8b949e" text-anchor="end">casanova</text>
+<text x="28" y="1614" font-size="12.3" font-weight="400" fill="#e6edf3">D275 mixed 2.75bpw</text>
+<text x="28" y="1628" font-size="10.3" fill="#8b949e">27.34 GB</text>
+<rect x="396" y="1612" width="155" height="10" rx="3" fill="#21262d"/>
+<rect x="396" y="1612" width="93.8" height="10" rx="3" fill="#82aaff"/>
+<text x="558" y="1620" font-size="11.5" font-weight="400" fill="#e6edf3">0.10889</text>
+<text x="640" y="1620" font-size="11.5" fill="#8b949e">MMLU 372/456</text>
+<text x="892" y="1620" font-size="11.2" fill="#e6edf3">PPL 4.97541</text>
+<text x="1196" y="1620" font-size="11" fill="#8b949e" text-anchor="end">casanova</text>
+<rect x="20" y="1634" width="1180" height="36" rx="3" fill="#3fb950" opacity="0.35"/>
+<text x="28" y="1652" font-size="12.3" font-weight="700" fill="#e6edf3">Caldera STQ ✓ ✓</text>
+<text x="28" y="1666" font-size="10.3" fill="#8b949e">PAIR1</text>
+<rect x="396" y="1650" width="155" height="10" rx="3" fill="#21262d"/>
+<rect x="396" y="1650" width="68.0" height="10" rx="3" fill="#3fb950"/>
+<text x="558" y="1658" font-size="11.5" font-weight="700" fill="#e6edf3">0.07902</text>
+<text x="640" y="1658" font-size="11.5" fill="#8b949e">MMLU 373/456</text>
+<text x="892" y="1658" font-size="11.2" fill="#e6edf3">PPL 4.94361</text>
+<text x="1196" y="1658" font-size="11" fill="#8b949e" text-anchor="end">casanova</text>
+<rect x="16" y="1684" width="1188" height="30" rx="5" fill="#161b22"/>
+<rect x="16" y="1684" width="3.5" height="30" rx="1.7" fill="#82aaff"/>
+<text x="28" y="1705" font-size="12.5" font-weight="700" fill="#82aaff">🟢 Same-protocol I · Gwenedeg Q4T / ISTA IQ3_XXS (Beagle Ch.1, vs Q8_0)</text>
+<text x="28" y="1744" font-size="12.3" font-weight="400" fill="#e6edf3">Q8_0（参考）</text>
+<text x="28" y="1758" font-size="10.3" fill="#8b949e">35.6 GiB</text>
+<text x="396" y="1750" font-size="11.5" fill="#8b949e">—</text>
+<text x="640" y="1750" font-size="11.5" fill="#8b949e"></text>
+<text x="892" y="1750" font-size="11.2" fill="#e6edf3">PPL 9.474</text>
+<text x="1196" y="1750" font-size="11" fill="#8b949e" text-anchor="end">j3k0</text>
+<rect x="20" y="1764" width="1180" height="36" rx="3" fill="#3fb950" opacity="0.35"/>
+<text x="28" y="1782" font-size="12.3" font-weight="700" fill="#e6edf3">Q4T-v1 ✓ ✓</text>
+<text x="28" y="1796" font-size="10.3" fill="#8b949e">20.2 GiB</text>
+<rect x="396" y="1780" width="155" height="10" rx="3" fill="#21262d"/>
+<rect x="396" y="1780" width="155.0" height="10" rx="3" fill="#3fb950"/>
+<text x="558" y="1788" font-size="11.5" font-weight="700" fill="#e6edf3">0.219</text>
+<text x="640" y="1788" font-size="11.5" fill="#8b949e"></text>
+<text x="892" y="1788" font-size="11.2" fill="#e6edf3">PPL 9.187</text>
+<text x="1196" y="1788" font-size="11" fill="#8b949e" text-anchor="end">j3k0</text>
+<text x="28" y="1820" font-size="12.3" font-weight="400" fill="#e6edf3">ISTA IQ3_XXS</text>
+<text x="28" y="1834" font-size="10.3" fill="#8b949e">14.5 GiB</text>
+<rect x="396" y="1818" width="155" height="10" rx="3" fill="#21262d"/>
+<rect x="396" y="1818" width="155.0" height="10" rx="3" fill="#82aaff"/>
+<text x="558" y="1826" font-size="11.5" font-weight="400" fill="#e6edf3">0.429</text>
+<text x="640" y="1826" font-size="11.5" fill="#8b949e"></text>
+<text x="892" y="1826" font-size="11.2" fill="#e6edf3">PPL 10.149</text>
+<text x="1196" y="1826" font-size="11" fill="#8b949e" text-anchor="end">j3k0</text>
+<rect x="16" y="1852" width="1188" height="30" rx="5" fill="#161b22"/>
+<rect x="16" y="1852" width="3.5" height="30" rx="1.7" fill="#d29922"/>
+<text x="28" y="1873" font-size="12.5" font-weight="700" fill="#d29922">⚠ Cross-protocol · 16GB recipes / Synapse hybrid / V100 re-encode (different references and suites)</text>
+<text x="28" y="1912" font-size="12.3" font-weight="400" fill="#e6edf3">Heretic-Calib NVFP4（RTX 5080）</text>
+<text x="28" y="1926" font-size="10.3" fill="#8b949e">34.4 GB</text>
+<rect x="396" y="1910" width="155" height="10" rx="3" fill="#21262d"/>
+<rect x="396" y="1910" width="40.2" height="10" rx="3" fill="#82aaff"/>
+<text x="558" y="1918" font-size="11.5" font-weight="400" fill="#e6edf3">0.0467</text>
+<rect x="640" y="1910" width="140" height="10" rx="3" fill="#21262d"/>
+<rect x="640" y="1910" width="95.5" height="10" rx="3" fill="#82aaff"/>
+<text x="788" y="1918" font-size="11.5" font-weight="400" fill="#e6edf3">93%</text>
+<text x="892" y="1918" font-size="11.2" fill="#e6edf3">⚠ Heretic · PPL ×0.999</text>
+<text x="1196" y="1918" font-size="11" fill="#8b949e" text-anchor="end">ouroborosofficial</text>
+<text x="28" y="1950" font-size="12.3" font-weight="400" fill="#e6edf3">STQ-3.000bpw-16GB</text>
+<text x="28" y="1964" font-size="10.3" fill="#8b949e">11.40 GiB 专家</text>
+<rect x="396" y="1948" width="155" height="10" rx="3" fill="#21262d"/>
+<rect x="396" y="1948" width="96.2" height="10" rx="3" fill="#82aaff"/>
+<text x="558" y="1956" font-size="11.5" font-weight="400" fill="#e6edf3">0.1117</text>
+<rect x="640" y="1948" width="140" height="10" rx="3" fill="#21262d"/>
+<rect x="640" y="1948" width="88.8" height="10" rx="3" fill="#82aaff"/>
+<text x="788" y="1956" font-size="11.5" font-weight="400" fill="#e6edf3">91.95%</text>
+<text x="892" y="1956" font-size="11.2" fill="#e6edf3">PPL ×1.0928（差 55%）</text>
+<text x="1196" y="1956" font-size="11" fill="#8b949e" text-anchor="end">ouroborosofficial</text>
+<rect x="20" y="1970" width="1180" height="36" rx="3" fill="#3fb950" opacity="0.35"/>
+<text x="28" y="1988" font-size="12.3" font-weight="700" fill="#e6edf3">Synapse hybrid-iq2-q4early4（M4 Pro） ✓</text>
+<text x="28" y="2002" font-size="10.3" fill="#8b949e">13,273 MiB / 24GB</text>
+<rect x="396" y="1986" width="155" height="10" rx="3" fill="#21262d"/>
+<rect x="396" y="1986" width="2.0" height="10" rx="3" fill="#3fb950"/>
+<text x="558" y="1994" font-size="11.5" font-weight="700" fill="#e6edf3">0.000645</text>
+<rect x="640" y="1986" width="140" height="10" rx="3" fill="#21262d"/>
+<rect x="640" y="1986" width="100.2" height="10" rx="3" fill="#3fb950"/>
+<text x="788" y="1994" font-size="11.5" font-weight="700" fill="#e6edf3">93.75%</text>
+<text x="892" y="1994" font-size="11.2" fill="#e6edf3">vs UD-Q4_K_M；IQ2_M 1.60e-3</text>
+<text x="1196" y="1994" font-size="11" fill="#8b949e" text-anchor="end">synapse</text>
+<text x="28" y="2026" font-size="12.3" font-weight="400" fill="#e6edf3">V100 UD-Q6_K_XL（重编码）</text>
+<text x="28" y="2040" font-size="10.3" fill="#8b949e">32 GB HBM2</text>
+<rect x="396" y="2024" width="155" height="10" rx="3" fill="#21262d"/>
+<rect x="396" y="2024" width="18.1" height="10" rx="3" fill="#82aaff"/>
+<text x="558" y="2032" font-size="11.5" font-weight="400" fill="#e6edf3">0.021</text>
+<rect x="640" y="2024" width="140" height="10" rx="3" fill="#21262d"/>
+<rect x="640" y="2024" width="102.8" height="10" rx="3" fill="#82aaff"/>
+<text x="788" y="2032" font-size="11.5" font-weight="400" fill="#e6edf3">94.15%</text>
+<text x="892" y="2032" font-size="11.2" fill="#e6edf3">PPL 6.405 · Q8 重编 0.0203</text>
+<text x="1196" y="2032" font-size="11" fill="#8b949e" text-anchor="end">volta-revival</text>
+<rect x="16" y="2058" width="1188" height="30" rx="5" fill="#161b22"/>
+<rect x="16" y="2058" width="3.5" height="30" rx="1.7" fill="#d29922"/>
+<text x="28" y="2079" font-size="12.5" font-weight="700" fill="#d29922">⚠ Cross-protocol reference · other engines / mobile NPU (different suites)</text>
+<text x="28" y="2118" font-size="12.3" font-weight="400" fill="#e6edf3">Nibbler GB10 NVFP4（散文 / 代码）</text>
+<text x="28" y="2132" font-size="10.3" fill="#8b949e">~24.7 GB</text>
+<rect x="396" y="2116" width="155" height="10" rx="3" fill="#21262d"/>
+<rect x="396" y="2116" width="54.9" height="10" rx="3" fill="#82aaff"/>
+<text x="558" y="2124" font-size="11.5" font-weight="400" fill="#e6edf3">0.0637</text>
+<text x="640" y="2124" font-size="11.5" fill="#8b949e">—</text>
+<text x="892" y="2124" font-size="11.2" fill="#e6edf3">代码 KL 0.0275</text>
+<text x="1196" y="2124" font-size="11" fill="#8b949e" text-anchor="end">WhiteWh</text>
+<text x="28" y="2156" font-size="12.3" font-weight="400" fill="#e6edf3">MLX-ring oQ4e-mtp（4×M1 Air）</text>
+<text x="28" y="2170" font-size="10.3" fill="#8b949e">oQ4e 4-bit</text>
+<rect x="396" y="2154" width="155" height="10" rx="3" fill="#21262d"/>
+<rect x="396" y="2154" width="31.4" height="10" rx="3" fill="#82aaff"/>
+<text x="558" y="2162" font-size="11.5" font-weight="400" fill="#e6edf3">0.03648</text>
+<rect x="640" y="2154" width="140" height="10" rx="3" fill="#21262d"/>
+<rect x="640" y="2154" width="127.6" height="10" rx="3" fill="#82aaff"/>
+<text x="788" y="2162" font-size="11.5" font-weight="400" fill="#e6edf3">98.05%</text>
+<text x="892" y="2162" font-size="11.2" fill="#e6edf3">PPL +0.0093</text>
+<text x="1196" y="2162" font-size="11" fill="#8b949e" text-anchor="end">s-smits</text>
+<text x="28" y="2194" font-size="12.3" font-weight="400" fill="#e6edf3">Harmony v81 Track B GSQ-RCO IQ2_S</text>
+<text x="28" y="2208" font-size="10.3" fill="#8b949e">8.74 GB</text>
+<rect x="396" y="2192" width="155" height="10" rx="3" fill="#21262d"/>
+<rect x="396" y="2192" width="94.7" height="10" rx="3" fill="#82aaff"/>
+<text x="558" y="2200" font-size="11.5" font-weight="400" fill="#e6edf3">0.11002</text>
+<rect x="640" y="2192" width="140" height="10" rx="3" fill="#21262d"/>
+<rect x="640" y="2192" width="75.2" height="10" rx="3" fill="#82aaff"/>
+<text x="788" y="2200" font-size="11.5" font-weight="400" fill="#e6edf3">89.81%</text>
+<text x="892" y="2200" font-size="11.2" fill="#e6edf3">PPL +1.95%</text>
+<text x="1196" y="2200" font-size="11" fill="#8b949e" text-anchor="end">midhatn</text>
+<rect x="16" y="2226" width="1188" height="30" rx="5" fill="#161b22"/>
+<rect x="16" y="2226" width="3.5" height="30" rx="1.7" fill="#82aaff"/>
+<text x="28" y="2247" font-size="12.5" font-weight="700" fill="#82aaff">🟢 Unsloth UD GGUF per-tier Top-1 (BF16 ref, 11 suites, excerpt)</text>
+<text x="28" y="2286" font-size="12.3" font-weight="400" fill="#e6edf3">IQ2_XXS</text>
+<text x="28" y="2300" font-size="10.3" fill="#8b949e">11.9 GB</text>
+<text x="396" y="2292" font-size="11.5" fill="#8b949e">—</text>
+<rect x="640" y="2284" width="140" height="10" rx="3" fill="#21262d"/>
+<rect x="640" y="2284" width="38.2" height="10" rx="3" fill="#82aaff"/>
+<text x="788" y="2292" font-size="11.5" font-weight="400" fill="#e6edf3">84.00%</text>
+<text x="892" y="2292" font-size="11.2" fill="#e6edf3">est 35.8</text>
+<text x="1196" y="2292" font-size="11" fill="#8b949e" text-anchor="end">Unsloth</text>
+<text x="28" y="2324" font-size="12.3" font-weight="400" fill="#e6edf3">IQ3_XXS</text>
+<text x="28" y="2338" font-size="10.3" fill="#8b949e">17.2 GB</text>
+<text x="396" y="2330" font-size="11.5" fill="#8b949e">—</text>
+<rect x="640" y="2322" width="140" height="10" rx="3" fill="#21262d"/>
+<rect x="640" y="2322" width="76.1" height="10" rx="3" fill="#82aaff"/>
+<text x="788" y="2330" font-size="11.5" font-weight="400" fill="#e6edf3">89.96%</text>
+<text x="892" y="2330" font-size="11.2" fill="#e6edf3">est 38.3</text>
+<text x="1196" y="2330" font-size="11" fill="#8b949e" text-anchor="end">Unsloth</text>
+<text x="28" y="2362" font-size="12.3" font-weight="400" fill="#e6edf3">Q4_K_M</text>
+<text x="28" y="2376" font-size="10.3" fill="#8b949e">23.7 GB</text>
+<text x="396" y="2368" font-size="11.5" fill="#8b949e">—</text>
+<rect x="640" y="2360" width="140" height="10" rx="3" fill="#21262d"/>
+<rect x="640" y="2360" width="96.7" height="10" rx="3" fill="#82aaff"/>
+<text x="788" y="2368" font-size="11.5" font-weight="400" fill="#e6edf3">93.20%</text>
+<text x="892" y="2368" font-size="11.2" fill="#e6edf3">est 39.7</text>
+<text x="1196" y="2368" font-size="11" fill="#8b949e" text-anchor="end">Unsloth</text>
+<text x="28" y="2400" font-size="12.3" font-weight="400" fill="#e6edf3">Q5_K_M</text>
+<text x="28" y="2414" font-size="10.3" fill="#8b949e">27.0 GB</text>
+<text x="396" y="2406" font-size="11.5" fill="#8b949e">—</text>
+<rect x="640" y="2398" width="140" height="10" rx="3" fill="#21262d"/>
+<rect x="640" y="2398" width="101.8" height="10" rx="3" fill="#82aaff"/>
+<text x="788" y="2406" font-size="11.5" font-weight="400" fill="#e6edf3">94.00%</text>
+<text x="892" y="2406" font-size="11.2" fill="#e6edf3">est 40.0</text>
+<text x="1196" y="2406" font-size="11" fill="#8b949e" text-anchor="end">Unsloth</text>
+<text x="28" y="2438" font-size="12.3" font-weight="400" fill="#e6edf3">Q8_K_XL</text>
+<text x="28" y="2452" font-size="10.3" fill="#8b949e">40.5 GB</text>
+<text x="396" y="2444" font-size="11.5" fill="#8b949e">—</text>
+<rect x="640" y="2436" width="140" height="10" rx="3" fill="#21262d"/>
+<rect x="640" y="2436" width="111.3" height="10" rx="3" fill="#82aaff"/>
+<text x="788" y="2444" font-size="11.5" font-weight="400" fill="#e6edf3">95.49%</text>
+<text x="892" y="2444" font-size="11.2" fill="#e6edf3">est 40.7</text>
+<text x="1196" y="2444" font-size="11" fill="#8b949e" text-anchor="end">Unsloth</text>
+<text x="24" y="2502" font-size="11.2" fill="#8b949e">New: Swift-Qwen4 sign-SGD sampled KL 0.0348 (-5.7%); dgx-spark-inferencetune vs official BF16 KL 0.0247 / Top-5 99.93%; Pumita D275 2.75bpw KL 0.10889 beats H64 0.16817 but trails Calde</text>
+<text x="24" y="2519" font-size="11.2" fill="#8b949e">ra STQ 0.07902; Gwenedeg Q4T-v1 PPL 9.187 / KL 0.219.</text>
+<text x="24" y="2536" font-size="11.2" fill="#8b949e">All numbers are first-hand GitHub measurements; KLD is relative to each BF16/native reference; ⚠ cross-protocol groups are not directly subtractable.</text>
+<text x="1196" y="2577" font-size="11" fill="#8b949e" text-anchor="end">github.com/lifeidle/qwen4-35b-a3b-benchmarks</text>
 </svg>
