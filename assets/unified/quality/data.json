@@ -4,8 +4,8 @@
   "title_en": "Quantization quality at comparable size: which pack preserves the model better",
   "sub_zh": "🟢 同协议实测可直接横比 · ⚠ 跨协议仅作方向参考 · KLD ↓ 越小越好，Top-1 ↑ 越高越好",
   "sub_en": "🟢 Same-protocol runs are directly comparable · ⚠ cross-protocol = directional only · KLD ↓ lower is better, Top-1 ↑ higher is better",
-  "note_zh": "同体积示例：Harmony v3 FNT-i8 在 16.34 GB 的 KLD 0.11105 / Top-1 86.77%，优于更大的 16.79 GB v2 TILE32（0.14100 / 85.67%）。新数据：BFuzed8.88（34.9 GB VRAM）KLD 0.0147 / 97.35% 比 40.5 GB 的 UD-Q8_K_XL（0.0226 / 96.49%）更近；BFuzed6.59（25.3 GB）0.0244 与 30.5 GB 的 UD-Q6_K_XL（0.0251）持平。Synapse hybrid 在 24GB M4 Pro 上以 13.0 GiB 达到 KL 6.45e-4 / Top-1 93.75%。",
-  "note_en": "Same-size: Harmony v3 FNT-i8 at 16.34 GB reaches KLD 0.11105 / Top-1 86.77%, beating the larger 16.79 GB v2 TILE32 (0.14100 / 85.67%). New: BFuzed8.88 (34.9 GB VRAM) hits KLD 0.0147 / 97.35%, closer than 40.5 GB UD-Q8_K_XL (0.0226 / 96.49%); BFuzed6.59 (25.3 GB) reaches 0.0244, level with 30.5 GB UD-Q6_K_XL (0.0251). Synapse hybrid reaches KL 6.45e-4 / Top-1 93.75% at 13.0 GiB on a 24GB M4 Pro."
+  "note_zh": "新结论：Swift-Qwen4 sign-SGD 将采样 KL 0.0369→0.0348（-5.7%）、frozen KL 0.0163/95.3%；g0lden 同引擎同会话 GSQ-RCO IQ3_XXS 比 UD-IQ4_XS 少 2.4 GiB 显存而 PPL 仅 +1.4%；BFuzed8.88 0.0147/97.35% 比 40.5GB UD-Q8_K_XL 更近；Synapse hybrid KL 6.45e-4/93.75%。",
+  "note_en": "New: Swift-Qwen4 sign-SGD lowers sampled KL 0.0369 -> 0.0348 (-5.7%), frozen KL 0.0163/95.3%; g0lden paired GSQ-RCO IQ3_XXS saves 2.4 GiB over UD-IQ4_XS at only +1.4% Wikitext PPL; BFuzed8.88 0.0147/97.35% closer than 40.5GB UD-Q8_K_XL; Synapse hybrid KL 6.45e-4/93.75%."
  },
  "groups": [
   {
@@ -215,6 +215,74 @@
      "top1v": 95.69,
      "extra": "GGUF",
      "src": "Unsloth"
+    }
+   ]
+  },
+  {
+   "title_zh": "🟢 同协议 E · Swift-Qwen4 sign-SGD NVFP4（Swift-Qwen4 BF16 参考，NVFP4 KV）",
+   "title_en": "🟢 Same-protocol E · Swift-Qwen4 sign-SGD NVFP4 (Swift-Qwen4 BF16 ref, NVFP4 KV)",
+   "rows": [
+    {
+     "name": "r20 sign-SGD（frozen 1718）",
+     "size": "FP8 L15–24 + 30L SGD",
+     "kld": 0.0163,
+     "top1": "95.3%",
+     "top1v": 95.3,
+     "extra": "tool 0.0095/99.16%",
+     "src": "adrienbrault",
+     "best": true
+    },
+    {
+     "name": "r20 sign-SGD（sampled 23482）",
+     "size": "FP8 L15–24 + 30L SGD",
+     "kld": 0.0348,
+     "top1": "95.1%",
+     "top1v": 95.1,
+     "extra": "-5.7% vs r19",
+     "src": "adrienbrault"
+    },
+    {
+     "name": "r19 data-free（sampled）",
+     "size": "FP8 L15–24 + 4/6 NVFP4",
+     "kld": 0.0369,
+     "top1": "95.0%",
+     "top1v": 95.0,
+     "extra": "TB4.1 19.7% vs 21.2%",
+     "src": "adrienbrault"
+    },
+    {
+     "name": "all-NVFP4 4/6（sampled）",
+     "size": "全 NVFP4",
+     "kld": 0.0428,
+     "top1": "94.7%",
+     "top1v": 94.7,
+     "extra": "HF card",
+     "src": "adrienbrault"
+    }
+   ]
+  },
+  {
+   "title_zh": "🟢 同协议 F · g0lden 同会话 Wikitext PPL（Super ROC，UD-IQ4_XS 对照）",
+   "title_en": "🟢 Same-protocol F · g0lden paired Wikitext PPL (Super ROC, UD-IQ4_XS ref)",
+   "rows": [
+    {
+     "name": "UD-IQ4_XS（参考）",
+     "size": "25,083 MiB",
+     "kld": null,
+     "top1": null,
+     "top1v": null,
+     "extra": "PPL 5.349 / 5.711 / 7.165",
+     "src": "facthhor"
+    },
+    {
+     "name": "GSQ-RCO IQ3_XXS",
+     "size": "22,637 MiB",
+     "kld": null,
+     "top1": null,
+     "top1v": null,
+     "extra": "PPL 5.422 / 5.796 / 7.206",
+     "src": "facthhor",
+     "best": true
     }
    ]
   },
