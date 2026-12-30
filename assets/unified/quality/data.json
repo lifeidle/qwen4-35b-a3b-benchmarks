@@ -4,8 +4,8 @@
   "title_en": "Quantization quality at comparable size: which pack preserves the model better",
   "sub_zh": "🟢 同协议实测可直接横比 · ⚠ 跨协议仅作方向参考 · KLD ↓ 越小越好，Top-1 ↑ 越高越好",
   "sub_en": "🟢 Same-protocol runs are directly comparable · ⚠ cross-protocol = directional only · KLD ↓ lower is better, Top-1 ↑ higher is better",
-  "note_zh": "新结论：Swift-Qwen4 sign-SGD 采样 KL 0.0348（-5.7%）；dgx-spark-inferencetune vs 官方 BF16 KL 0.0247 / Top-5 99.93%；Pumita D275 2.75bpw KL 0.10889 明显优于 H64 0.16817，但仍逊 Caldera STQ 0.07902；Gwenedeg Q4T-v1 PPL 9.187 / KL 0.219。",
-  "note_en": "New: Swift-Qwen4 sign-SGD sampled KL 0.0348 (-5.7%); dgx-spark-inferencetune vs official BF16 KL 0.0247 / Top-5 99.93%; Pumita D275 2.75bpw KL 0.10889 beats H64 0.16817 but trails Caldera STQ 0.07902; Gwenedeg Q4T-v1 PPL 9.187 / KL 0.219."
+  "note_zh": "新结论：Adamyno T-Engine sm_75 上 llama.cpp UD-Q4_K_XL WikiText-2 PPL 6.2402 略优于 A-KF 6.2817（+0.67%）；Swift-Qwen4 sign-SGD 采样 KL 0.0348（-5.7%）；dgx-spark-inferencetune vs BF16 KL 0.0247；Pumita D275 KL 0.10889 优于 H64 0.16817。",
+  "note_en": "New: Adamyno T-Engine sm_75 llama.cpp UD-Q4_K_XL WikiText-2 PPL 6.2402 edges A-KF 6.2817 (+0.67%); Swift-Qwen4 sign-SGD sampled KL 0.0348 (-5.7%); dgx-spark-inferencetune vs BF16 KL 0.0247; Pumita D275 KL 0.10889 beats H64 0.16817."
  },
  "groups": [
   {
@@ -367,6 +367,31 @@
      "top1v": null,
      "extra": "PPL 10.149",
      "src": "j3k0"
+    }
+   ]
+  },
+  {
+   "title_zh": "🟢 同协议 J · Adamyno T-Engine sm_75 WikiText-2 PPL（n_ctx=512，8,160 targets）",
+   "title_en": "🟢 Same-protocol J · Adamyno T-Engine sm_75 WikiText-2 PPL (n_ctx=512, 8,160 targets)",
+   "rows": [
+    {
+     "name": "llama.cpp UD-Q4_K_XL ✓",
+     "size": "36.24 GB",
+     "kld": null,
+     "top1": null,
+     "top1v": null,
+     "extra": "PPL 6.2402 ± 0.181",
+     "src": "Adamyno",
+     "best": true
+    },
+    {
+     "name": "T-Engine A-KF (KF4+INT8)",
+     "size": "46.87 GB",
+     "kld": null,
+     "top1": null,
+     "top1v": null,
+     "extra": "PPL 6.2817 (+0.67%)",
+     "src": "Adamyno"
     }
    ]
   },
