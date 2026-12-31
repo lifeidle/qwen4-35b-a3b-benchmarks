@@ -4,8 +4,8 @@
   "title_en": "Quantization quality at comparable size: which pack preserves the model better",
   "sub_zh": "🟢 同协议实测可直接横比 · ⚠ 跨协议仅作方向参考 · KLD ↓ 越小越好，Top-1 ↑ 越高越好",
   "sub_en": "🟢 Same-protocol runs are directly comparable · ⚠ cross-protocol = directional only · KLD ↓ lower is better, Top-1 ↑ higher is better",
-  "note_zh": "新结论：Adamyno T-Engine sm_75 上 llama.cpp UD-Q4_K_XL WikiText-2 PPL 6.2402 略优于 A-KF 6.2817（+0.67%）；Swift-Qwen4 sign-SGD 采样 KL 0.0348（-5.7%）；dgx-spark-inferencetune vs BF16 KL 0.0247；Pumita D275 KL 0.10889 优于 H64 0.16817。",
-  "note_en": "New: Adamyno T-Engine sm_75 llama.cpp UD-Q4_K_XL WikiText-2 PPL 6.2402 edges A-KF 6.2817 (+0.67%); Swift-Qwen4 sign-SGD sampled KL 0.0348 (-5.7%); dgx-spark-inferencetune vs BF16 KL 0.0247; Pumita D275 KL 0.10889 beats H64 0.16817."
+  "note_zh": "新结论：rdna4-lab RX 9070 XT 同测 Radiance IQ4R KLD 0.02164 显著优于 EXL3 4-bit 0.0630，IQ3R 0.03417 居中；Sushi STQ 4bpw 0.0499 / 93.68% > 3bpw 0.0998 / 90.78% > 2.25bpw 0.1759 / 88.06%；Quasar eval-kl Top-1 96.88%–97.14%（Mean Sym-KL 0.0159–0.0201）。",
+  "note_en": "New: rdna4-lab RX 9070 XT paired KLD: Radiance IQ4R 0.02164 beats IQ3R 0.03417 and EXL3 4-bit 0.0630; Sushi STQ 4bpw 0.0499 / 93.68% > 3bpw 0.0998 / 90.78% > 2.25bpw 0.1759 / 88.06%; Quasar eval-kl Top-1 96.88%–97.14% (Mean Sym-KL 0.0159–0.0201)."
  },
  "groups": [
   {
@@ -519,6 +519,126 @@
      "top1v": 95.49,
      "extra": "est 40.7",
      "src": "Unsloth"
+    }
+   ]
+  },
+  {
+   "title_zh": "🟢 同协议 K · Sushi STQ 逐档 Cooler KLD + Top-1 一致率",
+   "title_en": "🟢 Same-protocol K · Sushi STQ tiers Cooler KLD + Top-1 agreement",
+   "rows": [
+    {
+     "name": "Sushi-STQ 4bpw",
+     "size": "32 GB+",
+     "kld": 0.0499,
+     "top1": "93.68%",
+     "top1v": 93.68,
+     "extra": "默认档",
+     "src": "beamivalice",
+     "best": true
+    },
+    {
+     "name": "Sushi-STQ 3bpw",
+     "size": "24 GB+",
+     "kld": 0.0998,
+     "top1": "90.78%",
+     "top1v": 90.78,
+     "extra": "16 GB 可流式",
+     "src": "beamivalice"
+    },
+    {
+     "name": "Sushi-STQ 2.25bpw",
+     "size": "11.85 GiB GPU",
+     "kld": 0.1759,
+     "top1": "88.06%",
+     "top1v": 88.06,
+     "extra": "16 GB Mac 推荐",
+     "src": "beamivalice"
+    }
+   ]
+  },
+  {
+   "title_zh": "🟢 同协议 L · rdna4-lab RX 9070 XT 同测 KLD",
+   "title_en": "🟢 Same-protocol L · rdna4-lab RX 9070 XT paired KLD",
+   "rows": [
+    {
+     "name": "Radiance IQ4R",
+     "size": "32 GB + SSD",
+     "kld": 0.02164,
+     "top1": "—",
+     "top1v": null,
+     "extra": "200.4 / 224.6 t/s",
+     "src": "rdna4-lab",
+     "best": true
+    },
+    {
+     "name": "Radiance IQ3R",
+     "size": "32 GB + SSD",
+     "kld": 0.03417,
+     "top1": "—",
+     "top1v": null,
+     "extra": "214.2 / 250.8 t/s",
+     "src": "rdna4-lab"
+    },
+    {
+     "name": "EXL3 4-bit",
+     "size": "32 GB + SSD",
+     "kld": 0.063,
+     "top1": "—",
+     "top1v": null,
+     "extra": "115.2 / 160.5 t/s",
+     "src": "rdna4-lab"
+    }
+   ]
+  },
+  {
+   "title_zh": "⚠ 跨协议参考 · L0xRE V4 / Quasar / draggy（参考与测试集不同）",
+   "title_en": "⚠ Cross-protocol reference · L0xRE V4 / Quasar / draggy (different refs & tests)",
+   "rows": [
+    {
+     "name": "Quasar v0.49 NVFP4",
+     "size": "96 GB",
+     "kld": 0.0159,
+     "top1": "96.88–97.14%",
+     "top1v": 97.14,
+     "extra": "Mean Sym-KL 0.0159–0.0201",
+     "src": "quasar",
+     "best": true
+    },
+    {
+     "name": "draggy CPU 引擎 (vs llama.cpp)",
+     "size": "同权重量化",
+     "kld": 0.013,
+     "top1": "95.70%",
+     "top1v": 95.7,
+     "extra": "255 tok mean KL 0.013–0.015",
+     "src": "draggy"
+    },
+    {
+     "name": "L0xRE V4-Mid",
+     "size": "11.47 GiB",
+     "kld": null,
+     "top1": "—",
+     "top1v": null,
+     "extra": "WT2 PPL 7.3120 · DF2 53.70%",
+     "src": "L0xRE"
+    },
+    {
+     "name": "L0xRE V4-High",
+     "size": "13.66 GiB",
+     "kld": null,
+     "top1": "56.75%",
+     "top1v": 56.75,
+     "extra": "WT2 PPL 7.3435",
+     "src": "L0xRE"
+    },
+    {
+     "name": "L0xRE V4-Low",
+     "size": "7.35 GiB",
+     "kld": null,
+     "top1": "—",
+     "top1v": null,
+     "extra": "WT2 PPL 7.4469",
+     "src": "L0xRE"
     }
    ]
   }
