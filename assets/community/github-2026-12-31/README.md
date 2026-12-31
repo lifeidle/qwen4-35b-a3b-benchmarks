@@ -1,0 +1,27 @@
+# 社区一手档案 · 2026-12-31（第十六轮，记录 239–259）
+
+按仓库原文逐项照录；⚠ 标注衍生权重/去审查 LoRA/不同口径，聚合吞吐不进入单流图。
+
+| 记录 | 来源 | 硬件 / 引擎 / 量化 | 关键数据 | 备注 |
+|---|---|---|---|---|
+| #239 | [parth-thakre/rdna4-lab](https://github.com/parth-thakre/rdna4-lab) | AMD Radeon RX 9070 XT 16GB（rdna4-lab EXL3） / ExLlamaV3 (rdna4-lab) / EXL3 4-bit | 115.2 tok/s Low（160.5 Direct，3 编码题中位） | 一手实测；同测 KLD 0.0630 |
+| #240 | [parth-thakre/rdna4-lab](https://github.com/parth-thakre/rdna4-lab) | AMD Radeon RX 9070 XT 16GB（rdna4-lab Radiance IQ4R） / Radiance (rdna4-lab) / Radiance IQ4R | 200.4 tok/s Low（224.6 Direct） | 一手实测；同测 KLD 0.02164 |
+| #241 | [parth-thakre/rdna4-lab](https://github.com/parth-thakre/rdna4-lab) | AMD Radeon RX 9070 XT 16GB（rdna4-lab Radiance IQ3R） / Radiance (rdna4-lab) / Radiance IQ3R | 214.2 tok/s Low（250.8 Direct） | 一手实测；同测 KLD 0.03417 |
+| #242 | [Lesilva/quasar](https://github.com/Lesilva/quasar) | NVIDIA RTX PRO 6000 Blackwell 96GB 350W（Quasar v0.49） / Quasar v0.49.0 / RadixArk NVFP4 + 8M NVFP4 KV + DFlash2 | 643–687 tok/s C1（1,034 JSON；C2 793.5，聚合不混排） | 一手实测；eval-kl Top-1 96.88%–97.14% / Mean Sym-KL 0.0159–0.0201 |
+| #243 | [dialectmaterial/extensa](https://github.com/dialectmaterial/extensa) | NVIDIA RTX 5090 32GB（Extensa v1.0 + Coding LoRA） / Extensa v1.0.0 / NVFP4 + INT4 KV + Coding LoRA | 1481.2 tok/s weighted mean code editing（1542.1 peak；825–892 scratch；631–690 chat） | ⚠ 衍生/非原版权重；无损投机验证 KLD <= 0.025；Coding LoRA 衍生 |
+| #244 | [dialectmaterial/extensa](https://github.com/dialectmaterial/extensa) | NVIDIA RTX 5060 Laptop 8GB（Extensa v1.0 + Coding LoRA） / Extensa v1.0.0 / NVFP4 + INT4 KV + Coding LoRA | 391 tok/s code editing（432.3 peak；235–243 scratch；154 chat） | ⚠ 衍生/非原版权重；无损投机验证 KLD <= 0.025；Coding LoRA 衍生 |
+| #245 | [sunjeewa/amperegen](https://github.com/sunjeewa/amperegen) | NVIDIA RTX 5090 32GB 600W（amperegen NVFP4） / amperegen / RadixArk NVFP4 + DFlash2 | 577 tok/s avg decode（910 peak，6 域平均） | 一手实测；8K Warm Cache 41 ms；C=8 聚合 1,052 不混排 |
+| #246 | [sunjeewa/amperegen](https://github.com/sunjeewa/amperegen) | NVIDIA CMP 170HX 80GB 250W（amperegen NVFP4） / amperegen / RadixArk NVFP4 + DFlash2 | 410 tok/s avg decode（662 peak，6 域平均） | 一手实测；8K Warm Cache 63 ms；126-SM 全常驻 |
+| #247 | [sunjeewa/amperegen](https://github.com/sunjeewa/amperegen) | NVIDIA RTX 3060 12GB（amperegen FITQ2 1.75bpw） / amperegen / Qwen4-35B-A3B-FITQ2 1.75bpw + DFlash2 | 153 tok/s avg decode（244 peak，6 域平均） | 一手实测；HumanEval 93.3% pass@1 (153/164) |
+| #248 | [sakpung-dev/sakpung-qwen4](https://github.com/sakpung-dev/sakpung-qwen4) | NVIDIA RTX 5090 32GB 400W（SAKPUNG NVFP4 + PLE8） / SAKPUNG v0.3.0 / NVFP4 + PLE8 + DFlash-2 | 1105.4 tok/s C=1 mean（JSON 1050.1；首 token 96.4 ms） | 一手实测；400W 限功下测得；C=8 1679.8 为聚合不混排 |
+| #249 | [sakpung-dev/sakpung-qwen4](https://github.com/sakpung-dev/sakpung-qwen4) | NVIDIA RTX 4090 24GB 300W（SAKPUNG NVFP4 + PLE8） / SAKPUNG v0.3.0 / NVFP4 (21.18 GB) + PLE8 host RAM | 626.3 tok/s（8 类平均；12K 上下文 decode 324.2） | 一手实测；模型体 100% VRAM，PLE8 20.48 GB 在主机内存 |
+| #250 | [enwove/flyx](https://github.com/enwove/flyx) | NVIDIA RTX 5090 32GB（FLYX NVFP4 + DFlash2） / FLYX / NVFP4 + DFlash2 | 712.1 tok/s（H100 SXM 625.6） | 一手实测；内置 MTP/DFlash2/DSpark 投机解码 |
+| #251 | [thefullctx/bare-engine](https://github.com/thefullctx/bare-engine) | NVIDIA DGX Spark GB10 128GB（BARE v0.9.5 FP8 dense） / BARE v0.9.5 / FP8 dense + DFlash2 | 164.8 tok/s reasoning（111.6 code；107.6 guided JSON；v0.9.1 224.5 copy/edit） | 一手实测；T=0；DFlash2 接受率 99.3% 峰值段 |
+| #252 | [simplexai-labs/PolyStrata](https://github.com/simplexai-labs/PolyStrata) | NVIDIA RTX 4090 D 24GB（PolyStrata 原生 NVFP4） / PolyStrata / 原生 NVFP4（24 GB 全常驻） | 278.6 tok/s @64K | 一手实测；UD-Q4_K_XL 部分缓存 +52.8% TG / +95.5%–128% PP vs 基线 |
+| #253 | [simplexai-labs/PolyStrata](https://github.com/simplexai-labs/PolyStrata) | NVIDIA DGX Spark GB10 128GB（PolyStrata UD-Q4_K_XL） / PolyStrata / UD-Q4_K_XL | 135.8 tok/s（10K coding；111.5 @128K） | 一手实测；C=32 batch-MTP 631.7 为聚合不混排 |
+| #254 | [seanyourhighness/L0xRE-Runtime](https://github.com/seanyourhighness/L0xRE-Runtime) | NVIDIA RTX 4090 24GB（L0xRE V4-High STQ PAIR1） / L0xRE Runtime v0.3.4 / L0xRE STQ V4-High | 179.7 tok/s code（151.8 essay；RTX 4090 13,664 MiB 峰值） | 一手实测；WT2 PPL 7.3435 / Top-1 56.75%；DFlash2 接受率 53.70% (V4-Mid) |
+| #255 | [CanadaApollo6/M3TiS](https://github.com/CanadaApollo6/M3TiS) | NVIDIA RTX 3090 24GiB（M3TiS EXL3 3.65bpw Abliterated） / M3TiS v2 / EXL3 3.65bpw Abliterated-M3TiS-v2 + DFlash2 Q4 | 523.3 tok/s Rust code edit（343.0 全任务；115K 121.4；128K 111.6） | ⚠ 衍生/非原版权重；Abliterated 衍生；bit-exact greedy parity |
+| #256 | [hasso5703/alzeo](https://github.com/hasso5703/alzeo) | ASUS Ascent GX10 128GB GB10（Alzeo SGLang RadixArk NVFP4） / SGLang (Alzeo lane) / RadixArk NVFP4 + DFlash2 | 118 tok/s one stream（code and reasoning） | 一手实测；Qwen 首个 SGLang 上 DFlash2 draft |
+| #257 | [Cedriceuh/freetoken-rdna3](https://github.com/Cedriceuh/freetoken-rdna3) | AMD Radeon RX 7900 XTX 24GB（freetoken-rdna3 单卡） / freetoken-rdna3 / NVFP4 | 144–152 tok/s Writing（单卡 1 请求；双卡 244–274） | 一手实测；Agent turn 0.26–0.30 s |
+| #258 | [einfachllm/tortoise](https://github.com/einfachllm/tortoise) | NVIDIA DGX Spark GB10 128GB（Tortoise v0.1.40 NVFP4） / Tortoise v0.1.40 / NVFP4 | 158.3 tok/s code（103.8 prose；277.9 JSON） | 一手实测；11/12 RigMa；多代理 185.4 C2 为聚合不混排 |
+| #259 | [Delta-Hydragen/delta-hydragen](https://github.com/Delta-Hydragen/delta-hydragen) | NVIDIA RTX 5090 32GB（Delta-HydraGen UD-IQ4_XS Uncensored） / Delta-HydraGen / UD-IQ4_XS (huihui-ai Uncensored) | 450 tok/s（约值，默认模型全 GPU；MTP） | ⚠ 衍生/非原版权重；Uncensored 衍生权重 |
