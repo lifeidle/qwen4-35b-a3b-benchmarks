@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 2721" width="100%" role="img" aria-label="Quantization quality comparison">
-<rect width="1220" height="2721" fill="#0d1117"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 3301" width="100%" role="img" aria-label="Quantization quality comparison">
+<rect width="1220" height="3301" fill="#0d1117"/>
 <text x="24" y="35" font-size="21" font-weight="700" fill="#e6edf3">Quantization quality at comparable size: which pack preserves the model better</text>
 <text x="24" y="59" font-size="12.3" fill="#8b949e">🟢 Same-protocol runs are directly comparable · ⚠ cross-protocol = directional only · KLD ↓ lower is better, Top-1 ↑ higher is better</text>
 <text x="24" y="84" font-size="11.8" font-weight="700" fill="#82aaff" text-anchor="start">Quant · size</text>
@@ -476,8 +476,114 @@
 <text x="788" y="2574" font-size="11.5" font-weight="400" fill="#e6edf3">95.49%</text>
 <text x="892" y="2574" font-size="11.2" fill="#e6edf3">est 40.7</text>
 <text x="1196" y="2574" font-size="11" fill="#8b949e" text-anchor="end">Unsloth</text>
-<text x="24" y="2632" font-size="11.2" fill="#8b949e">New: Adamyno T-Engine sm_75 llama.cpp UD-Q4_K_XL WikiText-2 PPL 6.2402 edges A-KF 6.2817 (+0.67%); Swift-Qwen4 sign-SGD sampled KL 0.0348 (-5.7%); dgx-spark-inferencetune vs BF16 KL 0.0</text>
-<text x="24" y="2649" font-size="11.2" fill="#8b949e">247; Pumita D275 KL 0.10889 beats H64 0.16817.</text>
-<text x="24" y="2666" font-size="11.2" fill="#8b949e">All numbers are first-hand GitHub measurements; KLD is relative to each BF16/native reference; ⚠ cross-protocol groups are not directly subtractable.</text>
-<text x="1196" y="2707" font-size="11" fill="#8b949e" text-anchor="end">github.com/lifeidle/qwen4-35b-a3b-benchmarks</text>
+<rect x="16" y="2600" width="1188" height="30" rx="5" fill="#161b22"/>
+<rect x="16" y="2600" width="3.5" height="30" rx="1.7" fill="#82aaff"/>
+<text x="28" y="2621" font-size="12.5" font-weight="700" fill="#82aaff">🟢 Same-protocol K · Sushi STQ tiers Cooler KLD + Top-1 agreement</text>
+<rect x="20" y="2642" width="1180" height="36" rx="3" fill="#3fb950" opacity="0.35"/>
+<text x="28" y="2660" font-size="12.3" font-weight="700" fill="#e6edf3">Sushi-STQ 4bpw ✓</text>
+<text x="28" y="2674" font-size="10.3" fill="#8b949e">32 GB+</text>
+<rect x="396" y="2658" width="155" height="10" rx="3" fill="#21262d"/>
+<rect x="396" y="2658" width="43.0" height="10" rx="3" fill="#3fb950"/>
+<text x="558" y="2666" font-size="11.5" font-weight="700" fill="#e6edf3">0.0499</text>
+<rect x="640" y="2658" width="140" height="10" rx="3" fill="#21262d"/>
+<rect x="640" y="2658" width="99.8" height="10" rx="3" fill="#3fb950"/>
+<text x="788" y="2666" font-size="11.5" font-weight="700" fill="#e6edf3">93.68%</text>
+<text x="892" y="2666" font-size="11.2" fill="#e6edf3">默认档</text>
+<text x="1196" y="2666" font-size="11" fill="#8b949e" text-anchor="end">beamivalice</text>
+<text x="28" y="2698" font-size="12.3" font-weight="400" fill="#e6edf3">Sushi-STQ 3bpw</text>
+<text x="28" y="2712" font-size="10.3" fill="#8b949e">24 GB+</text>
+<rect x="396" y="2696" width="155" height="10" rx="3" fill="#21262d"/>
+<rect x="396" y="2696" width="85.9" height="10" rx="3" fill="#82aaff"/>
+<text x="558" y="2704" font-size="11.5" font-weight="400" fill="#e6edf3">0.0998</text>
+<rect x="640" y="2696" width="140" height="10" rx="3" fill="#21262d"/>
+<rect x="640" y="2696" width="81.3" height="10" rx="3" fill="#82aaff"/>
+<text x="788" y="2704" font-size="11.5" font-weight="400" fill="#e6edf3">90.78%</text>
+<text x="892" y="2704" font-size="11.2" fill="#e6edf3">16 GB 可流式</text>
+<text x="1196" y="2704" font-size="11" fill="#8b949e" text-anchor="end">beamivalice</text>
+<text x="28" y="2736" font-size="12.3" font-weight="400" fill="#e6edf3">Sushi-STQ 2.25bpw</text>
+<text x="28" y="2750" font-size="10.3" fill="#8b949e">11.85 GiB GPU</text>
+<rect x="396" y="2734" width="155" height="10" rx="3" fill="#21262d"/>
+<rect x="396" y="2734" width="151.5" height="10" rx="3" fill="#82aaff"/>
+<text x="558" y="2742" font-size="11.5" font-weight="400" fill="#e6edf3">0.1759</text>
+<rect x="640" y="2734" width="140" height="10" rx="3" fill="#21262d"/>
+<rect x="640" y="2734" width="64.0" height="10" rx="3" fill="#82aaff"/>
+<text x="788" y="2742" font-size="11.5" font-weight="400" fill="#e6edf3">88.06%</text>
+<text x="892" y="2742" font-size="11.2" fill="#e6edf3">16 GB Mac 推荐</text>
+<text x="1196" y="2742" font-size="11" fill="#8b949e" text-anchor="end">beamivalice</text>
+<rect x="16" y="2768" width="1188" height="30" rx="5" fill="#161b22"/>
+<rect x="16" y="2768" width="3.5" height="30" rx="1.7" fill="#82aaff"/>
+<text x="28" y="2789" font-size="12.5" font-weight="700" fill="#82aaff">🟢 Same-protocol L · rdna4-lab RX 9070 XT paired KLD</text>
+<rect x="20" y="2810" width="1180" height="36" rx="3" fill="#3fb950" opacity="0.35"/>
+<text x="28" y="2828" font-size="12.3" font-weight="700" fill="#e6edf3">Radiance IQ4R ✓</text>
+<text x="28" y="2842" font-size="10.3" fill="#8b949e">32 GB + SSD</text>
+<rect x="396" y="2826" width="155" height="10" rx="3" fill="#21262d"/>
+<rect x="396" y="2826" width="18.6" height="10" rx="3" fill="#3fb950"/>
+<text x="558" y="2834" font-size="11.5" font-weight="700" fill="#e6edf3">0.02164</text>
+<text x="640" y="2834" font-size="11.5" fill="#8b949e">—</text>
+<text x="892" y="2834" font-size="11.2" fill="#e6edf3">200.4 / 224.6 t/s</text>
+<text x="1196" y="2834" font-size="11" fill="#8b949e" text-anchor="end">rdna4-lab</text>
+<text x="28" y="2866" font-size="12.3" font-weight="400" fill="#e6edf3">Radiance IQ3R</text>
+<text x="28" y="2880" font-size="10.3" fill="#8b949e">32 GB + SSD</text>
+<rect x="396" y="2864" width="155" height="10" rx="3" fill="#21262d"/>
+<rect x="396" y="2864" width="29.4" height="10" rx="3" fill="#82aaff"/>
+<text x="558" y="2872" font-size="11.5" font-weight="400" fill="#e6edf3">0.03417</text>
+<text x="640" y="2872" font-size="11.5" fill="#8b949e">—</text>
+<text x="892" y="2872" font-size="11.2" fill="#e6edf3">214.2 / 250.8 t/s</text>
+<text x="1196" y="2872" font-size="11" fill="#8b949e" text-anchor="end">rdna4-lab</text>
+<text x="28" y="2904" font-size="12.3" font-weight="400" fill="#e6edf3">EXL3 4-bit</text>
+<text x="28" y="2918" font-size="10.3" fill="#8b949e">32 GB + SSD</text>
+<rect x="396" y="2902" width="155" height="10" rx="3" fill="#21262d"/>
+<rect x="396" y="2902" width="54.3" height="10" rx="3" fill="#82aaff"/>
+<text x="558" y="2910" font-size="11.5" font-weight="400" fill="#e6edf3">0.063</text>
+<text x="640" y="2910" font-size="11.5" fill="#8b949e">—</text>
+<text x="892" y="2910" font-size="11.2" fill="#e6edf3">115.2 / 160.5 t/s</text>
+<text x="1196" y="2910" font-size="11" fill="#8b949e" text-anchor="end">rdna4-lab</text>
+<rect x="16" y="2936" width="1188" height="30" rx="5" fill="#161b22"/>
+<rect x="16" y="2936" width="3.5" height="30" rx="1.7" fill="#d29922"/>
+<text x="28" y="2957" font-size="12.5" font-weight="700" fill="#d29922">⚠ Cross-protocol reference · L0xRE V4 / Quasar / draggy (different refs &amp; tests)</text>
+<rect x="20" y="2978" width="1180" height="36" rx="3" fill="#3fb950" opacity="0.35"/>
+<text x="28" y="2996" font-size="12.3" font-weight="700" fill="#e6edf3">Quasar v0.49 NVFP4 ✓</text>
+<text x="28" y="3010" font-size="10.3" fill="#8b949e">96 GB</text>
+<rect x="396" y="2994" width="155" height="10" rx="3" fill="#21262d"/>
+<rect x="396" y="2994" width="13.7" height="10" rx="3" fill="#3fb950"/>
+<text x="558" y="3002" font-size="11.5" font-weight="700" fill="#e6edf3">0.0159</text>
+<rect x="640" y="2994" width="140" height="10" rx="3" fill="#21262d"/>
+<rect x="640" y="2994" width="121.8" height="10" rx="3" fill="#3fb950"/>
+<text x="788" y="3002" font-size="11.5" font-weight="700" fill="#e6edf3">96.88–97.14%</text>
+<text x="892" y="3002" font-size="11.2" fill="#e6edf3">Mean Sym-KL 0.0159–0.0201</text>
+<text x="1196" y="3002" font-size="11" fill="#8b949e" text-anchor="end">quasar</text>
+<text x="28" y="3034" font-size="12.3" font-weight="400" fill="#e6edf3">draggy CPU 引擎 (vs llama.cpp)</text>
+<text x="28" y="3048" font-size="10.3" fill="#8b949e">同权重量化</text>
+<rect x="396" y="3032" width="155" height="10" rx="3" fill="#21262d"/>
+<rect x="396" y="3032" width="11.2" height="10" rx="3" fill="#82aaff"/>
+<text x="558" y="3040" font-size="11.5" font-weight="400" fill="#e6edf3">0.013</text>
+<rect x="640" y="3032" width="140" height="10" rx="3" fill="#21262d"/>
+<rect x="640" y="3032" width="112.6" height="10" rx="3" fill="#82aaff"/>
+<text x="788" y="3040" font-size="11.5" font-weight="400" fill="#e6edf3">95.70%</text>
+<text x="892" y="3040" font-size="11.2" fill="#e6edf3">255 tok mean KL 0.013–0.015</text>
+<text x="1196" y="3040" font-size="11" fill="#8b949e" text-anchor="end">draggy</text>
+<text x="28" y="3072" font-size="12.3" font-weight="400" fill="#e6edf3">L0xRE V4-Mid</text>
+<text x="28" y="3086" font-size="10.3" fill="#8b949e">11.47 GiB</text>
+<text x="396" y="3078" font-size="11.5" fill="#8b949e">—</text>
+<text x="640" y="3078" font-size="11.5" fill="#8b949e">—</text>
+<text x="892" y="3078" font-size="11.2" fill="#e6edf3">WT2 PPL 7.3120 · DF2 53.70%</text>
+<text x="1196" y="3078" font-size="11" fill="#8b949e" text-anchor="end">L0xRE</text>
+<text x="28" y="3110" font-size="12.3" font-weight="400" fill="#e6edf3">L0xRE V4-High</text>
+<text x="28" y="3124" font-size="10.3" fill="#8b949e">13.66 GiB</text>
+<text x="396" y="3116" font-size="11.5" fill="#8b949e">—</text>
+<rect x="640" y="3108" width="140" height="10" rx="3" fill="#21262d"/>
+<rect x="640" y="3108" width="3.0" height="10" rx="3" fill="#82aaff"/>
+<text x="788" y="3116" font-size="11.5" font-weight="400" fill="#e6edf3">56.75%</text>
+<text x="892" y="3116" font-size="11.2" fill="#e6edf3">WT2 PPL 7.3435</text>
+<text x="1196" y="3116" font-size="11" fill="#8b949e" text-anchor="end">L0xRE</text>
+<text x="28" y="3148" font-size="12.3" font-weight="400" fill="#e6edf3">L0xRE V4-Low</text>
+<text x="28" y="3162" font-size="10.3" fill="#8b949e">7.35 GiB</text>
+<text x="396" y="3154" font-size="11.5" fill="#8b949e">—</text>
+<text x="640" y="3154" font-size="11.5" fill="#8b949e">—</text>
+<text x="892" y="3154" font-size="11.2" fill="#e6edf3">WT2 PPL 7.4469</text>
+<text x="1196" y="3154" font-size="11" fill="#8b949e" text-anchor="end">L0xRE</text>
+<text x="24" y="3212" font-size="11.2" fill="#8b949e">New: rdna4-lab RX 9070 XT paired KLD: Radiance IQ4R 0.02164 beats IQ3R 0.03417 and EXL3 4-bit 0.0630; Sushi STQ 4bpw 0.0499 / 93.68% &gt; 3bpw 0.0998 / 90.78% &gt; 2.25bpw 0.1759 / 88.06%; Qu</text>
+<text x="24" y="3229" font-size="11.2" fill="#8b949e">asar eval-kl Top-1 96.88%–97.14% (Mean Sym-KL 0.0159–0.0201).</text>
+<text x="24" y="3246" font-size="11.2" fill="#8b949e">All numbers are first-hand GitHub measurements; KLD is relative to each BF16/native reference; ⚠ cross-protocol groups are not directly subtractable.</text>
+<text x="1196" y="3287" font-size="11" fill="#8b949e" text-anchor="end">github.com/lifeidle/qwen4-35b-a3b-benchmarks</text>
 </svg>
