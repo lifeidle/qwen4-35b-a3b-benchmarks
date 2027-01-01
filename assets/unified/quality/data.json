@@ -4,8 +4,8 @@
   "title_en": "Quantization quality at comparable size: which pack preserves the model better",
   "sub_zh": "🟢 同协议实测可直接横比 · ⚠ 跨协议仅作方向参考 · KLD ↓ 越小越好，Top-1 ↑ 越高越好",
   "sub_en": "🟢 Same-protocol runs are directly comparable · ⚠ cross-protocol = directional only · KLD ↓ lower is better, Top-1 ↑ higher is better",
-  "note_zh": "新结论：OctaQuanta qwen4_v5_ultra S4_K 19.92 GB WikiText-2 PPL 7.1689（f16 7.1656）优于官方 FP8 7.2061；qwen4_v5_qtip30 15.89 GB 7.1815 也胜过 FP8；TandemEngine NVFP4 KL 0.0208 / Top-1 96.88%；Nibbler 官方 NVFP4 code KL 0.0275 略优于 llama.cpp 0.0299。",
-  "note_en": "New: OctaQuanta qwen4_v5_ultra S4_K 19.92 GB WikiText-2 PPL 7.1689 (f16 7.1656) beats official FP8 7.2061; qwen4_v5_qtip30 15.89 GB 7.1815 also beats FP8; TandemEngine NVFP4 KL 0.0208 / Top-1 96.88%; Nibbler official NVFP4 code KL 0.0275 edges llama.cpp 0.0299."
+  "note_zh": "新结论：Project Elysium 精确分块 prefill 将 4K KLD 从 0.6285 降至 0.4336（-31.0%）、top-1 74.02% → 81.05%，且 Exact Decode 提到 982.0 tok/s；orinfer Jetson AGX Orin Q6sel 12-row mean KLD 0.00837；freeweights 去审查投影 UD-IQ4_XS KLD 0.027 / Top-1 94.9%（⚠ 衍生）。",
+  "note_en": "New: Project Elysium exact chunked prefill cuts 4K KLD 0.6285 -> 0.4336 (-31.0%) and raises top-1 74.02% -> 81.05% while Exact Decode reaches 982.0 tok/s; orinfer Jetson AGX Orin Q6sel 12-row mean KLD 0.00837; freeweights decensor UD-IQ4_XS KLD 0.027 / Top-1 94.9% (⚠ derivative)."
  },
  "groups": [
   {
@@ -761,6 +761,49 @@
      "top1v": null,
      "extra": "PPL 9.73 · HE 87.8%",
      "src": "smurz"
+    }
+   ]
+  },
+  {
+   "title_zh": "⚠ 跨协议参考 O · Elysium / freeweights / orinfer / blackadder（参考与测试集不同）",
+   "title_en": "⚠ Cross-protocol reference O · Elysium / freeweights / orinfer / blackadder",
+   "rows": [
+    {
+     "name": "Elysium Exact prefill (4K)",
+     "size": "32 GB",
+     "kld": 0.4336,
+     "top1": "81.05%",
+     "top1v": 81.05,
+     "extra": "Stock 0.6285 / top-1 74.02%",
+     "src": "Elysium",
+     "best": true
+    },
+    {
+     "name": "orinfer Q6sel (12-row mean)",
+     "size": "64 GB UMA",
+     "kld": 0.00837,
+     "top1": "—",
+     "top1v": null,
+     "extra": "doc10 0.00570 · MTP 32/32",
+     "src": "orinfer"
+    },
+    {
+     "name": "freeweights UD-IQ4_XS 去审查",
+     "size": "24 GB",
+     "kld": 0.027,
+     "top1": "94.9%",
+     "top1v": 94.9,
+     "extra": "PPL +2.44% · 衍生投影",
+     "src": "freeweights"
+    },
+    {
+     "name": "blackadder SC117 IQ3_XXS",
+     "size": "14.76 GiB",
+     "kld": null,
+     "top1": "—",
+     "top1v": null,
+     "extra": "PPL 9.5658 · 77.32 t/s",
+     "src": "blackadder"
     }
    ]
   }
