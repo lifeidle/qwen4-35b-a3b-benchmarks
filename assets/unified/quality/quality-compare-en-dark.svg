@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 3301" width="100%" role="img" aria-label="Quantization quality comparison">
-<rect width="1220" height="3301" fill="#0d1117"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 3865" width="100%" role="img" aria-label="Quantization quality comparison">
+<rect width="1220" height="3865" fill="#0d1117"/>
 <text x="24" y="35" font-size="21" font-weight="700" fill="#e6edf3">Quantization quality at comparable size: which pack preserves the model better</text>
 <text x="24" y="59" font-size="12.3" fill="#8b949e">🟢 Same-protocol runs are directly comparable · ⚠ cross-protocol = directional only · KLD ↓ lower is better, Top-1 ↑ higher is better</text>
 <text x="24" y="84" font-size="11.8" font-weight="700" fill="#82aaff" text-anchor="start">Quant · size</text>
@@ -582,8 +582,98 @@
 <text x="640" y="3154" font-size="11.5" fill="#8b949e">—</text>
 <text x="892" y="3154" font-size="11.2" fill="#e6edf3">WT2 PPL 7.4469</text>
 <text x="1196" y="3154" font-size="11" fill="#8b949e" text-anchor="end">L0xRE</text>
-<text x="24" y="3212" font-size="11.2" fill="#8b949e">New: rdna4-lab RX 9070 XT paired KLD: Radiance IQ4R 0.02164 beats IQ3R 0.03417 and EXL3 4-bit 0.0630; Sushi STQ 4bpw 0.0499 / 93.68% &gt; 3bpw 0.0998 / 90.78% &gt; 2.25bpw 0.1759 / 88.06%; Qu</text>
-<text x="24" y="3229" font-size="11.2" fill="#8b949e">asar eval-kl Top-1 96.88%–97.14% (Mean Sym-KL 0.0159–0.0201).</text>
-<text x="24" y="3246" font-size="11.2" fill="#8b949e">All numbers are first-hand GitHub measurements; KLD is relative to each BF16/native reference; ⚠ cross-protocol groups are not directly subtractable.</text>
-<text x="1196" y="3287" font-size="11" fill="#8b949e" text-anchor="end">github.com/lifeidle/qwen4-35b-a3b-benchmarks</text>
+<rect x="16" y="3180" width="1188" height="30" rx="5" fill="#161b22"/>
+<rect x="16" y="3180" width="3.5" height="30" rx="1.7" fill="#82aaff"/>
+<text x="28" y="3201" font-size="12.5" font-weight="700" fill="#82aaff">🟢 Same-protocol M · OctaQuanta v5 WikiText-2 60-chunk PPL (Official FP8 7.2061 ref)</text>
+<rect x="20" y="3222" width="1180" height="36" rx="3" fill="#3fb950" opacity="0.35"/>
+<text x="28" y="3240" font-size="12.3" font-weight="700" fill="#e6edf3">qwen4_v5_ultra S4_K ✓</text>
+<text x="28" y="3254" font-size="10.3" fill="#8b949e">19.92 GB</text>
+<text x="396" y="3246" font-size="11.5" fill="#8b949e">—</text>
+<text x="640" y="3246" font-size="11.5" fill="#8b949e">—</text>
+<text x="892" y="3246" font-size="11.2" fill="#e6edf3">PPL 7.1689 (f16 7.1656)</text>
+<text x="1196" y="3246" font-size="11" fill="#8b949e" text-anchor="end">OctaQuanta</text>
+<text x="28" y="3278" font-size="12.3" font-weight="400" fill="#e6edf3">qwen4_v5_qtip30</text>
+<text x="28" y="3292" font-size="10.3" fill="#8b949e">15.89 GB</text>
+<text x="396" y="3284" font-size="11.5" fill="#8b949e">—</text>
+<text x="640" y="3284" font-size="11.5" fill="#8b949e">—</text>
+<text x="892" y="3284" font-size="11.2" fill="#e6edf3">PPL 7.1815 · 优于 FP8</text>
+<text x="1196" y="3284" font-size="11" fill="#8b949e" text-anchor="end">OctaQuanta</text>
+<text x="28" y="3316" font-size="12.3" font-weight="400" fill="#e6edf3">qwen4_v5_ultra_lite</text>
+<text x="28" y="3330" font-size="10.3" fill="#8b949e">17.47 GB</text>
+<text x="396" y="3322" font-size="11.5" fill="#8b949e">—</text>
+<text x="640" y="3322" font-size="11.5" fill="#8b949e">—</text>
+<text x="892" y="3322" font-size="11.2" fill="#e6edf3">PPL 7.2256</text>
+<text x="1196" y="3322" font-size="11" fill="#8b949e" text-anchor="end">OctaQuanta</text>
+<text x="28" y="3354" font-size="12.3" font-weight="400" fill="#e6edf3">qwen4_v5_qtip25</text>
+<text x="28" y="3368" font-size="10.3" fill="#8b949e">13.88 GB</text>
+<text x="396" y="3360" font-size="11.5" fill="#8b949e">—</text>
+<text x="640" y="3360" font-size="11.5" fill="#8b949e">—</text>
+<text x="892" y="3360" font-size="11.2" fill="#e6edf3">PPL 7.2809 · 1×16GB 最优</text>
+<text x="1196" y="3360" font-size="11" fill="#8b949e" text-anchor="end">OctaQuanta</text>
+<text x="28" y="3392" font-size="12.3" font-weight="400" fill="#e6edf3">qwen4_v5_mix_e8p12_qtip30</text>
+<text x="28" y="3406" font-size="10.3" fill="#8b949e">13.71 GB</text>
+<text x="396" y="3398" font-size="11.5" fill="#8b949e">—</text>
+<text x="640" y="3398" font-size="11.5" fill="#8b949e">—</text>
+<text x="892" y="3398" font-size="11.2" fill="#e6edf3">PPL 7.3119</text>
+<text x="1196" y="3398" font-size="11" fill="#8b949e" text-anchor="end">OctaQuanta</text>
+<text x="28" y="3430" font-size="12.3" font-weight="400" fill="#e6edf3">qwen4_v5_fast_mix</text>
+<text x="28" y="3444" font-size="10.3" fill="#8b949e">13.71 GB</text>
+<text x="396" y="3436" font-size="11.5" fill="#8b949e">—</text>
+<text x="640" y="3436" font-size="11.5" fill="#8b949e">—</text>
+<text x="892" y="3436" font-size="11.2" fill="#e6edf3">PPL 7.3622</text>
+<text x="1196" y="3436" font-size="11" fill="#8b949e" text-anchor="end">OctaQuanta</text>
+<text x="28" y="3468" font-size="12.3" font-weight="400" fill="#e6edf3">qwen4_v5_e8p12</text>
+<text x="28" y="3482" font-size="10.3" fill="#8b949e">11.86 GB</text>
+<text x="396" y="3474" font-size="11.5" fill="#8b949e">—</text>
+<text x="640" y="3474" font-size="11.5" fill="#8b949e">—</text>
+<text x="892" y="3474" font-size="11.2" fill="#e6edf3">PPL 7.4808 · 最快</text>
+<text x="1196" y="3474" font-size="11" fill="#8b949e" text-anchor="end">OctaQuanta</text>
+<rect x="16" y="3500" width="1188" height="30" rx="5" fill="#161b22"/>
+<rect x="16" y="3500" width="3.5" height="30" rx="1.7" fill="#d29922"/>
+<text x="28" y="3521" font-size="12.5" font-weight="700" fill="#d29922">⚠ Cross-protocol reference N · TandemEngine / CitrusMaxima / Nibbler / Leech</text>
+<rect x="20" y="3542" width="1180" height="36" rx="3" fill="#3fb950" opacity="0.35"/>
+<text x="28" y="3560" font-size="12.3" font-weight="700" fill="#e6edf3">TandemEngine NVFP4 ✓</text>
+<text x="28" y="3574" font-size="10.3" fill="#8b949e">46.92 GB</text>
+<rect x="396" y="3558" width="155" height="10" rx="3" fill="#21262d"/>
+<rect x="396" y="3558" width="17.9" height="10" rx="3" fill="#3fb950"/>
+<text x="558" y="3566" font-size="11.5" font-weight="700" fill="#e6edf3">0.0208</text>
+<rect x="640" y="3558" width="140" height="10" rx="3" fill="#21262d"/>
+<rect x="640" y="3558" width="120.1" height="10" rx="3" fill="#3fb950"/>
+<text x="788" y="3566" font-size="11.5" font-weight="700" fill="#e6edf3">96.88%</text>
+<text x="892" y="3566" font-size="11.2" fill="#e6edf3">KL vs BF16-dense</text>
+<text x="1196" y="3566" font-size="11" fill="#8b949e" text-anchor="end">TandemEngine</text>
+<text x="28" y="3598" font-size="12.3" font-weight="400" fill="#e6edf3">Nibbler 官方 NVFP4 (code KL)</text>
+<text x="28" y="3612" font-size="10.3" fill="#8b949e">—</text>
+<rect x="396" y="3596" width="155" height="10" rx="3" fill="#21262d"/>
+<rect x="396" y="3596" width="23.7" height="10" rx="3" fill="#82aaff"/>
+<text x="558" y="3604" font-size="11.5" font-weight="400" fill="#e6edf3">0.0275</text>
+<text x="640" y="3604" font-size="11.5" fill="#8b949e">—</text>
+<text x="892" y="3604" font-size="11.2" fill="#e6edf3">llama.cpp 0.0299 · GPQA 86.7</text>
+<text x="1196" y="3604" font-size="11" fill="#8b949e" text-anchor="end">Nibbler</text>
+<text x="28" y="3636" font-size="12.3" font-weight="400" fill="#e6edf3">CitrusMaxima EXL3 4.17bpw</text>
+<text x="28" y="3650" font-size="10.3" fill="#8b949e">15.95 GiB</text>
+<rect x="396" y="3634" width="155" height="10" rx="3" fill="#21262d"/>
+<rect x="396" y="3634" width="40.6" height="10" rx="3" fill="#82aaff"/>
+<text x="558" y="3642" font-size="11.5" font-weight="400" fill="#e6edf3">0.0471</text>
+<text x="640" y="3642" font-size="11.5" fill="#8b949e">—</text>
+<text x="892" y="3642" font-size="11.2" fill="#e6edf3">PPL 1.4637 vs BF16 1.43985</text>
+<text x="1196" y="3642" font-size="11" fill="#8b949e" text-anchor="end">CitrusMaxima</text>
+<text x="28" y="3674" font-size="12.3" font-weight="400" fill="#e6edf3">CitrusMaxima GSQ-RCO Q3_K</text>
+<text x="28" y="3688" font-size="10.3" fill="#8b949e">15.35 GiB</text>
+<text x="396" y="3680" font-size="11.5" fill="#8b949e">—</text>
+<rect x="640" y="3672" width="140" height="10" rx="3" fill="#21262d"/>
+<rect x="640" y="3672" width="138.7" height="10" rx="3" fill="#82aaff"/>
+<text x="788" y="3680" font-size="11.5" font-weight="400" fill="#e6edf3">99.8% 4-bench</text>
+<text x="892" y="3680" font-size="11.2" fill="#e6edf3">WT2 slice PPL 2.909755</text>
+<text x="1196" y="3680" font-size="11" fill="#8b949e" text-anchor="end">CitrusMaxima</text>
+<text x="28" y="3712" font-size="12.3" font-weight="400" fill="#e6edf3">smurz Leech 19gb_leech</text>
+<text x="28" y="3726" font-size="10.3" fill="#8b949e">18.94 GB</text>
+<text x="396" y="3718" font-size="11.5" fill="#8b949e">—</text>
+<text x="640" y="3718" font-size="11.5" fill="#8b949e">—</text>
+<text x="892" y="3718" font-size="11.2" fill="#e6edf3">PPL 9.73 · HE 87.8%</text>
+<text x="1196" y="3718" font-size="11" fill="#8b949e" text-anchor="end">smurz</text>
+<text x="24" y="3776" font-size="11.2" fill="#8b949e">New: OctaQuanta qwen4_v5_ultra S4_K 19.92 GB WikiText-2 PPL 7.1689 (f16 7.1656) beats official FP8 7.2061; qwen4_v5_qtip30 15.89 GB 7.1815 also beats FP8; TandemEngine NVFP4 KL 0.0208 /</text>
+<text x="24" y="3793" font-size="11.2" fill="#8b949e"> Top-1 96.88%; Nibbler official NVFP4 code KL 0.0275 edges llama.cpp 0.0299.</text>
+<text x="24" y="3810" font-size="11.2" fill="#8b949e">All numbers are first-hand GitHub measurements; KLD is relative to each BF16/native reference; ⚠ cross-protocol groups are not directly subtractable.</text>
+<text x="1196" y="3851" font-size="11" fill="#8b949e" text-anchor="end">github.com/lifeidle/qwen4-35b-a3b-benchmarks</text>
 </svg>
