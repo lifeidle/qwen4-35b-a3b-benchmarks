@@ -4,8 +4,8 @@
   "title_en": "Quantization quality at comparable size: which pack preserves the model better",
   "sub_zh": "🟢 同协议实测可直接横比 · ⚠ 跨协议仅作方向参考 · KLD ↓ 越小越好，Top-1 ↑ 越高越好",
   "sub_en": "🟢 Same-protocol runs are directly comparable · ⚠ cross-protocol = directional only · KLD ↓ lower is better, Top-1 ↑ higher is better",
-  "note_zh": "新结论：rdna4-lab RX 9070 XT 同测 Radiance IQ4R KLD 0.02164 显著优于 EXL3 4-bit 0.0630，IQ3R 0.03417 居中；Sushi STQ 4bpw 0.0499 / 93.68% > 3bpw 0.0998 / 90.78% > 2.25bpw 0.1759 / 88.06%；Quasar eval-kl Top-1 96.88%–97.14%（Mean Sym-KL 0.0159–0.0201）。",
-  "note_en": "New: rdna4-lab RX 9070 XT paired KLD: Radiance IQ4R 0.02164 beats IQ3R 0.03417 and EXL3 4-bit 0.0630; Sushi STQ 4bpw 0.0499 / 93.68% > 3bpw 0.0998 / 90.78% > 2.25bpw 0.1759 / 88.06%; Quasar eval-kl Top-1 96.88%–97.14% (Mean Sym-KL 0.0159–0.0201)."
+  "note_zh": "新结论：OctaQuanta qwen4_v5_ultra S4_K 19.92 GB WikiText-2 PPL 7.1689（f16 7.1656）优于官方 FP8 7.2061；qwen4_v5_qtip30 15.89 GB 7.1815 也胜过 FP8；TandemEngine NVFP4 KL 0.0208 / Top-1 96.88%；Nibbler 官方 NVFP4 code KL 0.0275 略优于 llama.cpp 0.0299。",
+  "note_en": "New: OctaQuanta qwen4_v5_ultra S4_K 19.92 GB WikiText-2 PPL 7.1689 (f16 7.1656) beats official FP8 7.2061; qwen4_v5_qtip30 15.89 GB 7.1815 also beats FP8; TandemEngine NVFP4 KL 0.0208 / Top-1 96.88%; Nibbler official NVFP4 code KL 0.0275 edges llama.cpp 0.0299."
  },
  "groups": [
   {
@@ -639,6 +639,128 @@
      "top1v": null,
      "extra": "WT2 PPL 7.4469",
      "src": "L0xRE"
+    }
+   ]
+  },
+  {
+   "title_zh": "🟢 同协议 M · OctaQuanta v5 WikiText-2 60-chunk PPL（官方 FP8 7.2061 参考）",
+   "title_en": "🟢 Same-protocol M · OctaQuanta v5 WikiText-2 60-chunk PPL (Official FP8 7.2061 ref)",
+   "rows": [
+    {
+     "name": "qwen4_v5_ultra S4_K",
+     "size": "19.92 GB",
+     "kld": null,
+     "top1": "—",
+     "top1v": null,
+     "extra": "PPL 7.1689 (f16 7.1656)",
+     "src": "OctaQuanta",
+     "best": true
+    },
+    {
+     "name": "qwen4_v5_qtip30",
+     "size": "15.89 GB",
+     "kld": null,
+     "top1": "—",
+     "top1v": null,
+     "extra": "PPL 7.1815 · 优于 FP8",
+     "src": "OctaQuanta"
+    },
+    {
+     "name": "qwen4_v5_ultra_lite",
+     "size": "17.47 GB",
+     "kld": null,
+     "top1": "—",
+     "top1v": null,
+     "extra": "PPL 7.2256",
+     "src": "OctaQuanta"
+    },
+    {
+     "name": "qwen4_v5_qtip25",
+     "size": "13.88 GB",
+     "kld": null,
+     "top1": "—",
+     "top1v": null,
+     "extra": "PPL 7.2809 · 1×16GB 最优",
+     "src": "OctaQuanta"
+    },
+    {
+     "name": "qwen4_v5_mix_e8p12_qtip30",
+     "size": "13.71 GB",
+     "kld": null,
+     "top1": "—",
+     "top1v": null,
+     "extra": "PPL 7.3119",
+     "src": "OctaQuanta"
+    },
+    {
+     "name": "qwen4_v5_fast_mix",
+     "size": "13.71 GB",
+     "kld": null,
+     "top1": "—",
+     "top1v": null,
+     "extra": "PPL 7.3622",
+     "src": "OctaQuanta"
+    },
+    {
+     "name": "qwen4_v5_e8p12",
+     "size": "11.86 GB",
+     "kld": null,
+     "top1": "—",
+     "top1v": null,
+     "extra": "PPL 7.4808 · 最快",
+     "src": "OctaQuanta"
+    }
+   ]
+  },
+  {
+   "title_zh": "⚠ 跨协议参考 N · TandemEngine / CitrusMaxima / Nibbler / Leech（测试集与参考不同）",
+   "title_en": "⚠ Cross-protocol reference N · TandemEngine / CitrusMaxima / Nibbler / Leech",
+   "rows": [
+    {
+     "name": "TandemEngine NVFP4",
+     "size": "46.92 GB",
+     "kld": 0.0208,
+     "top1": "96.88%",
+     "top1v": 96.88,
+     "extra": "KL vs BF16-dense",
+     "src": "TandemEngine",
+     "best": true
+    },
+    {
+     "name": "Nibbler 官方 NVFP4 (code KL)",
+     "size": "—",
+     "kld": 0.0275,
+     "top1": "—",
+     "top1v": null,
+     "extra": "llama.cpp 0.0299 · GPQA 86.7",
+     "src": "Nibbler"
+    },
+    {
+     "name": "CitrusMaxima EXL3 4.17bpw",
+     "size": "15.95 GiB",
+     "kld": 0.0471,
+     "top1": "—",
+     "top1v": null,
+     "extra": "PPL 1.4637 vs BF16 1.43985",
+     "src": "CitrusMaxima"
+    },
+    {
+     "name": "CitrusMaxima GSQ-RCO Q3_K",
+     "size": "15.35 GiB",
+     "kld": null,
+     "top1": "99.8% 4-bench",
+     "top1v": 99.8,
+     "extra": "WT2 slice PPL 2.909755",
+     "src": "CitrusMaxima"
+    },
+    {
+     "name": "smurz Leech 19gb_leech",
+     "size": "18.94 GB",
+     "kld": null,
+     "top1": "—",
+     "top1v": null,
+     "extra": "PPL 9.73 · HE 87.8%",
+     "src": "smurz"
     }
    ]
   }
